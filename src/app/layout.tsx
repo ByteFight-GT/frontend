@@ -23,6 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    //ThemeProvider, Redux etc can be added here if required. 
+    //navbar would ideally go here since its the root of the application
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
