@@ -4,20 +4,11 @@ import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-
-interface UserProfile {
-    name: string,
-    email: string,
-    joinDate: string,
-    team: string,
-    has_team: boolean,
-    wins: number,
-    badges: string[];
-}
+import { User } from '@/interfaces/TeamData';
 
 export default function ProfilePage() {
-    // This would typically come from your API/backend
-    const [profile] = useState<UserProfile>({
+    // This would typically come from our endpoint later
+    const [profile] = useState<User>({
         name: "Retarded Joe",
         email: "ilovetrump@sixtynine.com",
         joinDate: "January 2025",

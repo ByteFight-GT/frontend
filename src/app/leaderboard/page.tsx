@@ -17,13 +17,9 @@ import {
     TableRow,
 } from "@/components/ui/table"
 
-interface Leaderboard {
-    rank: number,
-    team: string,
-    members: string[],
-    elo: number
-    quote: string
-}
+import { Leaderboard } from '@/interfaces/TeamData';
+
+
 const truncateText = (text: string, limit: number) => {
     if (text.length <= limit) return text;
     return `${text.slice(0, limit)}...`;

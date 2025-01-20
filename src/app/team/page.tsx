@@ -7,19 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
 
-interface TeamData {
-    name: string;
-    created: string;
-    elo: number;
-    members: string[];
-    quote: string;
-    stats: {
-        wins: number;
-        losses: number;
-        winRate: number;
-    };
-    eloHistory: { date: string; elo: number }[];
-}
+import { TeamData } from '@/interfaces/TeamData';
 
 export default function TeamPage() {
     const [team] = useState<TeamData>({
