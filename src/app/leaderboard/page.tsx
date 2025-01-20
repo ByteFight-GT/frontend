@@ -17,8 +17,7 @@ import {
     TableRow,
 } from "@/components/ui/table"
 
-import { Leaderboard } from '@/interfaces/TeamData';
-
+import { Leaderboard } from '@/interfaces/interfaces';
 
 const truncateText = (text: string, limit: number) => {
     if (text.length <= limit) return text;

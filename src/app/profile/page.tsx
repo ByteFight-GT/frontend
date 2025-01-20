@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { User } from '@/interfaces/TeamData';
+import { User } from '@/interfaces/interfaces';
 import Image from 'next/image';
 
 export default function ProfilePage() {
@@ -31,7 +31,7 @@ export default function ProfilePage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div>
-                            <Image src={'/user_logo.png'} width={36} height={36} alt={'profile.png'} >
+                            <Image src={'/user_logo.png'} width={64} height={64} alt={'profile.png'} >
 
                             </Image>
                         </div>

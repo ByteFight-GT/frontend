@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
 
-import { TeamData } from '@/interfaces/TeamData';
+import { TeamData } from '@/interfaces/interfaces';
 
 export default function TeamPage() {
     const [team] = useState<TeamData>({
