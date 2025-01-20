@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
+import Navbar from "@/components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,13 +25,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    //ThemeProvider, Redux etc can be added here if required. 
-    //navbar would ideally go here since its the root of the application
-    <html lang="en">
+    /*
+    * (Revlord:)
+    * root of the app, add stuff here you want consistant across the entire app.
+    * please remember write quality comments since this is a collaborative codebase so issues can be resolved swiftly! Happy Coding
+    * ---x---x---x---
+    * -> ThemeProvider has already been added as you can see below
+    * -> added suppressHydrationWarning to the HTML and got the font variables here from body tag to avoid the theming issues
+    *   -> If you find a better solution to this, make a PR, ill review it.
+    * -> if Redux is required, it will be added here
+    */
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
       >
+        <ThemeProvider
+        attribute="class"
+        defaultTheme="system"
+        enableSystem
+        disableTransitionOnChange
+        >
+        <Navbar/>
         {children}
+        </ThemeProvider>
       </body>
     </html>
   );
