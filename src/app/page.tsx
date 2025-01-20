@@ -2,12 +2,10 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    //main page.tsx where the home-page components exist
-    <div className="min-h-screen flex flex-col">
-      {/* Nothing here yet, but the actual components will go here */}
-      <main>
-        <p>ByteFight Frontend Portal</p>
-      </main>
+    <div className="flex flex-row md:flex-col justify-center items-center mt-5">
+      <h1 className="text-3xl">
+        Welcome to the official ByteFight Portal
+      </h1>
     </div>
   );
 }

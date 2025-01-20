@@ -1,102 +1,99 @@
-//dummy navbar for the timebeing,you can add a better or modify this one, your wish. make a PR
+'use client'
 
-"use client"
-
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useState } from 'react'
+import Link from 'next/link'
+import { useTheme } from 'next-themes'
+import { Button } from '@/components/ui/button'
 import {
-    NavigationMenu,
-    NavigationMenuContent,
-    NavigationMenuIndicator,
-    NavigationMenuItem,
-    NavigationMenuLink,
-    NavigationMenuList,
-    NavigationMenuTrigger,
-    NavigationMenuViewport,
-} from "@/components/ui/navigation-menu"
-import { ModeToggle } from "./ui/mode-toggle"
-import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet"
-import { Menu } from "lucide-react"
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { Moon, Sun, User } from 'lucide-react'
 
-export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false)
+const Navbar = () => {
+    const { setTheme } = useTheme()
+    const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
 
     return (
-        <nav className="fixed top-0 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-            <div className="container flex h-14 items-center">
-                <div className="mr-4 hidden md:flex">
-                    <NavigationMenu>
-                        <NavigationMenuList>
-                            <NavigationMenuItem>
-                                <NavigationMenuTrigger>Getting Started</NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                    <ul className="grid gap-3 p-4 w-[400px]">
-                                        <li className="row-span-3">
-                                            <NavigationMenuLink asChild>
-                                                <a className="flex h-full w-full flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md">
-                                                    <div className="mb-2 mt-4 text-lg font-medium">
-                                                        Welcome
-                                                    </div>
-                                                    <p className="text-sm leading-tight text-muted-foreground">
-                                                        Start your journey here
-                                                    </p>
-                                                </a>
-                                            </NavigationMenuLink>
-                                        </li>
-                                    </ul>
-                                </NavigationMenuContent>
-                            </NavigationMenuItem>
-                            <NavigationMenuItem>
-                                <NavigationMenuTrigger>Features</NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                    <ul className="grid w-[400px] gap-3 p-4">
-                                        <li className="row-span-3">
-                                            <NavigationMenuLink asChild>
-                                                <a className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md">
-                                                    Features Overview
-                                                </a>
-                                            </NavigationMenuLink>
-                                        </li>
-                                    </ul>
-                                </NavigationMenuContent>
-                            </NavigationMenuItem>
-                        </NavigationMenuList>
-                    </NavigationMenu>
-                </div>
-
-                <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-                    <div className="w-full flex-1 md:w-auto md:flex-none">
-                        <Input
-                            placeholder="Search..."
-                            className="h-9 md:w-[300px] lg:w-[400px]"
-                        />
+        <nav className="border-b bg-background">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex items-center justify-between h-16">
+                    {/* Logo */}
+                    <div className="flex-shrink-0">
+                        <Link href="/" className="flex items-center">
+                            <span className="text-xl font-bold">ByteFight</span>
+                        </Link>
                     </div>
-                    <ModeToggle />
-                    <div className="md:hidden">
-                        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-                            <SheetTrigger asChild>
+
+                    {/* Navigation Links */}
+                    <div className="hidden md:block">
+                        <div className="ml-10 flex items-center space-x-4">
+                            <Link
+                                href="/"
+                                className="px-3 py-2 rounded-md text-sm font-medium hover:bg-accent hover:text-accent-foreground"
+                            >
+                                Home
+                            </Link>
+                            <Link
+                                href="/leaderboard"
+                                className="px-3 py-2 rounded-md text-sm font-medium hover:bg-accent hover:text-accent-foreground"
+                            >
+                                Leaderboard
+                            </Link>
+                            <Link
+                                href="/about"
+                                className="px-3 py-2 rounded-md text-sm font-medium hover:bg-accent hover:text-accent-foreground"
+                            >
+                                About
+                            </Link>
+                        </div>
+                    </div>
+
+                    {/* Right side buttons */}
+                    <div className="flex items-center space-x-4">
+                        {/* Theme Toggle */}
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
                                 <Button variant="ghost" size="icon">
-                                    <Menu className="h-5 w-5" />
+                                    <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                                    <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                                    <span className="sr-only">Toggle theme</span>
                                 </Button>
-                            </SheetTrigger>
-                            <SheetContent side="left">
-                                <nav className="flex flex-col gap-4">
-                                    <a href="#" className="text-sm font-medium">
-                                        Home
-                                    </a>
-                                    <a href="#" className="text-sm font-medium">
-                                        Features
-                                    </a>
-                                    <a href="#" className="text-sm font-medium">
-                                        About
-                                    </a>
-                                </nav>
-                            </SheetContent>
-                        </Sheet>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <DropdownMenuItem onClick={() => setTheme("light")}>
+                                    Light
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => setTheme("dark")}>
+                                    Dark
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => setTheme("system")}>
+                                    System
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+
+                        {/* User Profile Dropdown */}
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon">
+                                    <User className="h-5 w-5" />
+                                    <span className="sr-only">User menu</span>
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <DropdownMenuItem>Profile</DropdownMenuItem>
+                                <DropdownMenuItem>Settings</DropdownMenuItem>
+                                <DropdownMenuItem>Sign out</DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
                     </div>
                 </div>
             </div>
         </nav>
     )
 }
+
+export default Navbar;
