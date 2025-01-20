@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { User } from '@/interfaces/TeamData';
+import Image from 'next/image';
 
 export default function ProfilePage() {
     // This would typically come from our endpoint later
@@ -29,6 +30,11 @@ export default function ProfilePage() {
                         <CardTitle>User Information</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
+                        <div>
+                            <Image src={'/user_logo.png'} width={36} height={36} alt={'profile.png'} >
+
+                            </Image>
+                        </div>
                         <div>
                             <p className="text-sm text-muted-foreground">Name</p>
                             <p className="text-lg font-medium">{profile.name}</p>

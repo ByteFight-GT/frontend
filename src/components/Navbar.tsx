@@ -26,6 +26,7 @@ const Navbar = () => {
     const navLinks = [
         { href: "/", label: "Home" },
         { href: "/leaderboard", label: "Leaderboard" },
+        { href: "/resources", label: "Resources" },
         { href: "/about", label: "About" },
     ]
 
@@ -47,7 +48,7 @@ const Navbar = () => {
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className="px-3 py-2 rounded-md text-sm font-medium hover:bg-accent hover:text-accent-foreground"
+                                    className="px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-yellow-400 hover:text-black"
                                 >
                                     {link.label}
                                 </Link>

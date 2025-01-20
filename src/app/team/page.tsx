@@ -59,7 +59,7 @@ export default function TeamPage() {
                             <p className="text-sm text-muted-foreground">Team Quote</p>
                             <p className="text-lg font-medium italic">"{team.quote}"</p>
                         </div>
-                        <Button variant="outline">Edit Team</Button>
+                        <Button>Edit Team</Button>
                     </CardContent>
                 </Card>
 
