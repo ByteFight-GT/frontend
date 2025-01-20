@@ -6,27 +6,25 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 interface UserProfile {
-    username: string;
-    email: string;
-    joinDate: string;
-    rank: number;
-    score: number;
-    gamesPlayed: number;
-    wins: number;
+    name: string,
+    email: string,
+    joinDate: string,
+    team: string,
+    has_team: boolean,
+    wins: number,
     badges: string[];
 }
 
 export default function ProfilePage() {
     // This would typically come from your API/backend
     const [profile] = useState<UserProfile>({
-        username: "ByteMaster",
-        email: "user@example.com",
-        joinDate: "January 2024",
-        rank: 42,
-        score: 1250,
-        gamesPlayed: 25,
+        name: "Retarded Joe",
+        email: "ilovetrump@sixtynine.com",
+        joinDate: "January 2025",
+        team: 'bestbadteam',
+        has_team: true,
         wins: 15,
-        badges: ["Early Adopter", "Problem Solver", "Win Streak"],
+        badges: ["Third Year", "CS", "Python"],
     });
 
     return (
@@ -41,8 +39,8 @@ export default function ProfilePage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div>
-                            <p className="text-sm text-muted-foreground">Username</p>
-                            <p className="text-lg font-medium">{profile.username}</p>
+                            <p className="text-sm text-muted-foreground">Name</p>
+                            <p className="text-lg font-medium">{profile.name}</p>
                         </div>
                         <div>
                             <p className="text-sm text-muted-foreground">Email</p>
@@ -52,41 +50,36 @@ export default function ProfilePage() {
                             <p className="text-sm text-muted-foreground">Member Since</p>
                             <p className="text-lg font-medium">{profile.joinDate}</p>
                         </div>
-                        <Button variant="outline">Edit Profile</Button>
+                        <Button>Edit Profile</Button>
                     </CardContent>
                 </Card>
 
-                {/* Stats Card */}
+                {/* Team Card */}
                 <Card>
                     <CardHeader>
-                        <CardTitle>Statistics</CardTitle>
+                        <CardTitle>Team Information</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <p className="text-sm text-muted-foreground">Rank</p>
-                                <p className="text-lg font-medium">#{profile.rank}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm text-muted-foreground">Score</p>
-                                <p className="text-lg font-medium">{profile.score}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm text-muted-foreground">Games Played</p>
-                                <p className="text-lg font-medium">{profile.gamesPlayed}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm text-muted-foreground">Wins</p>
-                                <p className="text-lg font-medium">{profile.wins}</p>
-                            </div>
+                        <div>
+                            <p className="text-sm text-muted-foreground">Team Name</p>
+                            <p className="text-lg font-medium">{profile.team}</p>
                         </div>
+                        <div>
+                            <p className="text-sm text-muted-foreground">Has a team</p>
+                            <p className="text-lg font-medium">{profile.has_team ? 'True' : 'False'}</p>
+                        </div>
+                        <div>
+                            <p className="text-sm text-muted-foreground">Matches Won</p>
+                            <p className="text-lg font-medium">{profile.wins}</p>
+                        </div>
+                        <Button onClick={() => window.location.href = '/team'}>Edit Team</Button>
                     </CardContent>
                 </Card>
 
                 {/* Achievements Card */}
                 <Card className="md:col-span-2">
                     <CardHeader>
-                        <CardTitle>Achievements</CardTitle>
+                        <CardTitle>Tags</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="flex flex-wrap gap-2">

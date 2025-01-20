@@ -82,6 +82,7 @@ const Navbar = () => {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
                                 <DropdownMenuItem><Link href={'/profile'}>Profile</Link></DropdownMenuItem>
+                                <DropdownMenuItem><Link href={'/team'}>Team</Link></DropdownMenuItem>
                                 <DropdownMenuItem><Link href={'/settings'}>Settings</Link></DropdownMenuItem>
                                 <DropdownMenuItem className='text-red-600'>Sign out</DropdownMenuItem>
                             </DropdownMenuContent>
