@@ -6,7 +6,7 @@ export default function AboutPage() {
             <h1 className="text-4xl font-bold mb-6">About ByteFight</h1>
             
             <section className="space-y-6">
-                <div className="bg-background border rounded-lg p-6 shadow-sm">
+                <div className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300">
                     <h2 className="text-2xl font-semibold mb-4">What is ByteFight?</h2>
                     <p className="text-muted-foreground">
                         ByteFight is a competitive programming platform where developers can challenge 
@@ -15,7 +15,7 @@ export default function AboutPage() {
                     </p>
                 </div>
 
-                <div className="bg-background border rounded-lg p-6 shadow-sm">
+                <div className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300">
                     <h2 className="text-2xl font-semibold mb-4">Our Mission</h2>
                     <p className="text-muted-foreground">
                         We aim to create an engaging environment where programmers of all skill levels 
@@ -24,7 +24,7 @@ export default function AboutPage() {
                     </p>
                 </div>
 
-                <div className="bg-background border rounded-lg p-6 shadow-sm">
+                <div className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300">
                     <h2 className="text-2xl font-semibold mb-4">Features</h2>
                     <ul className="list-disc list-inside text-muted-foreground space-y-2">
                         <li>Real-time coding challenges</li>

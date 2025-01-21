@@ -7,7 +7,7 @@ export default function ResourcesPage() {
             
             <div className="grid gap-8 md:grid-cols-2">
                 {/* Getting Started */}
-                <div className="bg-background border rounded-lg p-6 shadow-sm">
+                <div className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300">
                     <h2 className="text-2xl font-semibold mb-4">Getting Started</h2>
                     <ul className="space-y-3 text-muted-foreground">
                         <li>• Platform overview and basics</li>
@@ -18,7 +18,7 @@ export default function ResourcesPage() {
                 </div>
 
                 {/* Competitive Programming Tips */}
-                <div className="bg-background border rounded-lg p-6 shadow-sm">
+                <div className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300">
                     <h2 className="text-2xl font-semibold mb-4">Competitive Programming Tips</h2>
                     <ul className="space-y-3 text-muted-foreground">
                         <li>• Time complexity and optimization</li>
@@ -29,7 +29,7 @@ export default function ResourcesPage() {
                 </div>
 
                 {/* Learning Resources */}
-                <div className="bg-background border rounded-lg p-6 shadow-sm">
+                <div className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300">
                     <h2 className="text-2xl font-semibold mb-4">Learning Resources</h2>
                     <ul className="space-y-3 text-muted-foreground">
                         <li>• Recommended books and courses</li>
@@ -40,7 +40,7 @@ export default function ResourcesPage() {
                 </div>
 
                 {/* Community Guidelines */}
-                <div className="bg-background border rounded-lg p-6 shadow-sm">
+                <div className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300">
                     <h2 className="text-2xl font-semibold mb-4">Community Guidelines</h2>
                     <ul className="space-y-3 text-muted-foreground">
                         <li>• Code of conduct</li>
@@ -51,7 +51,7 @@ export default function ResourcesPage() {
                 </div>
 
                 {/* FAQ */}
-                <div className="bg-background border rounded-lg p-6 shadow-sm col-span-full">
+                <div className="bg-background border rounded-lg p-6 shadow-sm col-span-full hover:scale-105 transition-transform duration-300">
                     <h2 className="text-2xl font-semibold mb-4">Frequently Asked Questions</h2>
                     <div className="grid gap-4 md:grid-cols-2">
                         <div>

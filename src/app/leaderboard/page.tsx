@@ -26,11 +26,11 @@ const truncateText = (text: string, limit: number) => {
 
 export default function LeaderboardPage() {
     const [players, setPlayers] = useState<Leaderboard[]>([
-        { rank: 1, team: "Team1", members: ["big, ball, al pacino, eins"], quote:"balls", elo: 1000,  },
-        { rank: 2, team: "Team2", members: ["joe eoj, jimmy fallon"], quote:"haha im retarded", elo: 850, },
-        { rank: 3, team: "bestbadteam", members: ["Retarded Joe, Obama"], quote:"unga bunga", elo: 750, },
-        { rank: 4, team: "orggie", members: ["Trump, Kamala, Hilary"], quote:"ayo", elo: 600, },
-        { rank: 5, team: "retardedteam", members: ["4.0GPA dude, 2.0GPA dude"], quote:"bruah", elo: 500, },
+        { rank: 1, team: "Alpha Squad", members: ["John, Mike, Alex, Sam"], quote: "Victory awaits!", elo: 1000 },
+        { rank: 2, team: "Beta Team", members: ["Chris, James"], quote: "Game on!", elo: 850 },
+        { rank: 3, team: "Omega Force", members: ["David, Thomas"], quote: "Never give up", elo: 750 },
+        { rank: 4, team: "Delta Group", members: ["Sarah, Emily, Jessica"], quote: "Together we win", elo: 600 },
+        { rank: 5, team: "Gamma Unit", members: ["Michael, Robert"], quote: "i lost..", elo: 500 },
     ]);
 
     return (
