@@ -30,3 +30,10 @@ export interface User {
     badges: string[];
 }
 
+export interface Competition {
+    title: string;
+    numberOfTeams: number;
+    status: string;
+    startDate: string;
+    endDate: string;
+  }

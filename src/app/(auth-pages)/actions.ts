@@ -30,16 +30,31 @@ export async function signup(formData: FormData) {
 
   // type-casting here for convenience
   // in practice, you should validate your inputs
-  const data = {
+  const dat = {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
   }
 
-  const { error } = await supabase.auth.signUp(data)
+  const { data, error } = await supabase.auth.signUp(dat)
 
   if (error) {
     redirect('/error')
   }
+
+  const token = data.session?.access_token;
+
+  const params = new URLSearchParams({
+    email: dat.email,
+    name: formData.get('name') as string,
+  });
+
+  fetch(`https://botfightwebserver.onrender.com/api/v1/player/create?${params}`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+    }
+  });
+
 
   revalidatePath('/', 'layout')
   redirect('/')

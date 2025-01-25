@@ -1,17 +1,22 @@
-'use client'
-
-import { login, signup } from "./actions"
+import Link from "next/link"
+import { login, signup } from "../actions"
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
+    <div className="flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-8">
         <div className="text-center">
           <h2 className="mt-6 text-3xl font-bold tracking-tight">
-            Welcome to ByteFight
+            Welcome Back to ByteFight
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Sign in to your account or create a new one
+            Sign in to your account
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Don't have an account?{" "}
+            <Link className="hover:text-primary font-medium underline" href="/signup">
+              Sign up
+            </Link>
           </p>
         </div>
 
@@ -49,23 +54,13 @@ export default function LoginPage() {
               />
             </div>
           </div>
-
-          <div className="flex flex-col gap-3">
-            <button
-              type="submit"
-              formAction={login}
-              className="flex w-full justify-center rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              Log in
-            </button>
-            <button
-              type="submit"
-              formAction={signup}
-              className="flex w-full justify-center rounded-md bg-secondary px-3 py-2 text-sm font-semibold text-secondary-foreground hover:bg-secondary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
-            >
-              Sign up
-            </button>
-          </div>
+          <button
+            type="submit"
+            formAction={login}
+            className="flex w-full justify-center rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Login
+          </button>
         </form>
       </div>
     </div>

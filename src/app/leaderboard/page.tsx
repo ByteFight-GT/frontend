@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/table"
 
 import { Leaderboard } from '@/interfaces/interfaces';
+import { getLeaderboardPublicAll } from '@/api/api';
 
 const truncateText = (text: string, limit: number) => {
     if (text.length <= limit) return text;
@@ -25,6 +26,8 @@ const truncateText = (text: string, limit: number) => {
 };
 
 export default function LeaderboardPage() {
+    const leaderboard = getLeaderboardPublicAll()
+    console.log(leaderboard)
     const [players, setPlayers] = useState<Leaderboard[]>([
         { rank: 1, team: "Alpha Squad", members: ["John, Mike, Alex, Sam"], quote: "Victory awaits!", elo: 1000 },
         { rank: 2, team: "Beta Team", members: ["Chris, James"], quote: "Game on!", elo: 850 },
