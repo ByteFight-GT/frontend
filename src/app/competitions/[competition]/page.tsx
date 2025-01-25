@@ -3,7 +3,7 @@ import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { SubmissionForm } from "../components";
 
 interface CompetitionPageProps {
-  params: { competition: string };
+  params: Promise<{ competition: string }>;
 }
 
 export default async function CompetitionDetailsPage({params}: CompetitionPageProps) {
