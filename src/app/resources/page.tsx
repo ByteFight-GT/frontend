@@ -1,9 +1,25 @@
 import React from 'react'
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+} from "@/components/ui/accordion"
+  
 
 export default function ResourcesPage() {
     return (
-        <div className="min-h-screen p-8 max-w-6xl mx-auto">
-            <h1 className="text-4xl font-bold mb-8 text-yellow-400">ByteFight Resources</h1>
+        <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
+            <div className="flex flex-col gap-4">
+                <div className="flex flex-row justify-between">
+                <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
+                    Resources
+                </h1> 
+                </div>
+                <p className="leading-7">
+                    Have any questions or dont know where to get started? This page has all the information you need.
+                </p>
+            </div>
             
             <div className="grid gap-8 md:grid-cols-2">
                 {/* Getting Started */}
@@ -51,26 +67,34 @@ export default function ResourcesPage() {
                 </div>
 
                 {/* FAQ */}
-                <div className="bg-background border rounded-lg p-6 shadow-sm col-span-full hover:scale-105 transition-transform duration-300">
+                <div className="col-span-full">
                     <h2 className="text-2xl font-semibold mb-4">Frequently Asked Questions</h2>
-                    <div className="grid gap-4 md:grid-cols-2">
-                        <div>
-                            <h3 className="font-medium mb-2">How is scoring calculated?</h3>
-                            <p className="text-muted-foreground">Our scoring system considers solution correctness, time complexity, and code quality to determine rankings.</p>
-                        </div>
-                        <div>
-                            <h3 className="font-medium mb-2">How do I join a team?</h3>
-                            <p className="text-muted-foreground">You can create your own team or request to join an existing one through the teams page.</p>
-                        </div>
-                        <div>
-                            <h3 className="font-medium mb-2">What languages are supported?</h3>
-                            <p className="text-muted-foreground">We support multiple programming languages including Python, JavaScript, Java, and C++.</p>
-                        </div>
-                        <div>
-                            <h3 className="font-medium mb-2">How often are new challenges added?</h3>
-                            <p className="text-muted-foreground">New challenges are added weekly, with special events and tournaments scheduled monthly.</p>
-                        </div>
-                    </div>
+                    <Accordion type="single" collapsible>
+                        <AccordionItem value="item-1">
+                        <AccordionTrigger>How is scoring calculated?</AccordionTrigger>
+                        <AccordionContent>
+                            Our scoring system considers solution correctness, time complexity, and code quality to determine rankings.
+                        </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-2">
+                        <AccordionTrigger>How do I join a team?</AccordionTrigger>
+                        <AccordionContent>
+                            You can create your own team or request to join an existing one through the teams page.
+                        </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-3">
+                        <AccordionTrigger>What languages are supported?</AccordionTrigger>
+                        <AccordionContent>
+                            We support multiple programming languages including Python, JavaScript, Java, and C++.
+                        </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-4">
+                        <AccordionTrigger>How often are new challenges added?</AccordionTrigger>
+                        <AccordionContent>
+                            New challenges are added weekly, with special events and tournaments scheduled monthly.
+                        </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
                 </div>
             </div>
         </div>

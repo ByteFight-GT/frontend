@@ -2,8 +2,17 @@
 
 export default function AboutPage() {
     return (
-        <div className="min-h-screen p-8 max-w-4xl mx-auto">
-            <h1 className="text-4xl font-bold mb-6">About ByteFight</h1>
+        <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
+            <div className="flex flex-col gap-4">
+                <div className="flex flex-row justify-between">
+                <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
+                    About
+                </h1> 
+                </div>
+                <p className="leading-7">
+                    Learn about what ByteFight is and our mission.
+                </p>
+            </div>
             
             <section className="space-y-6">
                 <div className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300">

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import Navbar from "@/components/Navbar";
+import { DesktopNavigation, Logo, MobileMenu, RightSideButtons } from "@/components/navbar-components";
+import ProfileDropdown from "@/components/profile-dropdown";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,10 +47,22 @@ export default function RootLayout({
         disableTransitionOnChange
         >
         <div className="relative flex min-h-screen flex-col">
-            <Navbar />
-            <main className="flex-1 pt-8">
-              {children}
-            </main>
+          <nav className="border-b bg-background" role="navigation">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="flex items-center justify-between h-16">
+                      <Logo/>
+                      <DesktopNavigation/>
+                      <div className="flex items-center space-x-4">
+                        <RightSideButtons/>
+                        <ProfileDropdown/>
+                        <MobileMenu/>
+                      </div>
+                  </div>
+              </div>
+          </nav>
+          <main className="flex-1 pt-8">
+            {children}
+          </main>
         </div>
         </ThemeProvider>
       </body>
