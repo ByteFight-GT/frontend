@@ -20,7 +20,6 @@ export default async function ProfilePage() {
 
     const player = await getPlayer(session.access_token);
     const team = await getTeam(session.access_token);
-    console.log(team);
     return (
         <div className="min-h-screen p-8">
             <h1 className="text-3xl font-bold mb-6">Profile</h1>

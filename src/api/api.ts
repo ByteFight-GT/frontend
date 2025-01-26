@@ -1,7 +1,7 @@
 export async function getLeaderboardPublicAll() {
   const data = await fetch('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/all')
   const leaderboard = await data.json()
-  console.log(leaderboard)
+
   return leaderboard
 }
 
@@ -13,7 +13,6 @@ export async function getPlayer(jwt: string) {
       'Authorization': `Bearer ${jwt}`
     }
   });
-  console.log(response)
   const player = await response.json();
   return player;
 }
@@ -27,7 +26,6 @@ export async function getTeam(jwt: string) {
     }
   });
   const team = await response.json();
-  console.log(team)
   return team;
 }
 
@@ -41,6 +39,17 @@ export async function getGlickoHistory(teamId: string, jwt:string) {
     }
   );
   const history = await response.json();
-  console.log(history)
   return history; 
+}
+
+export async function getMyLogs(jwt:string) { 
+    const response = await fetch('https://botfightwebserver.onrender.com/api/v1/game-match/my-logs', {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${jwt}`
+        }
+    });
+    const logs = await response.json();
+    return logs;
 }

@@ -166,3 +166,28 @@ export function EloGraph({ glickoHistory }: EloGraphProps) {
         </Card>
     );
 }
+
+interface MatchHistoryProps {
+    index: MatchData
+}
+
+interface MatchData {
+    data: any
+}
+
+export function MatchHistoryCard(props: MatchHistoryProps) {
+    return(
+        <div>
+                        <p className='mr-5 text-xl font-bold '>{props.index.data.teamOne.name}</p>
+                        <p className='mr-5 text-xl font-bold'>VS</p>
+                        <p className='mr-5 text-xl font-bold'> {props.index.data.teamTwo.name}</p>
+                        <p className='mr-5 text-lg'> Match One: {props.index.data.submissionOne.validity}</p>
+                        <p className='mr-5 text-lg'>Match Two: {props.index.data.submissionTwo.validity}</p>
+                        <p className='mr-5 text-red-600 text-lg'><span className="text-white">Result:</span> Loss</p>
+                        <p className='mr-5 text-lg'>Match Type: {props.index.data.reason}</p>
+                        <p className='mr-5 cotext-lg'>Glicko: {Math.floor(props.index.data.teamOne.glicko)}</p>
+                        <p className='mr-5 text-lg'> Match played: {props.index.data.processedAt.substring(0,10)}</p>
+                        <p className='mr-5 text-lg'>  total matches: {props.index.data.teamOne.matchesPlayed} </p>
+                        <Button className="ml-auto">Replay</Button>
+                    </div>  )
+}
