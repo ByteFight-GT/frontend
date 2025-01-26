@@ -4,3 +4,43 @@ export async function getLeaderboardPublicAll() {
   console.log(leaderboard)
   return leaderboard
 }
+
+export async function getPlayer(jwt: string) {
+  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/player/me', {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${jwt}`
+    }
+  });
+  console.log(response)
+  const player = await response.json();
+  return player;
+}
+
+export async function getTeam(jwt: string) {
+  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/team/my-team', {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${jwt}`
+    }
+  });
+  const team = await response.json();
+  console.log(team)
+  return team;
+}
+
+export async function getGlickoHistory(teamId: string, jwt:string) {
+    const response = await fetch(`https://botfightwebserver.onrender.com/api/v1/team/glicko-history?teamId=${teamId}`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${jwt}`
+    }
+    }
+  );
+  const history = await response.json();
+  console.log(history)
+  return history; 
+}

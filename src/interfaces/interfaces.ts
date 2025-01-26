@@ -13,11 +13,13 @@ export interface TeamData {
 }
 
 export interface Leaderboard {
-    rank: number,
-    team: string,
-    members: string[],
-    elo: number
-    quote: string
+    teamId: number;
+    rank: number;
+    glicko: number;
+    teamName: string;
+    createdAt: string;
+    members: string[];
+    quote: string;
 }
 
 export interface User {

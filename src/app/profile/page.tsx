@@ -1,93 +1,39 @@
-'use client';
+'use server';
 
-import { useState } from 'react';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { User } from '@/interfaces/interfaces';
-import Image from 'next/image';
+import { createClient } from '@/utils/server';
+import { getPlayer, getTeam } from '@/api/api';
+import { redirect } from 'next/navigation';
+import { AchievementsCard, TeamInfoCard, UserInfoCard } from './components';
 
-export default function ProfilePage() {
+
+export default async function ProfilePage() {
     // This would typically come from our endpoint later
-    const [profile] = useState<User>({
-        name: "Retarded Joe",
-        email: "ilovetrump@sixtynine.com",
-        joinDate: "January 2025",
-        team: 'bestbadteam',
-        has_team: true,
-        wins: 15,
-        badges: ["Third Year", "CS", "Python"],
-    });
+    const supabase = await createClient();
 
+    const {
+    data: { session },
+    } = await supabase.auth.getSession();
+
+    if (!session) {
+        return redirect('/login');
+    }
+
+    const player = await getPlayer(session.access_token);
+    const team = await getTeam(session.access_token);
+    console.log(team);
     return (
         <div className="min-h-screen p-8">
             <h1 className="text-3xl font-bold mb-6">Profile</h1>
             
             <div className="grid gap-6 md:grid-cols-2">
                 {/* User Info Card */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle>User Information</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div>
-                            <Image src={'/user_logo.png'} width={64} height={64} alt={'profile.png'} >
-
-                            </Image>
-                        </div>
-                        <div>
-                            <p className="text-sm text-muted-foreground">Name</p>
-                            <p className="text-lg font-medium">{profile.name}</p>
-                        </div>
-                        <div>
-                            <p className="text-sm text-muted-foreground">Email</p>
-                            <p className="text-lg font-medium">{profile.email}</p>
-                        </div>
-                        <div>
-                            <p className="text-sm text-muted-foreground">Member Since</p>
-                            <p className="text-lg font-medium">{profile.joinDate}</p>
-                        </div>
-                        <Button>Edit Profile</Button>
-                    </CardContent>
-                </Card>
+                <UserInfoCard player={player} />
 
                 {/* Team Card */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Team Information</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div>
-                            <p className="text-sm text-muted-foreground">Team Name</p>
-                            <p className="text-lg font-medium">{profile.team}</p>
-                        </div>
-                        <div>
-                            <p className="text-sm text-muted-foreground">Has a team</p>
-                            <p className="text-lg font-medium">{profile.has_team ? 'True' : 'False'}</p>
-                        </div>
-                        <div>
-                            <p className="text-sm text-muted-foreground">Matches Won</p>
-                            <p className="text-lg font-medium">{profile.wins}</p>
-                        </div>
-                        <Button onClick={() => window.location.href = '/team'}>Edit Team</Button>
-                    </CardContent>
-                </Card>
+                {player.hasTeam && <TeamInfoCard team={team} />}
 
                 {/* Achievements Card */}
-                <Card className="md:col-span-2">
-                    <CardHeader>
-                        <CardTitle>Tags</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="flex flex-wrap gap-2">
-                            {profile.badges.map((badge) => (
-                                <Badge key={badge} variant="secondary">
-                                    {badge}
-                                </Badge>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
+                <AchievementsCard player={player} />
             </div>
         </div>
     );

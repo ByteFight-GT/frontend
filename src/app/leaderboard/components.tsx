@@ -1,3 +1,5 @@
+"use client"
+
 import {
     Tooltip,
     TooltipContent,
@@ -13,22 +15,22 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
+import {
+    Leaderboard
+} from "@/interfaces/interfaces"
 import { getLeaderboardPublicAll } from "@/api/api";
 
-const teams = [
-  { rank: 1, name: "Alpha Squad", members: ["John, Mike, Alex, Sam"], quote: "Victory awaits!", elo: 1000 },
-  { rank: 2, name: "Beta Team", members: ["Chris, James"], quote: "Game on!", elo: 850 },
-  { rank: 3, name: "Omega Force", members: ["David, Thomas"], quote: "Never give up", elo: 750 },
-  { rank: 4, name: "Delta Group", members: ["Sarah, Emily, Jessica"], quote: "Together we win", elo: 600 },
-  { rank: 5, name: "Gamma Unit", members: ["Michael, Robert"], quote: "i lost..", elo: 500 },
-]
 
 const truncateText = (text: string, limit: number) => {
   if (text.length <= limit) return text;
   return `${text.slice(0, limit)}...`;
 };
 
-export default function Leaderboard() {
+interface LeaderboardProps {
+    leaderboard: Leaderboard[]   
+} 
+
+export default function LeaderboardTable({leaderboard}: LeaderboardProps) {
   
   return (
     <div className="rounded-md border">
@@ -43,10 +45,10 @@ export default function Leaderboard() {
               </TableRow>
           </TableHeader>
           <TableBody>
-              {teams.map((team) => (
-                  <TableRow key={team.rank}>
+              {leaderboard.map((team)=> (
+                  <TableRow key={team.teamId}>
                       <TableCell className="font-medium">{team.rank}</TableCell>
-                      <TableCell>{team.name}</TableCell>
+                      <TableCell>{team.teamName}</TableCell>
                       <TableCell>{team.members.join(', ')}</TableCell>
                       <TableCell>
                           <TooltipProvider>
@@ -60,7 +62,7 @@ export default function Leaderboard() {
                               </Tooltip>
                           </TooltipProvider>
                       </TableCell>
-                      <TableCell className="text-right">{team.elo}</TableCell>
+                      <TableCell className="text-right">{team.glicko}</TableCell>
                   </TableRow>
               ))}
           </TableBody>

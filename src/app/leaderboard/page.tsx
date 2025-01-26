@@ -1,12 +1,10 @@
-'use client';
-
 import { getLeaderboardPublicAll } from '@/api/api';
-import Leaderboard from './components';
+import LeaderboardTable from './components';
 
-export default function LeaderboardPage() {
 
-    const leaderboard = getLeaderboardPublicAll()
-
+export default async function LeaderboardPage() {
+    const leaderboard = await getLeaderboardPublicAll();
+    console.log(leaderboard);
     return (
         <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
             <div className="flex flex-col gap-4">
@@ -19,7 +17,7 @@ export default function LeaderboardPage() {
                 See where your team stacks up.
                 </p>
             </div>
-            <Leaderboard/>
+            <LeaderboardTable leaderboard={leaderboard}/>
         </div>
     );
 }
