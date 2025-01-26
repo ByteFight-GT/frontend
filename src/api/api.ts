@@ -51,5 +51,7 @@ export async function getMyLogs(jwt:string) {
         }
     });
     const logs = await response.json();
-    return logs;
+    const some = logs.slice(0, 5);
+    console.log(some);
+    return some;
 }

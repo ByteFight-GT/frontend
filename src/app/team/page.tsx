@@ -22,14 +22,12 @@ export default async function TeamPage() {
     
     const team = await getTeam(session.access_token);
     const history = await getGlickoHistory(team.id, session.access_token);
-    // const matchData = await getMyLogs(session.access_token);
-    const matchData = [] as any;
+    const matchData = await getMyLogs(session.access_token);
     const winLossData = [   
         { name: "Wins", value: team.numberWins },
         { name: "Losses", value: team.numberLosses },
         { name: "Draws", value: team.numberDraws }
     ];
-
     const COLORS = ['#22c55e', '#ef4444'];
     return (
         <div className="min-h-screen p-8">
@@ -47,15 +45,10 @@ export default async function TeamPage() {
                     <CardHeader>
                         <CardTitle>Match History</CardTitle>
                     </CardHeader>
-                    <div>
-                        
-                    </div>
                     <CardContent>
                         {matchData.map((match, index) => (
-                            <MatchHistoryCard index={index}/>
-                        
-                        ))}
-                        
+                            <MatchHistoryCard match={match} this_team_name={team.name}/>
+                        ))} 
                     </CardContent>
                 </Card>
             </div>
