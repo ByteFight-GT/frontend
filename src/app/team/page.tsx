@@ -10,6 +10,189 @@ import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, Responsive
 import { TeamData } from '@/interfaces/interfaces';
 
 export default function TeamPage() {
+
+    const MatchData = [
+        {
+            "id": 1,
+            "teamOne": {
+                "id": 1,
+                "name": "Teamsss(916, 828)",
+                "creationDateTime": "2025-01-20T22:51:20.052263",
+                "lastModifiedDate": "2025-01-25T16:39:33.407228",
+                "glicko": 1389.2167465578,
+                "phi": 87.5457309289976,
+                "sigma": 0.0,
+                "matchesPlayed": 20,
+                "numberWins": 11,
+                "numberLosses": 9,
+                "numberDraws": 0,
+                "quote": "Welcome to ByteFight!",
+                "currentSubmissionDTO": {
+                    "id": 1,
+                    "teamId": 1,
+                    "validity": "VALID",
+                    "createdAt": "2025-01-20T22:51:37.424167"
+                }
+            },
+            "teamTwo": {
+                "id": 1,
+                "name": "Teamsss(916, 828)",
+                "creationDateTime": "2025-01-20T22:51:20.052263",
+                "lastModifiedDate": "2025-01-25T16:39:33.407228",
+                "glicko": 1389.2167465578,
+                "phi": 87.5457309289976,
+                "sigma": 0.0,
+                "matchesPlayed": 20,
+                "numberWins": 11,
+                "numberLosses": 9,
+                "numberDraws": 0,
+                "quote": "Welcome to ByteFight!",
+                "currentSubmissionDTO": {
+                    "id": 1,
+                    "teamId": 1,
+                    "validity": "VALID",
+                    "createdAt": "2025-01-20T22:51:37.424167"
+                }
+            },
+            "submissionOne": {
+                "id": 1,
+                "teamId": 1,
+                "validity": "VALID",
+                "createdAt": "2025-01-20T22:51:37.424167"
+            },
+            "submissionTwo": {
+                "id": 1,
+                "teamId": 1,
+                "validity": "VALID",
+                "createdAt": "2025-01-20T22:51:37.424167"
+            },
+            "status": "TEAM_ONE_WIN",
+            "reason": "VALIDATION",
+            "createdAt": "2025-01-20T22:51:38.764079",
+            "processedAt": "2025-01-20T22:51:39.159413",
+            "timesQueued": 1
+        },
+        {
+            "id": 71,
+            "teamOne": {
+                "id": 2,
+                "name": "Teamsss(982, 458)",
+                "creationDateTime": "2025-01-20T22:51:20.585331",
+                "lastModifiedDate": "2025-01-25T16:39:48.163975",
+                "glicko": 1357.14222206692,
+                "phi": 87.1719945819845,
+                "sigma": 0.0,
+                "matchesPlayed": 20,
+                "numberWins": 12,
+                "numberLosses": 8,
+                "numberDraws": 0,
+                "quote": "Welcome to ByteFight!",
+                "currentSubmissionDTO": {
+                    "id": 2,
+                    "teamId": 2,
+                    "validity": "VALID",
+                    "createdAt": "2025-01-20T22:51:39.333708"
+                }
+            },
+            "teamTwo": {
+                "id": 1,
+                "name": "Teamsss(916, 828)",
+                "creationDateTime": "2025-01-20T22:51:20.052263",
+                "lastModifiedDate": "2025-01-25T16:39:33.407228",
+                "glicko": 1389.2167465578,
+                "phi": 87.5457309289976,
+                "sigma": 0.0,
+                "matchesPlayed": 20,
+                "numberWins": 11,
+                "numberLosses": 9,
+                "numberDraws": 0,
+                "quote": "Welcome to ByteFight!",
+                "currentSubmissionDTO": {
+                    "id": 1,
+                    "teamId": 1,
+                    "validity": "VALID",
+                    "createdAt": "2025-01-20T22:51:37.424167"
+                }
+            },
+            "submissionOne": {
+                "id": 2,
+                "teamId": 2,
+                "validity": "VALID",
+                "createdAt": "2025-01-20T22:51:39.333708"
+            },
+            "submissionTwo": {
+                "id": 1,
+                "teamId": 1,
+                "validity": "VALID",
+                "createdAt": "2025-01-20T22:51:37.424167"
+            },
+            "status": "TEAM_TWO_WIN",
+            "reason": "LADDER",
+            "createdAt": "2025-01-20T22:52:32.621254",
+            "processedAt": "2025-01-20T22:52:39.947606",
+            "timesQueued": 1
+        },
+        {
+            "id": 73,
+            "teamOne": {
+                "id": 1,
+                "name": "Teamsss(916, 828)",
+                "creationDateTime": "2025-01-20T22:51:20.052263",
+                "lastModifiedDate": "2025-01-25T16:39:33.407228",
+                "glicko": 1389.2167465578,
+                "phi": 87.5457309289976,
+                "sigma": 0.0,
+                "matchesPlayed": 20,
+                "numberWins": 11,
+                "numberLosses": 9,
+                "numberDraws": 0,
+                "quote": "Welcome to ByteFight!",
+                "currentSubmissionDTO": {
+                    "id": 1,
+                    "teamId": 1,
+                    "validity": "VALID",
+                    "createdAt": "2025-01-20T22:51:37.424167"
+                }
+            },
+            "teamTwo": {
+                "id": 5,
+                "name": "Teamsss(253, 680)",
+                "creationDateTime": "2025-01-20T22:51:21.719851",
+                "lastModifiedDate": "2025-01-25T16:39:04.073938",
+                "glicko": 1292.94416544748,
+                "phi": 86.2306734177537,
+                "sigma": 0.0,
+                "matchesPlayed": 20,
+                "numberWins": 9,
+                "numberLosses": 11,
+                "numberDraws": 0,
+                "quote": "Welcome to ByteFight!",
+                "currentSubmissionDTO": {
+                    "id": 5,
+                    "teamId": 5,
+                    "validity": "VALID",
+                    "createdAt": "2025-01-20T22:51:41.404576"
+                }
+            },
+            "submissionOne": {
+                "id": 1,
+                "teamId": 1,
+                "validity": "VALID",
+                "createdAt": "2025-01-20T22:51:37.424167"
+            },
+            "submissionTwo": {
+                "id": 5,
+                "teamId": 5,
+                "validity": "VALID",
+                "createdAt": "2025-01-20T22:51:41.404576"
+            },
+            "status": "TEAM_ONE_WIN",
+            "reason": "LADDER",
+            "createdAt": "2025-01-20T22:52:32.946221",
+            "processedAt": "2025-01-20T22:52:41.008835",
+            "timesQueued": 1
+        },
+    ]    
     const [team] = useState<TeamData>({
         name: "ByteBrawlers",
         created: "December 2023",
@@ -34,8 +217,31 @@ export default function TeamPage() {
         { name: "Losses", value: team.stats.losses }
     ];
 
+
     const COLORS = ['#22c55e', '#ef4444'];
 
+
+    const MatchHistoryCard = (props: any) => {
+
+        return(
+            <div className="flex flex-wrap mt-5 items-center w-full border-white border-2 rounded-lg p-4">
+
+                            <p className='mr-5 text-xl font-bold '>{MatchData[props.index].teamOne.name}</p>
+                            <p className='mr-5 text-xl font-bold'>VS</p>
+                            <p className='mr-5 text-xl font-bold'> {MatchData[props.index].teamTwo.name}</p>
+                            <p className='mr-5 text-lg'> Match One: {MatchData[props.index].submissionOne.validity}</p>
+                            <p className='mr-5 text-lg'>Match Two: {MatchData[props.index].submissionTwo.validity}</p>
+                            <p className='mr-5 text-red-600 text-lg'><span className="text-white">Result:</span> Loss</p>
+                            <p className='mr-5 text-lg'>Match Type: {MatchData[props.index].reason}</p>
+                            <p className='mr-5 text-lg'>Glicko: {Math.floor(MatchData[props.index].teamOne.glicko)}</p>
+                            <p className='mr-5 text-lg'> Match played: {MatchData[props.index].processedAt.substring(0,10)}</p>
+
+                            <p className='mr-5 text-lg'>  total matches: {MatchData[props.index].teamOne.matchesPlayed} </p>
+                            
+                            <Button className="ml-auto">Replay</Button>
+                        </div>
+        )
+    }
     return (
         <div className="min-h-screen p-8">
             <h1 className="text-3xl font-bold mb-6">Team Dashboard</h1>
@@ -153,6 +359,23 @@ export default function TeamPage() {
                         </ResponsiveContainer>
                     </CardContent>
                 </Card>
+
+                <Card className="md:col-span-2">
+                    <CardHeader>
+                        <CardTitle>Match History</CardTitle>
+                    </CardHeader>
+                    <div>
+                        
+                    </div>
+                    <CardContent>
+                        {MatchData.map((match, index) => (
+                            <MatchHistoryCard index={index}/>
+                        
+                        ))}
+                        
+                    </CardContent>
+                </Card>
+
             </div>
         </div>
     );
