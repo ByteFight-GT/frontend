@@ -63,3 +63,17 @@ export async function getMyLogs(jwt:string) {
     const some = logs;
     return some;
 }
+
+export async function getMyLogsPage(jwt:string, page: number) {
+  const data = await fetch('https://botfightwebserver.onrender.com/api/v1/game-match/my-logs/paginated?page=' + page + '&size=10',{
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${jwt}`
+    }
+  });
+  console.log(data);
+  const logs = await data.json()
+  console.log(logs);
+  return logs
+}

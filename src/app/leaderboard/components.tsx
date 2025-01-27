@@ -53,6 +53,7 @@ export default function LeaderboardTable() {
     }, [index]); // Add dependencies if needed
     
   return (
+    <div>
     <div className="rounded-md border">
       <Table>
           <TableHeader>
@@ -87,7 +88,8 @@ export default function LeaderboardTable() {
               ))}
           </TableBody>
       </Table>
-      <ArrowNav number={index} setIndex={setIndex} />
+  </div>
+  <ArrowNav number={index} setIndex={setIndex} />
   </div>
   )
 }
