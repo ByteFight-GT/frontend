@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
 import { getMyLogsPage } from '@/api/api';
-
+import {
+    Page
+} from "@/interfaces/interfaces"
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import ArrowNav from '@/components/ui/arrow_nav';
 
@@ -195,7 +197,6 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
     const formattedDate = processedDate.toLocaleDateString();
     const formattedTime = processedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     let matchStatus = '';
-    console.log(match.teamOneName, match.teamTwoName, this_team_name);
     if (match.status === 'TEAM_ONE_WIN') {
         if (match.teamOneName === this_team_name) {
             matchStatus = 'Win';
@@ -234,14 +235,16 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
 
 export function MatchHistory({ access_token, team_name }: { access_token: string, team_name: string }) {
 
-    const [matchData, setMatchData] =  useState<MatchData[]>([]);
+    const [matchData, setMatchData] =  useState<Page<MatchData[]>>();
     const [index, setIndex] = useState(0);
+    const [pages, setPages] = useState(0);
     
     useEffect(() => {
         const fetchData = async () => {
             try {
                 const result = await getMyLogsPage(access_token, index);
                 setMatchData(result);
+                setPages(result.totalPages);
             } catch (error) {
                 console.error('Error fetching data:', error);
             }
@@ -249,17 +252,22 @@ export function MatchHistory({ access_token, team_name }: { access_token: string
 
         fetchData();
     }, [index]);
+
+    if (!matchData) {
+        return <div>Loading...</div>;
+    }
+
     return (
         <Card className="md:col-span-2">
         <CardHeader>
             <CardTitle>Match History</CardTitle>
         </CardHeader>
         <CardContent>
-        {matchData.map((match:any, index:any) => (
+        {matchData?.content.map((match:any, index:any) => (
                 <MatchHistoryCard key={match.id} match={match} this_team_name={team_name}/>
             ))} 
         </CardContent>
-        <ArrowNav number={index} setIndex={setIndex} />
+        <ArrowNav index={index} setIndex={setIndex} pages={pages}/>
     </Card>
     )
 }
