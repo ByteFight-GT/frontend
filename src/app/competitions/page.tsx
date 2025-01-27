@@ -14,15 +14,8 @@ const competitionsData: Competition[] = [
     title: "CS6601",
     numberOfTeams: 12,
     status: "Submitted",
-    startDate: "2025-02-03",
+    startDate: "2025-02-3",
     endDate: "2025-02-17",
-  },
-  {
-    title: "Drakes Snakes",
-    status: "No Submission",
-    numberOfTeams: 8,
-    startDate: "2025-03-01",
-    endDate: "2025-03-31",
   },
 ];
 

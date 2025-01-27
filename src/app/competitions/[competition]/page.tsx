@@ -1,5 +1,3 @@
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { SubmissionForm } from "../components";
 
 interface CompetitionPageProps {
@@ -16,12 +14,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
           <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
             {competition}
           </h1> 
-          <Dialog>
-            <DialogTrigger>
-              Submit Bot
-            </DialogTrigger>
-            <SubmissionForm competition={competition}/>
-          </Dialog>
+          <SubmissionForm competition={competition}/>
         </div>
         <p className="leading-7">
           Learn more about this competition, and submit your bot.
