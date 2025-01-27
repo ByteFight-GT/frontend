@@ -46,8 +46,8 @@ export default async function TeamPage() {
                         <CardTitle>Match History</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        {matchData.map((match: any, index: number) => (
-                            <MatchHistoryCard match={match} this_team_name={team.name}/>
+                    {matchData.map((match:any, index:any) => (
+                            <MatchHistoryCard key={match.id} match={match} this_team_name={team.name}/>
                         ))} 
                     </CardContent>
                 </Card>

@@ -55,6 +55,13 @@ export async function signup(formData: FormData) {
     }
   });
 
+  // TEMPORARY: Only for CS 6601
+  fetch(`https://botfightwebserver.onrender.com/api/v1/team?name=${params.get('name')}\`s team`, {
+    method: 'POST', 
+    headers: {
+      'Authorization': `Bearer ${token}`,
+    }
+    });
 
   revalidatePath('/', 'layout')
   redirect('/')

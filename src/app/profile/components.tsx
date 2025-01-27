@@ -18,9 +18,8 @@ export function UserInfoCard({player}: UserInfoCardProps) {
         </CardHeader>
         <CardContent className="space-y-4">
             <div>
-                <Image src={'/user_logo.png'} width={64} height={64} alt={'profile.png'} >
-
-                </Image>
+                {/* <Image src={'/user_logo.png'} width={64} height={64} alt={'profile.png'} >
+                </Image> */}
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Name</p>
@@ -61,23 +60,7 @@ export function TeamInfoCard({team}: TeamInfoProps) {
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Glicko</p>
-                <p className="text-lg font-medium">{team.glicko}</p>
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Matches Played</p>
-                <p className="text-lg font-medium">{team.matchesPlayed}</p>
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Matches Won</p>
-                <p className="text-lg font-medium">{team.numberWins}</p>
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Matches Lost</p>
-                <p className="text-lg font-medium">{team.numberLosses}</p>
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Matches Drawn</p>
-                <p className="text-lg font-medium">{team.numberDraws}</p>
+                <p className="text-lg font-medium">{team.glicko.toFixed(2)}</p>
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Quote</p>
