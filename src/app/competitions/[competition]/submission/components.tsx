@@ -28,11 +28,15 @@ const submissions = [
   }
 ];
 
-export function SubmissionHistory() {
+interface SubmissionHistoryProps {
+  team: any
+}
+
+export function SubmissionHistory({team}:SubmissionHistoryProps) {
   return (
     <ScrollArea>
       <Table>
-        <TableCaption>Submissions by team.</TableCaption>
+        <TableCaption>Submissions by {team.name}.</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead className="w-[125px]">Current</TableHead>

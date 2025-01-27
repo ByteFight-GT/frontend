@@ -11,9 +11,10 @@ import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 
 interface CompetitionRowProps {
   competition: Competition;
+  status: string;
 }
 
-export function CompetitionRow({ competition }: CompetitionRowProps) {
+export function CompetitionRow({ competition, status }: CompetitionRowProps) {
 
   return (
     <TableRow>
@@ -22,7 +23,7 @@ export function CompetitionRow({ competition }: CompetitionRowProps) {
           {competition.title}
         </Link>
       </TableCell>
-      <TableCell>{competition.status}</TableCell>
+      <TableCell>{status}</TableCell>
       <TableCell>{competition.numberOfTeams}</TableCell>
       <TableCell>{competition.startDate}</TableCell>
       <TableCell>{competition.endDate}</TableCell>
@@ -43,10 +44,10 @@ import { Button } from "@/components/ui/button";
 
 interface SubmissionFormProps {
   competition: string;
-  resub?: boolean
+  team: any;
 }
 
-export function SubmissionForm({ competition, resub = false }: SubmissionFormProps) {
+export function SubmissionForm({ competition, team}: SubmissionFormProps) {
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -78,12 +79,15 @@ export function SubmissionForm({ competition, resub = false }: SubmissionFormPro
     <>
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogTrigger asChild>
-          <Button onClick={() => setIsDialogOpen(true)}>{resub ? "Resubmit Bot" : "Submit Bot"}</Button>
+          <Button onClick={() => setIsDialogOpen(true)}>Submit Bot</Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Submit a bot for {competition}</DialogTitle>
           </DialogHeader>
+          <DialogDescription>
+            Make a submission for {team.name}
+          </DialogDescription>
           <div className="grid w-full items-center gap-1.5">
             <Label htmlFor="submission">
               Upload a zip file for submission (50MB max file size)
@@ -109,7 +113,7 @@ export function SubmissionForm({ competition, resub = false }: SubmissionFormPro
               <Button variant={"outline"} onClick={handleCancel}>
                 Cancel
               </Button>
-              <Link href={`${competition}/submission`}>
+              <Link href={`/competitions/${competition}/submission`}>
               <Button disabled={!file || !!error}>Upload</Button>
               </Link>
             </div>
