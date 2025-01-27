@@ -12,16 +12,6 @@ export interface TeamData {
     eloHistory: { date: string; elo: number }[];
 }
 
-export interface Leaderboard {
-    teamId: number;
-    rank: number;
-    glicko: number;
-    teamName: string;
-    createdAt: string;
-    members: string[];
-    quote: string;
-}
-
 export interface User {
     name: string,
     email: string,
@@ -39,3 +29,41 @@ export interface Competition {
     startDate: string;
     endDate: string;
   }
+
+  export interface Page<T> {
+    content: T;
+    totalPages: number;
+    totalElements: number;
+    size: number;
+    number: number;
+    sort: {
+        sorted: boolean;
+        unsorted: boolean;
+        empty: boolean;
+    };
+    first: boolean;
+    last: boolean;
+    numberOfElements: number;
+    pageable: {
+        sort: {
+            sorted: boolean;
+            unsorted: boolean;
+            empty: boolean;
+        };
+        offset: number;
+        pageNumber: number;
+        pageSize: number;
+        paged: boolean;
+        unpaged: boolean;
+    };
+}
+
+export interface Leaderboard {
+    teamId: number;
+    teamName: string;
+    rank: number;
+    glicko: number;
+    members: string[];
+    quote: string;
+    // Add other properties as needed
+}

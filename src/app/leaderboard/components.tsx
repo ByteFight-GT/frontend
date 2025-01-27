@@ -16,7 +16,7 @@ import {
     TableRow,
 } from "@/components/ui/table"
 import {
-    Leaderboard
+    Leaderboard, Page
 } from "@/interfaces/interfaces"
 import { getLeaderboardPublicPage } from "@/api/api";
 import ArrowNav from "@/components/ui/arrow_nav";
@@ -29,13 +29,16 @@ const truncateText = (text: string, limit: number) => {
 };
 
 interface LeaderboardProps {
-    leaderboard: Leaderboard[]   
+    leaderboardPage: Page<Leaderboard[]>   
 } 
+
+
 
 export default function LeaderboardTable() {
 
     const [index, setIndex] = useState(0);
-    const [leaderboard, setLeaderboard] = useState<Leaderboard[]>([]);
+    const [leaderboard, setLeaderboard] = useState<Page<Leaderboard[]>>();
+    const [pages, setPages] = useState(0);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -43,14 +46,18 @@ export default function LeaderboardTable() {
                 // Replace this with your actual query
                 console.log("I AM HERE")
                 const result = await getLeaderboardPublicPage(index, 10);
+                setPages(result.totalPages);
                 setLeaderboard(result);
             } catch (error) {
                 console.error('Error fetching data:', error);
             }
         };
-
         fetchData();
     }, [index]); // Add dependencies if needed
+
+    if (!leaderboard) {
+        return <div>Loading...</div>;
+    }
     
   return (
     <div>
@@ -66,7 +73,7 @@ export default function LeaderboardTable() {
               </TableRow>
           </TableHeader>
           <TableBody>
-              {leaderboard.map((team)=> (
+              {leaderboard?.content.map((team)=> (
                   <TableRow key={team.teamId}>
                       <TableCell className="font-medium">{team.rank}</TableCell>
                       <TableCell>{team.teamName}</TableCell>
@@ -89,7 +96,7 @@ export default function LeaderboardTable() {
           </TableBody>
       </Table>
   </div>
-  <ArrowNav number={index} setIndex={setIndex} />
+  <ArrowNav index={index} setIndex={setIndex} pages={pages}/>
   </div>
   )
 }
