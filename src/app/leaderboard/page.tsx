@@ -1,9 +1,8 @@
 import { getLeaderboardPublicAll } from '@/api/api';
 import LeaderboardTable from './components';
-
+import ArrowNav from '@/components/ui/arrow_nav';
 
 export default async function LeaderboardPage() {
-    const leaderboard = await getLeaderboardPublicAll();
     return (
         <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
             <div className="flex flex-col gap-4">
@@ -16,7 +15,7 @@ export default async function LeaderboardPage() {
                 See where your team stacks up.
                 </p>
             </div>
-            <LeaderboardTable leaderboard={leaderboard}/>
+            <LeaderboardTable/>
         </div>
     );
 }

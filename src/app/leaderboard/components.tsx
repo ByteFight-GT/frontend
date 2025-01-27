@@ -18,7 +18,9 @@ import {
 import {
     Leaderboard
 } from "@/interfaces/interfaces"
-import { getLeaderboardPublicAll } from "@/api/api";
+import { getLeaderboardPublicPage } from "@/api/api";
+import ArrowNav from "@/components/ui/arrow_nav";
+import { useEffect, useState } from "react";
 
 
 const truncateText = (text: string, limit: number) => {
@@ -30,8 +32,26 @@ interface LeaderboardProps {
     leaderboard: Leaderboard[]   
 } 
 
-export default function LeaderboardTable({leaderboard}: LeaderboardProps) {
-  
+export default function LeaderboardTable() {
+
+    const [index, setIndex] = useState(0);
+    const [leaderboard, setLeaderboard] = useState<Leaderboard[]>([]);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                // Replace this with your actual query
+                console.log("I AM HERE")
+                const result = await getLeaderboardPublicPage(index, 10);
+                setLeaderboard(result);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        };
+
+        fetchData();
+    }, [index]); // Add dependencies if needed
+    
   return (
     <div className="rounded-md border">
       <Table>
@@ -67,6 +87,7 @@ export default function LeaderboardTable({leaderboard}: LeaderboardProps) {
               ))}
           </TableBody>
       </Table>
+      <ArrowNav number={index} setIndex={setIndex} />
   </div>
   )
 }

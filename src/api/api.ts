@@ -5,6 +5,15 @@ export async function getLeaderboardPublicAll() {
   return leaderboard
 }
 
+export async function getLeaderboardPublicPage(page: number, pageSize: number) {
+  const data = await fetch('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/all/paginated?page=' + page + '&size=' + pageSize)
+  console.log('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/paginated?page=' + page + '&size=' + pageSize);
+  console.log(data);
+  const leaderboard = await data.json()
+
+  return leaderboard
+}
+
 export async function getPlayer(jwt: string) {
   const response = await fetch('https://botfightwebserver.onrender.com/api/v1/player/me', {
     method: 'GET',
