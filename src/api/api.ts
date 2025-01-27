@@ -5,6 +5,15 @@ export async function getLeaderboardPublicAll() {
   return leaderboard
 }
 
+export async function getLeaderboardPublicPage(page: number, pageSize: number) {
+  const data = await fetch('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/all/paginated?page=' + page + '&size=' + pageSize)
+  console.log('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/paginated?page=' + page + '&size=' + pageSize);
+  console.log(data);
+  const leaderboard = await data.json()
+
+  return leaderboard
+}
+
 export async function getPlayer(jwt: string) {
   const response = await fetch('https://botfightwebserver.onrender.com/api/v1/player/me', {
     method: 'GET',
@@ -53,4 +62,18 @@ export async function getMyLogs(jwt:string) {
     const logs = await response.json();
     const some = logs;
     return some;
+}
+
+export async function getMyLogsPage(jwt:string, page: number) {
+  const data = await fetch('https://botfightwebserver.onrender.com/api/v1/game-match/my-logs/paginated?page=' + page + '&size=10',{
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${jwt}`
+    }
+  });
+  console.log(data);
+  const logs = await data.json()
+  console.log(logs);
+  return logs
 }

@@ -1,7 +1,7 @@
 'use server';
 
 import { TeamData } from '@/interfaces/interfaces';
-import { TeamInfoCard, StatsInfoCard, PieChartCard, EloGraph, MatchHistoryCard } from './components';
+import { TeamInfoCard, StatsInfoCard, PieChartCard, EloGraph, MatchHistory } from './components';
 import { getMyLogs, getTeam, getGlickoHistory } from '@/api/api';
 import { createClient } from '@/utils/server';
 import { redirect } from 'next/navigation';
@@ -22,7 +22,6 @@ export default async function TeamPage() {
     
     const team = await getTeam(session.access_token);
     const history = await getGlickoHistory(team.id, session.access_token);
-    const matchData = await getMyLogs(session.access_token);
     const winLossData = [   
         { name: "Wins", value: team.numberWins },
         { name: "Losses", value: team.numberLosses },
@@ -41,16 +40,7 @@ export default async function TeamPage() {
                 {/* Team Members Card */}
                 <PieChartCard winLossData={winLossData} />
                 <EloGraph glickoHistory={history}/>
-                <Card className="md:col-span-2">
-                    <CardHeader>
-                        <CardTitle>Match History</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                    {matchData.map((match:any, index:any) => (
-                            <MatchHistoryCard key={match.id} match={match} this_team_name={team.name}/>
-                        ))} 
-                    </CardContent>
-                </Card>
+                <MatchHistory access_token={session.access_token} team_name={team.name} />
             </div>
         </div>
     );

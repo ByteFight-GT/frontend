@@ -1,12 +1,15 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect } from 'react'
 
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState } from 'react';
+import { getMyLogsPage } from '@/api/api';
 
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import ArrowNav from '@/components/ui/arrow_nav';
 
 interface TeamInfoProps {
     team: any
@@ -167,18 +170,19 @@ export function EloGraph({ glickoHistory }: EloGraphProps) {
     );
 }
 
+
+
 interface MatchData {
-    teamOne: {
-        name: string;
-        glicko: number;
-        matchesPlayed: number;
-    };
-    teamTwo: {
-        name: string;
-    };
-    reason: string;
-    processedAt: string;
+    id: number;
+    teamOneName: String;
+    teamTwoName: String;
+    submissionOneName: String;
+    submissionTwoName: String;
     status: string;
+    reason: string;
+    createdAt: string;
+    processedAt: string;
+    timesQueued: number;
 }
 
 interface MatchHistoryProps {
@@ -191,15 +195,15 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
     const formattedDate = processedDate.toLocaleDateString();
     const formattedTime = processedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     let matchStatus = '';
-    console.log(match.teamOne, match.teamTwo.name, this_team_name);
+    console.log(match.teamOneName, match.teamTwoName, this_team_name);
     if (match.status === 'TEAM_ONE_WIN') {
-        if (match.teamOne.name === this_team_name) {
+        if (match.teamOneName === this_team_name) {
             matchStatus = 'Win';
         } else {
             matchStatus = 'Loss';
         }
     } else if (match.status === 'TEAM_TWO_WIN') {
-        if (match.teamTwo.name === this_team_name) {
+        if (match.teamTwoName === this_team_name) {
             matchStatus = 'Win';
         } else {
             matchStatus = 'Loss';
@@ -212,9 +216,9 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
         <div className="flex flex-row items-center justify-between space-x-4 p-1">
         
         <div className="flex flex-row items-center space-x-4">
-                <p className='text-xl font-bold'>{match.teamOne.name}</p>
+                <p className='text-xl font-bold'>{match.teamOneName}</p>
                 <p className='text-xl font-bold'>VS</p>
-                <p className='text-xl font-bold'>{match.teamTwo.name}</p>
+                <p className='text-xl font-bold'>{match.teamTwoName}</p>
                 <p className={`text-lg ${matchStatus === 'Win' ? 'text-green-600' : 'text-red-600'}`}>
                     <span className="text-white">Result:</span> {matchStatus}
                 </p>
@@ -226,4 +230,36 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
             </div>
     </div>
     );
+}
+
+export function MatchHistory({ access_token, team_name }: { access_token: string, team_name: string }) {
+
+    const [matchData, setMatchData] =  useState<MatchData[]>([]);
+    const [index, setIndex] = useState(0);
+    
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const result = await getMyLogsPage(access_token, index);
+                setMatchData(result);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        };
+
+        fetchData();
+    }, [index]);
+    return (
+        <Card className="md:col-span-2">
+        <CardHeader>
+            <CardTitle>Match History</CardTitle>
+        </CardHeader>
+        <CardContent>
+        {matchData.map((match:any, index:any) => (
+                <MatchHistoryCard key={match.id} match={match} this_team_name={team_name}/>
+            ))} 
+        </CardContent>
+        <ArrowNav number={index} setIndex={setIndex} />
+    </Card>
+    )
 }
