@@ -18,7 +18,7 @@ import {
 import {
     Leaderboard
 } from "@/interfaces/interfaces"
-import { getLeaderboardPublicAll } from "@/api/api";
+import { getLeaderboardPublicAll } from "@/api/get";
 
 
 const truncateText = (text: string, limit: number) => {

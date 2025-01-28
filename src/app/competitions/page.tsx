@@ -9,7 +9,7 @@ import { Competition } from "@/interfaces/interfaces";
 import { CompetitionRow } from "./components";
 import { createClient } from "@/utils/server";
 import { redirect } from "next/navigation";
-import { getTeam } from "@/api/api";
+import { getTeam, getTeamsWithSubmission } from "@/api/get";
 
 
 const competitionsData: Competition[] = [
@@ -41,6 +41,8 @@ export default async function CompetitionsPage() {
     }
   }
 
+  const numSubmissions = await getTeamsWithSubmission();
+
   return (
     <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
       <div className="flex flex-col gap-4">
@@ -65,7 +67,7 @@ export default async function CompetitionsPage() {
         </TableHeader>
         <TableBody>
           {competitionsData.map((competition, index) => (
-            <CompetitionRow key={index} competition={competition} status={status}/>
+            <CompetitionRow key={index} competition={competition} status={status} numSubmissions={numSubmissions}/>
           ))}
         </TableBody>
       </Table>

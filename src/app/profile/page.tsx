@@ -1,7 +1,7 @@
 'use server';
 
 import { createClient } from '@/utils/server';
-import { getPlayer, getTeam } from '@/api/api';
+import { getPlayer, getTeam } from '@/api/get';
 import { redirect } from 'next/navigation';
 import { AchievementsCard, TeamInfoCard, UserInfoCard } from './components';
 

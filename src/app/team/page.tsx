@@ -2,7 +2,7 @@
 
 import { TeamData } from '@/interfaces/interfaces';
 import { TeamInfoCard, StatsInfoCard, PieChartCard, EloGraph, MatchHistoryCard } from './components';
-import { getMyLogs, getTeam, getGlickoHistory } from '@/api/api';
+import { getMyLogs, getTeam, getGlickoHistory } from '@/api/get';
 import { createClient } from '@/utils/server';
 import { redirect } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

@@ -2,7 +2,7 @@
 
 import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../components";
-import { getTeam } from "@/api/api";
+import { getTeam } from "@/api/get";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -76,7 +76,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
                   </Link>
                 </Button>
               :
-                <SubmissionForm competition={competition} team={team}/>
+                <SubmissionForm competition={competition} team={team} jwt={session?.access_token}/>
             }
           </div>
           

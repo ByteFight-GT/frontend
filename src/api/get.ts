@@ -1,5 +1,10 @@
 export async function getLeaderboardPublicAll() {
-  const data = await fetch('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/all')
+  const data = await fetch('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/all', {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
   const leaderboard = await data.json()
 
   return leaderboard
@@ -52,4 +57,27 @@ export async function getMyLogs(jwt:string) {
     });
     const logs = await response.json();
     return logs;
+}
+
+export async function getTeamSubmissions(jwt:string) { 
+  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/submission/team', {
+      method: 'GET',
+      headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${jwt}`
+      }
+  });
+  const logs = await response.json();
+  return logs;
+}
+
+export async function getTeamsWithSubmission() { 
+  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/team/public/teams-with-submission', {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  const logs = await response.json();
+  return logs;
 }
