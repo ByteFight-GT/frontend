@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react'
 
-
+import NewTabLink  from '@/components/NewTabLink'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
@@ -227,7 +227,7 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
             </div>
             <div className="ml-auto flex items-center space-x-4">
                 <p className='text-lg'>Match played: {formattedDate} {formattedTime}</p>
-                <Button>Replay</Button>
+                <NewTabLink href={`/match/${match.id}`}>Replay</NewTabLink>
             </div>
     </div>
     );
