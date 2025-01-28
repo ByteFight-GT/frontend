@@ -16,11 +16,11 @@ export default function Renderer({matchId: incomingMatchId, showSelector = true}
   }, [incomingMatchId]);
 
  const [currentMatchStateIndex, setCurrentMatchStateIndex] = useState(0);
- const [validationMatch, setValidationMatch] = useState(true)
+ const [validationMatch, setValidationMatch] = useState(false)
  const [isPlaying, setIsPlaying] = useState(false);
  const [playSpeed, setPlaySpeed] = useState(200);
  const [matchStates, setMatchStates] = useState(null);
- const [matchId, setMatchId] = useState(1);
+ const [matchId, setMatchId] = useState(incomingMatchId);
 
 
  const handleBack = () => {
@@ -67,7 +67,7 @@ const handleSpeedChange = (event) => {
      if (matchId) {
       try {
         const response = await fetch('https://botfightwebserver.onrender.com/api/v1/game-match-log/from-match-id?id=' + matchId);
-        console.log(response)
+        // console.log(response)
         if (!response.ok) {
           throw new Error('Failed to fetch match data ', response.status);
         }
@@ -112,7 +112,7 @@ const handleSpeedChange = (event) => {
 
 
  return (
-   <div className='min-h-screen flex flex-col items-center justify-center gap-4'>
+   <div className='flex flex-col items-center justify-center gap-4'>
       {showSelector && <Selector setMatchId={setMatchId}/>}
      <PlayerStats
       currentMatchStateIndex={currentMatchStateIndex}
@@ -125,15 +125,15 @@ const handleSpeedChange = (event) => {
       {validationMatch ? (
         <p className="text-red-500">This is a validation match. No gameplay data is available.</p>
       ) : (
-        <Navigation
-          onBack={handleBack}
-          onForward={handleForward}
-          onInputChange={handleInputChange}
-          togglePlay={togglePlay}
-          inputValue={currentMatchStateIndex}
-          isPlaying={isPlaying}
-          onSpeedChange={handleSpeedChange}
-        />
+      <Navigation
+        onBack={handleBack}
+        onForward={handleForward}
+        onInputChange={handleInputChange}
+        togglePlay={togglePlay}
+        inputValue={currentMatchStateIndex}
+        isPlaying={isPlaying}
+        onSpeedChange={handleSpeedChange}
+      />
       )}
    </div>
  );
