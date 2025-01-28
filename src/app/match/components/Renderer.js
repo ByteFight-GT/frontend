@@ -6,7 +6,7 @@ import Selector from './Selector';
 import Navigation from './Navigation';
 import { processData} from "../replay/process_replay"
 import PlayerStats from './PlayerStats';
-
+const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 export default function Renderer({matchId: incomingMatchId, showSelector = true}){
   useEffect(() => {
@@ -66,7 +66,7 @@ const handleSpeedChange = (event) => {
    const fetchData = async () => {
      if (matchId) {
       try {
-        const response = await fetch('https://botfightwebserver.onrender.com/api/v1/game-match-log/from-match-id?id=' + matchId);
+        const response = await fetch(`${WEBSERVER}/api/v1/game-match-log/from-match-id?id=${matchId}`);
         // console.log(response)
         if (!response.ok) {
           throw new Error('Failed to fetch match data ', response.status);
@@ -114,10 +114,10 @@ const handleSpeedChange = (event) => {
  return (
    <div className='flex flex-col items-center justify-center gap-4'>
       {showSelector && <Selector setMatchId={setMatchId}/>}
-     <PlayerStats
+     {/* <PlayerStats
       currentMatchStateIndex={currentMatchStateIndex}
       matchStates={matchStates}
-     />
+     /> */}
      <Game
        currentMatchStateIndex={currentMatchStateIndex}
        matchStates={matchStates}

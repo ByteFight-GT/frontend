@@ -9,10 +9,12 @@ import {
  SelectValue,
 } from "@/components/ui/select"
 
+const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
+
 export default function Selector({setMatchId}) {
   const [ids, setIds] = useState([]);
   useEffect(() => {
-  fetch('https://botfightwebserver.onrender.com/api/v1/game-match-log/ids')
+  fetch(`${WEBSERVER}/api/v1/game-match-log/ids`)
       .then(response => response.json())
       .then(data => {
           console.log('Fetched IDs:', data); // Log the response

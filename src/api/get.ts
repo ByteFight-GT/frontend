@@ -1,19 +1,19 @@
+const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 export async function getLeaderboardPublicAll() {
-  const data = await fetch('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/all')
+  const data = await fetch(`${WEBSERVER}/api/v1/public/leaderboard/all`)
   const leaderboard = await data.json()
 
   return leaderboard
 }
 
 export async function getLeaderboardPublicPage(page: number, pageSize: number) {
-  const data = await fetch('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/all/paginated?page=' + page + '&size=' + pageSize)
-  console.log('https://botfightwebserver.onrender.com/api/v1/public/leaderboard/paginated?page=' + page + '&size=' + pageSize);
+  const data = await fetch(`${WEBSERVER}/api/v1/public/leaderboard/all/paginated?page=${page}&size=${pageSize}`)
   const leaderboard = await data.json()
   return leaderboard
 }
 
 export async function getPlayer(jwt: string) {
-  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/player/me', {
+  const response = await fetch(`${WEBSERVER}/api/v1/player/me`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -25,7 +25,7 @@ export async function getPlayer(jwt: string) {
 }
 
 export async function getTeam(jwt: string) {
-  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/team/my-team', {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/my-team`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -37,7 +37,7 @@ export async function getTeam(jwt: string) {
 }
 
 export async function getGlickoHistory(teamId: string, jwt:string) {
-    const response = await fetch(`https://botfightwebserver.onrender.com/api/v1/team/glicko-history?teamId=${teamId}`, {
+    const response = await fetch(`${WEBSERVER}/api/v1/team/glicko-history?teamId=${teamId}`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
@@ -50,7 +50,7 @@ export async function getGlickoHistory(teamId: string, jwt:string) {
 }
 
 export async function getMyLogs(jwt:string) { 
-    const response = await fetch('https://botfightwebserver.onrender.com/api/v1/game-match/my-logs', {
+    const response = await fetch(`${WEBSERVER}/api/v1/game-match/my-logs`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
@@ -63,7 +63,7 @@ export async function getMyLogs(jwt:string) {
 }
 
 export async function getMyLogsPage(jwt:string, page: number) {
-  const data = await fetch('https://botfightwebserver.onrender.com/api/v1/game-match/my-logs/paginated?page=' + page + '&size=10',{
+  const data = await fetch(`${WEBSERVER}/api/v1/game-match/my-logs/paginated?page=${page}&size=${10}`,{
     method: 'GET',
     headers: {
         'Content-Type': 'application/json',
@@ -76,7 +76,7 @@ export async function getMyLogsPage(jwt:string, page: number) {
 }
 
 export async function getTeamSubmissions(jwt:string) { 
-  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/submission/team', {
+  const response = await fetch(`${WEBSERVER}/api/v1/submission/team`, {
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',
@@ -88,7 +88,7 @@ export async function getTeamSubmissions(jwt:string) {
 }
 
 export async function getTeamsWithSubmission() { 
-  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/team/public/teams-with-submission', {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/public/teams-with-submission`, {
     method: 'GET',
     headers: {
         'Content-Type': 'application/json',

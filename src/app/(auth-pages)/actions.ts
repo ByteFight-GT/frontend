@@ -1,4 +1,5 @@
 'use server'
+const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
@@ -51,7 +52,7 @@ export async function signup(formData: FormData) {
     name: formData.get('name') as string,
   });
 
-  fetch(`https://botfightwebserver.onrender.com/api/v1/player/create?${params}`, {
+  fetch(`${WEBSERVER}/api/v1/player/create?${params}`, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${token}`,
@@ -59,7 +60,7 @@ export async function signup(formData: FormData) {
   });
 
   // TEMPORARY: Only for CS 6601
-  const response =  fetch(`https://botfightwebserver.onrender.com/api/v1/team?name=Team ${params.get('name')}`, {
+  const response =  fetch(`${WEBSERVER}/api/v1/team?name=Team ${params.get('name')}`, {
     method: 'POST', 
     headers: {
       'Authorization': `Bearer ${token}`,
