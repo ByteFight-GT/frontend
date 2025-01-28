@@ -227,7 +227,10 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
             </div>
             <div className="ml-auto flex items-center space-x-4">
                 <p className='text-lg'>Match played: {formattedDate} {formattedTime}</p>
-                <NewTabLink href={`/match/${match.id}`}>Replay</NewTabLink>
+                {match.reason !== 'VALIDATION'?
+                <NewTabLink href={`/match/${match.id}`}>Replay</NewTabLink>:
+                <p className='text-lg'>No Replay</p>
+                }
             </div>
     </div>
     );
