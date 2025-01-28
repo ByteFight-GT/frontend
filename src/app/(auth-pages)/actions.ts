@@ -59,7 +59,7 @@ export async function signup(formData: FormData) {
   });
 
   // TEMPORARY: Only for CS 6601
-  fetch(`https://botfightwebserver.onrender.com/api/v1/team?name=${params.get('name')}\`s team`, {
+  const response =  fetch(`https://botfightwebserver.onrender.com/api/v1/team?name=Team ${params.get('name')}`, {
     method: 'POST', 
     headers: {
       'Authorization': `Bearer ${token}`,
