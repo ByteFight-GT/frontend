@@ -38,7 +38,7 @@ export function SubmissionHistory({jwt, team, submissions}:SubmissionHistoryProp
   const [error, setError] = useState<string | null>(null);
 
   function handleCheckboxClick(id: number) {
-    if (id === team.currentSubmissionDTO.id) {
+    if (id === current) {
       return
     } else {
       setNewCurrent(id)
