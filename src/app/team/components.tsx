@@ -6,7 +6,7 @@ import NewTabLink  from '@/components/NewTabLink'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
-import { getMyLogsPage } from '@/api/api';
+import { getMyLogsPage } from '@/api/get';
 import {
     Page
 } from "@/interfaces/interfaces"

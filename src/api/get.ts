@@ -74,3 +74,26 @@ export async function getMyLogsPage(jwt:string, page: number) {
   const logs = await data.json()
   return logs
 }
+
+export async function getTeamSubmissions(jwt:string) { 
+  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/submission/team', {
+      method: 'GET',
+      headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${jwt}`
+      }
+  });
+  const logs = await response.json();
+  return logs;
+}
+
+export async function getTeamsWithSubmission() { 
+  const response = await fetch('https://botfightwebserver.onrender.com/api/v1/team/public/teams-with-submission', {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  const logs = await response.json();
+  return logs;
+}

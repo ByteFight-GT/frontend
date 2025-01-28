@@ -1,6 +1,18 @@
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogTrigger } from "@/components/ui/dialog";
+'use server'
+
+import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../components";
+import { getTeam } from "@/api/get";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 interface CompetitionPageProps {
   params: Promise<{ competition: string }>;
@@ -9,26 +21,72 @@ interface CompetitionPageProps {
 export default async function CompetitionDetailsPage({params}: CompetitionPageProps) {
   const { competition } = await params
 
+  const supabase = await createClient();
+    
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  let team;
+
+  if (session) {
+    team = await getTeam(session.access_token);
+  }
+
+  let status = "No Team";
+  let hasSubmission = false;
+
+  if (session) {
+    const team = await getTeam(session.access_token);
+    if (team.currentSubmissionDTO) {
+      hasSubmission = true
+      status = team.currentSubmissionDTO.validity;
+    } else {
+      status = "No Submission";
+    }
+  }
+    
+
   return (
     <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/competitions">
+              Competitions and Events
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{competition}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
       <div className="flex flex-col gap-4">
         <div className="flex flex-row justify-between">
           <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
             {competition}
           </h1> 
-          <Dialog>
-            <DialogTrigger>
-              Submit Bot
-            </DialogTrigger>
-            <SubmissionForm competition={competition}/>
-          </Dialog>
+          <div className="flex flex-row gap-4">
+            {team &&
+              hasSubmission ?
+                <Button asChild variant="outline">
+                  <Link href={`${competition}/submission`}>
+                    View Submission
+                  </Link>
+                </Button>
+              :
+                <SubmissionForm competition={competition} team={team} jwt={session?.access_token}/>
+            }
+          </div>
+          
         </div>
         <p className="leading-7">
           Learn more about this competition, and submit your bot.
         </p>
       </div>
       <div>
-        <p>blah blah blah</p>
+        <p>You must be a member of a team to submit a bot.</p>
       </div>
     </div>
   )

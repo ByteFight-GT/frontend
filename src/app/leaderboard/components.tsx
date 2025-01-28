@@ -18,7 +18,7 @@ import {
 import {
     Leaderboard, Page
 } from "@/interfaces/interfaces"
-import { getLeaderboardPublicPage } from "@/api/api";
+import { getLeaderboardPublicPage } from "@/api/get";
 import ArrowNav from "@/components/ui/arrow_nav";
 import { useEffect, useState } from "react";
 
