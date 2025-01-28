@@ -25,7 +25,6 @@ export interface User {
 export interface Competition {
     title: string;
     numberOfTeams: number;
-    status: string;
     startDate: string;
     endDate: string;
   }

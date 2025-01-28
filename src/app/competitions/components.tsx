@@ -6,12 +6,17 @@ import {
 } from "@/components/ui/table"
 import { Competition } from "@/interfaces/interfaces";
 import Link from "next/link";
+import { useState } from "react";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 
 interface CompetitionRowProps {
   competition: Competition;
+  status: string;
+  numSubmissions: number;
 }
 
-export function CompetitionRow({ competition }: CompetitionRowProps) {
+export function CompetitionRow({ competition, status, numSubmissions }: CompetitionRowProps) {
+
   return (
     <TableRow>
       <TableCell>
@@ -19,8 +24,8 @@ export function CompetitionRow({ competition }: CompetitionRowProps) {
           {competition.title}
         </Link>
       </TableCell>
-      <TableCell>{competition.status}</TableCell>
-      <TableCell>{competition.numberOfTeams}</TableCell>
+      <TableCell>{status}</TableCell>
+      <TableCell>{numSubmissions}</TableCell>
       <TableCell>{competition.startDate}</TableCell>
       <TableCell>{competition.endDate}</TableCell>
     </TableRow>
@@ -37,31 +42,117 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { postUploadSubmission } from "@/api/post";
+import { useRouter } from "next/navigation";
 
 interface SubmissionFormProps {
   competition: string;
+  team: any;
+  jwt: string | undefined;
 }
 
-export function SubmissionForm({ competition }: SubmissionFormProps) {
+export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
+  const [file, setFile] = useState<File | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const router = useRouter()
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const uploadedFile = event.target.files?.[0] || null;
+    const maxFileSize = 50 * 1000 * 1000;
+
+    if (uploadedFile) {
+      if (uploadedFile.size > maxFileSize) {
+        setError("The file is too large. Maximum allowed size is 50 MB.");
+        setFile(null);
+      } else {
+        setError(null);
+        setFile(uploadedFile);
+      }
+    }
+  };
+
+  const handleFileUpload = async () => {
+    if (!file || !jwt) return;
+
+    setIsUploading(true);
+    setError(null); 
+
+    try {
+      const result = await postUploadSubmission(jwt, file);
+      console.log("Submission uploaded successfully:", result);
+      setIsDialogOpen(false);
+      router.push(`/competitions/${competition}/submission`);
+    } catch (error) {
+      setError("Failed to upload submission. Please try again.");
+      console.error("Error uploading submission:", error);
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleCancel = () => {
+    setFile(null);
+    setError(null); 
+    setIsDialogOpen(false);
+  };
+
   return (
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>Submit a bot for {competition}</DialogTitle>
-      </DialogHeader>
-      <div className="grid w-full items-center gap-1.5">
-        <Label htmlFor="submission">Upload a zip file for submission</Label>
-        <Input id="submission" type="file" accept=".zip"/>
-      </div>
-      <DialogFooter>
-        <div className="flex flex-row gap-4 justify-end">
-          <Button variant={"outline"}>
-            Cancel
-          </Button>
-          <Button>
-            Upload
-          </Button>
-        </div>
-      </DialogFooter>
-    </DialogContent>
-  )
+    <>
+      {team ?
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogTrigger asChild>
+            <Button onClick={() => {
+              setError(null);
+              setFile(null);
+              setIsDialogOpen(true);
+            }}>
+              Submit Bot
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Submit a bot for {competition}</DialogTitle>
+              <DialogDescription>
+                Make a submission for {team.name}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid w-full items-center gap-1.5">
+              <Label htmlFor="submission">
+                Upload a zip file for submission (50MB max file size)
+              </Label>
+              <Input
+                id="submission"
+                type="file"
+                accept=".zip"
+                onChange={handleFileChange}
+              />
+              {file && !error && (
+                <div className="text-sm">
+                  Selected file: {file.name}{" "}
+                  {file.size < 1000 * 1000
+                    ? `(${(file.size / 1000).toFixed(2)} KB)`
+                    : `(${(file.size / (1000 * 1000)).toFixed(2)} MB)`}
+                </div>
+              )}
+              {error && <div className="text-sm text-red-600">{error}</div>}
+            </div>
+            <DialogFooter>
+              <div className="flex flex-row gap-4 justify-end">
+                <Button variant={"outline"} onClick={handleCancel}>
+                  Cancel
+                </Button>
+                <Button disabled={!file || !!error} onClick={handleFileUpload}>{isUploading ? "Uploading..." : "Upload"}</Button>
+              </div>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+        :
+        <Button>
+          Join a Team
+        </Button>
+      }
+    </>
+  );
 }

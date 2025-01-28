@@ -7,26 +7,42 @@ import {
 } from "@/components/ui/table"
 import { Competition } from "@/interfaces/interfaces";
 import { CompetitionRow } from "./components";
+import { createClient } from "@/utils/server";
+import { redirect } from "next/navigation";
+import { getTeam, getTeamsWithSubmission } from "@/api/get";
 
 
 const competitionsData: Competition[] = [
   {
     title: "CS6601",
     numberOfTeams: 12,
-    status: "Submitted",
-    startDate: "2025-02-03",
+    startDate: "2025-02-3",
     endDate: "2025-02-17",
-  },
-  {
-    title: "Drakes Snakes",
-    status: "No Submission",
-    numberOfTeams: 8,
-    startDate: "2025-03-01",
-    endDate: "2025-03-31",
   },
 ];
 
-export default function CompetitionsPage() {
+export default async function CompetitionsPage() {
+
+  const supabase = await createClient();
+  
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+
+  let status = "No Team";
+
+  if (session) {
+    const team = await getTeam(session.access_token);
+    if (team.currentSubmissionDTO) {
+      status = team.currentSubmissionDTO.validity;
+    } else {
+      status = "No Submission";
+    }
+  }
+
+  const numSubmissions = await getTeamsWithSubmission();
+
   return (
     <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
       <div className="flex flex-col gap-4">
@@ -51,7 +67,7 @@ export default function CompetitionsPage() {
         </TableHeader>
         <TableBody>
           {competitionsData.map((competition, index) => (
-            <CompetitionRow key={index} competition={competition} />
+            <CompetitionRow key={index} competition={competition} status={status} numSubmissions={numSubmissions}/>
           ))}
         </TableBody>
       </Table>

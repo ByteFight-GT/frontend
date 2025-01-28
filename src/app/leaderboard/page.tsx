@@ -1,4 +1,4 @@
-import { getLeaderboardPublicAll } from '@/api/api';
+import { getLeaderboardPublicAll } from '@/api/get';
 import LeaderboardTable from './components';
 import ArrowNav from '@/components/ui/arrow_nav';
 
