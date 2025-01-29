@@ -26,9 +26,9 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section>
+      {/* <section>
         <PartnersAutoscrollCarousel/>
-      </section>
+      </section> */}
 
     </main>
   );

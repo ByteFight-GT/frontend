@@ -81,12 +81,15 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
           </div>
           
         </div>
-        <p className="leading-7">
+        {/* <p className="leading-7">
           Learn more about this competition, and submit your bot.
-        </p>
+        </p> */}
       </div>
-      <div>
-        <p>You must be a member of a team to submit a bot.</p>
+      <div className="flex flex-col gap-4">
+        <h2 className="scroll-m-20 pb-2 text-3xl font-semibold tracking-tight first:mt-0">
+          How to Submit Your Bot
+        </h2>
+        <p>You must submit a .zip file. This .zip file should contain the file you submitted to Gradescope and MUST be named 'submission.py'.</p>
       </div>
     </div>
   )

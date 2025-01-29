@@ -23,8 +23,8 @@ const navLinks = [
     { href: "/", label: "Home" },
     { href: "/competitions", label: "Competitions"},
     { href: "/leaderboard", label: "Leaderboard" },
-    { href: "/resources", label: "Resources" },
-    { href: "/about", label: "About" },
+    // { href: "/resources", label: "Resources" },
+    // { href: "/about", label: "About" },
 ]
 
 export function Logo() {
