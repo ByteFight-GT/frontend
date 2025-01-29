@@ -16,8 +16,7 @@ const GridValues = {
 
 export default function Game({ currentMatchStateIndex,  matchStates }) {
  const canvasRef = useRef(null);
- const cellSize = 30;
-
+ const cellSize = 50;
 
  useEffect(() => {
 
@@ -42,8 +41,6 @@ export default function Game({ currentMatchStateIndex,  matchStates }) {
     canvas.width = width;
     canvas.height = height;
 
-
-    
     const drawPlayer = (x, y, color) => {
       const padding = 4;
       const size = cellSize - padding * 2; // The knight shape will fit inside the available space
