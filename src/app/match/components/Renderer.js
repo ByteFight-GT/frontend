@@ -36,6 +36,7 @@ export default function Renderer({matchId: incomingMatchId, playerOrder: queryPl
  const [playSpeed, setPlaySpeed] = useState(200);
  const [matchStates, setMatchStates] = useState(null);
  const [matchId, setMatchId] = useState(incomingMatchId);
+ const [winReason, setWinReason] = useState(null);
 
 
  const handleBack = () => {
@@ -93,6 +94,7 @@ const handleSpeedChange = (event) => {
           setValidationMatch(false)
           const matchLog = await JSON.parse(data["matchLog"]);
           const m = await processData(matchLog);
+          setWinReason(m.win_reason);
           setMatchStates(m.match_states);
         }
       } catch (error) {
@@ -154,7 +156,7 @@ const handleSpeedChange = (event) => {
         onSpeedChange={handleSpeedChange}
       />
       )}
-      <p>Result: {matchStatus}</p>
+      <p>Result: {matchStatus} beacause {winReason}</p>
       </div>
  );
 }
