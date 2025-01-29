@@ -154,6 +154,7 @@ const handleSpeedChange = (event) => {
         onSpeedChange={handleSpeedChange}
       />
       )}
-      {matchStates && matchStates.length - 1 === currentMatchStateIndex && <p>{matchStatus}</p>}</div>
+      <p>Result: {matchStatus}</p>
+      </div>
  );
 }
