@@ -8,7 +8,6 @@ interface ArrowNavProps {
 }
 
 const ArrowNav: React.FC<ArrowNavProps> = ({ index, setIndex, pages }) => {
-  console.log(index, pages);
   return (
     <div className="flex flex-row justify-center">
         <button onClick={() => setIndex(index - 1)} disabled={index === 0}>
