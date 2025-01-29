@@ -1,8 +1,9 @@
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
-export async function postUploadSubmission(jwt: string, file: File) {
+export async function postUploadSubmission(jwt: string, file: File, isAutoSet: boolean) {
   const formData = new FormData();
   formData.append('file', file);
+  formData.append('isAutoSet', isAutoSet.toString());
 
   const response = await fetch(`${WEBSERVER}/api/v1/submission`, {
     method: 'POST',

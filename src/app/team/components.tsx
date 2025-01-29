@@ -196,6 +196,7 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
     const processedDate = new Date(match.processedAt);
     const formattedDate = processedDate.toLocaleDateString();
     const formattedTime = processedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const playerOrder = match.submissionOneName === this_team_name ? 'GREEN' : 'BLUE';
     let matchStatus = '';
     if (match.status === 'TEAM_ONE_WIN') {
         if (match.teamOneName === this_team_name) {
@@ -228,7 +229,7 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
             <div className="ml-auto flex items-center space-x-4">
                 <p className='text-lg'>Match played: {formattedDate} {formattedTime}</p>
                 {match.reason !== 'VALIDATION'?
-                <NewTabLink href={`/match/${match.id}`}>Replay</NewTabLink>:
+                <NewTabLink href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${matchStatus}`}>Replay</NewTabLink>:
                 <p className='text-lg'>No Replay</p>
                 }
             </div>

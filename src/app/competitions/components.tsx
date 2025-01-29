@@ -44,6 +44,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { postUploadSubmission } from "@/api/post";
 import { useRouter } from "next/navigation";
+import { Checkbox } from "@/components/ui/checkbox";
 
 interface SubmissionFormProps {
   competition: string;
@@ -57,6 +58,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const router = useRouter()
+  const [currentCheck, setCurrentCheck] = useState(true);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0] || null;
@@ -80,7 +82,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
     setError(null); 
 
     try {
-      const result = await postUploadSubmission(jwt, file);
+      const result = await postUploadSubmission(jwt, file, currentCheck);
       console.log("Submission uploaded successfully:", result);
       setIsDialogOpen(false);
       router.push(`/competitions/${competition}/submission`);
@@ -137,6 +139,15 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
                 </div>
               )}
               {error && <div className="text-sm text-red-600">{error}</div>}
+              <div className="flex items-center space-x-2 pt-2">
+                <Checkbox id="terms" checked={currentCheck} onCheckedChange={(checked) => setCurrentCheck(checked === true)}/>
+                <label
+                  htmlFor="terms"
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Set as current submission once validated
+                </label>
+              </div>
             </div>
             <DialogFooter>
               <div className="flex flex-row gap-4 justify-end">
