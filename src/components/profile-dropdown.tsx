@@ -43,9 +43,9 @@ export default async function ProfileDropdown() {
           <Link href="/team" >
             <DropdownMenuItem >Team</DropdownMenuItem>
           </Link>
-          <Link href="/settings" >
+          {/* <Link href="/settings" >
             <DropdownMenuItem >Settings</DropdownMenuItem>
-          </Link>
+          </Link> */}
           <DropdownMenuItem className="text-red-600">
             <form action={signout}>
               <button type="submit">

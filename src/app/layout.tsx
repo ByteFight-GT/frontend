@@ -42,7 +42,7 @@ export default function RootLayout({
       >
         <ThemeProvider
         attribute="class"
-        defaultTheme="system"
+        defaultTheme="dark"
         enableSystem
         disableTransitionOnChange
         >
@@ -52,8 +52,8 @@ export default function RootLayout({
                   <div className="flex items-center justify-between h-16">
                       <Logo/>
                       <DesktopNavigation/>
-                      <div className="flex items-center space-x-4">
-                        <RightSideButtons/>
+                      <div className="flex items-center space-x-4 md:pl-14">
+                        {/* <RightSideButtons/> */}
                         <ProfileDropdown/>
                         <MobileMenu/>
                       </div>
