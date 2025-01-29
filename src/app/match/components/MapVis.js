@@ -25,7 +25,7 @@ export default function MapVis({
 
 
 }) {
-  const cellSize = 30;
+  const cellSize = 50;
   const canvasRef = useRef(null);
   
   const [mouseCellX, setMouseCellX] = useState(-1); 
