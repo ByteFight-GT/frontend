@@ -82,7 +82,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
     setError(null); 
 
     try {
-      const result = await postUploadSubmission(jwt, file);
+      const result = await postUploadSubmission(jwt, file, currentCheck);
       console.log("Submission uploaded successfully:", result);
       setIsDialogOpen(false);
       router.push(`/competitions/${competition}/submission`);
