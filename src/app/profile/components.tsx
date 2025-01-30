@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEffect } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { getPlayer, getTeam } from '@/api/get';
+import useSWR from 'swr'
 
 interface UserInfoCardProps {
     session: any
@@ -19,46 +20,37 @@ interface Player {
 }
 
 export function UserInfoCard({session}: UserInfoCardProps) {
-    const [player, setPlayer] = React.useState<Player | null>(null);
-    
-    useEffect(() => {
-        const fetchPlayer = async () => {        
-            const player = await getPlayer(session.access_token);
-            setPlayer(player);
-        }
-        fetchPlayer();
-    }, [session.access_token]);
+    const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer(session.access_token));
 
-    if (!player) {
-        return <div>Loading...</div>;
-    }
+    if (error) return <div>Error loading user data</div>;
+    if (!player) return <div>Loading...</div>;
     
-  return (
-    <Card>
-        <CardHeader>
-            <CardTitle>User Information</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-            <div>
-                {/* <Image src={'/user_logo.png'} width={64} height={64} alt={'profile.png'} >
-                </Image> */}
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Name</p>
-                <p className="text-lg font-medium">{player.name}</p>
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Email</p>
-                <p className="text-lg font-medium">{player.email}</p>
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Member Since</p>
-                <p className="text-lg font-medium">{new Date(player.creationDateTime).toLocaleDateString()}</p>
-            </div>
-            <Button>Edit Profile</Button>
-        </CardContent>
-    </Card>
-  )
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>User Information</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div>
+                    {/* <Image src={'/user_logo.png'} width={64} height={64} alt={'profile.png'} >
+                    </Image> */}
+                </div>
+                <div>
+                    <p className="text-sm text-muted-foreground">Name</p>
+                    <p className="text-lg font-medium">{player.name}</p>
+                </div>
+                <div>
+                    <p className="text-sm text-muted-foreground">Email</p>
+                    <p className="text-lg font-medium">{player.email}</p>
+                </div>
+                <div>
+                    <p className="text-sm text-muted-foreground">Member Since</p>
+                    <p className="text-lg font-medium">{new Date(player.creationDateTime).toLocaleDateString()}</p>
+                </div>
+                <Button>Edit Profile</Button>
+            </CardContent>
+        </Card>
+    )
 }
 
 interface Team {
@@ -69,18 +61,11 @@ interface Team {
 }
 
 export function TeamInfoCard({session}: UserInfoCardProps) {
-    const [team, setTeam] = React.useState<Team | null>(null);
-    useEffect(() => {
-        const fetchTeam = async () => {        
-            const team = await getTeam(session.access_token);
-            setTeam(team);
-        }
-        fetchTeam();
-    }, [session.access_token]);
+    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
-    if (!team) {
-        return <div>Loading...</div>;
-    }
+    if (error) return <div>Error loading team data</div>;
+    if (!team) return <div>Loading...</div>;
+
     return (
         <Card>
         <CardHeader>
@@ -110,18 +95,10 @@ export function TeamInfoCard({session}: UserInfoCardProps) {
 }
 
 export function AchievementsCard({session}: UserInfoCardProps) {
-    const [player, setPlayer] = React.useState<Player | null>(null);
-    useEffect(() => {
-        const fetchPlayer = async () => {        
-            const player = await getPlayer(session.access_token);
-            setPlayer(player);
-        }
-        fetchPlayer();
-    }, [session.access_token]);
+    const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer(session.access_token));
 
-    if (!player) {
-        return <div>Loading...</div>;
-    }
+    if (error) return <div>Error loading user data</div>;
+    if (!player) return <div>Loading...</div>;
 
     return (<Card className="md:col-span-2">
         <CardHeader>
