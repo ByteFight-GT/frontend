@@ -27,7 +27,6 @@ export default async function TeamPage() {
         { name: "Losses", value: team.numberLosses },
         { name: "Draws", value: team.numberDraws }
     ];
-    const COLORS = ['#22c55e', '#ef4444'];
     return (
         <div className="min-h-screen p-8">
             <h1 className="text-3xl font-bold mb-6">Team Dashboard</h1>
