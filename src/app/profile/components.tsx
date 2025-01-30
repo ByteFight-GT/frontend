@@ -3,14 +3,36 @@
 import React from 'react'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import Image from 'next/image';
+import { useEffect } from 'react';
 import { Badge } from "@/components/ui/badge";
+import { getPlayer, getTeam } from '@/api/get';
 
 interface UserInfoCardProps {
-    player: any
+    session: any
 }
 
-export function UserInfoCard({player}: UserInfoCardProps) {
+interface Player {
+    name: string,
+    email: string,
+    creationDateTime: string,
+    badges: string[]
+}
+
+export function UserInfoCard({session}: UserInfoCardProps) {
+    const [player, setPlayer] = React.useState<Player | null>(null);
+    
+    useEffect(() => {
+        const fetchPlayer = async () => {        
+            const player = await getPlayer(session.access_token);
+            setPlayer(player);
+        }
+        fetchPlayer();
+    }, [session.access_token]);
+
+    if (!player) {
+        return <div>Loading...</div>;
+    }
+    
   return (
     <Card>
         <CardHeader>
@@ -39,11 +61,26 @@ export function UserInfoCard({player}: UserInfoCardProps) {
   )
 }
 
-interface TeamInfoProps {
-    team: any
+interface Team {
+    name: string,
+    creationDateTime: string,
+    glicko: number,
+    quote: string
 }
 
-export function TeamInfoCard({team}: TeamInfoProps) {
+export function TeamInfoCard({session}: UserInfoCardProps) {
+    const [team, setTeam] = React.useState<Team | null>(null);
+    useEffect(() => {
+        const fetchTeam = async () => {        
+            const team = await getTeam(session.access_token);
+            setTeam(team);
+        }
+        fetchTeam();
+    }, [session.access_token]);
+
+    if (!team) {
+        return <div>Loading...</div>;
+    }
     return (
         <Card>
         <CardHeader>
@@ -72,7 +109,20 @@ export function TeamInfoCard({team}: TeamInfoProps) {
     )
 }
 
-export function AchievementsCard({player}: UserInfoCardProps) {
+export function AchievementsCard({session}: UserInfoCardProps) {
+    const [player, setPlayer] = React.useState<Player | null>(null);
+    useEffect(() => {
+        const fetchPlayer = async () => {        
+            const player = await getPlayer(session.access_token);
+            setPlayer(player);
+        }
+        fetchPlayer();
+    }, [session.access_token]);
+
+    if (!player) {
+        return <div>Loading...</div>;
+    }
+
     return (<Card className="md:col-span-2">
         <CardHeader>
             <CardTitle>Tags</CardTitle>
