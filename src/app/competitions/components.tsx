@@ -1,12 +1,16 @@
 'use client'
 
 import {
-  TableCell,
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
   TableRow,
+  TableCell,
 } from "@/components/ui/table"
 import { Competition } from "@/interfaces/interfaces";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 
 interface CompetitionRowProps {
@@ -45,6 +49,7 @@ import { Button } from "@/components/ui/button";
 import { postUploadSubmission } from "@/api/post";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
+import { getTeam, getTeamsWithSubmission } from "@/api/get";
 
 interface SubmissionFormProps {
   competition: string;
@@ -166,4 +171,59 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
       }
     </>
   );
+}
+
+const competitionsData: Competition[] = [
+  {
+    title: "CS6601",
+    numberOfTeams: 12,
+    startDate: "2025-02-3",
+    endDate: "2025-02-17",
+  },
+];
+
+
+export default function CompetitionTable({session}: {session: any}) {
+  const [status, setStatus] = useState("Loading...");
+  const [numberOfTeams, setNumberOfTeams] = useState(0);
+  useEffect(() => {
+    const fetchData = async () => {
+
+        let status = "No Team";
+      
+        if (session) {
+          const team = await getTeam(session.access_token);
+          const numTeams = await getTeamsWithSubmission();
+          console.log("team", team);
+          console.log("numTeams", numberOfTeams);
+          if (team.currentSubmissionDTO) {
+            status = team.currentSubmissionDTO.validity;
+          } else {
+            status = "No Submission";
+          }
+          setNumberOfTeams(numTeams);
+        }
+        setStatus(status);
+      }
+      fetchData()
+    }, [session]);
+
+
+      return (<Table>
+    <TableHeader>
+      <TableRow>
+        <TableHead>Title</TableHead>
+        <TableHead>Status</TableHead>
+        <TableHead>Number of Teams</TableHead>
+        <TableHead>Start</TableHead>
+        <TableHead>End</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {competitionsData.map((competition, index) => (
+        <CompetitionRow key={index} competition={competition} status={status} numSubmissions={numberOfTeams}/>
+      ))}
+    </TableBody>
+  </Table>
+    );
 }
