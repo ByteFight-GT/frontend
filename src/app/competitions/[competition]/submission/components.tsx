@@ -32,7 +32,7 @@ interface SubmissionHistoryProps {
 
 export function SubmissionHistory({jwt, team, submissions}:SubmissionHistoryProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [current, setCurrent] = useState(team.currentSubmissionDTO.id)
+  const [current, setCurrent] = useState(team.currentSubmissionDTO ? team.currentSubmissionDTO.id : 0);
   const [newCurrent, setNewCurrent] = useState<number>()
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

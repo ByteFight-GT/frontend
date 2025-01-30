@@ -7,7 +7,6 @@ import { AchievementsCard, TeamInfoCard, UserInfoCard } from './components';
 
 
 export default async function ProfilePage() {
-    // This would typically come from our endpoint later
     const supabase = await createClient();
 
     const {
