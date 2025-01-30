@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { createClient } from '@/utils/server'
+import { encodedRedirect } from '@/utils/utils';
 
 export async function login(formData: FormData) {
   const supabase = await createClient()
@@ -19,10 +20,9 @@ export async function login(formData: FormData) {
   const { data, error } = await supabase.auth.signInWithPassword(dat)
 
   const token = data.session?.access_token;
-  console.log(token);
 
   if (error) {
-    redirect('/error')
+    return encodedRedirect("error", "/login", error.message);
   }
 
   revalidatePath('/', 'layout')
@@ -34,21 +34,28 @@ export async function signup(formData: FormData) {
 
   // type-casting here for convenience
   // in practice, you should validate your inputs
-  const dat = {
-    email: formData.get('email') as string,
-    password: formData.get('password') as string,
+  const name = formData.get('name')?.toString();
+  const email = formData.get('email')?.toString();
+  const password = formData.get('password')?.toString();
+
+  if (!email || !password || !name) {
+    return encodedRedirect("error", "/signup", "All fields are required!");
   }
 
-  const { data, error } = await supabase.auth.signUp(dat)
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password
+  })
 
   if (error) {
-    redirect('/error')
+    console.error(error.code + " " + error.message);
+    return encodedRedirect("error", "/signup", error.message);
   }
 
   const token = data.session?.access_token;
 
   const params = new URLSearchParams({
-    email: dat.email,
+    email: email,
     name: formData.get('name') as string,
   });
 

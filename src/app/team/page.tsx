@@ -1,11 +1,8 @@
 'use server';
 
-import { TeamData } from '@/interfaces/interfaces';
 import { TeamInfoCard, StatsInfoCard, PieChartCard, EloGraph, MatchHistory } from './components';
-import { getMyLogs, getTeam, getGlickoHistory } from '@/api/get';
 import { createClient } from '@/utils/server';
 import { redirect } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 
 export default async function TeamPage() {

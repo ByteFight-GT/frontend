@@ -13,6 +13,7 @@ import {
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import ArrowNav from '@/components/ui/arrow_nav';
 import { get } from 'http';
+import useSWR from 'swr';
 
 interface TeamInfoProps {
     session: any
@@ -30,20 +31,10 @@ interface Team {
   }
 
 export function TeamInfoCard({session: session}: TeamInfoProps) {
-    const [team, setTeam] = useState<Team | null>(null);
+    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
-    useEffect(() => {
-      const fetchData = async () => {
-        const teamData = await getTeam(session.access_token);
-        setTeam(teamData);
-      };
-  
-      fetchData();
-    }, [session.access_token]);
-  
-    if (!team) {
-      return <div>Loading...</div>;
-    }
+    if (error) return <div>Error loading team data</div>;
+    if (!team) return <div>Loading...</div>;
 
       return (
         <Card>
@@ -70,20 +61,10 @@ export function TeamInfoCard({session: session}: TeamInfoProps) {
 }
 
 export function StatsInfoCard({session: session}: TeamInfoProps) {
-    const [team, setTeam] = useState<Team | null>(null);
+    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
-    useEffect(() => {
-      const fetchData = async () => {
-        const teamData = await getTeam(session.access_token);
-        setTeam(teamData);
-      };
-  
-      fetchData();
-    }, [session.access_token]);
-  
-    if (!team) {
-      return <div>Loading...</div>;
-    }
+    if (error) return <div>Error loading team data</div>;
+    if (!team) return <div>Loading...</div>;
   
     const winRate = (team.numberWins / team.matchesPlayed) * 100;
   return (
@@ -116,21 +97,17 @@ export function StatsInfoCard({session: session}: TeamInfoProps) {
 }
 
 export function PieChartCard({ session: session }: TeamInfoProps) {
-    const [winLossData, setWinLossData] = useState<{ name: string; value: any; }[]>([]);
 
-    useEffect(() => {
-      const fetchData = async () => {
-        const team = await getTeam(session.access_token);
-        const data = [
-          { name: "Wins", value: team.numberWins },
-          { name: "Losses", value: team.numberLosses },
-          { name: "Draws", value: team.numberDraws }
-        ];
-        setWinLossData(data);
-      };
-  
-      fetchData();
-    }, [session.access_token]);
+    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+
+    if (error) return <div>Error loading team data</div>;
+    if (!team) return <div>Loading...</div>;
+
+    const winLossData = [
+        { name: "Wins", value: team.numberWins },
+        { name: "Losses", value: team.numberLosses },
+        { name: "Draws", value: team.numberDraws }
+      ];
   
     if (!winLossData) {
       return <div>Loading...</div>;
@@ -179,17 +156,17 @@ export function EloGraph({session: session} : TeamInfoProps) {
         const team = await getTeam(session.access_token);
         const history = await getGlickoHistory(team.id, session.access_token);
         const formattedData = history.map((entry: any) => ({
-          ...entry,
-          revisionDate: new Date(entry.saveDate).toLocaleDateString(),
-        }));
+        ...entry,
+        revisionDate: new Date(entry.saveDate).toLocaleDateString(),
+      }));
         setGlickoHistory(formattedData);
       };
   
       fetchData();
     }, [session.access_token]);
-  
+
     if (glickoHistory.length === 0) {
-      return <div>Loading...</div>;
+        return <div>Loading...</div>;
     }
 
     return (
@@ -306,27 +283,27 @@ export function MatchHistory({ access_token } : { access_token: string }) {
 
     if (!matchData) {
         return     <Card className="md:col-span-2">
-        <CardHeader>
-            <CardTitle>Match History</CardTitle>
-        </CardHeader>
-        <CardContent>
-            <div>Loading...</div>
-        </CardContent>
+                <CardHeader>
+                    <CardTitle>Match History</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div>Loading...</div>
+                </CardContent>
         <ArrowNav index={index} setIndex={setIndex} pages={pages}/>
-    </Card>
+            </Card>
     }
 
     return (
         <Card className="md:col-span-2">
-        <CardHeader>
-            <CardTitle>Match History</CardTitle>
-        </CardHeader>
-        <CardContent>
+            <CardHeader>
+                <CardTitle>Match History</CardTitle>
+            </CardHeader>
+            <CardContent>
         {matchData?.content.map((match:any, index:any) => (
                 <MatchHistoryCard key={match.id} match={match} this_team_name={team_name}/>
             ))} 
-        </CardContent>
+            </CardContent>
         <ArrowNav index={index} setIndex={setIndex} pages={pages}/>
-    </Card>
+        </Card>
     )
 }

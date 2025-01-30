@@ -1,7 +1,21 @@
 import Link from "next/link"
 import { login, signup } from "../actions"
+import { createClient } from "@/utils/server";
+import { redirect } from "next/navigation";
+import { FormMessage, Message } from "@/components/form-message";
+import { SubmitButton } from "@/components/submit-button";
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Message }) {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (user) {
+    return redirect("/");
+  }
+
   return (
     <div className="flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-8">
@@ -54,13 +68,10 @@ export default function LoginPage() {
               />
             </div>
           </div>
-          <button
-            type="submit"
-            formAction={login}
-            className="flex w-full justify-center rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            Login
-          </button>
+          <SubmitButton pendingText="Signing In..." formAction={login}>
+            Sign in
+          </SubmitButton>
+          <FormMessage message={searchParams} />
         </form>
       </div>
     </div>

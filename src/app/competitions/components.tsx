@@ -50,6 +50,7 @@ import { postUploadSubmission } from "@/api/post";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { getTeam, getTeamsWithSubmission } from "@/api/get";
+import useSWR from "swr";
 
 interface SubmissionFormProps {
   competition: string;
@@ -176,7 +177,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
 const competitionsData: Competition[] = [
   {
     title: "CS6601",
-    numberOfTeams: 12,
+    numberOfTeams: 0,
     startDate: "2025-02-3",
     endDate: "2025-02-17",
   },
@@ -184,32 +185,25 @@ const competitionsData: Competition[] = [
 
 
 export default function CompetitionTable({session}: {session: any}) {
-  const [status, setStatus] = useState("Loading...");
-  const [numberOfTeams, setNumberOfTeams] = useState(0);
-  useEffect(() => {
-    const fetchData = async () => {
+  // Fetch team data (always called in the same order)
+  const { data: team, error: teamError } = useSWR(
+    session?.access_token ? '/api/v1/team/my-team' : null,
+    () => getTeam(session.access_token)
+  );
 
-        let status = "No Team";
-      
-        if (session) {
-          const team = await getTeam(session.access_token);
-          const numTeams = await getTeamsWithSubmission();
-          console.log("team", team);
-          console.log("numTeams", numberOfTeams);
-          if (team.currentSubmissionDTO) {
-            status = team.currentSubmissionDTO.validity;
-          } else {
-            status = "No Submission";
-          }
-          setNumberOfTeams(numTeams);
-        }
-        setStatus(status);
-      }
-      fetchData()
-    }, [session]);
+  // Fetch number of teams (always called in the same order)
+  const { data: numberOfTeams, error: submissionError } = useSWR(
+      '/api/v1/submission/team',
+      () => getTeamsWithSubmission()
+  );
+
+  if (teamError || submissionError) return <div>Error loading data</div>;
+  if (!team || !numberOfTeams) return <div>Loading...</div>;
+
+  const status = team?.currentSubmissionDTO?.validity || "No Submission";
 
 
-      return (<Table>
+  return (<Table>
     <TableHeader>
       <TableRow>
         <TableHead>Title</TableHead>
