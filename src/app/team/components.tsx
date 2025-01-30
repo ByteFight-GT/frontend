@@ -281,18 +281,21 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
     );
 }
 
-export function MatchHistory({ access_token, team_name }: { access_token: string, team_name: string }) {
+export function MatchHistory({ access_token } : { access_token: string }) {
 
     const [matchData, setMatchData] =  useState<Page<MatchData[]>>();
     const [index, setIndex] = useState(0);
     const [pages, setPages] = useState(0);
+    const [team_name, setTeamName] = useState('');
     
     useEffect(() => {
         const fetchData = async () => {
             try {
                 const result = await getMyLogsPage(access_token, index);
+                const team = await getTeam(access_token);
                 setMatchData(result);
                 setPages(result.totalPages);
+                setTeamName(team.name);
             } catch (error) {
                 console.error('Error fetching data:', error);
             }
