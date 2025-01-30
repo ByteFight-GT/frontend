@@ -145,7 +145,7 @@ export function EloGraph({ glickoHistory }: EloGraphProps) {
     // Format the revisionDate to a more readable format if necessary
     const formattedData = glickoHistory.map((entry: any) => ({
         ...entry,
-        revisionDate: new Date(entry.revisionDate).toLocaleDateString()
+        revisionDate: new Date(entry.saveDate).toLocaleDateString()
     }));
 
     return (
