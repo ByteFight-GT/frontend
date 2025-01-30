@@ -22,12 +22,6 @@ import { getLeaderboardPublicPage } from "@/api/get";
 import ArrowNav from "@/components/ui/arrow_nav";
 import { useEffect, useState } from "react";
 
-
-const truncateText = (text: string, limit: number) => {
-  if (text.length <= limit) return text;
-  return `${text.slice(0, limit)}...`;
-};
-
 interface LeaderboardProps {
     leaderboardPage: Page<Leaderboard[]>   
 } 
@@ -43,8 +37,6 @@ export default function LeaderboardTable() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                // Replace this with your actual query
-                console.log("I AM HERE")
                 const result = await getLeaderboardPublicPage(index, 10);
                 setPages(result.totalPages);
                 setLeaderboard(result);
@@ -60,7 +52,7 @@ export default function LeaderboardTable() {
     }
     
   return (
-    <div>
+    <div className="flex flex-col gap-4">
     <div className="rounded-md border">
       <Table>
           <TableHeader>
@@ -81,8 +73,8 @@ export default function LeaderboardTable() {
                       <TableCell>
                           <TooltipProvider>
                               <Tooltip>
-                                  <TooltipTrigger>
-                                      {truncateText(team.quote, 20)}
+                                  <TooltipTrigger className="text-nowrap overflow-ellipsis">
+                                      {team.quote}
                                   </TooltipTrigger>
                                   <TooltipContent>
                                       <p>{team.quote}</p>
@@ -90,7 +82,7 @@ export default function LeaderboardTable() {
                               </Tooltip>
                           </TooltipProvider>
                       </TableCell>
-                      <TableCell className="text-right">{team.glicko}</TableCell>
+                      <TableCell className="text-right">{team.glicko !== null && team.glicko !== undefined ? team.glicko.toFixed(2) : 'N/A'}</TableCell>
                   </TableRow>
               ))}
           </TableBody>

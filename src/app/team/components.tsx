@@ -6,19 +6,46 @@ import NewTabLink  from '@/components/NewTabLink'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
-import { getMyLogsPage } from '@/api/get';
+import { getGlickoHistory, getMyLogsPage, getTeam } from '@/api/get';
 import {
     Page
 } from "@/interfaces/interfaces"
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import ArrowNav from '@/components/ui/arrow_nav';
+import { get } from 'http';
 
 interface TeamInfoProps {
-    team: any
+    session: any
 }
 
-export function TeamInfoCard({team}: TeamInfoProps) {
-  return (
+interface Team {
+    name: string;
+    created: string;
+    quote: string;
+    glicko: number;
+    numberWins: number;
+    numberLosses: number;
+    numberDraws: number;
+    matchesPlayed: number;
+  }
+
+export function TeamInfoCard({session: session}: TeamInfoProps) {
+    const [team, setTeam] = useState<Team | null>(null);
+
+    useEffect(() => {
+      const fetchData = async () => {
+        const teamData = await getTeam(session.access_token);
+        setTeam(teamData);
+      };
+  
+      fetchData();
+    }, [session.access_token]);
+  
+    if (!team) {
+      return <div>Loading...</div>;
+    }
+
+      return (
         <Card>
         <CardHeader>
             <CardTitle>Team Information</CardTitle>
@@ -42,9 +69,23 @@ export function TeamInfoCard({team}: TeamInfoProps) {
   )
 }
 
-export function StatsInfoCard({team}: TeamInfoProps) {
+export function StatsInfoCard({session: session}: TeamInfoProps) {
+    const [team, setTeam] = useState<Team | null>(null);
 
-const winRate = (team.numberWins / team.matchesPlayed) * 100;
+    useEffect(() => {
+      const fetchData = async () => {
+        const teamData = await getTeam(session.access_token);
+        setTeam(teamData);
+      };
+  
+      fetchData();
+    }, [session.access_token]);
+  
+    if (!team) {
+      return <div>Loading...</div>;
+    }
+  
+    const winRate = (team.numberWins / team.matchesPlayed) * 100;
   return (
     <Card>
     <CardHeader>
@@ -74,16 +115,26 @@ const winRate = (team.numberWins / team.matchesPlayed) * 100;
   )
 }
 
-interface WinLossData {
-    name: string;
-    value: number;
-}
+export function PieChartCard({ session: session }: TeamInfoProps) {
+    const [winLossData, setWinLossData] = useState<{ name: string; value: any; }[]>([]);
 
-interface PieChartCardProps {
-    winLossData: WinLossData[];
-}
-
-export function PieChartCard({ winLossData }: PieChartCardProps) {
+    useEffect(() => {
+      const fetchData = async () => {
+        const team = await getTeam(session.access_token);
+        const data = [
+          { name: "Wins", value: team.numberWins },
+          { name: "Losses", value: team.numberLosses },
+          { name: "Draws", value: team.numberDraws }
+        ];
+        setWinLossData(data);
+      };
+  
+      fetchData();
+    }, [session.access_token]);
+  
+    if (!winLossData) {
+      return <div>Loading...</div>;
+    } 
     const COLORS = ['#22c55e', '#ef4444', '#fbbf24']; // Added color for Draws
 
     return (
@@ -115,38 +166,31 @@ export function PieChartCard({ winLossData }: PieChartCardProps) {
     );
 }
 
-// export function MembersInfoCard({team}: TeamInfoProps) {
-//   return (
-//  <Card className="md:col-span-2">
-//    <CardHeader>
-//        <CardTitle>Team Members</CardTitle>
-//    </CardHeader>
-//    <CardContent>
-//        <div className="flex flex-wrap gap-2">
-//            {team.members.map((member) => (
-//                <Badge key={member} variant="secondary">
-//                    {member}
-//                </Badge>
-//            ))}
-//        </div>
-//        <div className="mt-4">
-//            <Button>Add Member</Button>
-//        </div>
-//    </CardContent>
-// </Card>
-//   )
-// }
-
 interface EloGraphProps {
     glickoHistory: any
 }
 
-export function EloGraph({ glickoHistory }: EloGraphProps) {
+export function EloGraph({session: session} : TeamInfoProps) {
     // Format the revisionDate to a more readable format if necessary
-    const formattedData = glickoHistory.map((entry: any) => ({
-        ...entry,
-        revisionDate: new Date(entry.revisionDate).toLocaleDateString()
-    }));
+    const [glickoHistory, setGlickoHistory] = useState([]);
+
+    useEffect(() => {
+      const fetchData = async () => {
+        const team = await getTeam(session.access_token);
+        const history = await getGlickoHistory(team.id, session.access_token);
+        const formattedData = history.map((entry: any) => ({
+          ...entry,
+          revisionDate: new Date(entry.saveDate).toLocaleDateString(),
+        }));
+        setGlickoHistory(formattedData);
+      };
+  
+      fetchData();
+    }, [session.access_token]);
+  
+    if (glickoHistory.length === 0) {
+      return <div>Loading...</div>;
+    }
 
     return (
         <Card>
@@ -155,7 +199,7 @@ export function EloGraph({ glickoHistory }: EloGraphProps) {
             </CardHeader>
             <CardContent className="h-[300px]">
                 <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={formattedData}>
+                    <LineChart data={glickoHistory}>
                         <XAxis dataKey="revisionDate" />
                         <YAxis />
                         <Tooltip />
@@ -196,6 +240,7 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
     const processedDate = new Date(match.processedAt);
     const formattedDate = processedDate.toLocaleDateString();
     const formattedTime = processedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const playerOrder = match.submissionOneName === this_team_name ? 'GREEN' : 'BLUE';
     let matchStatus = '';
     if (match.status === 'TEAM_ONE_WIN') {
         if (match.teamOneName === this_team_name) {
@@ -228,7 +273,7 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
             <div className="ml-auto flex items-center space-x-4">
                 <p className='text-lg'>Match played: {formattedDate} {formattedTime}</p>
                 {match.reason !== 'VALIDATION'?
-                <NewTabLink href={`/match/${match.id}`}>Replay</NewTabLink>:
+                <NewTabLink href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${matchStatus}`}>Replay</NewTabLink>:
                 <p className='text-lg'>No Replay</p>
                 }
             </div>
@@ -236,18 +281,21 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
     );
 }
 
-export function MatchHistory({ access_token, team_name }: { access_token: string, team_name: string }) {
+export function MatchHistory({ access_token } : { access_token: string }) {
 
     const [matchData, setMatchData] =  useState<Page<MatchData[]>>();
     const [index, setIndex] = useState(0);
     const [pages, setPages] = useState(0);
+    const [team_name, setTeamName] = useState('');
     
     useEffect(() => {
         const fetchData = async () => {
             try {
                 const result = await getMyLogsPage(access_token, index);
+                const team = await getTeam(access_token);
                 setMatchData(result);
                 setPages(result.totalPages);
+                setTeamName(team.name);
             } catch (error) {
                 console.error('Error fetching data:', error);
             }
@@ -257,7 +305,15 @@ export function MatchHistory({ access_token, team_name }: { access_token: string
     }, [index]);
 
     if (!matchData) {
-        return <div>Loading...</div>;
+        return     <Card className="md:col-span-2">
+        <CardHeader>
+            <CardTitle>Match History</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <div>Loading...</div>
+        </CardContent>
+        <ArrowNav index={index} setIndex={setIndex} pages={pages}/>
+    </Card>
     }
 
     return (

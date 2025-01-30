@@ -1,12 +1,16 @@
 'use client'
 
 import {
-  TableCell,
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
   TableRow,
+  TableCell,
 } from "@/components/ui/table"
 import { Competition } from "@/interfaces/interfaces";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 
 interface CompetitionRowProps {
@@ -44,6 +48,8 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { postUploadSubmission } from "@/api/post";
 import { useRouter } from "next/navigation";
+import { Checkbox } from "@/components/ui/checkbox";
+import { getTeam, getTeamsWithSubmission } from "@/api/get";
 
 interface SubmissionFormProps {
   competition: string;
@@ -57,6 +63,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const router = useRouter()
+  const [currentCheck, setCurrentCheck] = useState(true);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0] || null;
@@ -80,7 +87,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
     setError(null); 
 
     try {
-      const result = await postUploadSubmission(jwt, file);
+      const result = await postUploadSubmission(jwt, file, currentCheck);
       console.log("Submission uploaded successfully:", result);
       setIsDialogOpen(false);
       router.push(`/competitions/${competition}/submission`);
@@ -137,6 +144,15 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
                 </div>
               )}
               {error && <div className="text-sm text-red-600">{error}</div>}
+              <div className="flex items-center space-x-2 pt-2">
+                <Checkbox id="terms" checked={currentCheck} onCheckedChange={(checked) => setCurrentCheck(checked === true)}/>
+                <label
+                  htmlFor="terms"
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Set as current submission once validated
+                </label>
+              </div>
             </div>
             <DialogFooter>
               <div className="flex flex-row gap-4 justify-end">
@@ -155,4 +171,59 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
       }
     </>
   );
+}
+
+const competitionsData: Competition[] = [
+  {
+    title: "CS6601",
+    numberOfTeams: 12,
+    startDate: "2025-02-3",
+    endDate: "2025-02-17",
+  },
+];
+
+
+export default function CompetitionTable({session}: {session: any}) {
+  const [status, setStatus] = useState("Loading...");
+  const [numberOfTeams, setNumberOfTeams] = useState(0);
+  useEffect(() => {
+    const fetchData = async () => {
+
+        let status = "No Team";
+      
+        if (session) {
+          const team = await getTeam(session.access_token);
+          const numTeams = await getTeamsWithSubmission();
+          console.log("team", team);
+          console.log("numTeams", numberOfTeams);
+          if (team.currentSubmissionDTO) {
+            status = team.currentSubmissionDTO.validity;
+          } else {
+            status = "No Submission";
+          }
+          setNumberOfTeams(numTeams);
+        }
+        setStatus(status);
+      }
+      fetchData()
+    }, [session]);
+
+
+      return (<Table>
+    <TableHeader>
+      <TableRow>
+        <TableHead>Title</TableHead>
+        <TableHead>Status</TableHead>
+        <TableHead>Number of Teams</TableHead>
+        <TableHead>Start</TableHead>
+        <TableHead>End</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {competitionsData.map((competition, index) => (
+        <CompetitionRow key={index} competition={competition} status={status} numSubmissions={numberOfTeams}/>
+      ))}
+    </TableBody>
+  </Table>
+    );
 }

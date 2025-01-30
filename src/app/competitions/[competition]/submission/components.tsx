@@ -22,6 +22,7 @@ import {
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { postSetCurrentSubmission } from "@/api/post";
+import generateV4ReadSignedUrl from "@/lib/actions";
 
 
 interface SubmissionHistoryProps {
@@ -32,7 +33,7 @@ interface SubmissionHistoryProps {
 
 export function SubmissionHistory({jwt, team, submissions}:SubmissionHistoryProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [current, setCurrent] = useState(0)
+  const [current, setCurrent] = useState(team.currentSubmissionDTO ? team.currentSubmissionDTO.id : 0);
   const [newCurrent, setNewCurrent] = useState<number>()
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,6 +65,22 @@ export function SubmissionHistory({jwt, team, submissions}:SubmissionHistoryProp
         setIsLoading(false);
       }
       
+    }
+  }
+
+  async function handleDownload(filePath: string) {
+    try {
+      const response = await fetch(`/api/generateSignedUrl?path=${encodeURIComponent(filePath)}`);
+      const data = await response.json();
+  
+      if (response.ok) {
+        window.open(data.url, "_blank");
+      } else {
+        setError(data.error || "Failed to generate download link.");
+      }
+    } catch (error) {
+      console.error("Error fetching signed URL:", error);
+      setError("Failed to generate download link.");
     }
   }
   
@@ -105,7 +122,7 @@ export function SubmissionHistory({jwt, team, submissions}:SubmissionHistoryProp
               <TableCell>
                 <div className="flex items-center gap-2">
                   {submission.name}
-                  <Download className="w-4 h-4 cursor-pointer" />
+                  <Download className="w-4 h-4 cursor-pointer" onClick={() => handleDownload(submission.storagePath)}/>
                 </div>
               </TableCell>
               <TableCell className="text-right">{new Date(submission.createdAt).toLocaleString()}</TableCell>
