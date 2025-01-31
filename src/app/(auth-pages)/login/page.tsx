@@ -1,20 +1,32 @@
-import Link from "next/link"
-import { login, signup } from "../actions"
+import Link from "next/link";
+import { login } from "../actions";
 import { createClient } from "@/utils/server";
 import { redirect } from "next/navigation";
-import { FormMessage, Message } from "@/components/form-message";
+import { FormMessage } from "@/components/form-message";
 import { SubmitButton } from "@/components/submit-button";
 
-export default async function LoginPage({ searchParams }: { searchParams: Message }) {
+interface Message {
+  success?: string;
+  error?: string;
+}
+
+interface LoginPageProps {
+  searchParams: Message;
+}
+
+export default async function LoginPage({ searchParams }: LoginPageProps) {
   const supabase = await createClient();
 
   const {
     data: { user },
-  } = await supabase.auth.getUser()
+  } = await supabase.auth.getUser();
 
   if (user) {
     return redirect("/");
   }
+
+  const successMessage = searchParams.success;
+  const errorMessage = searchParams.error;
 
   return (
     <div className="flex items-center justify-center p-4">
@@ -71,9 +83,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Messag
           <SubmitButton pendingText="Signing In..." formAction={login}>
             Sign in
           </SubmitButton>
-          <FormMessage message={searchParams} />
+          {successMessage && <FormMessage message={{ success: successMessage }} />}
+          {errorMessage && <FormMessage message={{ error: errorMessage }} />}
         </form>
       </div>
     </div>
-  )
+  );
 }
