@@ -14,7 +14,7 @@ const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 export default function Selector({setMatchId}) {
   const [ids, setIds] = useState([]);
   useEffect(() => {
-  fetch(`${WEBSERVER}/api/v1/game-match-log/ids`)
+  fetch(`${WEBSERVER}/api/v1/public/game-match-log/ids`)
       .then(response => response.json())
       .then(data => {
           console.log('Fetched IDs:', data); // Log the response
