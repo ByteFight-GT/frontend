@@ -50,7 +50,7 @@ import { postUploadSubmission } from "@/api/post";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { getTeam, getTeamsWithSubmission } from "@/api/get";
-import useSWR from "swr";
+import useSWR, {mutate} from "swr";
 
 interface SubmissionFormProps {
   competition: string;
@@ -97,6 +97,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
       console.error("Error uploading submission:", error);
     } finally {
       setIsUploading(false);
+      mutate('/api/v1/submission/team');
     }
   };
 
