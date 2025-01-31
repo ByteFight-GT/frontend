@@ -38,7 +38,7 @@ export default function LeaderboardTable() {
         const fetchData = async () => {
             try {
                 const result = await getLeaderboardPublicPage(index, 10);
-                setPages(result.totalPages);
+                setPages(result.page.totalPages);
                 setLeaderboard(result);
             } catch (error) {
                 console.error('Error fetching data:', error);

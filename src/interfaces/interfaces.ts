@@ -1,3 +1,5 @@
+import { metadata } from "@/app/layout";
+
 export interface TeamData {
     name: string;
     created: string;
@@ -29,33 +31,17 @@ export interface Competition {
     endDate: string;
   }
 
+  export interface Metadata {
+    number: number;
+    size: number;
+    totalElements: number;
+    totalPages: number;
+  }
+
   export interface Page<T> {
     content: T;
-    totalPages: number;
-    totalElements: number;
-    size: number;
-    number: number;
-    sort: {
-        sorted: boolean;
-        unsorted: boolean;
-        empty: boolean;
+    page: Metadata;
     };
-    first: boolean;
-    last: boolean;
-    numberOfElements: number;
-    pageable: {
-        sort: {
-            sorted: boolean;
-            unsorted: boolean;
-            empty: boolean;
-        };
-        offset: number;
-        pageNumber: number;
-        pageSize: number;
-        paged: boolean;
-        unpaged: boolean;
-    };
-}
 
 export interface Leaderboard {
     teamId: number;
