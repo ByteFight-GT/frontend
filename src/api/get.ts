@@ -96,3 +96,14 @@ export async function getTeamsWithSubmission() {
   const logs = await response.json();
   return logs;
 }
+
+export async function isNameExist() {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/public/is-name-exist`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  const logs = await response.json();
+  return logs;
+}
