@@ -1,20 +1,18 @@
 import Link from "next/link"
 import { login, signup } from "../actions"
-import { FormMessage, Message } from "@/components/form-message";
 import { createClient } from "@/utils/server";
 import { redirect } from "next/navigation";
 import { SubmitButton } from "@/components/submit-button";
 
-export default async function LoginPage({ searchParams }: { searchParams: Message }) {
-  if ("message" in searchParams) {
-    return (
-      <div className="w-full flex-1 flex items-center h-screen sm:max-w-md justify-center gap-2 p-4">
-        <FormMessage message={searchParams} />
-      </div>
-    );
-  }
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | undefined }>
+}) {
 
   const supabase = await createClient();
+
+  const message = await searchParams;
 
   const {
     data: { user },
@@ -94,7 +92,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Messag
           <SubmitButton formAction={signup} pendingText="Signing up...">
             Sign up
           </SubmitButton>
-          <FormMessage message={searchParams} />
+          {message && <div className="flex flex-col gap-2 w-full max-w-md text-sm">
+            <div className="text-foreground border-l-2 px-4">{message.error}</div>
+          </div>}
         </form>
       </div>
     </div>
