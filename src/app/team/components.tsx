@@ -143,55 +143,40 @@ export function PieChartCard({ session: session }: TeamInfoProps) {
     );
 }
 
-interface EloGraphProps {
-    glickoHistory: any
-}
-
-export function EloGraph({session: session} : TeamInfoProps) {
-    // Format the revisionDate to a more readable format if necessary
-    const [glickoHistory, setGlickoHistory] = useState([]);
-
-    useEffect(() => {
-      const fetchData = async () => {
-        const team = await getTeam(session.access_token);
-        const history = await getGlickoHistory(team.id, session.access_token);
-        const formattedData = history.map((entry: any) => ({
-        ...entry,
-        revisionDate: new Date(entry.saveDate).toLocaleDateString(),
-      }));
-        setGlickoHistory(formattedData);
-      };
+export function EloGraph({ session }: TeamInfoProps) {
+    const { data: team, error: teamError } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));  
+    const { data: glickoHistory, error: historyError } = useSWR("/api/v1/team/glicko-history", () => getGlickoHistory(team.id, session.access_token));
   
-      fetchData();
-    }, [session.access_token]);
+    if (!team || !glickoHistory) return <div>Loading...</div>;
 
-    if (glickoHistory.length === 0) {
-        return <div>Loading...</div>;
-    }
-
+    const formattedData = glickoHistory.map((entry: any) => ({
+      ...entry,
+      revisionDate: new Date(entry.saveDate).toLocaleDateString(),
+    }));
+  
     return (
-        <Card>
-            <CardHeader>
-                <CardTitle>ELO History</CardTitle>
-            </CardHeader>
-            <CardContent className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={glickoHistory}>
-                        <XAxis dataKey="revisionDate" />
-                        <YAxis />
-                        <Tooltip />
-                        <Line 
-                            type="monotone" 
-                            dataKey="glicko" 
-                            stroke="#3b82f6" 
-                            strokeWidth={2}
-                        />
-                    </LineChart>
-                </ResponsiveContainer>
-            </CardContent>
-        </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>ELO History</CardTitle>
+        </CardHeader>
+        <CardContent className="h-[300px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={formattedData}>
+              <XAxis dataKey="revisionDate" />
+              <YAxis />
+              <Tooltip />
+              <Line 
+                type="monotone" 
+                dataKey="glicko" 
+                stroke="#3b82f6" 
+                strokeWidth={2}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
     );
-}
+  }
 
 
 
@@ -264,15 +249,19 @@ export function MatchHistory({ access_token } : { access_token: string }) {
     const [index, setIndex] = useState(0);
     const [pages, setPages] = useState(0);
     const [team_name, setTeamName] = useState('');
+    const [fetchData, setFetchData] = useState(false);
     
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setFetchData(true);
                 const result = await getMyLogsPage(access_token, index);
                 const team = await getTeam(access_token);
                 setMatchData(result);
-                setPages(result.totalPages);
+                console.log(result);
+                setPages(result.page.totalPages);
                 setTeamName(team.name);
+                setFetchData(false);
             } catch (error) {
                 console.error('Error fetching data:', error);
             }
@@ -281,7 +270,7 @@ export function MatchHistory({ access_token } : { access_token: string }) {
         fetchData();
     }, [index]);
 
-    if (!matchData) {
+    if (!matchData || fetchData) {
         return     <Card className="md:col-span-2">
                 <CardHeader>
                     <CardTitle>Match History</CardTitle>
