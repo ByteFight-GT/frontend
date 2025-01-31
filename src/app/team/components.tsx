@@ -249,7 +249,9 @@ export function MatchHistory({ session }: TeamInfoProps) {
 
     const { data: matchData, error: matchError } = useSWR('api/v1/match/match-logs' + `?page=${index}`, () => getMyLogsPage(session.access_token, index));
     const { data: team, error: teamError } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
-  
+    if (matchData?.page.totalPages && matchData?.page.totalPages !== 0) {
+        sessionStorage.setItem('matchDataPages', matchData?.page.totalPages);
+    }
     if (matchError || teamError) return <div>Error loading data</div>;
     if (!matchData || !team) return (
       <Card className="md:col-span-2">
@@ -259,9 +261,10 @@ export function MatchHistory({ session }: TeamInfoProps) {
         <CardContent>
           <div>Loading...</div>
         </CardContent>
-        <ArrowNav index={index} setIndex={setIndex} pages={matchData?.page.totalPages || 0} />
+        <ArrowNav index={index} setIndex={setIndex} pages={parseInt(sessionStorage.getItem('matchDataPages') || '0', 10)} />
       </Card>
     );
+
   
     return (
       <Card className="md:col-span-2">
