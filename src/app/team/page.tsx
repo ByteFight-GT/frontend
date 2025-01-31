@@ -29,7 +29,7 @@ export default async function TeamPage() {
                 {/* Team Members Card */}
                 <PieChartCard session={session} />
                 <EloGraph session={session}/>
-                <MatchHistory access_token={session.access_token} />
+                <MatchHistory session={session} />
             </div>
         </div>
     );

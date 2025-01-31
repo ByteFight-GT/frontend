@@ -144,6 +144,7 @@ export function PieChartCard({ session: session }: TeamInfoProps) {
 }
 
 export function EloGraph({ session }: TeamInfoProps) {
+    console.log("EloGraph", session);
     const { data: team, error: teamError } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));  
     const { data: glickoHistory, error: historyError } = useSWR("/api/v1/team/glicko-history", () => getGlickoHistory(team.id, session.access_token));
   
@@ -243,56 +244,36 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
     );
 }
 
-export function MatchHistory({ access_token } : { access_token: string }) {
-
-    const [matchData, setMatchData] =  useState<Page<MatchData[]>>();
+export function MatchHistory({ session }: TeamInfoProps) {
     const [index, setIndex] = useState(0);
-    const [pages, setPages] = useState(0);
-    const [team_name, setTeamName] = useState('');
-    const [fetchData, setFetchData] = useState(false);
-    
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                setFetchData(true);
-                const result = await getMyLogsPage(access_token, index);
-                const team = await getTeam(access_token);
-                setMatchData(result);
-                console.log(result);
-                setPages(result.page.totalPages);
-                setTeamName(team.name);
-                setFetchData(false);
-            } catch (error) {
-                console.error('Error fetching data:', error);
-            }
-        };
 
-        fetchData();
-    }, [index]);
-
-    if (!matchData || fetchData) {
-        return     <Card className="md:col-span-2">
-                <CardHeader>
-                    <CardTitle>Match History</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div>Loading...</div>
-                </CardContent>
-        <ArrowNav index={index} setIndex={setIndex} pages={pages}/>
-            </Card>
-    }
-
+    const { data: matchData, error: matchError } = useSWR('api/v1/match/match-logs' + `?page=${index}`, () => getMyLogsPage(session.access_token, index));
+    const { data: team, error: teamError } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+  
+    if (matchError || teamError) return <div>Error loading data</div>;
+    if (!matchData || !team) return (
+      <Card className="md:col-span-2">
+        <CardHeader>
+          <CardTitle>Match History</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div>Loading...</div>
+        </CardContent>
+        <ArrowNav index={index} setIndex={setIndex} pages={matchData?.page.totalPages || 0} />
+      </Card>
+    );
+  
     return (
-        <Card className="md:col-span-2">
-            <CardHeader>
-                <CardTitle>Match History</CardTitle>
-            </CardHeader>
-            <CardContent>
-        {matchData?.content.map((match:any, index:any) => (
-                <MatchHistoryCard key={match.id} match={match} this_team_name={team_name}/>
-            ))} 
-            </CardContent>
-        <ArrowNav index={index} setIndex={setIndex} pages={pages}/>
-        </Card>
-    )
-}
+      <Card className="md:col-span-2">
+        <CardHeader>
+          <CardTitle>Match History</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {matchData.content.map((match: MatchData) => (
+            <MatchHistoryCard key={match.id} match={match} this_team_name={team.name} />
+          ))}
+        </CardContent>
+        <ArrowNav index={index} setIndex={setIndex} pages={matchData.page.totalPages} />
+      </Card>
+    );
+  }
