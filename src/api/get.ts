@@ -97,8 +97,8 @@ export async function getTeamsWithSubmission() {
   return logs;
 }
 
-export async function isNameExist() {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/public/is-name-exist`, {
+export async function isNameExist(name: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/player/public/check-username/${name}`, {
     method: 'GET',
     headers: {
         'Content-Type': 'application/json',

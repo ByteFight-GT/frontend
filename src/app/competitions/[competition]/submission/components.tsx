@@ -23,20 +23,26 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { postSetCurrentSubmission } from "@/api/post";
 import generateV4ReadSignedUrl from "@/lib/actions";
+import { getTeamSubmissions } from "@/api/get";
+import useSWR from "swr";
 
 
 interface SubmissionHistoryProps {
-  jwt: string | undefined
+  jwt: string
   team: any
-  submissions: any[]
 }
 
-export function SubmissionHistory({jwt, team, submissions}:SubmissionHistoryProps) {
+export function SubmissionHistory({jwt, team}:SubmissionHistoryProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [current, setCurrent] = useState(team.currentSubmissionDTO ? team.currentSubmissionDTO.id : 0);
   const [newCurrent, setNewCurrent] = useState<number>()
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const { data: submissions, error: submissionsError } = useSWR('/api/v1/submission/team', () => getTeamSubmissions(jwt));
+
+  if (submissionsError) return <div>Error loading submissions</div>;
+  if (!submissions) return <div>Loading...</div>;
 
   function handleCheckboxClick(id: number) {
     if (id === current) {
@@ -49,7 +55,7 @@ export function SubmissionHistory({jwt, team, submissions}:SubmissionHistoryProp
   }
 
   async function handleCurrentChange() {
-    if (jwt && newCurrent) {
+    if (newCurrent) {
       setIsLoading(true);
   
       try {
@@ -113,7 +119,7 @@ export function SubmissionHistory({jwt, team, submissions}:SubmissionHistoryProp
           </TableRow>
         </TableHeader>
         <TableBody>
-          {submissions.map((submission) => (
+          {submissions.map((submission: any) => (
             <TableRow key={submission.id}>
               <TableCell className="pl-7">
                 <Checkbox checked={submission.id === current} onClick={() => {handleCheckboxClick(submission.id)}}/>
