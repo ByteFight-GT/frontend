@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation'
 
 import { createClient } from '@/utils/server'
 import { encodedRedirect } from '@/utils/utils';
+import { isNameExist } from '@/api/get';
 
 export async function login(formData: FormData) {
   const supabase = await createClient()
@@ -42,40 +43,48 @@ export async function signup(formData: FormData) {
     return encodedRedirect("error", "/signup", "All fields are required!");
   }
 
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password
-  })
+  const exists = await isNameExist(name)
 
-  if (error) {
-    console.error(error.code + " " + error.message);
-    return encodedRedirect("error", "/signup", error.message);
-  }
+  console.log(exists)
 
-  const token = data.session?.access_token;
-
-  const params = new URLSearchParams({
-    email: email,
-    name: formData.get('name') as string,
-  });
-
-  fetch(`${WEBSERVER}/api/v1/player/create?${params}`, {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${token}`,
+  if (!exists.available) {
+    return encodedRedirect("error", "/signup", "Name already exists");
+  } else {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password
+    })
+  
+    if (error) {
+      console.error(error.code + " " + error.message);
+      return encodedRedirect("error", "/signup", error.message);
     }
-  });
-
-  // TEMPORARY: Only for CS 6601
-  const response =  fetch(`${WEBSERVER}/api/v1/team?name=Team ${params.get('name')}`, {
-    method: 'POST', 
-    headers: {
-      'Authorization': `Bearer ${token}`,
-    }
+  
+    const token = data.session?.access_token;
+  
+    const params = new URLSearchParams({
+      email: email,
+      name: formData.get('name') as string,
     });
-
-  revalidatePath('/', 'layout')
-  redirect('/')
+  
+    fetch(`${WEBSERVER}/api/v1/player/create?${params}`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      }
+    });
+  
+    // TEMPORARY: Only for CS 6601
+    const response =  fetch(`${WEBSERVER}/api/v1/team?name=Team ${params.get('name')}`, {
+      method: 'POST', 
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      }
+      });
+  
+    revalidatePath('/', 'layout')
+    redirect('/')
+  }
 }
 
 export async function signout() {

@@ -82,7 +82,7 @@ export function TeamInfoCard({session}: UserInfoCardProps) {
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Glicko</p>
-                <p className="text-lg font-medium">{team.glicko.toFixed(2)}</p>
+                <p className="text-lg font-medium">{team.glicko?.toFixed(2) || "No Rating"}</p>
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Quote</p>
