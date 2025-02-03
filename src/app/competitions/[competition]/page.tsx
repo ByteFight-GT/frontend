@@ -90,6 +90,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
           How to Submit Your Bot
         </h2>
         <p>You must submit a .zip file. This .zip file should contain the file you submitted to Gradescope and MUST be named 'submission.py'.</p>
+        <p>You have until Feb 16 11:59 AoE (7:59 am EST 2/17) to submit your agent to participate. After the deadline, a final round will be played for all participants to determine a final leaderboard. The top 1% of this final leaderboard will get 10 bonus points, the rest of the top 5% will get 6 bonus points, and after that the rest of the top 10% of submissions will receive 3 bonus points. Good luck!</p>
       </div>
     </div>
   )
