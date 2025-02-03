@@ -107,3 +107,21 @@ export async function isNameExist(name: string) {
   const logs = await response.json();
   return logs;
 }
+
+export async function getLastScheduled() {
+  const response = await fetch(`${WEBSERVER}/api/v1/matches/public/last-scheduled`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  if (!response.ok) {
+    if (response.status === 404) {
+      return { error: 'Logs not found' };
+    }
+    return { error: response.statusText };
+  }
+  const logs = await response.json();
+  console.log(logs)
+  return logs;
+}

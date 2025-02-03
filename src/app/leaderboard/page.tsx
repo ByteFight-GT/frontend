@@ -1,4 +1,5 @@
 import LeaderboardTable from './components';
+import EventClock from '@/components/event-clock';
 
 export default async function LeaderboardPage() {
     return (
@@ -8,6 +9,7 @@ export default async function LeaderboardPage() {
                 <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
                     Leaderboard
                 </h1> 
+                <EventClock/>
                 </div>
                 <p className="leading-7">
                 See where your team stacks up.
