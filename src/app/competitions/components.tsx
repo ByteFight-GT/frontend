@@ -167,8 +167,10 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
           </DialogContent>
         </Dialog>
         :
-        <Button>
-          Join a Team
+        <Button asChild>
+          <Link href='/login'>
+              Login
+          </Link>
         </Button>
       }
     </>
