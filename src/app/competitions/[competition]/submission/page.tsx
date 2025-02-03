@@ -25,13 +25,14 @@ export default async function SubmissionPage({params}: SubmissionPageProps) {
   const {
     data: { session },
   } = await supabase.auth.getSession();
+  
 
   let team;
-  let submissions;
 
   if (session) {
     team = await getTeam(session.access_token);
-    submissions = await getTeamSubmissions(session.access_token);
+  } else {
+    redirect('/')
   }
 
   if (!team) {
@@ -68,7 +69,7 @@ export default async function SubmissionPage({params}: SubmissionPageProps) {
           View and edit your submissions for {competition}.
         </p>
       </div>
-      <SubmissionHistory team={team} submissions={submissions} jwt={session?.access_token}/>
+      <SubmissionHistory team={team} jwt={session.access_token}/>
     </div>
   )
 }

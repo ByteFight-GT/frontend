@@ -50,7 +50,7 @@ import { postUploadSubmission } from "@/api/post";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { getTeam, getTeamsWithSubmission } from "@/api/get";
-import useSWR from "swr";
+import useSWR, {mutate} from "swr";
 
 interface SubmissionFormProps {
   competition: string;
@@ -97,6 +97,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
       console.error("Error uploading submission:", error);
     } finally {
       setIsUploading(false);
+      mutate('/api/v1/submission/team');
     }
   };
 
@@ -185,7 +186,6 @@ const competitionsData: Competition[] = [
 
 
 export default function CompetitionTable({session}: {session: any}) {
-  // Fetch team data (always called in the same order)
   const { data: team, error: teamError } = useSWR(
     session?.access_token ? '/api/v1/team/my-team' : null,
     () => getTeam(session.access_token)
@@ -193,12 +193,12 @@ export default function CompetitionTable({session}: {session: any}) {
 
   // Fetch number of teams (always called in the same order)
   const { data: numberOfTeams, error: submissionError } = useSWR(
-      '/api/v1/submission/team',
+      '/api/v1/team/public/teams-with-submission',
       () => getTeamsWithSubmission()
   );
 
   if (teamError || submissionError) return <div>Error loading data</div>;
-  if (!team || !numberOfTeams) return <div>Loading...</div>;
+  if (!numberOfTeams) return <div>Loading...</div>;
 
   const status = team?.currentSubmissionDTO?.validity || "No Submission";
 
