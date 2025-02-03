@@ -196,12 +196,10 @@ export default function CompetitionTable({session}: {session: any}) {
       '/api/v1/team/public/teams-with-submission',
       () => getTeamsWithSubmission()
   );
-
   if (teamError || submissionError) return <div>Error loading data</div>;
-  if (!numberOfTeams) return <div>Loading...</div>;
+  if (!numberOfTeams && numberOfTeams!= 0) return <div>Loading...</div>;
 
   const status = team?.currentSubmissionDTO?.validity || "No Submission";
-
 
   return (<Table>
     <TableHeader>
