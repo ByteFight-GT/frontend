@@ -62,7 +62,7 @@ export default function LeaderboardTable() {
                             <TableRow key={team.teamId}>
                                 <TableCell className="font-medium">{team.rank}</TableCell>
                                 <TableCell>{team.teamName}</TableCell>
-                                <TableCell>{team.members.join(", ")}</TableCell>
+                                {/* <TableCell>{team.members.join(", ")}</TableCell> */}
                                 <TableCell>
                                     <TooltipProvider>
                                         <Tooltip>
