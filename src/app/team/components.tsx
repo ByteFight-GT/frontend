@@ -65,7 +65,7 @@ export function StatsInfoCard({session: session}: TeamInfoProps) {
     if (error) return <div>Error loading team data</div>;
     if (!team) return <div>Loading...</div>;
   
-    const winRate = (team.numberWins / team.matchesPlayed) * 100;
+    const winRate = team.matchesPlayed?  (team.numberWins / team.matchesPlayed) * 100: 0;
   return (
     <Card>
     <CardHeader>
@@ -203,7 +203,7 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
     const formattedDate = processedDate.toLocaleDateString();
     const formattedTime = processedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const playerOrder = match.teamOneName === this_team_name ? 'GREEN' : 'BLUE';
-    
+
     let matchStatus = '';
     if (match.status === 'TEAM_ONE_WIN') {
         if (match.teamOneName === this_team_name) {
