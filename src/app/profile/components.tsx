@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { getPlayer, getTeam } from '@/api/get';
 import useSWR from 'swr'
+import Link from 'next/link';
 
 interface UserInfoCardProps {
     session: any
@@ -47,7 +48,7 @@ export function UserInfoCard({session}: UserInfoCardProps) {
                     <p className="text-sm text-muted-foreground">Member Since</p>
                     <p className="text-lg font-medium">{new Date(player.creationDateTime).toLocaleDateString()}</p>
                 </div>
-                <Button>Edit Profile</Button>
+                {/* <Button>Edit Profile</Button> */}
             </CardContent>
         </Card>
     )
@@ -88,7 +89,11 @@ export function TeamInfoCard({session}: UserInfoCardProps) {
                 <p className="text-sm text-muted-foreground">Quote</p>
                 <p className="text-lg font-medium">{team.quote}</p>
             </div>
-            <Button onClick={() => window.location.href = '/team'}>Edit Team</Button>
+            <Button asChild>
+                <Link href="/team">
+                    View Team
+                </Link>
+            </Button>
         </CardContent>
     </Card>
     )
