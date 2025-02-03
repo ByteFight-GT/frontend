@@ -50,6 +50,14 @@ export function DesktopNavigation() {
                         {link.label}
                     </Link>
                 ))}
+            <a
+            href="https://forms.gle/JTSxyVFMk5QNK1FS6"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-yellow-400 hover:text-black"
+        >
+            Feature Request/Bug Submission
+        </a>
             </div>
         </div>
     )
