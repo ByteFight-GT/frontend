@@ -52,7 +52,7 @@ export default function LeaderboardTable() {
                         <TableRow>
                             <TableHead className="w-[100px]">Rank</TableHead>
                             <TableHead>Team</TableHead>
-                            <TableHead>Members</TableHead>
+                            {/* <TableHead>Members</TableHead> */}
                             <TableHead>Quote</TableHead>
                             <TableHead className="text-right">ELO</TableHead>
                         </TableRow>
