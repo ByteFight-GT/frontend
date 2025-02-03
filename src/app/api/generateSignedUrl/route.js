@@ -1,9 +1,11 @@
 import { Storage } from "@google-cloud/storage";
 import { NextResponse } from "next/server";
 
+const decodedCredentials = JSON.parse(Buffer.from(process.env.GOOGLE_CREDENTIALS_JSON_ENCODED, 'base64').toString('utf-8'));
+
 const storage = new Storage({
   projectId: process.env.GOOGLE_PROJECT_ID,
-  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  credentials: decodedCredentials,
 });
 
 export async function GET(req) {
