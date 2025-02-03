@@ -94,7 +94,7 @@ const handleSpeedChange = (event) => {
           setValidationMatch(false)
           const matchLog = await JSON.parse(data["matchLog"]);
           const m = await processData(matchLog);
-          setWinReason(m.win_reason);
+          setWinReason(m.win_reason.replace("Player A", 'Green').replace("Player B", 'Blue'));
           setMatchStates(m.match_states);
         }
       } catch (error) {
