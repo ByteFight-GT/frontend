@@ -54,7 +54,6 @@ export function TeamInfoCard({session: session}: TeamInfoProps) {
                 <p className="text-sm text-muted-foreground">Team Quote</p>
                 <p className="text-lg font-medium italic">"{team.quote}"</p>
             </div>
-            <Button>Edit Team</Button>
         </CardContent>
     </Card>
   )
