@@ -1,6 +1,7 @@
 'use client';
 
 import { getLastScheduled } from '@/api/get';
+import { useIsMobile } from '@/hooks/use-mobile';
 import React, { useEffect } from 'react'
 import useSWR from 'swr';
 
@@ -14,6 +15,7 @@ interface CountdownTimeLeft {
 const INITAL_COUNTDOWN_TIME_LEFT: CountdownTimeLeft = {days:0, hours:0, minutes:0, seconds:0};
 
 function EventClock() {
+
     const [timeLeft, setTimeLeft] = React.useState<CountdownTimeLeft>(INITAL_COUNTDOWN_TIME_LEFT);
     const { data: lastEvent, error: fetchError } = useSWR(
         '/api/v1/matches/public/last-scheduled',
@@ -52,6 +54,9 @@ function EventClock() {
     
         return () => clearInterval(timer);
       }, [lastEvent]);
+    if (useIsMobile()) {
+        return null;
+    }
 
     if (fetchError) {
         return <div>Error loading event data</div>;
