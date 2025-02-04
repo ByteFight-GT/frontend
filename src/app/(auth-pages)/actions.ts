@@ -67,7 +67,7 @@ export async function signup(formData: FormData) {
       name: formData.get('name') as string,
     });
   
-    fetch(`${WEBSERVER}/api/v1/player/create?${params}`, {
+    await fetch(`${WEBSERVER}/api/v1/player/create?${params}`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`,
@@ -75,7 +75,7 @@ export async function signup(formData: FormData) {
     });
   
     // TEMPORARY: Only for CS 6601
-    const response =  fetch(`${WEBSERVER}/api/v1/team?name=Team ${params.get('name')}`, {
+      await fetch(`${WEBSERVER}/api/v1/team?name=Team ${params.get('name')}`, {
       method: 'POST', 
       headers: {
         'Authorization': `Bearer ${token}`,
