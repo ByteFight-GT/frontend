@@ -107,8 +107,7 @@ export const forgotPasswordAction = async (formData: FormData) => {
     return encodedRedirect("error", "/forgot-password", "Email is required");
   }
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `https://bytefight.org/auth/callback?redirect_to=reset-password`,
-
+    redirectTo: `https://bytefight.org/reset-password`,
   });
 
   if (error) {

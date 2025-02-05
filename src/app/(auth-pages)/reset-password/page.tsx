@@ -2,6 +2,8 @@ import { resetPasswordAction } from "@/app/(auth-pages)/actions";
 import { SubmitButton } from "@/components/submit-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { createClient } from "@/utils/server";
+import { redirect } from "next/navigation";
 
 export default async function ResetPassword({
   searchParams,
@@ -10,6 +12,20 @@ export default async function ResetPassword({
 }) {
 
   const message = await searchParams;
+
+  const supabase = await createClient();
+
+  if (message.code) {
+    await supabase.auth.exchangeCodeForSession(message.code);
+  }
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  if (!session) {
+    return redirect('/login');
+  }
 
   return (
     <div className="flex items-center justify-center p-4">
