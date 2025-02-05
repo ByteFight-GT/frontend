@@ -56,14 +56,21 @@ export default async function LoginPage({
                 className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
-
             <div className="space-y-2">
-              <label 
-                htmlFor="password" 
-                className="block text-sm font-medium text-foreground"
-              >
-                Password
-              </label>
+              <div className="flex flex-row gap-2">
+                <label 
+                  htmlFor="password" 
+                  className="block text-sm font-medium text-foreground"
+                >
+                  Password
+                </label>
+                <Link
+                  className="text-xs text-foreground underline"
+                  href="/forgot-password"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
               <input
                 id="password"
                 name="password"
