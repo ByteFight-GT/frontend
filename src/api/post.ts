@@ -36,3 +36,51 @@ export async function postSetCurrentSubmission(jwt: string, submissionId: number
 
   return;
 }
+
+export async function postSetPlayerName(jwt: string, name: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/player/name?name=${name}`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${jwt}`,
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to upload submission`)
+  }
+
+  return response.json();
+
+}
+
+export async function postSetTeamName(jwt: string, teamId: number, name: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/name?teamId=${teamId}&name=${name}`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${jwt}`,
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to upload submission`)
+  }
+
+  return response.json();
+
+}
+
+export async function postSetTeamQuote(jwt: string, teamId: number, quote: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/quote?teamId=${teamId}&quote=${quote}`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${jwt}`,
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to upload submission`)
+  }
+
+  return response;
+
+}

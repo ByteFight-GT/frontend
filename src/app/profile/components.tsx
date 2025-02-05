@@ -1,13 +1,24 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useEffect } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { getPlayer, getTeam } from '@/api/get';
-import useSWR from 'swr'
+import useSWR, { mutate } from 'swr'
 import Link from 'next/link';
+import {
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    Dialog,
+    DialogTrigger
+  } from "@/components/ui/dialog"
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { postSetPlayerName } from '@/api/post';
 
 interface UserInfoCardProps {
     session: any
@@ -48,9 +59,92 @@ export function UserInfoCard({session}: UserInfoCardProps) {
                     <p className="text-sm text-muted-foreground">Member Since</p>
                     <p className="text-lg font-medium">{new Date(player.creationDateTime).toLocaleDateString()}</p>
                 </div>
-                {/* <Button>Edit Profile</Button> */}
+                <EditProfile jwt={session.access_token} currentName={player.name}/>
             </CardContent>
         </Card>
+    )
+}
+
+interface EditProfileProps {
+    jwt: any
+    currentName: string;
+}
+
+export function EditProfile({jwt, currentName}: EditProfileProps) {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [name, setName] = useState<string>(currentName);
+    const [isSaving, setIsSaving] = useState(false);
+
+    const handleCancel = () => {
+        setName(currentName);
+        setError(null); 
+        setIsDialogOpen(false);
+    };
+
+    const handleSave = async () => {
+        if (!name) return;
+
+        setIsSaving(true);
+        setError(null);
+
+        try {
+            const result = await postSetPlayerName(jwt, name);
+            if (result.setName == "Succesfully updated!") {
+                setIsDialogOpen(false);
+            } else {
+                setError(result.setName)
+            }
+        } catch (error) {
+            setError("Failed to update. Please try again.");
+        } finally {
+            setIsSaving(false);
+            mutate('/api/v1/player/me');
+        }
+    }
+
+    return (
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+                <Button onClick={() => {
+                    setError(null);
+                    setName(currentName);
+                    setIsDialogOpen(true);
+                }}>
+                Edit Profile
+                </Button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Edit your profile</DialogTitle>
+                    <DialogDescription>
+                        Make changes to fields. Click save when done.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="grid w-full items-center gap-1.5">
+                    <Label htmlFor="name">
+                        Name
+                    </Label>
+                    <Input
+                        id="name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Enter your name"
+                    />
+                    {error && <p className="text-sm text-red-600">{error}</p>}
+                </div>
+                <DialogFooter>
+                <div className="flex flex-row gap-4 justify-end">
+                    <Button variant={"outline"} onClick={handleCancel}>
+                        Cancel
+                    </Button>
+                    <Button onClick={handleSave} disabled={isSaving || !name.trim()}>
+                        {isSaving ? "Saving..." : "Save"}
+                    </Button>
+                </div>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
     )
 }
 

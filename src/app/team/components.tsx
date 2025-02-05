@@ -13,7 +13,20 @@ import {
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import ArrowNav from '@/components/ui/arrow_nav';
 import { get } from 'http';
-import useSWR from 'swr';
+import useSWR, { mutate } from 'swr';
+import {
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Dialog,
+  DialogTrigger
+} from "@/components/ui/dialog"
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { postSetTeamName, postSetTeamQuote } from '@/api/post';
+import { Pencil } from 'lucide-react';
 
 interface TeamInfoProps {
     session: any
@@ -48,14 +61,129 @@ export function TeamInfoCard({session: session}: TeamInfoProps) {
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Created</p>
-                <p className="text-lg font-medium">{team.created}</p>
+                <p className="text-lg font-medium">{new Date(team.creationDateTime).toLocaleDateString()}</p>
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Team Quote</p>
                 <p className="text-lg font-medium italic">"{team.quote}"</p>
             </div>
+            <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>
         </CardContent>
     </Card>
+  )
+}
+
+interface EditTeamProps {
+  jwt: any
+  currentName: string;
+  currentQuote: string;
+  teamId: number;
+}
+
+export function EditTeam({jwt, currentName, currentQuote, teamId}: EditTeamProps) {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [name, setName] = useState<string>(currentName);
+  const [quote, setQuote] = useState<string>(currentQuote);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const handleCancel = () => {
+      setName(currentName);
+      setQuote(currentQuote);
+      setError(null); 
+      setIsDialogOpen(false);
+  };
+
+  const handleSave = async () => {
+      if (!name || !quote) return;
+
+
+      setIsSaving(true);
+      setError(null);
+
+      try {
+          let nameResult;
+          let quoteResult
+          let status = true;
+          if (name != currentName) {
+            nameResult = await postSetTeamName(jwt, teamId, name);
+            if (nameResult.setName == "Succesfully updated!") {
+                status = true
+            } else {
+                status = false
+            } 
+          }
+          if (quote != currentQuote) {
+            quoteResult = await postSetTeamQuote(jwt, teamId, quote);
+          }
+          if (status) {
+            setIsDialogOpen(false);
+          } else {
+            setError(nameResult.setName)
+          } 
+      } catch (error) {
+        console.log(error)
+          setError("Failed to update. Please try again.");
+      } finally {
+          setIsSaving(false);
+          mutate('/api/v1/team/my-team');
+      }
+  }
+
+  return (
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogTrigger asChild>
+              <Button onClick={() => {
+                  setError(null);
+                  setName(currentName);
+                  setQuote(currentQuote);
+                  setIsDialogOpen(true);
+              }}>
+               Edit Team
+              </Button>
+          </DialogTrigger>
+          <DialogContent>
+              <DialogHeader>
+                  <DialogTitle>
+                    Edit Team
+                  </DialogTitle>
+                  <DialogDescription>
+                      Make changes to fields. Click save when done.
+                  </DialogDescription>
+              </DialogHeader>
+              <div className="grid w-full items-center gap-1.5">
+                  <Label htmlFor="name">
+                      Name
+                  </Label>
+                  <Input
+                      id="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Enter your name"
+                  />
+                  <Label htmlFor="quote">
+                      Quote
+                  </Label>
+                  <Input
+                      id="quote"
+                      value={quote}
+                      onChange={(e) => setQuote(e.target.value)}
+                      placeholder="Enter your quote"
+                  />
+                  {error && <p className="text-sm text-red-600">{error}</p>}
+              </div>
+              <DialogFooter>
+              <div className="flex flex-row gap-4 justify-end">
+                  <Button variant={"outline"} onClick={handleCancel}>
+                      Cancel
+                  </Button>
+                  <Button onClick={handleSave} disabled={isSaving || !quote.trim() || !name.trim()}>
+                      {isSaving ? "Saving..." : "Save"}
+                  </Button>
+              </div>
+              </DialogFooter>
+          </DialogContent>
+      </Dialog>
   )
 }
 
