@@ -21,13 +21,19 @@ interface TeamInfoProps {
 
 interface Team {
     name: string;
-    created: string;
+    creationDateTime: string;
     quote: string;
     glicko: number;
     numberWins: number;
     numberLosses: number;
     numberDraws: number;
     matchesPlayed: number;
+    currentSubmissionDTO: SubmissionDTOInfo;
+  }
+
+  interface SubmissionDTOInfo {
+    validity: string;
+    name: string;
   }
 
 export function TeamInfoCard({session: session}: TeamInfoProps) {
@@ -36,19 +42,32 @@ export function TeamInfoCard({session: session}: TeamInfoProps) {
     if (error) return <div>Error loading team data</div>;
     if (!team) return <div>Loading...</div>;
 
+    const options: Intl.DateTimeFormatOptions = {
+      month: 'long',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+    };
+    
       return (
         <Card>
         <CardHeader>
             <CardTitle>Team Information</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-            <div>
+            <div className='flex flex-row justify-between'>
+              <div>
                 <p className="text-sm text-muted-foreground">Team Name</p>
                 <p className="text-lg font-medium">{team.name}</p>
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground">Current Submission</p>
+                <p className="text-lg font-medium">{team.currentSubmissionDTO?.name || "No Submission"}</p>
+              </div>
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Created</p>
-                <p className="text-lg font-medium">{team.created}</p>
+                <p className="text-lg font-medium">{formatDateTime(team.creationDateTime)}</p>
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Team Quote</p>
@@ -143,7 +162,6 @@ export function PieChartCard({ session: session }: TeamInfoProps) {
 }
 
 export function EloGraph({ session }: TeamInfoProps) {
-    console.log("EloGraph", session);
     const { data: team, error: teamError } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));  
     const { data: glickoHistory, error: historyError } = useSWR("/api/v1/team/glicko-history", () => getGlickoHistory(team.id, session.access_token));
   
@@ -260,7 +278,8 @@ export function MatchHistory({ session }: TeamInfoProps) {
         <CardContent>
           <div>Loading...</div>
         </CardContent>
-        <ArrowNav index={index} setIndex={setIndex} pages={parseInt(sessionStorage.getItem('matchDataPages') || '0', 10)} />
+
+        {typeof window !== 'undefined' && sessionStorage && < ArrowNav index={index} setIndex={setIndex} pages={parseInt(sessionStorage.getItem('matchDataPages') || '0', 10)} />}
       </Card>
     );
 
@@ -278,4 +297,15 @@ export function MatchHistory({ session }: TeamInfoProps) {
         <ArrowNav index={index} setIndex={setIndex} pages={matchData.page.totalPages} />
       </Card>
     );
+  }
+
+  function formatDateTime(dateTimeString: string) {
+    const options: Intl.DateTimeFormatOptions = {
+      month: 'long',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+    };
+    const date = new Date(dateTimeString);
+    return date.toLocaleString(undefined, options);
   }
