@@ -1,5 +1,5 @@
 import { createClient } from "@/utils/server";
-import { NextResponse } from "next/server";
+import { redirect } from "next/navigation";
 
 export async function GET(request: Request) {
   // The `/auth/callback` route is required for the server-side auth flow implemented
@@ -15,9 +15,9 @@ export async function GET(request: Request) {
   }
 
   if (redirectTo) {
-    return NextResponse.redirect(`https://bytefight.org/${redirectTo}`);
+    return redirect(`https://bytefight.org/${redirectTo}`);
   }
 
   // URL to redirect to after sign up process completes
-  return NextResponse.redirect(`https://bytefight.org/profile`);
+  return redirect(`https://bytefight.org/profile`);
 }

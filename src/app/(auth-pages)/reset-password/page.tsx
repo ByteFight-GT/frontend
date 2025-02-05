@@ -15,10 +15,6 @@ export default async function ResetPassword({
 
   const supabase = await createClient();
 
-  if (message.code) {
-    await supabase.auth.exchangeCodeForSession(message.code);
-  }
-
   const {
     data: { session },
   } = await supabase.auth.getSession();
@@ -56,9 +52,6 @@ export default async function ResetPassword({
         </div>}
         {message.success && <div className="flex flex-col gap-2 w-full max-w-md text-sm">
           <div className="text-foreground border-l-2 px-4">{message.success}</div>
-        </div>}
-        {message.code && <div className="flex flex-col gap-2 w-full max-w-md text-sm">
-          <div className="text-foreground border-l-2 px-4">{message.code}</div>
         </div>}
       </form>
     </div>
