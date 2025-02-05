@@ -122,6 +122,5 @@ export async function getLastScheduled() {
     return { error: response.statusText };
   }
   const logs = await response.json();
-  console.log(logs)
   return logs;
 }
