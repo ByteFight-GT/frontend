@@ -7,7 +7,11 @@ export async function GET(request: Request) {
   // https://supabase.com/docs/guides/auth/server-side/nextjs
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
+  const origin = requestUrl.origin;
   const redirectTo = requestUrl.searchParams.get("redirect_to")?.toString();
+
+  console.log(code)
+  console.log(`${origin}${redirectTo}`)
   
   if (code) {
     const supabase = await createClient();
@@ -15,9 +19,9 @@ export async function GET(request: Request) {
   }
 
   if (redirectTo) {
-    return NextResponse.redirect(`${redirectTo}`);
+    return NextResponse.redirect(`${origin}${redirectTo}`);
   }
 
   // URL to redirect to after sign up process completes
-  return NextResponse.redirect(`https://bytefight.org/profile`);
+  return NextResponse.redirect(`${origin}/profile`);
 }

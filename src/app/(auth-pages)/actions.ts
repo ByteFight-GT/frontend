@@ -99,15 +99,16 @@ export async function signout() {
 export const forgotPasswordAction = async (formData: FormData) => {
   const email = formData.get("email")?.toString();
   const supabase = await createClient();
-  const header = await headers();
-  const origin = header.get("origin");
+  // const header = await headers();
+  // const origin = header.get("origin");
   const callbackUrl = formData.get("callbackUrl")?.toString();
 
   if (!email) {
     return encodedRedirect("error", "/forgot-password", "Email is required");
   }
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `https://bytefight.org/reset-password`,
+    redirectTo: `https://bytefight.org/auth/callback?redirect_to=/reset-password`,
+
   });
 
   if (error) {
