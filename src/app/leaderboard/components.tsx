@@ -40,7 +40,6 @@ export default function LeaderboardTable() {
     if (error) return <div>Error loading leaderboard data</div>;
     if (!data) return <div>Loading...</div>;
 
-    console.log(data)
 
     const totalPages = data.page.totalPages || 1;
 

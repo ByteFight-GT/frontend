@@ -45,7 +45,6 @@ export async function signup(formData: FormData) {
 
   const exists = await isNameExist(name)
 
-  console.log(exists)
 
   if (!exists.available) {
     return encodedRedirect("error", "/signup", "Name already exists");
