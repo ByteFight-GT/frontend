@@ -27,7 +27,7 @@ function EventClock() {
     
         const eventTime = new Date(lastEvent.creationDateTime);
 
-        const nextEvent = new Date(eventTime.getTime() + 1000 * 60 * 60 * 2);
+        const nextEvent = new Date(eventTime.getTime() + 1000 * 60 * 60);
         const calculateTimeLeft = (): CountdownTimeLeft => {
           let timeLeft: CountdownTimeLeft = {};
           console.log(nextEvent.getTime());
