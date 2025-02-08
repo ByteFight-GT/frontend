@@ -292,9 +292,9 @@ export function PieChartCard({ session: session }: TeamInfoProps) {
 export function EloGraph({ session }: TeamInfoProps) {
     const { data: team, error: teamError } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));  
     const { data: glickoHistory, error: historyError } = useSWR("/api/v1/team/glicko-history", () => getGlickoHistory(team.id, session.access_token));
-  
-    if (!team || !glickoHistory) return <div>Loading...</div>;
 
+    if (!team || !glickoHistory) return <div>Loading...</div>;
+    console.log("FINSIHED LOADING")
     const formattedData = glickoHistory.map((entry: any) => ({
       ...entry,
       revisionDate: new Date(entry.saveDate).toLocaleDateString(),
