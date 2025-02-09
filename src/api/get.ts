@@ -45,8 +45,21 @@ export async function getGlickoHistory(teamId: string, jwt:string) {
     }
   }
   );
+  console.log(jwt)
   const history = await response.json();
   return history; 
+}
+
+export async function getMyGlickoHistory(jwt:string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/glicko-history`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${jwt}`
+    }
+  })
+  const history = await response.json();
+  return history;
 }
 
 export async function getMyLogs(jwt:string) { 

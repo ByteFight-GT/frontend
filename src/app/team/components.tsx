@@ -6,7 +6,7 @@ import NewTabLink  from '@/components/NewTabLink'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
-import { getGlickoHistory, getMyLogsPage, getTeam } from '@/api/get';
+import { getGlickoHistory, getMyGlickoHistory, getMyLogsPage, getTeam } from '@/api/get';
 import {
     Page
 } from "@/interfaces/interfaces"
@@ -290,10 +290,9 @@ export function PieChartCard({ session: session }: TeamInfoProps) {
 }
 
 export function EloGraph({ session }: TeamInfoProps) {
-    const { data: team, error: teamError } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));  
-    const { data: glickoHistory, error: historyError } = useSWR("/api/v1/team/glicko-history", () => getGlickoHistory(team.id, session.access_token));
+    const { data: glickoHistory, error: historyError } = useSWR("/api/v1/team/glicko-history", () => getMyGlickoHistory(session.access_token));
 
-    if (!team || !glickoHistory) return <div>Loading...</div>;
+    if (!glickoHistory) return <div>Loading...</div>;
     console.log("FINSIHED LOADING")
     const formattedData = glickoHistory.map((entry: any) => ({
       ...entry,
