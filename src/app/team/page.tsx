@@ -4,8 +4,13 @@ import { TeamInfoCard, StatsInfoCard, PieChartCard, EloGraph, MatchHistory } fro
 import { createClient } from '@/utils/server';
 import { redirect } from 'next/navigation';
 
-export default async function TeamPage({ searchParams }: { searchParams: { [key: string]: string } }) {
-  const otherTeamId = await searchParams.teamId || null; 
+export default async function TeamPage({
+    searchParams,
+  }: {
+    searchParams: Promise<{ [key: string]: string | undefined }>
+  }) {
+  const params = await searchParams;
+  const otherTeamId = params.teamId || null; 
   const supabase = await createClient();
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) {
