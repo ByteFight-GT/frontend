@@ -22,6 +22,7 @@ import { getLeaderboardPublicPage } from "@/api/get";
 import ArrowNav from "@/components/ui/arrow_nav";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
+import LinkedTeamName from "@/components/linked-team-name";
 
 interface LeaderboardProps {
     leaderboardPage: Page<Leaderboard[]>   
@@ -60,7 +61,9 @@ export default function LeaderboardTable() {
                         {data?.content.map((team: Leaderboard) => (
                             <TableRow key={team.teamId}>
                                 <TableCell className="font-medium">{team.rank}</TableCell>
-                                <TableCell>{team.teamName}</TableCell>
+                                <TableCell>
+                                    <LinkedTeamName className="font-bold text-blue-500" teamId={team.teamId} name={team.teamName} />
+                                </TableCell>
                                 {/* <TableCell>{team.members.join(", ")}</TableCell> */}
                                 <TableCell>
                                     <TooltipProvider>

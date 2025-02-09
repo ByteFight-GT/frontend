@@ -18,8 +18,5 @@ export default async function generateV4ReadSignedUrl(path) {
     .file(path)
     .getSignedUrl(options);
 
-  console.log('Generated GET signed URL:');
-  console.log(url);
-
   return url
 }

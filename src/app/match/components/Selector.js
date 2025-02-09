@@ -17,7 +17,7 @@ export default function Selector({setMatchId}) {
   fetch(`${WEBSERVER}/api/v1/public/game-match-log/ids`)
       .then(response => response.json())
       .then(data => {
-          console.log('Fetched IDs:', data); // Log the response
+
           setIds(data);
         })    }, []);
  

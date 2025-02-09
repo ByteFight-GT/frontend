@@ -44,7 +44,7 @@ export interface Competition {
     };
 
 export interface Leaderboard {
-    teamId: number;
+    teamId: string;
     teamName: string;
     rank: number;
     glicko: number;

@@ -30,8 +30,7 @@ function EventClock() {
         const nextEvent = new Date(eventTime.getTime() + 1000 * 60 * 60);
         const calculateTimeLeft = (): CountdownTimeLeft => {
           let timeLeft: CountdownTimeLeft = {};
-          console.log(nextEvent.getTime());
-          console.log(new Date().getTime());
+
           let difference = nextEvent.getTime() - new Date().getTime();
           if (difference > 0) {
             timeLeft = {

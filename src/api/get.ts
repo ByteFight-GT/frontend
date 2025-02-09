@@ -36,6 +36,18 @@ export async function getTeam(jwt: string) {
   return team;
 }
 
+export async function getTeamById(jwt: string, teamId: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/team?teamId=${teamId}`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${jwt}`
+    }
+  });
+  const team = await response.json();
+  return team;
+}
+
 export async function getGlickoHistory(teamId: string, jwt:string) {
   const response = await fetch(`${WEBSERVER}/api/v1/team/glicko-history?teamId=${teamId}`, {
     method: 'GET',
@@ -45,7 +57,6 @@ export async function getGlickoHistory(teamId: string, jwt:string) {
     }
   }
   );
-  console.log(jwt)
   const history = await response.json();
   return history; 
 }
@@ -73,6 +84,17 @@ export async function getMyLogs(jwt:string) {
   const logs = await response.json();
   const some = logs;
   return some;
+}
+export async function getLogsPage(jwt: string, page: number, teamId: string) {
+  const data = await fetch(`${WEBSERVER}/api/v1/game-match/logs/paginated?page=${page}&size=${10}&teamId=${teamId}`,{
+    method: 'GET',    
+    headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${jwt}`
+    }
+  });
+  const logs = await data.json()
+  return logs
 }
 
 export async function getMyLogsPage(jwt:string, page: number) {

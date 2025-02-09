@@ -49,7 +49,7 @@ export default function MapVis({
   };
 
   const handleClick = (e) => {
-    console.log(cellType);
+
     const canvas = canvasRef.current;
     const rect = canvas.getBoundingClientRect();
 

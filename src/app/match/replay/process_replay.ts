@@ -29,8 +29,7 @@ export async function processData(history: BoardHistory): Promise<Match> {
     
     if(history.moves.length>0){
         match_states[0] = new MatchState(b)
-        for(let i:number = 1; i<= history.moves.length; i++){
-            console.log(i);
+        for(let i:number = 1; i<= history.moves.length; i++){            
             b.play_turn(history.moves[i-1]);
             match_states[i] = new MatchState(b);
         }

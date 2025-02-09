@@ -13,7 +13,6 @@ export default function Renderer({matchId: incomingMatchId, playerOrder: queryPl
     if (incomingMatchId) {
       setMatchId(incomingMatchId);
     }
-    console.log(incomingMatchId)
   }, [incomingMatchId]);
 
   useEffect(() => {

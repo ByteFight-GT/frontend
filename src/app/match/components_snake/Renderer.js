@@ -66,8 +66,7 @@ const handleSpeedChange = (event) => {
    const fetchData = async () => {
      if (matchId) {
       try {
-        const response = await fetch(`${WEBSERVER}/api/v1/public/game-match-log/from-match-id?id=${matchId}`);
-        // console.log(response)
+        const response = await fetch(`${WEBSERVER}/api/v1/public/game-match-log/from-match-id?id=${matchId}`);      
         if (!response.ok) {
           throw new Error('Failed to fetch match data ', response.status);
         }

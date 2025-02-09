@@ -6,13 +6,12 @@ import NewTabLink  from '@/components/NewTabLink'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
-import { getGlickoHistory, getMyGlickoHistory, getMyLogsPage, getTeam } from '@/api/get';
+import { getTeamById, getMyGlickoHistory, getMyLogsPage, getTeam, getGlickoHistory, getLogsPage } from '@/api/get';
 import {
     Page
 } from "@/interfaces/interfaces"
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import ArrowNav from '@/components/ui/arrow_nav';
-import { get } from 'http';
 import useSWR, { mutate } from 'swr';
 import {
   DialogContent,
@@ -27,9 +26,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { postSetTeamName, postSetTeamQuote } from '@/api/post';
 import { Pencil } from 'lucide-react';
+import LinkedTeamName from '@/components/linked-team-name';
 
 interface TeamInfoProps {
     session: any
+    otherTeamId?: string | null
 }
 
 interface Team {
@@ -49,8 +50,9 @@ interface Team {
     name: string;
   }
 
-export function TeamInfoCard({session: session}: TeamInfoProps) {
-    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+export function TeamInfoCard({session: session, otherTeamId: otherTeamId}: TeamInfoProps) {
+    const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
+    useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
     if (error) return <div>Error loading team data</div>;
     if (!team) return <div>Loading...</div>;
@@ -86,7 +88,7 @@ export function TeamInfoCard({session: session}: TeamInfoProps) {
                 <p className="text-sm text-muted-foreground">Team Quote</p>
                 <p className="text-lg font-medium italic">"{team.quote}"</p>
             </div>
-            <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>
+            {!otherTeamId && <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>}
         </CardContent>
     </Card>
   )
@@ -206,8 +208,9 @@ export function EditTeam({jwt, currentName, currentQuote, teamId}: EditTeamProps
   )
 }
 
-export function StatsInfoCard({session: session}: TeamInfoProps) {
-    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+export function StatsInfoCard({session: session, otherTeamId: otherTeamId}: TeamInfoProps) {
+  const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
+  useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
     if (error) return <div>Error loading team data</div>;
     if (!team) return <div>Loading...</div>;
@@ -242,9 +245,9 @@ export function StatsInfoCard({session: session}: TeamInfoProps) {
   )
 }
 
-export function PieChartCard({ session: session }: TeamInfoProps) {
-
-    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+export function PieChartCard({ session: session, otherTeamId: otherTeamId }: TeamInfoProps) {
+  const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
+  useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
     if (error) return <div>Error loading team data</div>;
     if (!team) return <div>Loading...</div>;
@@ -289,11 +292,12 @@ export function PieChartCard({ session: session }: TeamInfoProps) {
     );
 }
 
-export function EloGraph({ session }: TeamInfoProps) {
-    const { data: glickoHistory, error: historyError } = useSWR("/api/v1/team/glicko-history", () => getMyGlickoHistory(session.access_token));
+export function EloGraph({ session: session, otherTeamId: otherTeamId }: TeamInfoProps) {
+    const { data: glickoHistory, error: historyError } = otherTeamId? 
+    useSWR("api/v1/team/glicko-history/" + otherTeamId, () => getGlickoHistory(otherTeamId, session.access_token))
+    :useSWR("/api/v1/team/glicko-history", () => getMyGlickoHistory(session.access_token));
 
-    if (!glickoHistory) return <div>Loading...</div>;
-    console.log("FINSIHED LOADING")
+    if (!glickoHistory) return <div>Loading...</div>;    
     const formattedData = glickoHistory.map((entry: any) => ({
       ...entry,
       revisionDate: new Date(entry.saveDate).toLocaleDateString(),
@@ -327,10 +331,12 @@ export function EloGraph({ session }: TeamInfoProps) {
 
 interface MatchData {
     id: number;
-    teamOneName: String;
-    teamTwoName: String;
-    submissionOneName: String;
-    submissionTwoName: String;
+    teamOneName: string;
+    teamTwoName: string;
+    teamOneId: string;
+    teamTwoId: string;
+    submissionOneName: string;
+    submissionTwoName: string;
     status: string;
     reason: string;
     createdAt: string;
@@ -340,24 +346,25 @@ interface MatchData {
 
 interface MatchHistoryProps {
     match: MatchData;
-    this_team_name: string;
+    thisTeamName: string;
+    otherTeamId?: string | null;
 }
 
-export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
+export function MatchHistoryCard({ match, thisTeamName, otherTeamId }: MatchHistoryProps) {
     const processedDate = new Date(match.processedAt);
     const formattedDate = processedDate.toLocaleDateString();
     const formattedTime = processedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const playerOrder = match.teamOneName === this_team_name ? 'GREEN' : 'BLUE';
+    const playerOrder = match.teamOneName === thisTeamName ? 'GREEN' : 'BLUE';
 
     let matchStatus = '';
     if (match.status === 'TEAM_ONE_WIN') {
-        if (match.teamOneName === this_team_name) {
+        if (match.teamOneName === thisTeamName) {
             matchStatus = 'Win';
         } else {
             matchStatus = 'Loss';
         }
     } else if (match.status === 'TEAM_TWO_WIN') {
-        if (match.teamTwoName === this_team_name) {
+        if (match.teamTwoName === thisTeamName) {
             matchStatus = 'Win';
         } else {
             matchStatus = 'Loss';
@@ -365,13 +372,14 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
     } else {
         matchStatus = 'Draw';
     }
+    const currentTeamId = match.teamOneName === thisTeamName ? match.teamOneId : match.teamTwoId;
     return (
         <div className="flex flex-row items-center justify-between space-x-4 p-1">
         
         <div className="flex flex-row items-center space-x-4">
-                <p className='text-xl font-bold'>{match.teamOneName}</p>
-                <p className='text-xl font-bold'>VS</p>
-                <p className='text-xl font-bold'>{match.teamTwoName}</p>
+            <LinkedTeamName className='text-xl font-bold text-blue-500' name={match.teamOneName} teamId={match.teamOneId} currentTeamId={currentTeamId}/>
+                <p className='text-xl font-bold'>VS</p>                
+                <LinkedTeamName className='text-xl font-bold text-blue-500' name={match.teamTwoName} teamId={match.teamTwoId} currentTeamId={currentTeamId}/>
                 <p className={`text-lg ${matchStatus === 'Win' ? 'text-green-600' : 'text-red-600'}`}>
                     <span className="text-white">Result:</span> {matchStatus}
                 </p>
@@ -379,52 +387,63 @@ export function MatchHistoryCard({ match, this_team_name }: MatchHistoryProps) {
             </div>
             <div className="ml-auto flex items-center space-x-4">
                 <p className='text-lg'>Match played: {formattedDate} {formattedTime}</p>
-                {match.reason !== 'VALIDATION'?
-                <NewTabLink href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${matchStatus}`}>Replay</NewTabLink>:
-                <p className='text-lg'>No Replay</p>
-                }
+                {otherTeamId ? null : (
+          match.reason !== 'VALIDATION' ? (
+            <NewTabLink href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${matchStatus}`}>Replay</NewTabLink>
+          ) : (
+            <p className='text-lg'>No Replay</p>
+          )
+        )}
             </div>
     </div>
     );
 }
 
-export function MatchHistory({ session }: TeamInfoProps) {
-    const [index, setIndex] = useState(0);
+export function MatchHistory({ session, otherTeamId }: TeamInfoProps) {
+  const [index, setIndex] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
 
-    const { data: matchData, error: matchError } = useSWR('api/v1/match/match-logs' + `?page=${index}`, () => getMyLogsPage(session.access_token, index));
-    const { data: team, error: teamError } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+  const { data: matchData, error: matchError } = otherTeamId
+    ? useSWR(`api/v1/match/match-logs?page=${index}&teamId=${otherTeamId}`, () => getLogsPage(session.access_token, index, otherTeamId))
+    : useSWR(`api/v1/match/match-logs?page=${index}`, () => getMyLogsPage(session.access_token, index));
+
+  const { data: team, error: teamError } = otherTeamId
+    ? useSWR(`/api/v1/team/team?teamId=${otherTeamId}`, () => getTeamById(session.access_token, otherTeamId))
+    : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+
+  useEffect(() => {
     if (matchData?.page.totalPages && matchData?.page.totalPages !== 0) {
-        sessionStorage.setItem('matchDataPages', matchData?.page.totalPages);
+      setTotalPages(matchData.page.totalPages);
+      sessionStorage.setItem('matchDataPages', matchData.page.totalPages);
     }
-    if (matchError || teamError) return <div>Error loading data</div>;
-    if (!matchData || !team) return (
-      <Card className="md:col-span-2">
-        <CardHeader>
-          <CardTitle>Match History</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div>Loading...</div>
-        </CardContent>
+  }, [matchData]);
 
-        {typeof window !== 'undefined' && sessionStorage && < ArrowNav index={index} setIndex={setIndex} pages={parseInt(sessionStorage.getItem('matchDataPages') || '0', 10)} />}
-      </Card>
-    );
+  if (matchError || teamError) return <div>Error loading data</div>;
+  if (!matchData || !team) return (
+    <Card className="md:col-span-2">
+      <CardHeader>
+        <CardTitle>Match History</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div>Loading...</div>
+      </CardContent>
+    </Card>
+  );
 
-  
-    return (
-      <Card className="md:col-span-2">
-        <CardHeader>
-          <CardTitle>Match History</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {matchData.content.map((match: MatchData) => (
-            <MatchHistoryCard key={match.id} match={match} this_team_name={team.name} />
-          ))}
-        </CardContent>
-        <ArrowNav index={index} setIndex={setIndex} pages={matchData.page.totalPages} />
-      </Card>
-    );
-  }
+  return (
+    <Card className="md:col-span-2">
+      <CardHeader>
+        <CardTitle>Match History</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {matchData.content.map((match: MatchData) => (
+          <MatchHistoryCard key={match.id} match={match} thisTeamName={team.name} otherTeamId={otherTeamId} />
+        ))}
+      </CardContent>
+      <ArrowNav index={index} setIndex={setIndex} pages={totalPages} />
+    </Card>
+  );
+}
 
   function formatDateTime(dateTimeString: string) {
     const options: Intl.DateTimeFormatOptions = {

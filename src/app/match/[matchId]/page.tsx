@@ -10,8 +10,6 @@ export default function MatchPage() {
   const searchParams = useSearchParams();
   const playerOrder = searchParams.get('playerOrder');
   const matchStatus = searchParams.get('matchStatus');
-  console.log("playerOrder", playerOrder);
-  console.log("matchStatus", matchStatus);
   const matchId = params.matchId;
 
   return <Renderer matchId={matchId} playerOrder={playerOrder} matchStatus={matchStatus} showSelector={false} />;
