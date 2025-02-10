@@ -52,7 +52,10 @@ export async function signup(formData: FormData) {
   } else {
     const { data, error } = await supabase.auth.signUp({
       email,
-      password
+      password,
+      options: {
+        emailRedirectTo: `https://bytefight.org/auth/callback`,
+      },
     })
   
     if (error) {
@@ -83,7 +86,11 @@ export async function signup(formData: FormData) {
       });
   
     revalidatePath('/', 'layout')
-    redirect('/')
+    return encodedRedirect(
+      "success",
+      "/sign-up",
+      "Thanks for signing up! Please check your email for a verification link.",
+    );
   }
 }
 
