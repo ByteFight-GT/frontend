@@ -51,7 +51,7 @@ interface Team {
   }
 
 export function TeamInfoCard({session: session, otherTeamId: otherTeamId}: TeamInfoProps) {
-    const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
+    const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/public/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
     useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
     if (error) return <div>Error loading team data</div>;
@@ -209,7 +209,7 @@ export function EditTeam({jwt, currentName, currentQuote, teamId}: EditTeamProps
 }
 
 export function StatsInfoCard({session: session, otherTeamId: otherTeamId}: TeamInfoProps) {
-  const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
+  const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/public/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
   useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
     if (error) return <div>Error loading team data</div>;
@@ -246,7 +246,7 @@ export function StatsInfoCard({session: session, otherTeamId: otherTeamId}: Team
 }
 
 export function PieChartCard({ session: session, otherTeamId: otherTeamId }: TeamInfoProps) {
-  const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
+  const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/public/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
   useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
     if (error) return <div>Error loading team data</div>;
@@ -409,7 +409,7 @@ export function MatchHistory({ session, otherTeamId }: TeamInfoProps) {
     : useSWR(`api/v1/match/match-logs?page=${index}`, () => getMyLogsPage(session.access_token, index));
 
   const { data: team, error: teamError } = otherTeamId
-    ? useSWR(`/api/v1/team/team?teamId=${otherTeamId}`, () => getTeamById(session.access_token, otherTeamId))
+    ? useSWR(`/api/v1/team/public/team?teamId=${otherTeamId}`, () => getTeamById(session.access_token, otherTeamId))
     : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
   useEffect(() => {

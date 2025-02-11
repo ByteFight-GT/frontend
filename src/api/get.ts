@@ -37,7 +37,7 @@ export async function getTeam(jwt: string) {
 }
 
 export async function getTeamById(jwt: string, teamId: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/team?teamId=${teamId}`, {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/public/team?teamId=${teamId}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
