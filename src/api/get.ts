@@ -49,7 +49,7 @@ export async function getTeamById(jwt: string, teamId: string) {
 }
 
 export async function getGlickoHistory(teamId: string, jwt:string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/glicko-history?teamId=${teamId}`, {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/public/glicko-history?teamId=${teamId}`, {
     method: 'GET',
     headers: {
         'Content-Type': 'application/json',
@@ -62,7 +62,7 @@ export async function getGlickoHistory(teamId: string, jwt:string) {
 }
 
 export async function getMyGlickoHistory(jwt:string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/glicko-history`, {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/my-glicko-history`, {
     method: 'GET',
     headers: {
         'Content-Type': 'application/json',
