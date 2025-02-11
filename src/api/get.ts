@@ -86,7 +86,7 @@ export async function getMyLogs(jwt:string) {
   return some;
 }
 export async function getLogsPage(jwt: string, page: number, teamId: string) {
-  const data = await fetch(`${WEBSERVER}/api/v1/game-match/logs/paginated?page=${page}&size=${10}&teamId=${teamId}`,{
+  const data = await fetch(`${WEBSERVER}/api/v1/game-match/public/logs/paginated?page=${page}&size=${10}&teamId=${teamId}`,{
     method: 'GET',    
     headers: {
         'Content-Type': 'application/json',
