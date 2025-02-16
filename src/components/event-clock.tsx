@@ -4,6 +4,7 @@ import { getLastScheduled } from '@/api/get';
 import { useIsMobile } from '@/hooks/use-mobile';
 import React, { useEffect } from 'react'
 import useSWR from 'swr';
+import moment from 'moment-timezone';
 
 interface CountdownTimeLeft {
     days?: number;
@@ -24,10 +25,9 @@ function EventClock() {
 
       useEffect(() => {
         if (!lastEvent) return;
-    
-        const eventTime = new Date(lastEvent.creationDateTime);
-
-        const nextEvent = new Date(eventTime.getTime() + 1000 * 60 * 60);
+        const eventTime = moment.tz(lastEvent.creationDateTime, 'America/New_York'); // interpret as EST
+        const localEventTime = eventTime.local(); // convert to local time
+        const nextEvent = new Date(localEventTime.add(1, 'hour').toISOString());
         const calculateTimeLeft = (): CountdownTimeLeft => {
           let timeLeft: CountdownTimeLeft = {};
 
