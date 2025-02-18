@@ -318,6 +318,7 @@ export function EloGraph({ session, teamId, isPublic }: TeamInfoProps) {
                 dataKey="glicko" 
                 stroke="#3b82f6" 
                 strokeWidth={2}
+                dot={false}
               />
             </LineChart>
           </ResponsiveContainer>

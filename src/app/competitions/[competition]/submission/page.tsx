@@ -27,7 +27,7 @@ export default async function SubmissionPage({params}: SubmissionPageProps) {
   } = await supabase.auth.getSession();
   
 
-  let team;
+  let team:any = null;
 
   if (session) {
     team = await getTeam(session.access_token);
@@ -38,6 +38,11 @@ export default async function SubmissionPage({params}: SubmissionPageProps) {
   if (!team) {
     redirect('/')
   }
+  let i = 1;
+  if (i === 1) {
+    redirect('/')
+  }
+
 
   return (
     <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
