@@ -15,7 +15,7 @@ interface LinkedTeamNameProps {
 } 
 
 export default function LinkedTeamName({ name, teamId, currentTeamId, className }: LinkedTeamNameProps) {
-  let teamLink = "/team?teamId=" + teamId;
+  let teamLink = `/team/${teamId}`;
   if (currentTeamId && currentTeamId === teamId) {
     teamLink="/team";
   }

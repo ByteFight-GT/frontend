@@ -36,24 +36,22 @@ export async function getTeam(jwt: string) {
   return team;
 }
 
-export async function getTeamById(jwt: string, teamId: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/team?teamId=${teamId}`, {
+export async function getPublicTeamById(teamId: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/public/team?teamId=${teamId}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${jwt}`
     }
   });
   const team = await response.json();
   return team;
 }
 
-export async function getGlickoHistory(teamId: string, jwt:string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/glicko-history?teamId=${teamId}`, {
+export async function getPublicGlickoHistory(teamId: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/public/glicko-history?teamId=${teamId}`, {
     method: 'GET',
     headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${jwt}`
     }
   }
   );
@@ -62,7 +60,7 @@ export async function getGlickoHistory(teamId: string, jwt:string) {
 }
 
 export async function getMyGlickoHistory(jwt:string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/glicko-history`, {
+  const response = await fetch(`${WEBSERVER}/api/v1/team/my-glicko-history`, {
     method: 'GET',
     headers: {
         'Content-Type': 'application/json',
@@ -85,12 +83,11 @@ export async function getMyLogs(jwt:string) {
   const some = logs;
   return some;
 }
-export async function getLogsPage(jwt: string, page: number, teamId: string) {
-  const data = await fetch(`${WEBSERVER}/api/v1/game-match/logs/paginated?page=${page}&size=${10}&teamId=${teamId}`,{
+export async function getPublicLogsPage(page: number, teamId: string) {
+  const data = await fetch(`${WEBSERVER}/api/v1/game-match/public/logs/paginated?teamId=${teamId}&page=${page}&size=${10}`,{
     method: 'GET',    
     headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${jwt}`
     }
   });
   const logs = await data.json()

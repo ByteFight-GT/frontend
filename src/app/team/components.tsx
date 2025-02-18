@@ -6,7 +6,7 @@ import NewTabLink  from '@/components/NewTabLink'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
-import { getTeamById, getMyGlickoHistory, getMyLogsPage, getTeam, getGlickoHistory, getLogsPage } from '@/api/get';
+import { getMyLogsPage, getTeam, getPublicTeamById, getPublicLogsPage, getPublicGlickoHistory, getMyGlickoHistory } from '@/api/get';
 import {
     Page
 } from "@/interfaces/interfaces"
@@ -29,8 +29,9 @@ import { Pencil } from 'lucide-react';
 import LinkedTeamName from '@/components/linked-team-name';
 
 interface TeamInfoProps {
-    session: any
-    otherTeamId?: string | null
+    session?: any | null
+    teamId?: string | null
+    isPublic: boolean
 }
 
 interface Team {
@@ -50,46 +51,45 @@ interface Team {
     name: string;
   }
 
-export function TeamInfoCard({session: session, otherTeamId: otherTeamId}: TeamInfoProps) {
-    const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
-    useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPublic}: TeamInfoProps) {
+  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));
 
-    if (error) return <div>Error loading team data</div>;
-    if (!team) return <div>Loading...</div>;
+  if (error) return <div>Error loading team data</div>;
+  if (!team) return <div>Loading...</div>;
 
-    const options: Intl.DateTimeFormatOptions = {
-      month: 'long',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-    };
+  const options: Intl.DateTimeFormatOptions = {
+    month: 'long',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+  };
     
-      return (
-        <Card>
-        <CardHeader>
-            <CardTitle>Team Information</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-            <div className='flex flex-row justify-between'>
-              <div>
-                <p className="text-sm text-muted-foreground">Team Name</p>
-                <p className="text-lg font-medium">{team.name}</p>
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Current Submission</p>
-                <p className="text-lg font-medium">{team.currentSubmissionDTO?.name || "No Submission"}</p>
-              </div>
+  return (
+    <Card>
+      <CardHeader>
+          <CardTitle>Team Information</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+          <div className='flex flex-row justify-between'>
+            <div>
+              <p className="text-sm text-muted-foreground">Team Name</p>
+              <p className="text-lg font-medium">{team.name}</p>
             </div>
             <div>
-                <p className="text-sm text-muted-foreground">Created</p>
-                <p className="text-lg font-medium">{formatDateTime(team.creationDateTime)}</p>
+              <p className="text-sm text-muted-foreground">Current Submission</p>
+              <p className="text-lg font-medium">{team.currentSubmissionDTO?.name || "No Submission"}</p>
             </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Team Quote</p>
-                <p className="text-lg font-medium italic">"{team.quote}"</p>
-            </div>
-            {!otherTeamId && <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>}
-        </CardContent>
+          </div>
+          <div>
+              <p className="text-sm text-muted-foreground">Created</p>
+              <p className="text-lg font-medium">{formatDateTime(team.creationDateTime)}</p>
+          </div>
+          <div>
+              <p className="text-sm text-muted-foreground">Team Quote</p>
+              <p className="text-lg font-medium italic">"{team.quote}"</p>
+          </div>
+          {!isPublic && <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>}
+      </CardContent>
     </Card>
   )
 }
@@ -208,14 +208,14 @@ export function EditTeam({jwt, currentName, currentQuote, teamId}: EditTeamProps
   )
 }
 
-export function StatsInfoCard({session: session, otherTeamId: otherTeamId}: TeamInfoProps) {
-  const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
-  useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+export function StatsInfoCard({ session, teamId, isPublic }: TeamInfoProps) {
+  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));
 
-    if (error) return <div>Error loading team data</div>;
-    if (!team) return <div>Loading...</div>;
-  
-    const winRate = team.matchesPlayed?  (team.numberWins / team.matchesPlayed) * 100: 0;
+  if (error) return <div>Error loading team data</div>;
+  if (!team) return <div>Loading...</div>;
+
+  const winRate = team.matchesPlayed?  (team.numberWins / team.matchesPlayed) * 100: 0;
+
   return (
     <Card>
     <CardHeader>
@@ -245,57 +245,56 @@ export function StatsInfoCard({session: session, otherTeamId: otherTeamId}: Team
   )
 }
 
-export function PieChartCard({ session: session, otherTeamId: otherTeamId }: TeamInfoProps) {
-  const { data: team, error } = otherTeamId ? useSWR('/api/v1/team/team?teamId=' + otherTeamId, () => getTeamById(session.access_token, otherTeamId)) :
-  useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+export function PieChartCard({ session, teamId, isPublic }: TeamInfoProps) {
+  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));
 
-    if (error) return <div>Error loading team data</div>;
-    if (!team) return <div>Loading...</div>;
+  if (error) return <div>Error loading team data</div>;
+  if (!team) return <div>Loading...</div>;
 
-    const winLossData = [
-        { name: "Wins", value: team.numberWins },
-        { name: "Losses", value: team.numberLosses },
-        { name: "Draws", value: team.numberDraws }
-      ];
-  
-    if (!winLossData) {
-      return <div>Loading...</div>;
-    } 
-    const COLORS = ['#22c55e', '#ef4444', '#fbbf24']; // Added color for Draws
+  const winLossData = [
+      { name: "Wins", value: team.numberWins },
+      { name: "Losses", value: team.numberLosses },
+      { name: "Draws", value: team.numberDraws }
+    ];
 
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>Win/Loss Ratio</CardTitle>
-            </CardHeader>
-            <CardContent className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                        <Pie
-                            data={winLossData}
-                            cx="50%"
-                            cy="50%"
-                            innerRadius={60}
-                            outerRadius={80}
-                            paddingAngle={5}
-                            dataKey="value"
-                        >
-                            {winLossData.map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                            ))}
-                        </Pie>
-                        <Tooltip />
-                    </PieChart>
-                </ResponsiveContainer>
-            </CardContent>
-        </Card>
-    );
+  if (!winLossData) {
+    return <div>Loading...</div>;
+  } 
+  const COLORS = ['#22c55e', '#ef4444', '#fbbf24']; // Added color for Draws
+
+  return (
+    <Card>
+        <CardHeader>
+            <CardTitle>Win/Loss Ratio</CardTitle>
+        </CardHeader>
+        <CardContent className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                    <Pie
+                        data={winLossData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={60}
+                        outerRadius={80}
+                        paddingAngle={5}
+                        dataKey="value"
+                    >
+                        {winLossData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        ))}
+                    </Pie>
+                    <Tooltip />
+                </PieChart>
+            </ResponsiveContainer>
+        </CardContent>
+    </Card>
+  );
 }
 
-export function EloGraph({ session: session, otherTeamId: otherTeamId }: TeamInfoProps) {
-    const { data: glickoHistory, error: historyError } = otherTeamId? 
-    useSWR("api/v1/team/glicko-history/" + otherTeamId, () => getGlickoHistory(otherTeamId, session.access_token))
-    :useSWR("/api/v1/team/glicko-history", () => getMyGlickoHistory(session.access_token));
+export function EloGraph({ session, teamId, isPublic }: TeamInfoProps) {
+    const { data: glickoHistory, error: historyError } = isPublic && teamId ? 
+      useSWR('/api/v1/team/public/glicko-history?teamId=' + teamId, () => getPublicGlickoHistory(teamId)) : 
+      useSWR('/api/v1/team/glicko-history', () => getMyGlickoHistory(session.access_token));
 
     if (!glickoHistory) return <div>Loading...</div>;    
     const formattedData = glickoHistory.map((entry: any) => ({
@@ -347,10 +346,10 @@ interface MatchData {
 interface MatchHistoryProps {
     match: MatchData;
     thisTeamName: string;
-    otherTeamId?: string | null;
+    isPublic: boolean
 }
 
-export function MatchHistoryCard({ match, thisTeamName, otherTeamId }: MatchHistoryProps) {
+export function MatchHistoryCard({ match, thisTeamName, isPublic }: MatchHistoryProps) {
     const processedDate = new Date(match.processedAt);
     const formattedDate = processedDate.toLocaleDateString();
     const formattedTime = processedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -387,7 +386,7 @@ export function MatchHistoryCard({ match, thisTeamName, otherTeamId }: MatchHist
             </div>
             <div className="ml-auto flex items-center space-x-4">
                 <p className='text-lg'>Match played: {formattedDate} {formattedTime}</p>
-                {otherTeamId ? null : (
+                {isPublic ? null : (
           match.reason !== 'VALIDATION' ? (
             <NewTabLink href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${matchStatus}`}>Replay</NewTabLink>
           ) : (
@@ -399,17 +398,15 @@ export function MatchHistoryCard({ match, thisTeamName, otherTeamId }: MatchHist
     );
 }
 
-export function MatchHistory({ session, otherTeamId }: TeamInfoProps) {
+export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   const [index, setIndex] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
 
-  const { data: matchData, error: matchError } = otherTeamId
-    ? useSWR(`api/v1/match/match-logs?page=${index}&teamId=${otherTeamId}`, () => getLogsPage(session.access_token, index, otherTeamId))
-    : useSWR(`api/v1/match/match-logs?page=${index}`, () => getMyLogsPage(session.access_token, index));
+  const { data: matchData, error: matchError } = isPublic && teamId
+    ? useSWR(`/api/v1/game-match/public/logs/paginated?page=${index}&size=10&teamId=${teamId}`, () => getPublicLogsPage( index, teamId))
+    : useSWR(`/api/v1/game-match/my-logs/paginated?page=${index}&size=10`, () => getMyLogsPage(session.access_token, index));
 
-  const { data: team, error: teamError } = otherTeamId
-    ? useSWR(`/api/v1/team/team?teamId=${otherTeamId}`, () => getTeamById(session.access_token, otherTeamId))
-    : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+  const { data: team, error: teamError } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
   useEffect(() => {
     if (matchData?.page.totalPages && matchData?.page.totalPages !== 0) {
@@ -437,7 +434,7 @@ export function MatchHistory({ session, otherTeamId }: TeamInfoProps) {
       </CardHeader>
       <CardContent>
         {matchData.content.map((match: MatchData) => (
-          <MatchHistoryCard key={match.id} match={match} thisTeamName={team.name} otherTeamId={otherTeamId} />
+          <MatchHistoryCard key={match.id} match={match} thisTeamName={team.name} isPublic={isPublic} />
         ))}
       </CardContent>
       <ArrowNav index={index} setIndex={setIndex} pages={totalPages} />
