@@ -35,6 +35,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_WEBSERVER_URL: ${{ secrets.NEXT_PUBLIC_WEBSERVER_URL }}
+          PORT: 8080
           
       - name: Zip artifact for deployment
         run: zip release.zip ./* -r
