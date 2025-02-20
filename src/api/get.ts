@@ -156,3 +156,14 @@ export async function getLastScheduled() {
   const logs = await response.json();
   return logs;
 }
+
+export async function fuzzySearchTeam(teamSearchQuery:string ) {
+  const response = await fetch(`${WEBSERVER}/api/v1/matches/public/search/team?searchParam=${teamSearchQuery}`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  const logs = await response.json();
+  return logs;
+}

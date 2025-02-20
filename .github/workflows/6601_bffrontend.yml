@@ -28,7 +28,14 @@ jobs:
           npm install
           npm run build --if-present
           npm run test --if-present
-
+        env:
+          GCP_BUCKET: ${{ secrets.GCP_BUCKET }}
+          GOOGLE_CREDENTIALS_JSON_ENCODED: ${{ secrets.GOOGLE_CREDENTIALS_JSON_ENCODED }}
+          GOOGLE_PROJECT_ID: ${{ secrets.GOOGLE_PROJECT_ID }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_WEBSERVER_URL: ${{ secrets.NEXT_PUBLIC_WEBSERVER_URL }}
+          
       - name: Zip artifact for deployment
         run: zip release.zip ./* -r
 
