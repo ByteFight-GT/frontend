@@ -32,6 +32,13 @@ jobs:
         push: true
         tags: mcr.microsoft.com/${{ secrets.AzureAppService_ContainerUsername_2fed735638b04ddbae161c21af5a819e }}/appsvc/staticsite:${{ github.sha }}
         file: ./Dockerfile
+        build-args:
+          NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_WEBSERVER_URL=${{ secrets.NEXT_PUBLIC_WEBSERVER_URL }}
+          GCP_BUCKET=${{ secrets.GCP_BUCKET }}
+          GOOGLE_CREDENTIALS_JSON_ENCODED=${{ secrets.GOOGLE_CREDENTIALS_JSON_ENCODED }}
+          GOOGLE_PROJECT_ID=${{ secrets.GOOGLE_PROJECT_ID }}
 
   deploy:
     runs-on: ubuntu-latest
