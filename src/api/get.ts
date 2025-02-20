@@ -149,7 +149,7 @@ export async function getLastScheduled() {
   });
   if (!response.ok) {
     if (response.status === 404) {
-      return { error: 'Logs not found' };
+      return { error: 'Logs not found!' };
     }
     return { error: response.statusText };
   }
