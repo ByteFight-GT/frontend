@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { DesktopNavigation, Logo, MobileMenu, RightSideButtons } from "@/components/navbar-components";
+import { DesktopNavigation, Logo, MobileMenu } from "@/components/navbar-components";
 import ProfileDropdown from "@/components/profile-dropdown";
+import '@fortawesome/fontawesome-svg-core/styles.css';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

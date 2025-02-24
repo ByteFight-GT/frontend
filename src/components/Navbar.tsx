@@ -18,6 +18,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Menu, Moon, Sun, User } from 'lucide-react'
+import Image from 'next/image'
 
 const Navbar = () => {
     const { setTheme } = useTheme()
@@ -40,6 +41,7 @@ const Navbar = () => {
                             <span className="text-xl font-bold">ByteFight</span>
                         </Link>
                     </div>
+                    <Image src="/logo.png" width={40} height={40} alt="Logo" />
 
                     {/* Desktop Navigation */}
                     <div className="hidden md:block">
