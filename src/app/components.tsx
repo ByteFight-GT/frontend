@@ -1,0 +1,153 @@
+"use client"
+
+import React from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCalendarDays, faCircleArrowDown } from '@fortawesome/free-solid-svg-icons';
+import SignupButton from "@/components/signup-button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Image from 'next/image'
+import SponsorButton from '@/components/sponsor-button';
+import { CodeBlock }from '@/components/ui/code-block';
+
+export function Hero() {
+    return (
+       <section className="w-full bg-background flex items-start justify-center h-screen -mt-12">
+         <div className="container mx-auto h-full flex items-center">
+           <div className="flex flex-col md:flex-row items-center text-left w-full">
+             <div className="flex flex-col space-y-4 text-left md:w-1/2">
+               <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">
+                 Welcome to <span className="text-yellow-400">ByteFight</span>
+               </h1>
+               <p className="max-w-[700px] text-muted-foreground md:text-xl">
+                 Your gateway at <span className="text-yellow-400">Georgia Tech</span> to Git Gud at algorithms and<br />
+                 compete for glory.
+               </p>
+               <div className="flex items-center space-x-4">
+                 <FontAwesomeIcon icon={faCalendarDays} className="text-small" />
+                 <div className="font-bold">March 10th - April 6th</div>
+                 <SignupButton />
+               </div>
+             </div>
+             <div className="md:w-1/2 flex justify-center items-center mt-8 md:mt-0">
+               <video height={480} width={480} autoPlay muted loop preload="none">
+                 <source src="/snakeexample.mp4" type="video/mp4" />
+                 Your browser does not support the video tag.
+               </video>
+             </div>
+           </div>
+         </div>
+       </section>
+    );
+   }
+
+export function Hosts() {
+    return (
+        <section className="w-full bg-background flex items-center justify-center h-full pb-24">
+            <div className = "container mx-auto">
+                <div className="font-bold text-3xl text-center justify-center mb-8">
+                    Cohosts
+                </div>
+                <div className="flex flex-row justify-center space-x-16"> 
+                    <div className="flex flex-col items-center">
+                        <Image src="/logo.png" width={220} height={170} alt="bytefight"/>
+                        <div className="font-bold">GT ByteFight</div>
+                    </div>
+                    <Image src="/aigt.jpg" width={200} height={200} alt="aigt"/>                    
+                </div>
+            </div>
+        </section>
+
+    )
+}
+
+export function About() {
+    return (
+    <section className="w-full bg-background flex flex-col items-center justify-center w-full h-full pb-24">
+        <div className="container justify-between mx-auto flex md:flex-row mb-12">
+        <Card className="w-[350px]">
+                <CardHeader> 
+                    <CardTitle>
+                        What is <span className="text-yellow-400">ByteFight</span>?
+                    </CardTitle>    
+                </CardHeader>   
+                <CardContent className='space-y-4'>
+                    <p>                      
+                    ByteFight is a month-long coding competition where you will submit AI bots to play turn-based games on your behalf. 
+                    Like chess.com but for programmers and with oppportunities to win big <span className="text-yellow-400">prizes</span>  and <span className="text-yellow-400">opportunities</span> with corporate sponsors.  
+                    </p>
+                    <SignupButton/>
+                </CardContent>
+            </Card>
+            <Card className="w-[350px]">
+                <CardHeader> 
+                    <CardTitle>
+                        Can I play?
+                    </CardTitle>    
+                </CardHeader>   
+                <CardContent className='space-y-4 items-ce3nter'>
+                    <p>ByteFight is open to all <span className="text-yellow-400">Georgia Tech</span>  students ranging from <span className="text-yellow-400">any</span> experience level.</p>                
+                    <p>We will be hosting workshops to teach essential techniques for creating and iterating on your bots </p>
+                    <div className="flex justify-center items-center">
+                    <button onClick={() => window.scrollTo({top: 1000, behavior: 'smooth'})}>
+                    <FontAwesomeIcon icon={faCircleArrowDown} size="2x" className="transition-transform transform hover:scale-125" />
+                    </button>
+                    </div>
+                </CardContent>
+            </Card>
+            <Card className="w-[350px]">
+                <CardHeader> 
+                    <CardTitle>
+                        Interested in Sponsoring?
+                    </CardTitle>    
+                </CardHeader>   
+                <CardContent className='space-y-4'>
+                    <p>ByteFight is a great opportunity for corporate sponsors to get involved with the Georgia Tech community and source top talent.</p>            
+                    <SponsorButton/>
+                </CardContent>
+            </Card>
+        </div>    
+    </section>
+    );
+}
+
+export function GetStarted() {    
+    const code = `from game import *
+from collections.abc import Callable
+import random
+class PlayerController:
+    # for the controller to read
+    def init(self, time_left: Callable):
+        return
+
+    def bid(self, board:player_board.PlayerBoard, time_left: Callable):
+        return 0
+
+    def play(self, board:player_board.PlayerBoard, time_left: Callable):
+        valid_moves = board.get_valid_moves()
+        return random.choice(valid_moves)
+      `;
+
+      return (
+        <div className="mx-auto w-full px-24 pb-24">
+         <div className='md:flex md:flex-row md:items-center md:justify-center space-y-4 md:space-y-0 w-full'>
+            <div className="text-4xl font-bold text-center md:text-left md:flex-1">
+                <p>Build Your Snake Bot With Just</p>
+                <p> <span className="text-yellow-400">Two</span> Functions</p>
+            </div>
+           <div className="md:flex-1">
+             <CodeBlock
+               language="python"
+               filename="PlayerController.py"
+               highlightLines={[9, 12]}
+               code={code}
+             />
+           </div>
+         </div>
+        </div>
+        );
+}
+
+    export function Timeline() {
+
+    }
+
