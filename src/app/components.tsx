@@ -60,6 +60,13 @@ export function Hosts() {
 }
 
 export function About() {
+    const scrollToGetStarted = () => {
+        const element = document.getElementById("getStartedSection");
+        if (!element) return;
+        const offset = -80;
+        const y = element.getBoundingClientRect().top + window.pageYOffset + offset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      };
     return (
     <section className="w-full bg-background flex flex-col items-center justify-center w-full h-full pb-24">
         <div className="container justify-between mx-auto flex flex-col pt-4 pb-4 md:flex-row mb-12">
@@ -89,7 +96,7 @@ export function About() {
                     <p>ByteFight is open to all <span className="text-yellow-400">Georgia Tech</span>  students ranging from <span className="text-yellow-400">any</span> experience level.</p>                
                     <p>We will be hosting workshops to teach essential techniques for creating and iterating on your bots </p>
                     <div className="flex justify-center items-center">
-                    <button onClick={() => window.scrollTo({top: 1000, behavior: 'smooth'})}>
+                    <button onClick={scrollToGetStarted}>
                     <FontAwesomeIcon icon={faCircleArrowDown} size="2x" className="transition-transform transform hover:scale-125 pt-2" />
                     </button>
                     </div>
@@ -129,7 +136,7 @@ class PlayerController:
       `;
 
       return (
-        <div className="mx-auto w-full md:px-24 pb-24">
+        <div id="getStartedSection" className="mx-auto w-full md:px-24 pb-24">
          <div className='flex-col md:flex md:flex-row md:items-center md:justify-center space-y-4 md:space-y-0 w-screen md:w-full '>
             <div className="text-4xl font-bold text-center md:text-left md:flex-1">
                 <p>Build Your Snake Bot With Just</p>
