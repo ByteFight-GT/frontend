@@ -63,7 +63,7 @@ export function About() {
     return (
     <section className="w-full bg-background flex flex-col items-center justify-center w-full h-full pb-24">
         <div className="container justify-between mx-auto flex flex-col pt-4 pb-4 md:flex-row mb-12">
-        <Card className="w-[350px]">
+        <Card className="w-screen md:w-[350px] ">
                 <CardHeader> 
                     <CardTitle>
                         What is <span className="text-yellow-400">ByteFight</span>?
@@ -79,7 +79,7 @@ export function About() {
                     </div>
                 </CardContent>
             </Card>
-            <Card className="w-[350px]">
+            <Card className="w-screen md:w-[350px] ">
                 <CardHeader> 
                     <CardTitle>
                         Can I play?
@@ -95,7 +95,7 @@ export function About() {
                     </div>
                 </CardContent>
             </Card>
-            <Card className="w-[350px]">
+            <Card className="w-screen md:w-[350px] ">
                 <CardHeader> 
                     <CardTitle>
                         Interested in Sponsoring?
@@ -129,8 +129,8 @@ class PlayerController:
       `;
 
       return (
-        <div className="mx-auto w-full px-24 pb-24">
-         <div className='md:flex md:flex-row md:items-center md:justify-center space-y-4 md:space-y-0 w-full'>
+        <div className="mx-auto w-full md:px-24 pb-24">
+         <div className='flex-col md:flex md:flex-row md:items-center md:justify-center space-y-4 md:space-y-0 w-screen md:w-full '>
             <div className="text-4xl font-bold text-center md:text-left md:flex-1">
                 <p>Build Your Snake Bot With Just</p>
                 <p> <span className="text-yellow-400">Two</span> Functions</p>
