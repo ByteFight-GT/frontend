@@ -9,13 +9,29 @@ import { User } from 'lucide-react'
 import Link from 'next/link'
 import { createClient } from '@/utils/server';
 import { signout } from '@/app/(auth-pages)/actions';
+import { getPlayer } from '@/api/get';
+
+interface Player {
+  name: string,
+  email: string,
+  creationDateTime: string,
+  badges: string[]
+  hasTeam: boolean
+}
 
 export default async function ProfileDropdown() {
   const supabase = await createClient();
 
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  let hasTeam = false;
+  if (session) {
+    const player: Player = await getPlayer(session.access_token);
+    hasTeam = player.hasTeam;
+    console.log(hasTeam);
+  }
 
   return (
     <DropdownMenu>
@@ -26,7 +42,7 @@ export default async function ProfileDropdown() {
             </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-        {!user ? (
+        {!session ? (
         <>
           <Link href="/login" >
             <DropdownMenuItem >Login</DropdownMenuItem>
@@ -40,9 +56,15 @@ export default async function ProfileDropdown() {
           <Link href="/profile">
             <DropdownMenuItem>Profile</DropdownMenuItem>
           </Link>
+          {hasTeam ? 
           <Link href="/team" >
             <DropdownMenuItem >Team</DropdownMenuItem>
           </Link>
+          : 
+          <Link href="/find-team" >
+            <DropdownMenuItem >Find Team</DropdownMenuItem>
+            </Link>
+            }
           {/* <Link href="/settings" >
             <DropdownMenuItem >Settings</DropdownMenuItem>
           </Link> */}

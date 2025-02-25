@@ -46,11 +46,8 @@ export function Hosts() {
                 <div className="font-bold text-3xl text-center justify-center mb-8">
                     Cohosts
                 </div>
-                <div className="flex flex-row justify-center space-x-16"> 
-                    <div className="flex flex-col items-center">
-                        <Image src="/logo.png" width={220} height={170} alt="bytefight"/>
-                        <div className="font-bold">GT ByteFight</div>
-                    </div>
+                <div className="flex flex-row justify-center space-x-16">                     
+                    <Image src="/logo.png" width={220} height={170} alt="bytefight"/>                                            
                     <Image src="/aigt.png" width={200} height={200} alt="aigt"/>                    
                 </div>
             </div>
