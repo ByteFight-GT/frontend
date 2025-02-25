@@ -61,7 +61,7 @@ export default async function ProfileDropdown() {
             <DropdownMenuItem >Team</DropdownMenuItem>
           </Link>
           : 
-          <Link href="/find-team" >
+          <Link href="/team-management" >
             <DropdownMenuItem >Find Team</DropdownMenuItem>
             </Link>
             }
