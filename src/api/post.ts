@@ -82,5 +82,19 @@ export async function postSetTeamQuote(jwt: string, teamId: number, quote: strin
   }
 
   return response;
+}
 
+export async function postCreateTeam(jwt: string, name: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/team?name=Team ${name}`, {
+    method: 'POST', 
+    headers: {
+      'Authorization': `Bearer ${jwt}`,
+    }
+    });    
+  
+    if (!response.ok) {
+      throw new Error(`Failed to create team`)
+    }
+    
+    return response.json();
 }
