@@ -51,7 +51,7 @@ export function Hosts() {
                         <Image src="/logo.png" width={220} height={170} alt="bytefight"/>
                         <div className="font-bold">GT ByteFight</div>
                     </div>
-                    <Image src="/aigt.jpg" width={200} height={200} alt="aigt"/>                    
+                    <Image src="/aigt.png" width={200} height={200} alt="aigt"/>                    
                 </div>
             </div>
         </section>
