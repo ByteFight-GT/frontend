@@ -48,8 +48,8 @@ export default function RootLayout({
         disableTransitionOnChange
         >
         <div className="relative flex min-h-screen flex-col">
-          <nav className="border-b bg-background" role="navigation">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav className="sticky top-0 z-50 border-b bg-background" role="navigation">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="flex items-center justify-between h-16">
                       <Logo/>
                       <DesktopNavigation/>
