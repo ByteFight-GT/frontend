@@ -11,7 +11,7 @@ import { CodeBlock }from '@/components/ui/code-block';
 
 export function Hero() {
     return (
-       <section className="w-full bg-background flex items-start justify-center h-screen mt-24 pb-24 md:pb-0 md:-mt-12 ">
+       <section className="w-full bg-background flex items-start justify-center h-full md:h-screen pb-24 md:pb-0 md:-mt-12 ">
          <div className="container mx-auto h-full flex items-center">
            <div className="flex flex-col md:flex-row items-center w-full">
              <div className="flex flex-col space-y-4 text-center md:text-left md:w-1/2">
