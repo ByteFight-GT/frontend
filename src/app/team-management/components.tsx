@@ -43,7 +43,7 @@ export function StatsCard({ jwt }: SessionProps) {
   const handleJoinTeam = async () => {
     console.log(teamCode);
     await postJoinTeam(jwt, teamCode);
-    redirect('/team');
+    redirect('/');
   };
 
   return (
