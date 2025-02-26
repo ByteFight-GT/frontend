@@ -46,15 +46,15 @@ export default function LeaderboardTable() {
 
     return (
         <div className="flex flex-col gap-4">
-            <div className="rounded-md border">
+            <div className="rounded-md ">
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead className="w-[100px]">Rank</TableHead>
-                            <TableHead>Team</TableHead>
+                        <TableHead className="w-[100px] font-bold text-yellow-400">Rank</TableHead>
+                            <TableHead className=" font-bold text-yellow-400">Team</TableHead>
                             {/* <TableHead>Members</TableHead> */}
-                            <TableHead>Quote</TableHead>
-                            <TableHead className="text-right">ELO</TableHead>
+                            <TableHead className="font-bold text-yellow-400">Quote</TableHead>
+                            <TableHead className="font-bold text-right text-yellow-400">ELO</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>

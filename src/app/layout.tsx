@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { DesktopNavigation, Logo, MobileMenu, RightSideButtons } from "@/components/navbar-components";
+import { DesktopNavigation, Logo, MobileMenu } from "@/components/navbar-components";
 import ProfileDropdown from "@/components/profile-dropdown";
+import '@fortawesome/fontawesome-svg-core/styles.css';
+import { createClient } from '@/utils/server';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,11 +22,17 @@ export const metadata: Metadata = {
   description: "Code for Glory",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const supabase = await createClient();
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
   return (
     /*
     * (Revlord:)
@@ -47,14 +55,14 @@ export default function RootLayout({
         disableTransitionOnChange
         >
         <div className="relative flex min-h-screen flex-col">
-          <nav className="border-b bg-background" role="navigation">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav className="sticky top-0 z-50 border-b bg-background" role="navigation">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="flex items-center justify-between h-16">
                       <Logo/>
                       <DesktopNavigation/>
                       <div className="flex items-center space-x-4 md:pl-14">
                         {/* <RightSideButtons/> */}
-                        <ProfileDropdown/>
+                        <ProfileDropdown session={session}/>
                         <MobileMenu/>
                       </div>
                   </div>

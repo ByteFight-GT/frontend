@@ -32,6 +32,12 @@ export async function getTeam(jwt: string) {
       'Authorization': `Bearer ${jwt}`
     }
   });
+  if (!response.ok) {
+    if (response.status === 404) {
+      return { error: 'Team not found!' };
+    }
+    return { error: response.statusText };
+  }
   const team = await response.json();
   return team;
 }
@@ -149,10 +155,21 @@ export async function getLastScheduled() {
   });
   if (!response.ok) {
     if (response.status === 404) {
-      return { error: 'Logs not found' };
+      return { error: 'Logs not found!' };
     }
     return { error: response.statusText };
   }
+  const logs = await response.json();
+  return logs;
+}
+
+export async function fuzzySearchTeam(teamSearchQuery:string ) {
+  const response = await fetch(`${WEBSERVER}/api/v1/matches/public/search/team?searchParam=${teamSearchQuery}`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
   const logs = await response.json();
   return logs;
 }

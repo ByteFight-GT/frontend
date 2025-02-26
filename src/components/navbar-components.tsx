@@ -17,7 +17,8 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Menu, Moon, Sun, User } from 'lucide-react'
+import { Menu, Moon, Sun} from 'lucide-react'
+import Image from 'next/image'
 
 const navLinks = [
     { href: "/", label: "Home" },
@@ -30,8 +31,8 @@ const navLinks = [
 export function Logo() {
     return (
         <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center">
-                <span className="text-xl font-bold text-yellow-400">ByteFight</span>
+            <Link href="/">
+                <Image src="/logo.png" width={40} height={40} alt="Logo" />
             </Link>
         </div>
     )

@@ -82,5 +82,52 @@ export async function postSetTeamQuote(jwt: string, teamId: number, quote: strin
   }
 
   return response;
+}
 
+export async function postCreateTeam(jwt: string, name: string) {
+  console.log(`${WEBSERVER}/api/v1/team?name=Team ${name}`)
+  console.log(jwt)
+  const response = await fetch(`${WEBSERVER}/api/v1/team?name=Team ${name}`, {
+    method: 'POST', 
+    headers: {
+      'Authorization': `Bearer ${jwt}`,
+    }
+    });    
+  
+    if (!response.ok) {
+      throw new Error(response.statusText)
+    }
+    
+    return response.json();
+}
+
+export async function postLeaveTeam(jwt: string) {
+  console.log(`${WEBSERVER}/api/v1/player/leave-team`)
+  console.log(jwt)
+  const response = await fetch(`${WEBSERVER}/api/v1/player/leave-team`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${jwt}`,  
+  }
+});
+  if (!response.ok) {
+    console.log(response)
+    throw new Error(`Failed to leave team`)
+  }
+  return response;
+}
+
+export async function postJoinTeam(jwt: string, teamCode: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/player/join-team?teamCode=${teamCode}`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${jwt}`,
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to join team`)
+  }
+
+  return response.json();
 }

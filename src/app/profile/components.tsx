@@ -157,9 +157,21 @@ interface Team {
 
 export function TeamInfoCard({session}: UserInfoCardProps) {
     const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
-
-    if (error) return <div>Error loading team data</div>;
+    
+    if (error) return <div>Error fetching data</div>;
     if (!team) return <div>Loading...</div>;
+    
+    let teamName = team.name;
+    let creationDate = new Date(team.creationDateTime).toLocaleDateString();
+    let glicko = team.glicko?.toFixed(2) || "No Rating";
+    let quote = team.quote;
+    if (team.error) {
+        teamName = "No Team";
+        creationDate = "No Team";
+        glicko = "No Team";
+        quote = "No Team";
+    }
+        
 
     return (
         <Card>
@@ -169,24 +181,25 @@ export function TeamInfoCard({session}: UserInfoCardProps) {
         <CardContent className="space-y-4">
             <div>
                 <p className="text-sm text-muted-foreground">Team Name</p>
-                <p className="text-lg font-medium">{team.name}</p>
+                <p className="text-lg font-medium">{teamName}</p>
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Creation Date</p>
-                <p className="text-lg font-medium">{new Date(team.creationDateTime).toLocaleDateString()}</p>
+                <p className="text-lg font-medium">{creationDate}</p>
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Glicko</p>
-                <p className="text-lg font-medium">{team.glicko?.toFixed(2) || "No Rating"}</p>
+                <p className="text-lg font-medium">{glicko}</p>
             </div>
             <div>
                 <p className="text-sm text-muted-foreground">Quote</p>
-                <p className="text-lg font-medium">{team.quote}</p>
+                <p className="text-lg font-medium">{quote}</p>
             </div>
             <Button asChild>
+                { !team.error &&
                 <Link href="/team">
                     View Team
-                </Link>
+                </Link>}
             </Button>
         </CardContent>
     </Card>

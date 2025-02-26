@@ -24,9 +24,9 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { postSetTeamName, postSetTeamQuote } from '@/api/post';
-import { Pencil } from 'lucide-react';
+import { postLeaveTeam, postSetTeamName, postSetTeamQuote } from '@/api/post';
 import LinkedTeamName from '@/components/linked-team-name';
+import { redirect } from 'next/navigation'
 
 interface TeamInfoProps {
     session?: any | null
@@ -79,7 +79,7 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
               <p className="text-sm text-muted-foreground">Current Submission</p>
               <p className="text-lg font-medium">{team.currentSubmissionDTO?.name || "No Submission"}</p>
             </div>
-          </div>
+          </div>        
           <div>
               <p className="text-sm text-muted-foreground">Created</p>
               <p className="text-lg font-medium">{formatDateTime(team.creationDateTime)}</p>
@@ -88,9 +88,30 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
               <p className="text-sm text-muted-foreground">Team Quote</p>
               <p className="text-lg font-medium italic">"{team.quote}"</p>
           </div>
-          {!isPublic && <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>}
+          {!isPublic && 
+          <div className='flex flex-row justify-between'>
+          <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>
+          <LeaveTeam jwt={session.access_token}/>
+          </div>
+          }
       </CardContent>
     </Card>
+  )
+}
+
+
+interface LeaveTeamProps {
+  jwt: string
+}
+
+export function LeaveTeam({jwt}: LeaveTeamProps) {
+   const onLeaveTeam = async () => {
+    await postLeaveTeam(jwt);
+    redirect('/');
+   }
+
+  return (
+    <Button variant={"destructive"} onClick={onLeaveTeam}>Leave Team</Button>
   )
 }
 
