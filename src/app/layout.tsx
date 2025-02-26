@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { DesktopNavigation, Logo, MobileMenu } from "@/components/navbar-components";
 import ProfileDropdown from "@/components/profile-dropdown";
 import '@fortawesome/fontawesome-svg-core/styles.css';
+import { createClient } from '@/utils/server';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,11 +22,17 @@ export const metadata: Metadata = {
   description: "Code for Glory",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const supabase = await createClient();
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
   return (
     /*
     * (Revlord:)
@@ -55,7 +62,7 @@ export default function RootLayout({
                       <DesktopNavigation/>
                       <div className="flex items-center space-x-4 md:pl-14">
                         {/* <RightSideButtons/> */}
-                        <ProfileDropdown/>
+                        <ProfileDropdown session={session}/>
                         <MobileMenu/>
                       </div>
                   </div>

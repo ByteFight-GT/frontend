@@ -32,6 +32,12 @@ export async function getTeam(jwt: string) {
       'Authorization': `Bearer ${jwt}`
     }
   });
+  if (!response.ok) {
+    if (response.status === 404) {
+      return { error: 'Team not found!' };
+    }
+    return { error: response.statusText };
+  }
   const team = await response.json();
   return team;
 }
