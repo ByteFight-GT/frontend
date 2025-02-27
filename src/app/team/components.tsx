@@ -26,7 +26,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { postLeaveTeam, postSetTeamName, postSetTeamQuote } from '@/api/post';
 import LinkedTeamName from '@/components/linked-team-name';
-import { redirect } from 'next/navigation'
+import { useRouter } from 'next/navigation';
+import { useTeamStore } from './teamStore';
 
 interface TeamInfoProps {
     session?: any | null
@@ -105,16 +106,36 @@ interface LeaveTeamProps {
 }
 
 export function LeaveTeam({jwt}: LeaveTeamProps) {
-   const onLeaveTeam = async () => {
-    await postLeaveTeam(jwt);
-    redirect('/');
-   }
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+  const clearTeam = useTeamStore(state => state.clearTeam);
+  
+  const onLeaveTeam = async () => {
+    setIsLoading(true);
+    try {
+      await postLeaveTeam(jwt);
+      
+      // Update the team store before redirecting
+      clearTeam();
+      
+      // Navigate programmatically
+      router.push('/');
+    } catch (error) {
+      console.error("Error leaving team:", error);
+      setIsLoading(false);
+    }
+  }
 
   return (
-    <Button variant={"destructive"} onClick={onLeaveTeam}>Leave Team</Button>
+    <Button 
+      variant={"destructive"} 
+      onClick={onLeaveTeam}
+      disabled={isLoading}
+    >
+      {isLoading ? 'Leaving...' : 'Leave Team'}
+    </Button>
   )
 }
-
 interface EditTeamProps {
   jwt: any
   currentName: string;

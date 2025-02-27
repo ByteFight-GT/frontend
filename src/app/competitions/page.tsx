@@ -1,8 +1,5 @@
-import { Competition } from "@/interfaces/interfaces";
-import CompetitionTable, { CompetitionRow } from "./components";
+import CompetitionTable from "./components";
 import { createClient } from "@/utils/server";
-import { redirect } from "next/navigation";
-import { getTeam, getTeamsWithSubmission } from "@/api/get";
 
 
 

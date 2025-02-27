@@ -10,8 +10,9 @@ import { Button } from './ui/button'
 import { User } from 'lucide-react'
 import Link from 'next/link'
 import { signout } from '@/app/(auth-pages)/actions';
-import { getPlayer } from '@/api/get';
 import { useState, useEffect } from 'react'
+import { useTeamStore } from '@/app/team/teamStore'
+
 
 interface Player {
   name: string,
@@ -26,19 +27,17 @@ interface SessionProps {
 }
 
 export default function ProfileDropdown({ session }: SessionProps) {
-  const [hasTeam, setHasTeam] = useState(false);
+
+  const { hasTeam } = useTeamStore();
+  const jwt = session?.access_token;
+  const fetchTeam = useTeamStore((state) => state.fetchTeam);  
 
   useEffect(() => {
-    const fetchData = async () => {
-      if (session) {
-        const player: Player = await getPlayer(session.access_token);
-        setHasTeam(player.hasTeam);
+      if (jwt) {
+        fetchTeam(jwt);
       }
-    };
-
-    fetchData();
-  }, [session]);
-
+    }, [jwt, fetchTeam]);
+    console.log(hasTeam)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

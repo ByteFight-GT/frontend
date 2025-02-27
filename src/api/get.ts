@@ -36,7 +36,7 @@ export async function getTeam(jwt: string) {
     if (response.status === 404) {
       return { error: 'Team not found!' };
     }
-    return { error: response.statusText };
+    return { error: "No team" };
   }
   const team = await response.json();
   return team;
