@@ -63,7 +63,8 @@ export function About() {
         const offset = -80;
         const y = element.getBoundingClientRect().top + window.pageYOffset + offset;
         window.scrollTo({ top: y, behavior: 'smooth' });
-      };
+    };
+
     return (
     <section className="w-full bg-background flex flex-col items-center justify-center w-full h-full pb-24">
         <div className="container justify-between mx-auto flex flex-col pt-4 pb-4 md:flex-row mb-12">
