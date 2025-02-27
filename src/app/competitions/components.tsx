@@ -108,7 +108,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
 
   return (
     <>
-      {team ?
+      {jwt && !team.error ?
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={() => {
@@ -167,9 +167,15 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
         </Dialog>
         :
         <Button asChild>
-          <Link href='/login'>
-              Login
-          </Link>
+          {jwt ?
+            <Link href='/team-management'>
+                Join Team
+            </Link>
+            :
+            <Link href='/login'>
+                Login
+            </Link>
+          }
         </Button>
       }
     </>

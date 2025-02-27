@@ -34,10 +34,6 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
     team = await getTeam(session.access_token);
   }
 
-  if (team.error) {
-    redirect('/team-management')
-  }
-
   let status = "No Team";
   let hasSubmission = false;
 
