@@ -4,7 +4,8 @@ import React, { useEffect ,useState } from 'react';
 import Game from './Game';
 import Selector from './Selector';
 import Navigation from './Navigation';
-import { processData} from "../replay/process_replay"
+import { processData} from "../replay_snake/process_replay"
+import PlayerStats from './PlayerStats';
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
@@ -36,7 +37,6 @@ export default function Renderer({matchId: incomingMatchId, playerOrder: queryPl
  const [matchStates, setMatchStates] = useState(null);
  const [matchId, setMatchId] = useState(incomingMatchId);
  const [winReason, setWinReason] = useState(null);
-
 
  const handleBack = () => {
    setCurrentMatchStateIndex((prevIndex) => Math.max(prevIndex - 1, 0));
@@ -81,7 +81,7 @@ const handleSpeedChange = (event) => {
    const fetchData = async () => {
      if (matchId) {
       try {
-        const response = await fetch(`${WEBSERVER}/api/v1/public/game-match-log/from-match-id?id=${matchId}`);
+        const response = await fetch(`${WEBSERVER}/api/v1/public/game-match-log/from-match-id?id=${matchId}`);      
         if (!response.ok) {
           throw new Error('Failed to fetch match data ', response.status);
         }
@@ -93,8 +93,8 @@ const handleSpeedChange = (event) => {
           setValidationMatch(false)
           const matchLog = await JSON.parse(data["matchLog"]);
           const m = await processData(matchLog);
-          setWinReason(m.win_reason.replace("Player A", 'Green').replace("Player B", 'Blue'));
           setMatchStates(m.match_states);
+          setWinReason(m.win_reason);
         }
       } catch (error) {
         console.error("Error processing match data ", error);
@@ -128,16 +128,11 @@ const handleSpeedChange = (event) => {
 
  return (
    <div className='flex flex-col items-center justify-center gap-4'>
-      {showSelector && <Selector setMatchId={setMatchId}/>}
-     {
-          playerOrder === 'GREEN' ? (
-          <p className='text-green-500'>You are Green</p>
-        ) : playerOrder === 'BLUE' ? (                    
-          <p className='text-blue-500'>You are Blue</p>
-        ) : (
-          <p>Player Order is not specified</p>
-        )
-     }
+      {showSelector && <Selector setMatchId={setMatchId}/>}         
+     <PlayerStats
+      currentMatchStateIndex={currentMatchStateIndex}
+      matchStates={matchStates}
+     />
      <Game
        currentMatchStateIndex={currentMatchStateIndex}
        matchStates={matchStates}
@@ -155,7 +150,6 @@ const handleSpeedChange = (event) => {
         onSpeedChange={handleSpeedChange}
       />
       )}
-      <p>Result: {matchStatus} beacause {winReason}</p>
-      </div>
+   </div>
  );
 }

@@ -25,7 +25,7 @@ export default function MapVis({
 
 
 }) {
-  const cellSize = 50;
+  const cellSize = 30;
   const canvasRef = useRef(null);
   
   const [mouseCellX, setMouseCellX] = useState(-1); 
@@ -49,6 +49,7 @@ export default function MapVis({
   };
 
   const handleClick = (e) => {
+
     const canvas = canvasRef.current;
     const rect = canvas.getBoundingClientRect();
 

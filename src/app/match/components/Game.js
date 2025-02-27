@@ -2,21 +2,24 @@
 
 
 import { useEffect, useRef, useState } from 'react';
-import { Direction } from '../replay/game_engine';
+import { Direction } from '../replay_snake/game_engine';
 
 
 const GridValues = {
-  EMPTY: 0,
-  PLAYER_A: 1,
-  PLAYER_B: 2,
-  WALL:3
+   EMPTY: 0,
+   WALL: 1,
+   APPLE: 2,
+   SNAKE_A_HEAD: 3,
+   SNAKE_A_BODY: 4,
+   SNAKE_B_HEAD: 5,
+   SNAKE_B_BODY: 6,
 }
-
 
 
 export default function Game({ currentMatchStateIndex,  matchStates }) {
  const canvasRef = useRef(null);
- const cellSize = 50;
+ const cellSize = 30;
+
 
  useEffect(() => {
 
@@ -41,38 +44,101 @@ export default function Game({ currentMatchStateIndex,  matchStates }) {
     canvas.width = width;
     canvas.height = height;
 
-    const drawPlayer = (x, y, color) => {
-      const padding = 4;
-      const startX = x * cellSize;
-      const startY = y * cellSize;
 
-      const notchWidth = 8;
-      const notchHeight = 5;
-
-      const topMargin = 2;
-
-      const topHeight = 6;
-      const bodyMargin = 7;
-      const baseHeight = 10;
-
-      const rookWidth = cellSize - 2 * padding;
-      const rookHeight = cellSize - 2 * padding;
-
-      ctx.fillStyle = color; 
-      ctx.fillRect(startX + padding + topMargin, startY + padding + notchHeight, rookWidth-2 *topMargin, topHeight); // top
-      ctx.fillRect(startX + padding, startY + padding + rookHeight - baseHeight, rookWidth, baseHeight); // base
-
-      ctx.fillRect(startX + padding+bodyMargin, startY + padding +notchHeight, rookWidth - 2 * bodyMargin, rookHeight -notchHeight); // body
-
-      // Draw the notches on the top of the rook
-      ctx.fillRect(startX + padding+ topMargin, startY + padding, notchWidth, notchHeight); // left notch
-      ctx.fillRect(startX + padding + rookWidth - notchWidth- topMargin, startY + padding, notchWidth, notchHeight); // right notch
-      ctx.fillRect(startX + cellSize/ 2 - notchWidth / 2, startY + padding, notchWidth, notchHeight); // centered notch
-
+    const drawSnake = (x, y, color) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(
+          x * cellSize + cellSize / 2,  // center x
+          y * cellSize + cellSize / 2,  // center y
+          cellSize / 2.2,                 // radius
+          0,                           // start angle
+          Math.PI * 2                  // end angle (full circle)
+        );
+        ctx.fill();   
     }
 
 
-      const drawWall = (x, y) => {
+      const drawFood = (x, y) => {
+        ctx.fillStyle = 'red';
+        ctx.beginPath();
+        ctx.arc(
+          x * cellSize + cellSize / 2,
+          y * cellSize + cellSize / 2,
+          cellSize / 4,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+      
+        // Border
+        // ctx.strokeStyle = 'darkred';
+        // ctx.lineWidth = 2;
+        // ctx.stroke();
+        }
+      
+        const drawSnakeHead = (x, y, color, direction) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(
+          x * cellSize + cellSize / 2,
+          y * cellSize + cellSize / 2,
+          cellSize / 2.2,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        // ctx.strokeStyle = 'black';
+        // ctx.lineWidth = 2;
+        // ctx.stroke();
+
+
+        ctx.fillStyle = 'white';
+        
+        switch(direction) {
+          case Direction.EAST:
+            drawEyes(x + 3/4, y + 1/3, x + 3/4, y + 2/3);
+            break;
+          case Direction.WEST:
+            drawEyes(x + 1/4, y + 1/3, x + 1/4, y + 2/3);
+            break;
+          case Direction.NORTH:
+            drawEyes(x + 1/3, y + 1/4, x + 2/3, y + 1/4);
+            break;
+          case Direction.SOUTH:
+            drawEyes(x + 1/3, y + 3/4, x + 2/3, y + 3/4);
+            break;
+          case Direction.NORTHEAST:
+            drawEyes(x + 9/16, y + 1/5, x + 4/5, y + 7/16);
+            break;
+          case Direction.NORTHWEST:
+            drawEyes(x + 7/16, y + 1/5, x + 1/5, y + 7/16);
+            break;
+          case Direction.SOUTHEAST:
+            drawEyes(x + 9/16, y + 4/5, x + 4/5, y + 9/16);
+            break;
+          case Direction.SOUTHWEST:
+            drawEyes(x + 7/16, y + 4/5, x + 1/5, y + 9/16);
+            break;
+        }
+      
+        function drawEyes(x1, y1, x2, y2) {
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(x1 * cellSize, y1 * cellSize, 4, 0, Math.PI * 2);
+            ctx.arc(x2 * cellSize, y2 * cellSize, 4, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(x1 * cellSize, y1 * cellSize, 2, 0, Math.PI * 2);
+            ctx.arc(x2 * cellSize, y2 * cellSize, 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+
+        const drawWall = (x, y) => {
         const padding = 4;
         const cornerRadius = 4;
       
@@ -95,20 +161,29 @@ export default function Game({ currentMatchStateIndex,  matchStates }) {
         ctx.quadraticCurveTo(left, top, left + cornerRadius, top); // Top-left corner
         ctx.closePath();
         ctx.fill();
-      }
+        }
 
 
-      const drawCell = (x, y) => {
+        const drawCell = (x, y) => {
         switch (matchStates[currentMatchStateIndex].map_state[x][y]) {
-          case GridValues.WALL:
-              drawWall(y, x);
-              break;
-          case GridValues.PLAYER_A:
-              drawPlayer(y, x, 'green');
-              break;
-          case GridValues.PLAYER_B:
-              drawPlayer(y, x, 'blue');
-              break;
+            case GridValues.WALL:
+                drawWall(y, x);
+                break;
+            case GridValues.APPLE:
+                drawFood(y, x);
+                break;
+            case GridValues.SNAKE_A_HEAD:
+                drawSnakeHead(y, x, 'green', matchStates[currentMatchStateIndex].a_dir);
+                break;
+            case GridValues.SNAKE_A_BODY:
+                drawSnake(y, x, 'green');
+                break;
+            case GridValues.SNAKE_B_HEAD:
+                drawSnakeHead(y, x, 'blue',  matchStates[currentMatchStateIndex].b_dir);
+                break;
+            case GridValues.SNAKE_B_BODY:
+                drawSnake(y, x, 'blue');
+                break;
         }
     }
 

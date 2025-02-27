@@ -9,7 +9,6 @@ export class Map{
     cells_walls: number[][];
 
     constructor(map_string: string){
-        
         let infos:string[] = map_string.split("#");
         let info_dim:string[] = infos[0].split(",");
         this.dim_x = parseInt(info_dim[0]);
@@ -153,6 +152,7 @@ export class Board {
     snake_b:Snake;
 
     constructor(map: Map, a_start:boolean, start_time:number, a_length:number, b_length:number){
+        console.log("MAP", map)
         this.map = map;
         this.cells_a = new Array(map.dim_y).fill(null).map(
             () => new Array(map.dim_x).fill(0));

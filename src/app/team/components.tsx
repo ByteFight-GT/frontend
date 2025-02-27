@@ -3,6 +3,7 @@
 import React, { useEffect } from 'react'
 
 import NewTabLink  from '@/components/NewTabLink'
+import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
@@ -105,10 +106,10 @@ export function ViewSubmission() {
   const competition = 'CS_6601'
   return (
     <Button asChild variant="outline">
-      <NewTabLink href={`competitions/${competition}`}>
+      <Link href={`competitions/${competition}`}>
         View Submission
-      </NewTabLink>
-    </Button>
+      </Link>
+  </Button>
   )
 }
 
