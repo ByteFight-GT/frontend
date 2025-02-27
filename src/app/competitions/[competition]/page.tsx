@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { redirect } from "next/navigation";
 
 interface CompetitionPageProps {
   params: Promise<{ competition: string }>;
@@ -32,6 +33,10 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
   if (session) {
     team = await getTeam(session.access_token);
   }
+  
+  if (team.error) {
+    redirect('/team-management')
+  }
 
   let status = "No Team";
   let hasSubmission = false;
@@ -49,8 +54,8 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
 
   return (
     <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
-      <Breadcrumb>
-        <BreadcrumbList>
+      {/* <Breadcrumb> */}
+        {/* <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="/competitions">
               Competitions and Events
@@ -60,8 +65,8 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
           <BreadcrumbItem>
             <BreadcrumbPage>{competition}</BreadcrumbPage>
           </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+        </BreadcrumbList> */}
+      {/* </Breadcrumb> */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-row justify-between">
           <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">

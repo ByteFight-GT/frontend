@@ -22,7 +22,7 @@ import Image from 'next/image'
 
 const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/competitions", label: "Competitions"},
+    { href: "/competitions/CS_6601", label: "Compete"},
     { href: "/leaderboard", label: "Leaderboard" },
     // { href: "/resources", label: "Resources" },
     // { href: "/about", label: "About" },

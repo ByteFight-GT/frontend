@@ -41,7 +41,7 @@ export default async function SubmissionPage({params}: SubmissionPageProps) {
 
   return (
     <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
-      <Breadcrumb>
+      {/* <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="/competitions">
@@ -57,7 +57,7 @@ export default async function SubmissionPage({params}: SubmissionPageProps) {
             <BreadcrumbPage>Submissions</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
-      </Breadcrumb>
+      </Breadcrumb> */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-row justify-between">
           <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">

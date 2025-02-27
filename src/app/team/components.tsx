@@ -92,6 +92,7 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
           {!isPublic && 
           <div className='flex flex-row justify-between'>
           <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>
+          <ViewSubmission/>
           {/* <LeaveTeam jwt={session.access_token}/> */}
           </div>
           }
@@ -100,6 +101,16 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
   )
 }
 
+export function ViewSubmission() {
+  const competition = 'CS_6601'
+  return (
+    <Button asChild variant="outline">
+      <NewTabLink href={`competitions/${competition}`}>
+        View Submission
+      </NewTabLink>
+    </Button>
+  )
+}
 
 interface LeaveTeamProps {
   jwt: string
