@@ -87,12 +87,12 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
           </div>
           <div>
               <p className="text-sm text-muted-foreground">Team Quote</p>
-              <p className="text-lg font-medium italic">"{team.quote}"</p>
+              <p className="text-lg font-medium italic">{team.quote}</p>
           </div>
           {!isPublic && 
           <div className='flex flex-row justify-between'>
           <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>
-          <LeaveTeam jwt={session.access_token}/>
+          {/* <LeaveTeam jwt={session.access_token}/> */}
           </div>
           }
       </CardContent>

@@ -21,15 +21,12 @@ export function CreateTeamCard({ jwt }: SessionProps) {
     if (!teamName.trim()) return;
     
     setIsLoading(true);
-    try {
-      // Create the team
-      await postCreateTeam(jwt, teamName);
+    try {      
+      await postCreateTeam(jwt, teamName);      
       
-      // Update the team store before redirecting
-      await fetchTeam(jwt);
+      await fetchTeam(jwt);      
       
-      // Navigate programmatically
-      router.push('/team');
+      router.push('/');
     } catch (error) {
       console.error("Error creating team:", error);
       setIsLoading(false);
@@ -71,15 +68,14 @@ export function StatsCard({ jwt }: SessionProps) {
     if (!teamCode.trim()) return;
     
     setIsLoading(true);
-    try {
-      // Join the team
+    try {    
       await postJoinTeam(jwt, teamCode);
       
-      // Update the team store before redirecting
+      
       await fetchTeam(jwt);
       
-      // Navigate programmatically  
-      router.push('/team');
+      
+      router.push('/');
     } catch (error) {
       console.error("Error joining team:", error);
       setIsLoading(false);
