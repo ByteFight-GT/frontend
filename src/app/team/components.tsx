@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
-import { getMyLogsPage, getTeam, getPublicTeamById, getPublicLogsPage, getPublicGlickoHistory, getMyGlickoHistory } from '@/api/get';
+import { getMyLogsPage, getTeam, getPublicTeamById, getPublicLogsPage, getPublicGlickoHistory, getMyGlickoHistory, getSearchedLogsPage } from '@/api/get';
 import {
     Page
 } from "@/interfaces/interfaces"
@@ -29,6 +29,16 @@ import { postLeaveTeam, postSetTeamName, postSetTeamQuote } from '@/api/post';
 import LinkedTeamName from '@/components/linked-team-name';
 import { useRouter } from 'next/navigation';
 import { useTeamStore } from './teamStore';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
+
+const MATCH_TYPES = ['ALL', 'LADDER', 'TOURNAMENT', 'VALIDATION', "SCRIMMAGE"];
 
 interface TeamInfoProps {
     session?: any | null
@@ -103,7 +113,7 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
 }
 
 export function ViewSubmission() {
-  const competition = 'CS_6601'
+  const competition = 'Snake'
   return (
     <Button asChild variant="outline">
       <Link href={`competitions/${competition}`}>
@@ -456,21 +466,88 @@ export function MatchHistoryCard({ match, thisTeamName, isPublic }: MatchHistory
 export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   const [index, setIndex] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
+  const [otherTeam, setOtherTeam] = useState('');
+  const [matchType, setMatchType] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
+  const [searchKey, setSearchKey] = useState(0); // Add a key to control when searches happen
+  const { hasTeam } = useTeamStore();
+  
+  // Build the URL for regular data fetching
+  const getRegularUrl = () => {
+    return isPublic && teamId
+      ? `/api/v1/game-match/public/logs/paginated?page=${index}&size=10&teamId=${teamId}`
+      : `/api/v1/game-match/my-logs/paginated?page=${index}&size=10`;
+  };
+  const { data: team, error: teamError } = isPublic && teamId 
+    ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) 
+    : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
 
-  const { data: matchData, error: matchError } = isPublic && teamId
-    ? useSWR(`/api/v1/game-match/public/logs/paginated?page=${index}&size=10&teamId=${teamId}`, () => getPublicLogsPage( index, teamId))
-    : useSWR(`/api/v1/game-match/my-logs/paginated?page=${index}&size=10`, () => getMyLogsPage(session.access_token, index));
-
-  const { data: team, error: teamError } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
-
+  // Use a stable key that doesn't change with typing
+  const fetchKey = isSearching 
+    ? `search-${searchKey}-page-${index}` 
+    : `regular-${isPublic ? 'public' : 'private'}-page-${index}`;
+  
+  const { data: matchData, error: matchError } = useSWR(
+    fetchKey,
+    () => {
+      if (isSearching && (otherTeam || matchType)) {           
+        console.log(team)
+        return getSearchedLogsPage(index, teamId || team.id, otherTeam, matchType);
+      } else if (isPublic && teamId) {
+        return getPublicLogsPage(index, teamId);
+      } else {
+        return getMyLogsPage(session.access_token, index);
+      }
+    }
+  );
+  
+  
+  
+  // Handle search button click
+  const handleSearch = () => {
+    if (otherTeam || matchType) {
+      setIndex(0);
+      setTotalPages(0);
+      sessionStorage.setItem('matchDataPages', '0');
+      setIsSearching(true);
+      setSearchKey(prev => prev + 1); // Increment to trigger a new search
+    }
+  };
+  
+  // Handle clearing search
+  const handleClearSearch = () => {
+    setOtherTeam('');
+    setMatchType('');
+    setIsSearching(false);
+    setIndex(0);
+    setTotalPages(0);
+    sessionStorage.setItem('matchDataPages', '0');
+    setSearchKey(prev => prev + 1); // Increment to trigger a new fetch
+  };
+  
+  // Handle Enter key in search field
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  };
+  
   useEffect(() => {
-    if (matchData?.page.totalPages && matchData?.page.totalPages !== 0) {
+    if (matchData?.page?.totalPages && matchData.page.totalPages !== 0) {
       setTotalPages(matchData.page.totalPages);
-      sessionStorage.setItem('matchDataPages', matchData.page.totalPages);
+      sessionStorage.setItem('matchDataPages', matchData.page.totalPages.toString());
     }
   }, [matchData]);
-
+  
+  // Reset search when teamId changes
+  useEffect(() => {
+    if (isSearching) {
+      handleClearSearch();
+    }
+  }, [teamId]);
+  
   if (matchError || teamError) return <div>Error loading data</div>;
+  
   if (!matchData || !team) return (
     <Card className="md:col-span-2">
       <CardHeader>
@@ -481,16 +558,56 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
       </CardContent>
     </Card>
   );
-
+  
   return (
     <Card className="md:col-span-2">
       <CardHeader>
-        <CardTitle>Match History</CardTitle>
+        <CardTitle>
+          <div className="flex flex-row justify-between">
+            <p>Match History</p>
+            <div className="flex flex-row space-x-4">
+              <Input
+                id="otherTeam"
+                value={otherTeam}
+                onChange={(e) => setOtherTeam(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder="Enter Opponent Team Name"
+              />
+              <Select onValueChange={(value) => setMatchType(value)}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder={matchType || "Type"} />
+                </SelectTrigger>
+                <SelectContent>
+                  {MATCH_TYPES.map((type) => (
+                    <SelectItem key={type} value={type}>
+                      {type}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Button onClick={handleSearch}>Search</Button>
+              {isSearching && (
+                <Button variant="outline" onClick={handleClearSearch}>
+                  Clear
+                </Button>
+              )}
+            </div>
+          </div>
+        </CardTitle>
       </CardHeader>
       <CardContent>
-        {matchData.content.map((match: MatchData) => (
-          <MatchHistoryCard key={match.id} match={match} thisTeamName={team.name} isPublic={isPublic} />
-        ))}
+        {matchData.content && matchData.content.length > 0 ? (
+          matchData.content.map((match: MatchData) => (
+            <MatchHistoryCard 
+              key={match.id} 
+              match={match} 
+              thisTeamName={team.name} 
+              isPublic={isPublic} 
+            />
+          ))
+        ) : (
+          <div className="text-center py-8 text-gray-500">No matches found</div>
+        )}
       </CardContent>
       <ArrowNav index={index} setIndex={setIndex} pages={totalPages} />
     </Card>
