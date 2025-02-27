@@ -178,10 +178,10 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
 
 const competitionsData: Competition[] = [
   {
-    title: "CS_6601",
+    title: "Snake",
     numberOfTeams: 0,
-    startDate: "2025-02-3",
-    endDate: "2025-02-17",
+    startDate: "2025-03-10",
+    endDate: "2025-04-06",
   },
 ];
 

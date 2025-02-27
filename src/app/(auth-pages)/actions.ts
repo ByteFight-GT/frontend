@@ -73,15 +73,7 @@ export async function signup(formData: FormData) {
         'Authorization': `Bearer ${token}`,
       }
     });
-  
-    // TEMPORARY: Only for CS 6601
-      // await fetch(`${WEBSERVER}/api/v1/team?name=Team ${params.get('name')}`, {
-      // method: 'POST', 
-      // headers: {
-      //   'Authorization': `Bearer ${token}`,
-      // }
-      // });
-  
+    
     revalidatePath('/', 'layout')
     redirect('/')
   }

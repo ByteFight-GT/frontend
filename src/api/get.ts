@@ -112,6 +112,30 @@ export async function getMyLogsPage(jwt:string, page: number) {
   return logs
 }
 
+export async function getSearchedLogsPage(page: number, teamId: string, otherTeam: string, matchType: string) {
+  
+  const searchParams = new URLSearchParams();
+  if (otherTeam) {
+    searchParams.append('teamSearchParam', otherTeam);
+  }
+  if (matchType && matchType !== 'ALL') {
+    searchParams.append('reason', matchType);
+  }
+
+  console.log(searchParams.toString())
+  console.log(`${WEBSERVER}/api/v1/public/search/match?teamId=${teamId}&page=${page}&size=${10}&${searchParams}`)
+  const data = await fetch(`${WEBSERVER}/api/v1/public/search/match?teamId=${teamId}&page=${page}&size=${10}&${searchParams}`,{
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  const logs = await data.json()
+  console.log(logs)
+  return logs
+}
+
+
 export async function getTeamSubmissions(jwt:string) { 
   const response = await fetch(`${WEBSERVER}/api/v1/submission/team`, {
     method: 'GET',
