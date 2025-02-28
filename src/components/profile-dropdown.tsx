@@ -70,10 +70,8 @@ export default function ProfileDropdown({ session }: SessionProps) {
                 <DropdownMenuItem>Find Team</DropdownMenuItem>
               </Link>
             )}
-            <DropdownMenuItem className="text-red-600">
-              <form action={signout}>
-                <button type="submit">Sign out</button>
-              </form>
+            <DropdownMenuItem onClick={async () => await signout()} className="cursor-pointer text-red-600">
+              Sign out
             </DropdownMenuItem>
           </>
         )}
