@@ -17,7 +17,7 @@ export default function LoginFrame() {
           if (!result.success) {
             // Show error toast
             toast("login failed: " + result.error);
-            return result;
+            return;
           }
           
           // Show success toast
@@ -25,8 +25,7 @@ export default function LoginFrame() {
           
           // Redirect to home page
           router.push("/");
-          return result;
-          
+          return ;          
         } catch (error) {
           toast("login failed: " + error);
         }

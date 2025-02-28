@@ -22,7 +22,7 @@ const handleSignup = async (formData: FormData) => {
             toast(
                 "Sign up failed " +  result.error
             );
-            return result;
+            return;
           }
           
           // Show success toast
@@ -30,7 +30,7 @@ const handleSignup = async (formData: FormData) => {
           
           // Redirect to home page
           router.push("/");
-          return result;
+          return;
           
         } catch (error) {
           console.error("Signup error:", error);
