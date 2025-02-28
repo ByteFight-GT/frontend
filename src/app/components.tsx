@@ -137,8 +137,7 @@ class PlayerController:
         <div id="getStartedSection" className="mx-auto w-full md:px-24 pb-24">
          <div className='flex-col md:flex md:flex-row md:items-center md:justify-center space-y-4 md:space-y-0 w-screen md:w-full '>
             <div className="text-4xl font-bold text-center md:text-left md:flex-1">
-                <p>Build Your Snake Bot With </p>
-                <p> <span className="text-yellow-400">Two</span> Functions</p>
+                <p>Build Your Snake Bot With <span className="text-yellow-400">Two</span> Functions</p>                 
             </div>
            <div className="md:p-2 md:flex-1">
              <CodeBlock
