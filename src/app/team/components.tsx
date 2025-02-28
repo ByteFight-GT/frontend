@@ -36,6 +36,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { toast } from 'sonner';
 
 
 const MATCH_TYPES = ['ALL', 'LADDER', 'TOURNAMENT', 'VALIDATION', "SCRIMMAGE"];
@@ -166,6 +167,7 @@ interface EditTeamProps {
 }
 
 export function EditTeam({jwt, currentName, currentQuote, teamId}: EditTeamProps) {
+  const maxLength = 100;
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState<string>(currentName);
@@ -210,6 +212,11 @@ export function EditTeam({jwt, currentName, currentQuote, teamId}: EditTeamProps
         console.log(error)
           setError("Failed to update. Please try again.");
       } finally {
+          if (error) {
+              toast.error(error);
+          } else {
+              toast.success('Team updated successfully');
+          }          
           setIsSaving(false);
           mutate('/api/v1/team/my-team');
       }
@@ -252,9 +259,12 @@ export function EditTeam({jwt, currentName, currentQuote, teamId}: EditTeamProps
                   <Input
                       id="quote"
                       value={quote}
-                      onChange={(e) => setQuote(e.target.value)}
+                      onChange={(e) => setQuote(e.target.value.slice(0, maxLength))}
                       placeholder="Enter your quote"
                   />
+                  <div className="flex justify-end text-sm text-gray-500">
+                  {quote.length}/{maxLength} characters
+                </div>
                   {error && <p className="text-sm text-red-600">{error}</p>}
               </div>
               <DialogFooter>

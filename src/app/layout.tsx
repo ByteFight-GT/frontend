@@ -6,6 +6,7 @@ import { DesktopNavigation, Logo, MobileMenu } from "@/components/navbar-compone
 import ProfileDropdown from "@/components/profile-dropdown";
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { createClient } from '@/utils/server';
+import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -71,6 +72,7 @@ export default async function RootLayout({
           <main className="flex-1 pt-8">
             {children}
           </main>
+          <Toaster />
         </div>
         </ThemeProvider>
       </body>

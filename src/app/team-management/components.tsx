@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { postCreateTeam, postJoinTeam } from '@/api/post';
 import { useTeamStore } from '../team/teamStore';
+import { toast } from 'sonner';
 
 interface SessionProps {
   jwt: string;
@@ -18,19 +19,22 @@ export function CreateTeamCard({ jwt }: SessionProps) {
   const fetchTeam = useTeamStore(state => state.fetchTeam);
   
   const handleCreateTeam = async () => {
-    if (!teamName.trim()) return;
-    
     setIsLoading(true);
-    try {      
-      await postCreateTeam(jwt, teamName);      
-      
-      await fetchTeam(jwt);      
-      
-      router.push('/');
-    } catch (error) {
-      console.error("Error creating team:", error);
+    const response = await postCreateTeam(jwt, teamName);
+    console.log("RESPONSE ", response);                  
+    const data = response instanceof Response ? await response.json() : response;            
+    if (data.error || data.detail) {
+      toast.error(data.detail || data.error || 'Failed to create team');
       setIsLoading(false);
+      return { success: false };
     }
+    
+    // Success - valid team object returned
+    await fetchTeam(jwt);
+    toast.success('Team created successfully');
+    setIsLoading(false);
+    router.push('/');
+    return { success: true, data };
   };
   
   return (
@@ -68,18 +72,16 @@ export function StatsCard({ jwt }: SessionProps) {
     if (!teamCode.trim()) return;
     
     setIsLoading(true);
-    try {    
-      await postJoinTeam(jwt, teamCode);
-      
-      
-      await fetchTeam(jwt);
-      
-      
-      router.push('/');
-    } catch (error) {
-      console.error("Error joining team:", error);
+    const data = await postJoinTeam(jwt, teamCode);
+                      
+    if (data.error || data.detail) {
+      toast.error(data.detail || data.error || 'Failed to create team');
       setIsLoading(false);
+      return { success: false };
     }
+    await fetchTeam(jwt);
+    toast.success('Team joined successfully');
+    router.push('/');
   };
   
   return (

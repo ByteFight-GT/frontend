@@ -2,7 +2,6 @@
 
 import { Hero, Hosts, About, GetStarted } from './components';
 
-
 export default function Home() {
   return (
     <main>            

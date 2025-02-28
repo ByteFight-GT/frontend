@@ -7,75 +7,110 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/server'
 import { encodedRedirect } from '@/utils/utils';
 import { isNameExist } from '@/api/get';
-import { headers } from "next/headers";
+
 
 export async function login(formData: FormData) {
-  const supabase = await createClient()
-
+  const supabase = await createClient();
+  
   // type-casting here for convenience
   // in practice, you should validate your inputs
   const dat = {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
-  }
-
-  const { data, error } = await supabase.auth.signInWithPassword(dat)
-
+  };
+  
+  const { data, error } = await supabase.auth.signInWithPassword(dat);
   const token = data.session?.access_token;
-
+  
   if (error) {
-    return encodedRedirect("error", "/login", error.message);
+    // Instead of redirect, return the error
+    return { 
+      success: false, 
+      error: error.message 
+    };
   }
-
-  revalidatePath('/', 'layout')
-  redirect('/')
+  
+  // If successful, revalidate the layout
+  revalidatePath('/', 'layout');
+  
+  // Return success data instead of redirecting
+  return { 
+    success: true, 
+    user: data.user,
+    token 
+  };
 }
 
 export async function signup(formData: FormData) {
-  const supabase = await createClient()
-
-  // type-casting here for convenience
-  // in practice, you should validate your inputs
+  const supabase = await createClient();
+  
   const name = formData.get('name')?.toString();
   const email = formData.get('email')?.toString();
   const password = formData.get('password')?.toString();
-
+  
   if (!email || !password || !name) {
-    return encodedRedirect("error", "/signup", "All fields are required!");
+    return { 
+      success: false, 
+      error: "All fields are required!" 
+    };
   }
-
-  const exists = await isNameExist(name)
-
-
+  
+  const exists = await isNameExist(name);
   if (!exists.available) {
-    return encodedRedirect("error", "/signup", "Name already exists");
-  } else {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password
-    })
+    return { 
+      success: false, 
+      error: "Name already exists" 
+    };
+  } 
   
-    if (error) {
-      console.error(error.code + " " + error.message);
-      return encodedRedirect("error", "/signup", error.message);
-    }
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password
+  });
   
-    const token = data.session?.access_token;
+  if (error) {
+    console.error(error.code + " " + error.message);
+    return { 
+      success: false, 
+      error: error.message 
+    };
+  }
   
+  const token = data.session?.access_token;
+  
+  try {
     const params = new URLSearchParams({
       email: email,
-      name: formData.get('name') as string,
+      name: name,
     });
-  
-    await fetch(`${WEBSERVER}/api/v1/player/create?${params}`, {
+    
+    const response = await fetch(`${WEBSERVER}/api/v1/player/create?${params}`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`,
       }
     });
     
-    revalidatePath('/', 'layout')
-    redirect('/')
+    if (!response.ok) {
+      return { 
+        success: false, 
+        error: "Error creating player profile" 
+      };
+    }
+    
+    revalidatePath('/', 'layout');
+    
+    return { 
+      success: true, 
+      user: data.user,
+      token 
+    };
+  } catch (err) {
+    console.error("Error creating player:", err);
+    return { 
+      success: false, 
+      error: "Failed to create player profile" 
+    };
   }
 }
 
