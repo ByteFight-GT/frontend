@@ -18,20 +18,24 @@ import {
 import {
     Leaderboard, Page
 } from "@/interfaces/interfaces"
-import { getLeaderboardPublicPage } from "@/api/get";
+import { getLeaderboardPublicPage, getTeam } from "@/api/get";
 import ArrowNav from "@/components/ui/arrow_nav";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
 import LinkedTeamName from "@/components/linked-team-name";
-
-interface LeaderboardProps {
-    leaderboardPage: Page<Leaderboard[]>   
-} 
+import Link from "next/link";
 
 
 
-export default function LeaderboardTable() {
+export default function LeaderboardTable({session}: {session: any}) {
     const [index, setIndex] = useState(0);
+
+    const { data: myTeam, error: teamError } = useSWR(
+        session?.access_token ? '/api/v1/team/my-team' : null,
+        () => getTeam(session.access_token)
+    );
+
+    console.log(myTeam)
     
     const { data, error } = useSWR(
         `/api/v1/public/leaderboard/all/paginated?page=${index}&size=10`,
@@ -62,7 +66,16 @@ export default function LeaderboardTable() {
                             <TableRow key={team.teamId}>
                                 <TableCell className="font-medium">{team.rank}</TableCell>
                                 <TableCell>
-                                    <LinkedTeamName className="font-bold text-blue-500" teamId={team.teamId} name={team.teamName} />
+                                    {myTeam ?
+                                        <Link href={team.teamId == myTeam.id ? "/team" : `/team/${team.teamId}` }>
+                                            {team.teamName}
+                                        </Link>
+                                        :
+                                        <Link href={`/team/${team.teamId}`}>
+                                            {team.teamName}
+                                        </Link>
+                                    }
+                                    
                                 </TableCell>
                                 {/* <TableCell>{team.members.join(", ")}</TableCell> */}
                                 <TableCell>
