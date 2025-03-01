@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
-import { getMyLogsPage, getTeam, getPublicTeamById, getPublicLogsPage, getPublicGlickoHistory, getMyGlickoHistory, getSearchedLogsPage } from '@/api/get';
+import { getPlayersByTeamId, getMyLogsPage, getTeam, getPublicTeamById, getPublicLogsPage, getPublicGlickoHistory, getMyGlickoHistory, getSearchedLogsPage } from '@/api/get';
 import {
     Page
 } from "@/interfaces/interfaces"
@@ -57,6 +57,8 @@ interface Team {
     numberDraws: number;
     matchesPlayed: number;
     currentSubmissionDTO: SubmissionDTOInfo;
+    teamCode: string;
+    numberOfPlayers: number;
   }
 
   interface SubmissionDTOInfo {
@@ -64,8 +66,9 @@ interface Team {
     name: string;
   }
 
+
 export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPublic}: TeamInfoProps) {
-  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));
+  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));  
 
   if (error) return <div>Error loading team data</div>;
   if (!team) return <div>Loading...</div>;
@@ -93,13 +96,25 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
               <p className="text-lg font-medium">{team.currentSubmissionDTO?.name || "No Submission"}</p>
             </div>
           </div>        
+          <div className='flex flex-row justify-between'>
           <div>
-              <p className="text-sm text-muted-foreground">Created</p>
-              <p className="text-lg font-medium">{formatDateTime(team.creationDateTime)}</p>
+                <p className="text-sm text-muted-foreground">Created</p>
+                <p className="text-lg font-medium">{formatDateTime(team.creationDateTime)}</p>
+            </div>
+            <div>
+                <p className="text-sm text-muted-foreground">Team Code</p>
+                <p className="text-lg font-medium">{team.teamCode}</p>
+            </div>
           </div>
-          <div>
-              <p className="text-sm text-muted-foreground">Team Quote</p>
-              <p className="text-lg font-medium italic">{team.quote}</p>
+          <div className='flex flex-row justify-between'>
+              <div>
+                  <p className="text-sm text-muted-foreground">Team Quote</p>
+                  <p className="text-lg font-medium italic">{team.quote}</p>
+              </div>
+            <div>
+                <p className="text-sm text-muted-foreground">Number Players</p>
+                <p className="text-lg font-medium">{team.numberOfPlayers}</p>
+            </div>
           </div>
           {!isPublic && 
           <div className='flex flex-row justify-between'>

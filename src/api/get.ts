@@ -24,6 +24,19 @@ export async function getPlayer(jwt: string) {
   return player;
 }
 
+export async function getPlayersByTeamId(teamId: number, jwt: string) {
+  console.log(`${WEBSERVER}/api/v1/player/team-id?teamId=${teamId}`)
+  const response = await fetch(`${WEBSERVER}/api/v1/player/team-id?teamId=${teamId}`, {
+    method: 'GET', 
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${jwt}`
+    }
+  });
+  const players = await response.json();
+  return players;
+}
+
 export async function getTeam(jwt: string) {
   const response = await fetch(`${WEBSERVER}/api/v1/team/my-team`, {
     method: 'GET',
