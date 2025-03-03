@@ -7,6 +7,8 @@ import ProfileDropdown from "@/components/profile-dropdown";
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { createClient } from '@/utils/server';
 import { Toaster } from "@/components/ui/sonner";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faDiscord } from '@fortawesome/free-brands-svg-icons';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -64,6 +66,9 @@ export default async function RootLayout({
                       <div className="flex items-center space-x-4 md:pl-14">
                         {/* <RightSideButtons/> */}
                         <ProfileDropdown session={session}/>
+                                                <a href="https://discord.gg/uakrHEcAaN" target="_blank" rel="noopener noreferrer">
+                          <FontAwesomeIcon icon={faDiscord} />
+                        </a>
                         <MobileMenu/>
                       </div>
                   </div>
