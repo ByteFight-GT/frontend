@@ -55,6 +55,13 @@ export async function signup(formData: FormData) {
     };
   }
   
+  if(!email.includes('@gatech.edu')) {
+    return { 
+      success: false, 
+      error: "Only Georgia Tech emails are allowed" 
+    };
+  }
+  
   const exists = await isNameExist(name);
   if (!exists.available) {
     return { 

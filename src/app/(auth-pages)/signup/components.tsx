@@ -64,7 +64,7 @@ const handleSignup = async (formData: FormData) => {
               htmlFor="name" 
               className="block text-sm font-medium text-foreground"
             >
-              Name
+              Username
             </label>
             <input
               id="name"
@@ -78,7 +78,7 @@ const handleSignup = async (formData: FormData) => {
               htmlFor="email" 
               className="block text-sm font-medium text-foreground"
             >
-              Email
+              GT Email
             </label>
             <input
               id="email"
