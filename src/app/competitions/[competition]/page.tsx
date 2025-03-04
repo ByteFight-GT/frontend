@@ -90,7 +90,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
         <h2 className="scroll-m-20 pb-2 text-3xl font-semibold tracking-tight first:mt-0">
           How to Submit Your Bot
         </h2>
-        <p>You must submit a .zip file. This .zip file should contain the file you submitted to Gradescope and MUST be named 'submission.py'.</p>
+        <p>You must submit a .zip file. </p>
         <p>New matches are generated every hour. During match generation, you will be given 4 matches against players similar to your ELO. You can track when the next matches will be on the Leaderboard Page.</p>              
       </div>
     </div>
