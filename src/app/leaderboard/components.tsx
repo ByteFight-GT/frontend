@@ -35,8 +35,6 @@ export default function LeaderboardTable({session}: {session: any}) {
         () => getTeam(session.access_token)
     );
 
-    console.log(myTeam)
-    
     const { data, error } = useSWR(
         `/api/v1/public/leaderboard/all/paginated?page=${index}&size=10`,
         () => getLeaderboardPublicPage(index, 10)
@@ -67,15 +65,10 @@ export default function LeaderboardTable({session}: {session: any}) {
                                 <TableCell className="font-medium">{team.rank}</TableCell>
                                 <TableCell>
                                     {myTeam ?
-                                        <Link href={team.teamId == myTeam.id ? "/team" : `/team/${team.teamId}` }>
-                                            {team.teamName}
-                                        </Link>
+                                        <LinkedTeamName teamName={team.teamName} teamId={team.teamId} myTeamId={myTeam.id}/>
                                         :
-                                        <Link href={`/team/${team.teamId}`}>
-                                            {team.teamName}
-                                        </Link>
+                                        <LinkedTeamName teamName={team.teamName} teamId={team.teamId}/>
                                     }
-                                    
                                 </TableCell>
                                 {/* <TableCell>{team.members.join(", ")}</TableCell> */}
                                 <TableCell>
