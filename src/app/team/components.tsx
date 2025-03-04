@@ -678,11 +678,6 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
       session?.access_token ? '/api/v1/team/my-team' : null,
       () => getTeam(session.access_token)
     );
-
-    const { data: otherTeam, error: otherTeamError } = useSWR(
-      '/api/v1/team/team?teamId=' + teamId, 
-      () => getPublicTeamById(teamId)
-    );
   
     const handleCancel = () => {
       setError(null);
@@ -700,19 +695,8 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
       setIsUploading(true);
       setError(null);
   
-      try {
-        const scrimmageRequest: MatchSubmissionRequest = {
-          team1Id: Number(myTeam.id), // Assuming `myTeam.id` is the team ID
-          team2Id: Number(teamId), // Placeholder for opponent team (should be selected properly)
-          submission1Id: myTeam.currentSubmissionDTO.id, // Assuming the team has a `currentSubmissionId`
-          submission2Id: otherTeam.currentSubmissionDTO.id, // Placeholder for opponent's submission
-          reason: MatchReason.SCRIMMAGE,
-          map: selectedMap,
-        };
-
-        console.log(scrimmageRequest)
-  
-        await postScrimmage(session.access_token, 1, scrimmageRequest); // Submitting 1 scrimmage match
+      try {  
+        await postScrimmage(session.access_token, Number(teamId), 1, selectedMap); // Submitting 1 scrimmage match
         setIsDialogOpen(false);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to submit scrimmage");

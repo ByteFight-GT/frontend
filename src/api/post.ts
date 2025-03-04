@@ -125,23 +125,17 @@ export async function postJoinTeam(jwt: string, teamCode: string) {
 
 export async function postScrimmage(
   jwt: string, 
+  otherTeamId: number,
   num: number, 
-  body: MatchSubmissionRequest
+  map: string
 ) {
-  const formData = new FormData();
-  formData.append("team1Id", body.team1Id.toString());
-  formData.append("team2Id", body.team2Id.toString());
-  formData.append("submission1Id", body.submission1Id.toString());
-  formData.append("submission2Id", body.submission2Id.toString());
-  formData.append("reason", body.reason);
-  formData.append("map", body.map);
-
-  const response = await fetch(`${WEBSERVER}/api/v1/scrimmage/create?number=${num}`, {
+  console.log(`${WEBSERVER}/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`)
+  console.log(jwt)
+  const response = await fetch(`${WEBSERVER}/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${jwt}`
     },
-    body: formData,
   });
 
   if (!response.ok) {
