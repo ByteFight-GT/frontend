@@ -37,21 +37,19 @@ export function Hero({session}:SessionProps) {
                  <ProfileOrSignUpButton session={session} />                                 
                </div>
                 <div className="flex flex-row space-x-8">
-                    {count && <div> 
+                    <div> 
                         <div className='text-4xl'>
-                            <SlotCounter value={count}/>
+                            <SlotCounter value={count? count: 0}/>
                         </div>
                         <div className="text-muted-foreground text-sm">players</div>
-
-                        </div>}  
-                    {matchCount &&  <div>
+                        </div>
+                     <div>
                         <div className='text-4xl'>
-                            <SlotCounter value={matchCount}/>
+                            <SlotCounter value={matchCount? matchCount :0}/>
                         </div>
                         <div className="text-muted-foreground text-sm">matches played</div>
 
-                        </div>                        
-                    }
+                        </div>                                            
                 </div>
              </div>
              <div className=" md:w-1/2 flex justify-center items-center mt-8">

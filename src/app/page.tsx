@@ -9,7 +9,7 @@ export default async function Home() {
     const {
       data: { session },
     } = await supabase.auth.getSession();
-    console.log("SESSION", session)
+        
   return (
     <main>            
       {/* Hero Section */}
