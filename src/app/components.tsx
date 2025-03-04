@@ -45,7 +45,8 @@ export function Hero({session}:SessionProps) {
                         </div>
                      <div>
                         <div className='text-4xl'>
-                            <SlotCounter value={matchCount? matchCount :0}/>
+                            {/* temporary before comp start */}
+                            <SlotCounter value={matchCount? 0 :0}/>
                         </div>
                         <div className="text-muted-foreground text-sm">matches played</div>
 
