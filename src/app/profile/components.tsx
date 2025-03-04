@@ -19,6 +19,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { postSetPlayerName } from '@/api/post';
+import { toast } from 'sonner';
 
 interface UserInfoCardProps {
     session: any
@@ -71,43 +72,39 @@ interface EditProfileProps {
 }
 
 export function EditProfile({jwt, currentName}: EditProfileProps) {
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);    
     const [name, setName] = useState<string>(currentName);
     const [isSaving, setIsSaving] = useState(false);
 
     const handleCancel = () => {
-        setName(currentName);
-        setError(null); 
+        setName(currentName);        
         setIsDialogOpen(false);
     };
 
     const handleSave = async () => {
         if (!name) return;
 
-        setIsSaving(true);
-        setError(null);
-
-        try {
-            const result = await postSetPlayerName(jwt, name);
-            if (result.setName == "Succesfully updated!") {
-                setIsDialogOpen(false);
-            } else {
-                setError(result.setName)
-            }
-        } catch (error) {
-            setError("Failed to update. Please try again.");
-        } finally {
+        setIsSaving(true);     
+    
+        const data = await postSetPlayerName(jwt, name);
+        if (data.error || data.detail) {
+            toast.error(data.detail || data.error || 'Failed to set name');
+            setIsDialogOpen(false);
             setIsSaving(false);
-            mutate('/api/v1/player/me');
+            return { success: false };
         }
+
+        toast.success('Name updated successfully');
+        setIsDialogOpen(false);
+        setIsSaving(false);
+        mutate('/api/v1/player/me');
+        return { success: true, data };
     }
 
     return (
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-                <Button onClick={() => {
-                    setError(null);
+                <Button onClick={() => {                    
                     setName(currentName);
                     setIsDialogOpen(true);
                 }}>
@@ -131,7 +128,6 @@ export function EditProfile({jwt, currentName}: EditProfileProps) {
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter your name"
                     />
-                    {error && <p className="text-sm text-red-600">{error}</p>}
                 </div>
                 <DialogFooter>
                 <div className="flex flex-row gap-4 justify-end">

@@ -12,6 +12,7 @@ import Link from 'next/link'
 import { signout } from '@/app/(auth-pages)/actions';
 import { useState, useEffect } from 'react'
 import { useTeamStore } from '@/app/team/teamStore'
+import { toast } from 'sonner'
 
 
 interface Player {
@@ -37,6 +38,7 @@ export default function ProfileDropdown({ session }: SessionProps) {
         fetchTeam(jwt);
       }
     }, [jwt, fetchTeam]);
+
     console.log(hasTeam)
   return (
     <DropdownMenu>

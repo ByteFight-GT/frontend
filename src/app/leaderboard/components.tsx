@@ -54,7 +54,7 @@ export default function LeaderboardTable({session}: {session: any}) {
                         <TableRow>
                         <TableHead className="w-[100px] font-bold text-yellow-400">Rank</TableHead>
                             <TableHead className=" font-bold text-yellow-400">Team</TableHead>
-                            {/* <TableHead>Members</TableHead> */}
+                            <TableHead className="font-bold text-yellow-400">Members</TableHead>
                             <TableHead className="font-bold text-yellow-400">Quote</TableHead>
                             <TableHead className="font-bold text-right text-yellow-400">ELO</TableHead>
                         </TableRow>
@@ -70,7 +70,7 @@ export default function LeaderboardTable({session}: {session: any}) {
                                         <LinkedTeamName teamName={team.teamName} teamId={team.teamId}/>
                                     }
                                 </TableCell>
-                                {/* <TableCell>{team.members.join(", ")}</TableCell> */}
+                                <TableCell>{team.members.join(", ")}</TableCell>
                                 <TableCell>
                                     <TooltipProvider>
                                         <Tooltip>

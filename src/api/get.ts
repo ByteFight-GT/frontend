@@ -24,6 +24,19 @@ export async function getPlayer(jwt: string) {
   return player;
 }
 
+export async function getPlayersByTeamId(teamId: number, jwt: string) {
+  console.log(`${WEBSERVER}/api/v1/player/team-id?teamId=${teamId}`)
+  const response = await fetch(`${WEBSERVER}/api/v1/player/team-id?teamId=${teamId}`, {
+    method: 'GET', 
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${jwt}`
+    }
+  });
+  const players = await response.json();
+  return players;
+}
+
 export async function getTeam(jwt: string) {
   const response = await fetch(`${WEBSERVER}/api/v1/team/my-team`, {
     method: 'GET',
@@ -196,4 +209,28 @@ export async function fuzzySearchTeam(teamSearchQuery:string ) {
   });
   const logs = await response.json();
   return logs;
+}
+
+export async function getNumberPlayers() {
+  const response = await fetch(`${WEBSERVER}/api/v1/player/public/count`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  
+  const logs = await response.json();
+  console.log(logs)
+  return logs;  
+}
+
+export async function getNumberPlayedMatches() {
+  const response = await fetch(`${WEBSERVER}/api/v1/public/game-match-log/count`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  const logs = await response.json();
+  return logs;  
 }

@@ -47,10 +47,6 @@ export async function postSetPlayerName(jwt: string, name: string) {
     }
   });
 
-  if (!response.ok) {
-    throw new Error(`Failed to upload submission`)
-  }
-
   return response.json();
 
 }
@@ -89,16 +85,13 @@ export async function postSetTeamQuote(jwt: string, teamId: number, quote: strin
 export async function postCreateTeam(jwt: string, name: string) {
   console.log(`${WEBSERVER}/api/v1/team?name=Team ${name}`)
   console.log(jwt)
-  const response = await fetch(`${WEBSERVER}/api/v1/team?name=Team ${name}`, {
+  const response = await fetch(`${WEBSERVER}/api/v1/team?name=${name}`, {
     method: 'POST', 
     headers: {
       'Authorization': `Bearer ${jwt}`,
     }
     });    
-  
-    if (!response.ok) {
-      throw new Error(response.statusText)
-    }
+    console.log("RESPONSE IN MEthOD " + response)
     
     return response.json();
 }
@@ -126,10 +119,6 @@ export async function postJoinTeam(jwt: string, teamCode: string) {
       'Authorization': `Bearer ${jwt}`,
     }
   });
-
-  if (!response.ok) {
-    throw new Error(`Failed to join team`)
-  }
 
   return response.json();
 }

@@ -11,8 +11,7 @@ export default function SignupButton() {
           <div className="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white font-bold hover:bg-transparent hover:text-black">
             Register
           </div>
-        </button>
-      
+        </button>    
     </Link>
   )
 }
