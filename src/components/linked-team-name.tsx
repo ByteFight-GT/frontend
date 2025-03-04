@@ -3,30 +3,27 @@
 import React from 'react'
 import useSWR from 'swr';
 import { getTeam } from '@/api/get';
-import { createClient } from '@/utils/server';
-import { redirect } from 'next/dist/server/api-utils';
+import Link from "next/link";
 
 
 interface LinkedTeamNameProps {
-  name: string;
+  teamName: string;
   teamId: string;
-  currentTeamId?: string;
-  className?: string;
+  myTeamId?: string | null;
 } 
 
-export default function LinkedTeamName({ name, teamId, currentTeamId, className }: LinkedTeamNameProps) {
-  let teamLink = `/team/${teamId}`;
-  if (currentTeamId && currentTeamId === teamId) {
-    teamLink="/team";
-  }
-    return (
-    <a
-      href={teamLink}
-      className={className}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {name}
-    </a>
+export default function LinkedTeamName({ teamName, teamId, myTeamId}: LinkedTeamNameProps) {
+  return (
+    <div>
+      {myTeamId ?
+        <Link href={teamId == myTeamId ? "/team" : `/team/${teamId}` } className='hover:underline text-blue-500'>
+            {teamName}
+        </Link>
+        :
+        <Link href={`/team/${teamId}`} className='hover:underlin text-blue-500'>
+            {teamName}
+        </Link>
+      }
+    </div>
   );
 };

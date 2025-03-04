@@ -1,3 +1,5 @@
+import { MatchSubmissionRequest } from "@/interfaces/interfaces";
+
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 export async function postUploadSubmission(jwt: string, file: File, isAutoSet: boolean) {
@@ -117,6 +119,35 @@ export async function postJoinTeam(jwt: string, teamCode: string) {
       'Authorization': `Bearer ${jwt}`,
     }
   });
+
+  return response.json();
+}
+
+export async function postScrimmage(
+  jwt: string, 
+  num: number, 
+  body: MatchSubmissionRequest
+) {
+  const formData = new FormData();
+  formData.append("team1Id", body.team1Id.toString());
+  formData.append("team2Id", body.team2Id.toString());
+  formData.append("submission1Id", body.submission1Id.toString());
+  formData.append("submission2Id", body.submission2Id.toString());
+  formData.append("reason", body.reason);
+  formData.append("map", body.map);
+
+  const response = await fetch(`${WEBSERVER}/api/v1/scrimmage/create?number=${num}`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${jwt}`
+    },
+    body: formData,
+  });
+
+  if (!response.ok) {
+    const errorDetails = await response.json();
+    throw new Error(`Failed to create scrimmage match: ${response.status} ${errorDetails.message || 'Unknown error'}`);
+  }
 
   return response.json();
 }

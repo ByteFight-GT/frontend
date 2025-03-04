@@ -52,3 +52,20 @@ export interface Leaderboard {
     quote: string;
     // Add other properties as needed
 }
+
+export enum MatchReason {
+    VALIDATION = "VALIDATION",
+    SCRIMMAGE = "SCRIMMAGE",
+    LADDER = "LADDER",
+    TOURNAMENT = "TOURNAMENT",
+    UNKNOWN = "UNKNOWN"
+  }
+  
+  export interface MatchSubmissionRequest {
+    team1Id: number;
+    team2Id: number;
+    submission1Id: number;
+    submission2Id: number;
+    reason: MatchReason;
+    map: string;
+  }

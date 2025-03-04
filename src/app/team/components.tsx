@@ -9,6 +9,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
 import { getPlayersByTeamId, getMyLogsPage, getTeam, getPublicTeamById, getPublicLogsPage, getPublicGlickoHistory, getMyGlickoHistory, getSearchedLogsPage } from '@/api/get';
 import {
+  MatchReason,
+    MatchSubmissionRequest,
     Page
 } from "@/interfaces/interfaces"
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
@@ -25,14 +27,16 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { postLeaveTeam, postSetTeamName, postSetTeamQuote } from '@/api/post';
+import { postLeaveTeam, postScrimmage, postSetTeamName, postSetTeamQuote } from '@/api/post';
 import LinkedTeamName from '@/components/linked-team-name';
 import { useRouter } from 'next/navigation';
 import { useTeamStore } from './teamStore';
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
@@ -437,9 +441,10 @@ interface MatchHistoryProps {
     match: MatchData;
     thisTeamName: string;
     isPublic: boolean
+    myTeamId?: string | null;
 }
 
-export function MatchHistoryCard({ match, thisTeamName, isPublic }: MatchHistoryProps) {
+export function MatchHistoryCard({ match, thisTeamName, isPublic, myTeamId }: MatchHistoryProps) {
     const processedDate = new Date(match.processedAt);
     const formattedDate = processedDate.toLocaleDateString();
     const formattedTime = processedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -466,9 +471,9 @@ export function MatchHistoryCard({ match, thisTeamName, isPublic }: MatchHistory
         <div className="flex flex-row items-center justify-between space-x-4 p-1">
         
         <div className="flex flex-row items-center space-x-4">
-            <LinkedTeamName className='text-xl font-bold text-blue-500' name={match.teamOneName} teamId={match.teamOneId} currentTeamId={currentTeamId}/>
+            <LinkedTeamName teamName={match.teamOneName} teamId={match.teamOneId} myTeamId={myTeamId}/>
                 <p className='text-xl font-bold'>VS</p>                
-                <LinkedTeamName className='text-xl font-bold text-blue-500' name={match.teamTwoName} teamId={match.teamTwoId} currentTeamId={currentTeamId}/>
+                <LinkedTeamName teamName={match.teamTwoName} teamId={match.teamTwoId} myTeamId={myTeamId}/>
                 <p className={`text-lg ${matchStatus === 'Win' ? 'text-green-600' : 'text-red-600'}`}>
                     <span className="text-white">Result:</span> {matchStatus}
                 </p>
@@ -506,6 +511,11 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   const { data: team, error: teamError } = isPublic && teamId 
     ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) 
     : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+
+  const { data: myTeam, error: myTeamError } = useSWR(
+    session?.access_token ? '/api/v1/team/my-team' : null,
+    () => getTeam(session.access_token)
+  );
 
   // Use a stable key that doesn't change with typing
   const fetchKey = isSearching 
@@ -628,6 +638,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
               match={match} 
               thisTeamName={team.name} 
               isPublic={isPublic} 
+              myTeamId={myTeam? myTeam.id : null}
             />
           ))
         ) : (
@@ -648,4 +659,113 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
     };
     const date = new Date(dateTimeString);
     return date.toLocaleString(undefined, options);
+  }
+
+  interface ScrimmageButtonProps {
+    session: any;
+    teamId: string;
+  }
+
+  export function ScrimmageButton({ session, teamId }: ScrimmageButtonProps) {
+    const [error, setError] = useState<string | null>(null);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isUploading, setIsUploading] = useState(false);
+    const [selectedMap, setSelectedMap] = useState<string | null>(null);
+  
+    const maps = ["pillars", "great_divide", "cage", "empty"];
+  
+    const { data: myTeam, error: myTeamError } = useSWR(
+      session?.access_token ? '/api/v1/team/my-team' : null,
+      () => getTeam(session.access_token)
+    );
+
+    const { data: otherTeam, error: otherTeamError } = useSWR(
+      '/api/v1/team/team?teamId=' + teamId, 
+      () => getPublicTeamById(teamId)
+    );
+  
+    const handleCancel = () => {
+      setError(null);
+      setIsDialogOpen(false);
+      setSelectedMap(null);
+    };
+  
+    const handleSubmit = async () => {
+      if (!selectedMap || !myTeam) {
+        setError("Please select a map and ensure you have a team.");
+        return;
+      }
+
+  
+      setIsUploading(true);
+      setError(null);
+  
+      try {
+        const scrimmageRequest: MatchSubmissionRequest = {
+          team1Id: Number(myTeam.id), // Assuming `myTeam.id` is the team ID
+          team2Id: Number(teamId), // Placeholder for opponent team (should be selected properly)
+          submission1Id: myTeam.currentSubmissionDTO.id, // Assuming the team has a `currentSubmissionId`
+          submission2Id: otherTeam.currentSubmissionDTO.id, // Placeholder for opponent's submission
+          reason: MatchReason.SCRIMMAGE,
+          map: selectedMap,
+        };
+
+        console.log(scrimmageRequest)
+  
+        await postScrimmage(session.access_token, 1, scrimmageRequest); // Submitting 1 scrimmage match
+        setIsDialogOpen(false);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to submit scrimmage");
+      } finally {
+        setIsUploading(false);
+      }
+    };
+  
+    return (
+      <>
+        {myTeam && !myTeam.error &&
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button onClick={() => {
+                setError(null);
+                setIsDialogOpen(true);
+              }}>
+                Scrimmage
+              </Button>
+            </DialogTrigger>   
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Scrimmage</DialogTitle>
+                <DialogDescription>Submit a scrimmage against an opponent</DialogDescription>
+              </DialogHeader>
+              <Select onValueChange={setSelectedMap}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Select a map" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {maps.map((mapName) => (
+                      <SelectItem key={mapName} value={mapName}>
+                        {mapName.replace("_", " ")}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              {error && <p className="text-red-500">{error}</p>}
+              <DialogFooter>
+                <div className="flex flex-row gap-4 justify-end">
+                  <Button variant={"outline"} onClick={handleCancel}>
+                    Cancel
+                  </Button>
+                  <Button disabled={isUploading} onClick={handleSubmit}>
+                    {isUploading ? "Submitting..." : "Submit"}
+                  </Button>
+                </div>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        }
+      </>
+    );
   }
