@@ -210,3 +210,27 @@ export async function fuzzySearchTeam(teamSearchQuery:string ) {
   const logs = await response.json();
   return logs;
 }
+
+export async function getNumberPlayers() {
+  const response = await fetch(`${WEBSERVER}/api/v1/player/public/count`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  
+  const logs = await response.json();
+  console.log(logs)
+  return logs;  
+}
+
+export async function getNumberPlayedMatches() {
+  const response = await fetch(`${WEBSERVER}/api/v1/public/game-match-log/count`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  const logs = await response.json();
+  return logs;  
+}

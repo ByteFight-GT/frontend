@@ -4,12 +4,22 @@ import React from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendarDays, faCircleArrowDown } from '@fortawesome/free-solid-svg-icons';
 import SignupButton from "@/components/signup-button";
+import ProfileButton from '@/components/profile-button';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from 'next/image'
 import SponsorButton from '@/components/sponsor-button';
 import { CodeBlock }from '@/components/ui/code-block';
+import useSWR from 'swr';
+import { getNumberPlayedMatches, getNumberPlayers } from '@/api/get';
+import SlotCounter from 'react-slot-counter';
 
-export function Hero() {
+interface SessionProps {
+    session: any;
+}
+
+export function Hero({session}:SessionProps) {
+    const { data: count, error: countError } = useSWR('/api/v1/player/public/count', () => getNumberPlayers());
+    const { data : matchCount, error: matchCountError} = useSWR('/api/v1/match/public/count', () => getNumberPlayedMatches());
     return (
        <section className="w-full bg-background flex items-start justify-center h-full md:h-screen pb-24 md:pb-0 md:-mt-12 ">
          <div className="container mx-auto h-full flex items-center">
@@ -24,8 +34,25 @@ export function Hero() {
                <div className="flex items-center space-x-4">
                  <FontAwesomeIcon icon={faCalendarDays} className="text-small" />
                  <div className="font-bold">March 10th - April 6th</div>
-                 <SignupButton />
+                 <ProfileOrSignUpButton session={session} />                                 
                </div>
+                <div className="flex flex-row space-x-8">
+                    {count && <div> 
+                        <div className='text-4xl'>
+                            <SlotCounter value={count}/>
+                        </div>
+                        <div className="text-muted-foreground text-sm">players</div>
+
+                        </div>}  
+                    {matchCount &&  <div>
+                        <div className='text-4xl'>
+                            <SlotCounter value={matchCount}/>
+                        </div>
+                        <div className="text-muted-foreground text-sm">matches played</div>
+
+                        </div>                        
+                    }
+                </div>
              </div>
              <div className=" md:w-1/2 flex justify-center items-center mt-8">
                <video height={480} width={480} autoPlay muted loop preload="none">
@@ -38,6 +65,9 @@ export function Hero() {
        </section>
     );
    }
+
+
+
 
 export function Hosts() {
     return (
@@ -56,7 +86,7 @@ export function Hosts() {
     )
 }
 
-export function About() {
+export function About({session}: SessionProps) {
     const scrollToGetStarted = () => {
         const element = document.getElementById("getStartedSection");
         if (!element) return;
@@ -80,7 +110,7 @@ export function About() {
                     Like chess.com but for programmers and with oppportunities to win big <span className="text-yellow-400">prizes</span>  and <span className="text-yellow-400">opportunities</span> with corporate sponsors.  
                     </p>
                     <div className="pt-2">
-                    <SignupButton/>
+                    <ProfileOrSignUpButton session={session}/>
                     </div>
                 </CardContent>
             </Card>
@@ -152,7 +182,11 @@ class PlayerController:
         );
 }
 
-    export function Timeline() {
-
-    }
+export function ProfileOrSignUpButton({session}:SessionProps) {
+    return (
+        <>
+        {session ? <ProfileButton/> : <SignupButton/>}
+        </>
+    )
+}   
 
