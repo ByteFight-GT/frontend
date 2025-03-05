@@ -6,8 +6,9 @@ export default function PlayerStats({ currentMatchStateIndex, matchStates }) {
   if (!currentMatchState) {
     return <div>Loading Player Stats...</div>;
   }
-
-  const { a_apples_eaten, b_apples_eaten, a_length, b_length, a_to_play } = currentMatchState;
+  console.log(currentMatchState);
+  const { a_apples_eaten, b_apples_eaten, a_length, b_length, a_to_play, time_a, time_b } = currentMatchState;
+  console.log(time_a, time_b)
 
   return (
     <div className="player-stats p-4 border rounded shadow-md w-full max-w-md">
@@ -23,6 +24,16 @@ export default function PlayerStats({ currentMatchStateIndex, matchStates }) {
         </div>
         <div>
           <strong>Turn:</strong> {a_to_play ? "Player A" : "Player B"}
+        </div>
+        <div className="flex flex-row justify-between">
+            <div className="space-x-2"> 
+              <strong>Player A Time:</strong>
+              <span>{time_a.toFixed(2)}</span>
+            </div>
+            <div className="space-x-2"> 
+              <strong>Player B Time:</strong>
+              <span>{time_b.toFixed(2)}</span>
+            </div>
         </div>
       </div>
     </div>
