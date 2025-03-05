@@ -1,5 +1,5 @@
 import { useIsMobile } from '@/hooks/use-mobile';
-import Leaderboard from './components';
+import WholeLeaderboard from './components';
 import EventClock from '@/components/event-clock';
 import { createClient } from '@/utils/server';
 
@@ -24,7 +24,7 @@ export default async function LeaderboardPage() {
                 
                 </div>
             </div>
-            <Leaderboard session={session}/>
+            <WholeLeaderboard session={session}/>
         </div>
     );
 }

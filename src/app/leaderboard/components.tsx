@@ -27,7 +27,7 @@ import Link from "next/link";
 import { Input } from '@/components/ui/input';
 import { Button } from "@/components/ui/button";
 
-export default function Leaderboard({session}: {session: any}) {
+export default function WholeLeaderboard({session}: {session: any}) {
     const [teamName, setTeamName] = useState("");
     const [isSearching, setIsSearching] = useState(false);
     const [searchKey, setSearchKey] = useState("");
