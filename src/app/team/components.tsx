@@ -663,7 +663,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
 
   interface ScrimmageButtonProps {
     session: any;
-    teamId: string;
+    teamId: string | null;
   }
 
   export function ScrimmageButton({ session, teamId }: ScrimmageButtonProps) {
@@ -671,14 +671,18 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
     const [selectedMap, setSelectedMap] = useState<string | null>(null);
-  
+    
     const maps = ["pillars", "great_divide", "cage", "empty"];
-  
+    
     const { data: myTeam, error: myTeamError } = useSWR(
       session?.access_token ? '/api/v1/team/my-team' : null,
       () => getTeam(session.access_token)
     );
-  
+    const isSelf = !teamId;
+    if (!teamId) {
+      teamId = myTeam?.id;
+    }
+
     const handleCancel = () => {
       setError(null);
       setIsDialogOpen(false);
@@ -714,7 +718,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
                 setError(null);
                 setIsDialogOpen(true);
               }}>
-                Scrimmage
+                {isSelf? "Self Scrimmage": "Scrimmage"}
               </Button>
             </DialogTrigger>   
             <DialogContent>
