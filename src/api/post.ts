@@ -129,19 +129,12 @@ export async function postScrimmage(
   num: number, 
   map: string
 ) {
-  console.log(`${WEBSERVER}/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`)
-  console.log(jwt)
   const response = await fetch(`${WEBSERVER}/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${jwt}`
     },
   });
-
-  if (!response.ok) {
-    const errorDetails = await response.json();
-    throw new Error(`Failed to create scrimmage match: ${response.status} ${errorDetails.message || 'Unknown error'}`);
-  }
 
   return response.json();
 }

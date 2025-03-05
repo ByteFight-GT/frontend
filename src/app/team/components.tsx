@@ -671,6 +671,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
     const [selectedMap, setSelectedMap] = useState<string | null>(null);
+    const [numScrimmages, setNumScrimmages] = useState<number>(1)
     
     const maps = ["pillars", "great_divide", "cage", "empty"];
     
@@ -698,15 +699,18 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   
       setIsUploading(true);
       setError(null);
+
+      const result = await postScrimmage(session.access_token, Number(teamId), numScrimmages, selectedMap);
   
-      try {  
-        await postScrimmage(session.access_token, Number(teamId), 1, selectedMap); // Submitting 1 scrimmage match
+      if (result.ok) {
         setIsDialogOpen(false);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to submit scrimmage");
-      } finally {
-        setIsUploading(false);
+        toast("Successfully submitted scrimmages");
+      } else {
+        setIsDialogOpen(false);
+        toast("Submissions failed: " + result.detail);
       }
+
+      setIsUploading(false);
     };
   
     return (
@@ -726,6 +730,9 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
                 <DialogTitle>Scrimmage</DialogTitle>
                 <DialogDescription>Submit a scrimmage against an opponent</DialogDescription>
               </DialogHeader>
+              <Label>
+                Map
+              </Label>
               <Select onValueChange={setSelectedMap}>
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Select a map" />
@@ -740,6 +747,17 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
                   </SelectGroup>
                 </SelectContent>
               </Select>
+              <Label>
+                Number of Scrimmages
+              </Label>
+              <Input
+                type="number"
+                value={numScrimmages}
+                onChange={(e) => setNumScrimmages(Math.max(1, Number(e.target.value) || 1))}
+                min={1}
+                max={10}
+                className="w-[180px]"
+              />
               {error && <p className="text-red-500">{error}</p>}
               <DialogFooter>
                 <div className="flex flex-row gap-4 justify-end">
