@@ -9,6 +9,7 @@ import { createClient } from '@/utils/server';
 import { Toaster } from "@/components/ui/sonner";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faDiscord } from '@fortawesome/free-brands-svg-icons';
+import { SocialIcon } from 'react-social-icons';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -65,10 +66,9 @@ export default async function RootLayout({
                       <DesktopNavigation/>
                       <div className="flex items-center space-x-4 md:pl-14">
                         {/* <RightSideButtons/> */}
-                        <ProfileDropdown session={session}/>
-                                                <a href="https://discord.gg/uakrHEcAaN" target="_blank" rel="noopener noreferrer">
-                          <FontAwesomeIcon icon={faDiscord} />
-                        </a>
+                        <ProfileDropdown session={session}/>               
+                        <SocialIcon url="https://discord.gg/uakrHEcAaN" style={{ height: 30, width: 30 }}/>
+                        <SocialIcon url="htttps://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr" style={{ height: 30, width: 30 }}/>
                         <MobileMenu/>
                       </div>
                   </div>
