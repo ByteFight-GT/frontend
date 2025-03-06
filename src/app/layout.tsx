@@ -67,8 +67,10 @@ export default async function RootLayout({
                       <div className="flex items-center space-x-4 md:pl-14">
                         {/* <RightSideButtons/> */}
                         <ProfileDropdown session={session}/>               
-                        <SocialIcon url="https://discord.gg/uakrHEcAaN" style={{ height: 30, width: 30 }}/>
-                        <SocialIcon url="htttps://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr" style={{ height: 30, width: 30 }}/>
+                        <div className="flex items-center space-x-2">
+                          <SocialIcon url="https://discord.gg/uakrHEcAaN" style={{ height: 30, width: 30 }}/>
+                          <SocialIcon url="https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr" style={{ height: 30, width: 30 }}/>
+                        </div>
                         <MobileMenu/>
                       </div>
                   </div>
