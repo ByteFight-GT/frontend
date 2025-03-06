@@ -701,8 +701,9 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
       setError(null);
 
       const result = await postScrimmage(session.access_token, Number(teamId), numScrimmages, selectedMap);
+      console.log(result)
   
-      if (result.ok) {
+      if (!result.title) {
         setIsDialogOpen(false);
         toast("Successfully submitted scrimmages");
       } else {
