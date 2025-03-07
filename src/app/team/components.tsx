@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from 'react';
-import { getPlayersByTeamId, getMyLogsPage, getTeam, getPublicTeamById, getPublicLogsPage, getPublicGlickoHistory, getMyGlickoHistory, getSearchedLogsPage } from '@/api/get';
+import { getPlayersByTeamId, getMyLogsPage, getTeam, getPublicTeamById, getPublicLogsPage, getPublicGlickoHistory, getMyGlickoHistory, getSearchedLogsPage, getStatsByTeamAndReason } from '@/api/get';
 import {
   MatchReason,
     MatchSubmissionRequest,
@@ -339,47 +339,122 @@ export function StatsInfoCard({ session, teamId, isPublic }: TeamInfoProps) {
 }
 
 export function PieChartCard({ session, teamId, isPublic }: TeamInfoProps) {
-  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));
+  const { data: team, error } = isPublic && teamId 
+    ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) 
+    : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+  
+  const [matchType, setMatchType] = useState('ALL');
+  const [winLossData, setWinLossData] = useState<{ name: string; value: number }[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const thisTeamId = teamId || team?.id;
+
+  // Fetch stats when match type changes or team data loads
+  useEffect(() => {
+    const fetchStats = async () => {
+      if (!thisTeamId || !matchType) return;
+      
+      setIsLoading(true);
+      try {
+        const stats = await getStatsByTeamAndReason(thisTeamId, matchType);
+        setWinLossData([
+          { name: "Wins", value: stats.numWins || 0 },
+          { name: "Losses", value: stats.numLosses || 0 },
+          { name: "Draws", value: stats.numDraws || 0 }
+        ]);
+      } catch (error) {
+        console.error("Error fetching stats:", error);
+        // Fall back to default team stats if API call fails
+        if (team) {
+          setWinLossData([
+            { name: "Wins", value: team.numberWins },
+            { name: "Losses", value: team.numberLosses },
+            { name: "Draws", value: team.numberDraws }
+          ]);
+        }
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    if (team && thisTeamId) {
+      if (matchType === 'ALL') {
+        // For "ALL", use the default team stats
+        setWinLossData([
+          { name: "Wins", value: team.numberWins },
+          { name: "Losses", value: team.numberLosses },
+          { name: "Draws", value: team.numberDraws }
+        ]);
+      } else {
+        fetchStats();
+      }
+    }
+  }, [matchType, team, thisTeamId]);
+
+  // Initial data setup when team loads and no specific match type is selected
+  useEffect(() => {
+    if (team && !winLossData.length) {
+      setWinLossData([
+        { name: "Wins", value: team.numberWins },
+        { name: "Losses", value: team.numberLosses },
+        { name: "Draws", value: team.numberDraws }
+      ]);
+    }
+  }, [team, winLossData.length]);
 
   if (error) return <div>Error loading team data</div>;
   if (!team) return <div>Loading...</div>;
 
-  const winLossData = [
-      { name: "Wins", value: team.numberWins },
-      { name: "Losses", value: team.numberLosses },
-      { name: "Draws", value: team.numberDraws }
-    ];
-
-  if (!winLossData) {
-    return <div>Loading...</div>;
-  } 
-  const COLORS = ['#22c55e', '#ef4444', '#fbbf24']; // Added color for Draws
+  const COLORS = ['#22c55e', '#ef4444', '#fbbf24']; // green, red, yellow
 
   return (
     <Card>
-        <CardHeader>
-            <CardTitle>Win/Loss Ratio</CardTitle>
-        </CardHeader>
-        <CardContent className="h-[300px]">
-            <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                    <Pie
-                        data={winLossData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={60}
-                        outerRadius={80}
-                        paddingAngle={5}
-                        dataKey="value"
-                    >
-                        {winLossData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                        ))}
-                    </Pie>
-                    <Tooltip />
-                </PieChart>
-            </ResponsiveContainer>
-        </CardContent>
+      <CardHeader>
+        <CardTitle>Win/Loss Ratio</CardTitle>
+      </CardHeader>
+      <CardContent className="h-[300px]">
+        <Select onValueChange={(value) => setMatchType(value)} defaultValue="ALL">
+          <SelectTrigger className="w-[180px] mb-4">
+            <SelectValue placeholder="Type" />
+          </SelectTrigger>
+          <SelectContent>
+            {MATCH_TYPES.map((type) => (
+              <SelectItem key={type} value={type}>
+                {type}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        
+        {isLoading ? (
+          <div className="flex h-full items-center justify-center">
+            <p>Loading stats...</p>
+          </div>
+        ) : winLossData.every(item => item.value === 0) ? (
+          <div className="flex h-full items-center justify-center">
+            <p>No match data available for this type</p>
+          </div>
+        ) : (
+          <ResponsiveContainer width="100%" height="90%">
+            <PieChart>
+              <Pie
+                data={winLossData}
+                cx="50%"
+                cy="50%"
+                innerRadius={60}
+                outerRadius={80}
+                paddingAngle={5}
+                dataKey="value"
+              >
+                {winLossData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip />
+            </PieChart>
+          </ResponsiveContainer>
+        )}
+      </CardContent>
     </Card>
   );
 }

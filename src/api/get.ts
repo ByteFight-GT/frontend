@@ -238,3 +238,15 @@ export async function getNumberPlayedMatches() {
   const logs = await response.json();
   return logs;  
 }
+
+export async function getStatsByTeamAndReason(teamId: number, reason: string) {
+  const response = await fetch(`${WEBSERVER}/api/v1/game-match/public/stats?teamId=${teamId}&reason=${reason}`, {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+    }
+  });
+  console.log(response)
+  const logs = await response.json();
+  return logs;  
+}
