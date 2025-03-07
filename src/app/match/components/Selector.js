@@ -23,9 +23,6 @@ export default function Selector({setMatchId}) {
       setMatchId(value);
   }
 
-
-
-
 return (
   <Select onValueChange={handleChange}>
     <SelectTrigger className="w-[180px]">

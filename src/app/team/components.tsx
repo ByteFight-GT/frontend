@@ -435,6 +435,7 @@ interface MatchData {
     createdAt: string;
     processedAt: string;
     timesQueued: number;
+    map: string;        
 }
 
 interface MatchHistoryProps {
@@ -478,6 +479,7 @@ export function MatchHistoryCard({ match, thisTeamName, isPublic, myTeamId }: Ma
                     <span className="text-white">Result:</span> {matchStatus}
                 </p>
                 <p className='text-lg'>Match Type: {match.reason}</p>
+                <p className='text-lg'>Map: {match.map}</p>
             </div>
             <div className="ml-auto flex items-center space-x-4">
                 <p className='text-lg'>Match played: {formattedDate} {formattedTime}</p>
@@ -497,6 +499,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   const [index, setIndex] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [otherTeam, setOtherTeam] = useState('');
+  const [searchMap, setSearchMap] = useState('');
   const [matchType, setMatchType] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [searchKey, setSearchKey] = useState(0); // Add a key to control when searches happen
@@ -526,8 +529,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
     fetchKey,
     () => {
       if (isSearching && (otherTeam || matchType)) {           
-        console.log(team)
-        return getSearchedLogsPage(index, teamId || team.id, otherTeam, matchType);
+        return getSearchedLogsPage(index, teamId || team.id, otherTeam, matchType, searchMap);
       } else if (isPublic && teamId) {
         return getPublicLogsPage(index, teamId);
       } else {
@@ -535,8 +537,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
       }
     }
   );
-  
-  
+      
   
   // Handle search button click
   const handleSearch = () => {
@@ -553,6 +554,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   const handleClearSearch = () => {
     setOtherTeam('');
     setMatchType('');
+    setSearchMap('');
     setIsSearching(false);
     setIndex(0);
     setTotalPages(0);
@@ -608,6 +610,13 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
                 onKeyPress={handleKeyPress}
                 placeholder="Enter Opponent Team Name"
               />
+              <Input
+                id="map"
+                value={searchMap}
+                onChange={(e) => setSearchMap(e.target.value)}
+                placeholder='Enter Map'
+              />
+              
               <Select onValueChange={(value) => setMatchType(value)}>
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder={matchType || "Type"} />

@@ -125,7 +125,7 @@ export async function getMyLogsPage(jwt:string, page: number) {
   return logs
 }
 
-export async function getSearchedLogsPage(page: number, teamId: string, otherTeam: string, matchType: string) {
+export async function getSearchedLogsPage(page: number, teamId: string, otherTeam: string, matchType: string, map: string) {
   
   const searchParams = new URLSearchParams();
   if (otherTeam) {
@@ -133,6 +133,10 @@ export async function getSearchedLogsPage(page: number, teamId: string, otherTea
   }
   if (matchType && matchType !== 'ALL') {
     searchParams.append('reason', matchType);
+  }
+  
+  if (map) {
+    searchParams.append('map', map);
   }
 
   console.log(searchParams.toString())
