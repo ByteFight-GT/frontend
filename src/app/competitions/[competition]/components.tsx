@@ -1,9 +1,8 @@
 'use client'
 import React from 'react'
-import ReactMarkdown from 'react-markdown'
-
+import MarkdownWrapper from '@/components/MarkdownWrapper'
 // The markdown content as a string
-const markdownContent = `
+const rulesContent = `
 ## Teams
 * Users may compete in teams of up to 2 members. Head to Profile Icon > Find Team to create or join a team. Teams may be created at any time, but must be finalized by the submission deadline.
 * Use the team code displayed in the team page to invite others to your team.
@@ -29,26 +28,7 @@ To be awarded at the final tournament:
 
 export function RulesMd() {
     return (
-        <MarkdownWrapper content={markdownContent} />
+        <MarkdownWrapper content={rulesContent} />
     )
 }
 
-
-
-export function MarkdownWrapper({content}: {content: string}) {
-    return (
-        <div className="markdown-content">
-          <ReactMarkdown 
-            components={{
-              h1: ({node, ...props}) => <h1 className="text-3xl font-bold mt-6 mb-4" {...props} />,
-              h2: ({node, ...props}) => <h2 className="text-2xl font-semibold mt-5 mb-3" {...props} />,
-              ul: ({node, ...props}) => <ul className="list-disc pl-6 mb-4" {...props} />,
-              li: ({node, ...props}) => <li className="mb-1" {...props} />,
-              p: ({node, ...props}) => <p className="mb-4" {...props} />
-            }}
-          >
-            {content}
-          </ReactMarkdown>
-        </div>
-      )
-}

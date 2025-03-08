@@ -15,18 +15,18 @@ export default function PlayerStats({ currentMatchStateIndex, matchStates }) {
       <h2 className="text-lg font-bold mb-4">Player Stats</h2>
       <div className="flex flex-col gap-2">
         <div>
-          <strong>Player A:</strong> 
+          <strong>Player <span className='text-green-400'>A</span>:</strong> 
           <span> Apples Eaten: {a_apples_eaten}, Length: {a_length}</span>
         </div>
         <div>
-          <strong>Player B:</strong> 
+          <strong>Player <span className='text-blue-400'>B</span>:</strong> 
           <span> Apples Eaten: {b_apples_eaten}, Length: {b_length}</span>
         </div>
         <div>
           <strong>Turn:</strong> {a_to_play ? "Player A" : "Player B"}
         </div>
         <div className="flex flex-row justify-between">
-            <div className="space-x-2"> 
+            <div className="space-x-2 flex flex-col"> 
               <strong>Player A Time:</strong>
               <span>{time_a.toFixed(2)}</span>
             </div>
