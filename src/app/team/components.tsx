@@ -41,6 +41,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { toast } from 'sonner';
+import { Swords } from 'lucide-react';
 
 
 const MATCH_TYPES = ['ALL', 'LADDER', 'TOURNAMENT', 'VALIDATION', "SCRIMMAGE"];
@@ -748,9 +749,10 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   interface ScrimmageButtonProps {
     session: any;
     teamId: string | null;
+    leaderboard?: boolean;
   }
 
-  export function ScrimmageButton({ session, teamId }: ScrimmageButtonProps) {
+  export function ScrimmageButton({ session, teamId, leaderboard=false }: ScrimmageButtonProps) {
     const [error, setError] = useState<string | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
@@ -807,13 +809,17 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
                 setError(null);
                 setIsDialogOpen(true);
               }}>
-                {isSelf? "Self Scrimmage": "Scrimmage"}
+                {leaderboard ?
+                  <Swords/>
+                  :
+                  isSelf ? "Self Scrimmage": "Scrimmage"
+                }
               </Button>
             </DialogTrigger>   
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Scrimmage</DialogTitle>
-                <DialogDescription>Submit a scrimmage against an opponent</DialogDescription>
+                <DialogDescription>Submit a scrimmage against {isSelf? "yourself": "an opponent"}</DialogDescription>
               </DialogHeader>
               <Label>
                 Map

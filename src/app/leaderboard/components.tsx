@@ -26,6 +26,8 @@ import LinkedTeamName from "@/components/linked-team-name";
 import Link from "next/link";
 import { Input } from '@/components/ui/input';
 import { Button } from "@/components/ui/button";
+import { Icon, Swords } from "lucide-react";
+import { ScrimmageButton } from "../team/components";
 
 export default function WholeLeaderboard({session}: {session: any}) {
     const [teamName, setTeamName] = useState("");
@@ -141,7 +143,7 @@ export function LeaderboardTable({
                             <TableHead className="font-bold text-yellow-400">Team</TableHead>
                             <TableHead className="font-bold text-yellow-400">Members</TableHead>
                             <TableHead className="font-bold text-yellow-400">Quote</TableHead>
-                            <TableHead className="font-bold text-right text-yellow-400">ELO</TableHead>
+                            <TableHead className="font-bold text-yellow-400">ELO</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -169,8 +171,15 @@ export function LeaderboardTable({
                                             </Tooltip>
                                         </TooltipProvider>
                                     </TableCell>
-                                    <TableCell className="text-right">
+                                    <TableCell>
                                         {team.glicko !== null && team.glicko !== undefined ? team.glicko.toFixed(2) : "N/A"}
+                                    </TableCell>
+                                    <TableCell>
+                                        {myTeam && (myTeam.id == team.teamId) ?
+                                            <ScrimmageButton leaderboard={true} session={session} teamId={null}/>
+                                            :
+                                            <ScrimmageButton leaderboard={true} session={session} teamId={team.teamId}/>
+                                        }
                                     </TableCell>
                                 </TableRow>
                             ))
