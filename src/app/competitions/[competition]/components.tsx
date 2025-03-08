@@ -71,7 +71,7 @@ Tiebreaks occur if the turn count reaches 2000 and is determined in the followin
 ## Actions
 * **Action** - Either performing a *move*, placing a *trap*.
 * **Move** - A move is a single cardinal or intercardinal direction, represented by an enum. See \`game.enums.Action\` for more.
-* **Length** - How long a snake is, including length that has been queued but not actualized on the map. Is also a \`game.enums.Action\`.
+* **Length** - How long a snake is, including length that has been queued but not actualized on the map.
 * **Turn** - An entire turn is a single action or a series of actions (in the form of a list or array), consisting of at least one move. 
 
 **Moves:**
