@@ -77,7 +77,9 @@ export function Hosts() {
                 </div>
                 <div className="flex flex-row justify-center space-x-16">                     
                     <Image src="/logo.png" width={220} height={170} alt="bytefight"/>                                            
+                    <a href="https://www.instagram.com/aigatech/">
                     <Image src="/aigt.png" width={200} height={200} alt="aigt"/>                    
+                    </a>
                 </div>
             </div>
         </section>
