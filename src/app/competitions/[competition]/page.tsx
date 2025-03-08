@@ -4,16 +4,16 @@ import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../components";
 import { getTeam } from "@/api/get";
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { redirect } from "next/navigation";
+import Rules from "../../markdown/rules.md";
+import { RulesMd } from "./components";
 
 interface CompetitionPageProps {
   params: Promise<{ competition: string }>;
@@ -65,7 +65,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
       {/* </Breadcrumb> */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-row justify-between">
-          <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
+          <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl text-yellow-400">
             {competition}
           </h1> 
           <div className="flex flex-row gap-4">
@@ -87,11 +87,14 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
         </p> */}
       </div>
       <div className="flex flex-col gap-4">
-        <h2 className="scroll-m-20 pb-2 text-3xl font-semibold tracking-tight first:mt-0">
-          How to Submit Your Bot
-        </h2>
-        <p>You must submit a .zip file. </p>
-        <p>New matches are generated every hour. During match generation, you will be given 4 matches against players similar to your ELO. You can track when the next matches will be on the Leaderboard Page.</p>              
+        <Accordion type="single" collapsible className="w-full">
+        <AccordionItem value="item-1">
+            <AccordionTrigger><h1 className="text-4xl font-bold">ByteFight 2025: Competition Rules</h1></AccordionTrigger>
+            <AccordionContent>
+            <RulesMd />
+            </AccordionContent>
+            </AccordionItem>          
+        </Accordion>
       </div>
     </div>
   )

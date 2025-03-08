@@ -187,5 +187,7 @@ export function ProfileOrSignUpButton({session}:SessionProps) {
         {session ? <ProfileButton/> : <SignupButton/>}
         </>
     )
-}   
+}
+
+
 
