@@ -13,7 +13,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { redirect } from "next/navigation";
 import Rules from "../../markdown/rules.md";
-import { RulesMd } from "./components";
+import { CompetitonRulesMd, GameRulesMd } from "./components";
 
 interface CompetitionPageProps {
   params: Promise<{ competition: string }>;
@@ -89,11 +89,17 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
       <div className="flex flex-col gap-4">
         <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="item-1">
+            <AccordionTrigger><h1 className="text-4xl font-bold">Game Rules</h1></AccordionTrigger>
+            <AccordionContent>
+            <GameRulesMd />
+            </AccordionContent>
+            </AccordionItem> 
+        <AccordionItem value="item-2">
             <AccordionTrigger><h1 className="text-4xl font-bold">ByteFight 2025: Competition Rules</h1></AccordionTrigger>
             <AccordionContent>
-            <RulesMd />
+            <CompetitonRulesMd />
             </AccordionContent>
-            </AccordionItem>          
+            </AccordionItem>         
         </Accordion>
       </div>
     </div>
