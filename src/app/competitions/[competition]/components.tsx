@@ -1,6 +1,16 @@
 'use client'
 import React from 'react'
 import MarkdownWrapper from '@/components/MarkdownWrapper'
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+  } from "@/components/ui/accordion"
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFileAlt } from '@fortawesome/free-solid-svg-icons';
+import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 // The markdown content as a string
 
 
@@ -137,3 +147,32 @@ For this first competition we are only allowing access to python standard librar
     )    
 }
 
+export function InfoAccordion() {
+    return (        <Accordion type="single" collapsible className="w-full">
+        <AccordionItem value="item-1">
+            <AccordionTrigger><h1 className="text-2xl font-bold">Game Rules</h1></AccordionTrigger>
+            <AccordionContent>
+            <GameRulesMd />
+            </AccordionContent>
+            </AccordionItem> 
+        <AccordionItem value="item-2">
+            <AccordionTrigger><h1 className="text-2xl font-bold">ByteFight 2025: Competition Rules</h1></AccordionTrigger>
+            <AccordionContent>
+            <CompetitonRulesMd />
+            </AccordionContent>
+            </AccordionItem>         
+        </Accordion>)
+}
+
+export function DocsButton() {
+    const router = useRouter()
+
+    const routeToDocs = () => {
+        router.push("/game-docs/index.html")
+    }
+
+    return (   
+    <Button onClick={routeToDocs}>
+            Documentation <FontAwesomeIcon icon={faFileAlt} className="mr-2" /> 
+      </Button>)
+}

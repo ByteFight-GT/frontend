@@ -3,17 +3,11 @@
 import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../components";
 import { getTeam } from "@/api/get";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { redirect } from "next/navigation";
-import Rules from "../../markdown/rules.md";
-import { CompetitonRulesMd, GameRulesMd } from "./components";
+import { DocsButton, InfoAccordion } from "./components";
+
+
 
 interface CompetitionPageProps {
   params: Promise<{ competition: string }>;
@@ -87,20 +81,10 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
         </p> */}
       </div>
       <div className="flex flex-col gap-4">
-        <Accordion type="single" collapsible className="w-full">
-        <AccordionItem value="item-1">
-            <AccordionTrigger><h1 className="text-2xl font-bold">Game Rules</h1></AccordionTrigger>
-            <AccordionContent>
-            <GameRulesMd />
-            </AccordionContent>
-            </AccordionItem> 
-        <AccordionItem value="item-2">
-            <AccordionTrigger><h1 className="text-2xl font-bold">ByteFight 2025: Competition Rules</h1></AccordionTrigger>
-            <AccordionContent>
-            <CompetitonRulesMd />
-            </AccordionContent>
-            </AccordionItem>         
-        </Accordion>
+          <InfoAccordion/>
+        <div className="flex flex-row justify-center">
+          <DocsButton/>
+        </div>
       </div>
     </div>
   )
