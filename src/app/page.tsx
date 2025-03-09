@@ -1,6 +1,6 @@
 // import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-import { Hero, Hosts, About, GetStarted } from './components';
+import { Hero, Hosts, About, GetStarted, Sponsors, Prizes } from './components';
 import { createClient } from '@/utils/server';
 
 export default async function Home() {
@@ -14,8 +14,10 @@ export default async function Home() {
     <main>            
       {/* Hero Section */}
       <Hero session={session}/>
+      <Sponsors/>
       <About session={session}/>
       <GetStarted/>
+      <Prizes/>
       <Hosts/>
     </main>
   );
