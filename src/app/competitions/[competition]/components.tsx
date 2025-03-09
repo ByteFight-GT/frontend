@@ -150,13 +150,13 @@ For this first competition we are only allowing access to python standard librar
 export function InfoAccordion() {
     return (        <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="item-1">
-            <AccordionTrigger><h1 className="text-2xl font-bold">Game Rules</h1></AccordionTrigger>
+            <AccordionTrigger><h1 className="text-2xl font-bold">Snake Game Rules</h1></AccordionTrigger>
             <AccordionContent>
             <GameRulesMd />
             </AccordionContent>
             </AccordionItem> 
         <AccordionItem value="item-2">
-            <AccordionTrigger><h1 className="text-2xl font-bold">ByteFight 2025: Competition Rules</h1></AccordionTrigger>
+            <AccordionTrigger><h1 className="text-2xl font-bold">Competition Rules</h1></AccordionTrigger>
             <AccordionContent>
             <CompetitonRulesMd />
             </AccordionContent>
