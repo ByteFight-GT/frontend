@@ -12,6 +12,7 @@ import { CodeBlock }from '@/components/ui/code-block';
 import useSWR from 'swr';
 import { getNumberPlayedMatches, getNumberPlayers } from '@/api/get';
 import SlotCounter from 'react-slot-counter';
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
 interface SessionProps {
     session: any;
@@ -81,6 +82,19 @@ export function Hosts() {
                     <Image src="/aigt.png" width={200} height={200} alt="aigt"/>                    
                     </a>
                 </div>
+            </div>
+        </section>
+
+    )
+}
+export function Sponsors() {
+    return (
+        <section className="w-full bg-background flex items-center justify-center h-full pb-24">
+            <div className = "container mx-auto">
+                <div className="flex flex-row items-center justify-center mb-8 gap-4">
+                    <p className='font-bold text-3xl text-center'>Sponsored by</p>
+                    <Image src="/google.png" width={220} height={170} alt="google"/>   
+                </div>                                                         
             </div>
         </section>
 
@@ -165,7 +179,7 @@ class PlayerController:
       `;
 
       return (
-        <div id="getStartedSection" className="mx-auto w-full md:px-24 pb-24">
+        <div id="getStartedSection" className="mx-auto w-full md:px-24 pb-32">
          <div className='flex-col md:flex md:flex-row md:items-center md:justify-center space-y-4 md:space-y-0 w-screen md:w-full '>
             <div className="text-4xl font-bold text-center md:text-left md:flex-1">
                 <p>Build Your Snake Bot With <span className="text-yellow-400">Two</span> Functions</p>                 
@@ -181,6 +195,57 @@ class PlayerController:
          </div>
         </div>
         );
+}
+
+export function Prizes() {    
+
+    return (
+    <div id="prizesSection" className="mx-auto w-full md:px-24 pb-32">
+        <div className='flex-col md:flex md:flex-row md:items-center md:justify-center space-y-4 md:space-y-0 w-screen md:w-full'>
+        <div className=" md:text-left md:flex-1">
+            <p className='text-4xl font-bold pb-8'>Fight for <span className="text-yellow-400">$1000</span> in Prizes</p>
+            <Accordion type="single" collapsible className='pr-8' defaultValue="first-place">
+                <AccordionItem value="first-place">
+                    <AccordionTrigger>1st Place (~$750 value)</AccordionTrigger>
+                    <AccordionContent>
+                        <p>2 QK75N Mechanical Keyboards (barebones)</p>
+                        <p>Up to $150 toward keycaps and switches</p>
+                        <p>Commemorative Plaque</p>
+                    </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="second-place">
+                    <AccordionTrigger>2nd Place (~$250 value)</AccordionTrigger>
+                    <AccordionContent>
+                        <p>2 Bridge75 Keyboards (prebuilt)</p>
+                        <p>Commemorative Plaque</p>
+                    </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="third-place">
+                    <AccordionTrigger>3rd Place</AccordionTrigger>
+                    <AccordionContent>
+                        <p>Commemorative Plaque</p>
+                    </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="fourth-to-eighth">
+                    <AccordionTrigger>4th - 8th Place</AccordionTrigger>
+                    <AccordionContent>
+                        <p>Signed awards from the College of Computing</p>
+                    </AccordionContent>
+                </AccordionItem>
+            </Accordion>            
+        </div>
+        <div className="md:p-2 md:flex-1 flex justify-center">
+            <Image 
+                src="/QK75N.webp" 
+                alt="QK75N"
+                width={600}
+                height={338}
+                className='rounded-xl'
+            />
+        </div>
+        </div>
+    </div>
+    );
 }
 
 export function ProfileOrSignUpButton({session}:SessionProps) {
