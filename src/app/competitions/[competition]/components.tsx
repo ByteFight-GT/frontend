@@ -65,6 +65,7 @@ Tiebreaks occur if the turn count reaches 2000 and is determined in the followin
 
 * Whichever team has eaten more apples
 * Whichever team has the snake with the longer length at the end
+* Whichever team has more time left on their clock (within a 5 second margin of error). 
 * If the above tiebreaks both don't work, the game is a tie.
 
 
@@ -105,7 +106,7 @@ Whenever the snake head moves onto a cell with an apple, the snake will gain 2 l
 
 
 **Portals:**
-Whenever the snake head moves onto a cell with a portal, they will pass through warped space and time to emerge out their respective symmetrically-reflected portal. Portals technically exist as the "same cell" in space. If a snake occupies one end of the portal, they also occupy the other end. The same goes for apples and traps: the same apple and trap exist at each end of the portal, so you can interact with them by stepping through either end of the portal.
+Whenever the snake head moves onto a cell with a portal, they will pass through warped space and time to emerge out their respective partner portal. Portals technically exist as the "same cell" in space. If a snake occupies one end of the portal, they also occupy the other end. The same goes for apples and traps: the same apple and trap exist at each end of the portal, so you can interact with them by stepping through either end of the portal.
 
 **Decay:**
 After 1000 turns, snakes become infected with the logic plague, causing them to **decay**. Snakes will lose 1 length every 15 turns at the beginning of their turn. At 1600 turns, this rate increases to every 10 turns. At 1800 turns, this rate increases to every 5 turns. At 1950 turns, this rate increases to every turn.
