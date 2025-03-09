@@ -91,7 +91,7 @@ export function Sponsors() {
     return (
         <section className="w-full bg-background flex items-center justify-center h-full pb-24">
             <div className = "container mx-auto">
-                <div className="flex flex-row items-center justify-center mb-8 gap-4">
+                <div className="flex flex-col md:flex-row items-center justify-center mb-8 gap-4 ">
                     <p className='font-bold text-3xl text-center'>Sponsored by</p>
                     <Image src="/google.png" width={220} height={170} alt="google"/>   
                 </div>                                                         
@@ -203,7 +203,7 @@ export function Prizes() {
     <div id="prizesSection" className="mx-auto w-full md:px-24 pb-32">
         <div className='flex-col md:flex md:flex-row md:items-center md:justify-center space-y-4 md:space-y-0 w-screen md:w-full'>
         <div className=" md:text-left md:flex-1">
-            <p className='text-4xl font-bold pb-8'>Fight for <span className="text-yellow-400">$1000</span> in Prizes</p>
+            <p className='text-4xl font-bold pb-8'>Compete for <span className="text-yellow-400">$1000</span> in Prizes</p>
             <Accordion type="single" collapsible className='pr-8' defaultValue="first-place">
                 <AccordionItem value="first-place">
                     <AccordionTrigger>1st Place (~$750 value)</AccordionTrigger>
