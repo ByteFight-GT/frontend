@@ -39,7 +39,6 @@ export default function ProfileDropdown({ session }: SessionProps) {
       }
     }, [jwt, fetchTeam]);
 
-    console.log(hasTeam)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
