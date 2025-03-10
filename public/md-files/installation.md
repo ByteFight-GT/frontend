@@ -8,7 +8,7 @@ In your `workspace` folder, there will be a sample player which shows how to cal
 ## Prebuilt Clients
 See if your architecture and OS combination has a prebuilt client:
 * Windows 11, x64
-* Mac Sierra 10.12+, ARM (M-chip)
+* Mac Sierra 10.12+, ARM (M-chip) - NOTE: after opening, it might not be able to verify. See https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac.
 * Ubuntu Linux 22.04+, x64
 
 If it doesn't, see the Unbuilt Clients section for how to build the client for your computer.
