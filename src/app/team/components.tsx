@@ -759,7 +759,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
     const [selectedMap, setSelectedMap] = useState<string | null>(null);
     const [numScrimmages, setNumScrimmages] = useState<number>(1)
     
-    const maps = ["pillars", "great_divide", "cage", "empty"];
+    const maps = ["pillars", "great_divide", "cage", "empty", "empty_large", "ssspline", "combustible_lemons"];
     
     const { data: myTeam, error: myTeamError } = useSWR(
       session?.access_token ? '/api/v1/team/my-team' : null,
