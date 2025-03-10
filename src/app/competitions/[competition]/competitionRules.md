@@ -8,7 +8,7 @@ This is **ByteFight 2025: Snake**.
 ## Getting Started
 **Download our client:** See bytefight.org and find the client that matches your distribution.
 
-### Setting up an IDE
+## Setting up an IDE
 For the inaugural season of ByteFight we will only be supporting Python, so we highly recommend installing **VS Code** or **PyCharm**. You do not need to install any python packages since they come packaged with the client. Instead, simply go to bytefight.org and download the scaffold, which contains the libraries you will use to read and interact with the game, documentation for those libraries, and the sample player.
 
 ## General Game Rules
@@ -73,7 +73,7 @@ Whenever the snake head moves onto a cell with a portal, they will pass through 
 **Decay:**
 After 1000 turns, snakes become infected with the logic plague, causing them to **decay**. Snakes will lose 1 length every 15 turns at the beginning of their turn. At 1600 turns, this rate increases to every 10 turns. At 1800 turns, this rate increases to every 5 turns. At 1950 turns, this rate increases to every turn.
 
-### How to Play
+## How to Play
 **Playing the game:**
 Players will be given a \`player_board\` instance, a copy of the main board through which they can visualize and interact with the game. On your turn, you will either \`bid\`
 or \`play\` as described by the function in your \`controller.py\` class. A \`bid\` should return a valid integer, and a \`play\` should return a valid turn, comprised of actions. Note that returning \`enums.Action.FF\` as any part of your turn will cause you to forfeit the game. Do not use \`enums.Action.FF\` when calling player functions as it may lead to undefined behavior.
