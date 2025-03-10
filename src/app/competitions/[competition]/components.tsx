@@ -146,7 +146,7 @@ export function InstallButton() {
                 <DialogHeader>
                     <DialogTitle>Installation</DialogTitle>
                     <DialogDescription>
-                        Please Downlaod the Client and Game
+                        Please Download the Client and Game
                     </DialogDescription>
                 </DialogHeader>
                 <Label>
@@ -168,7 +168,7 @@ export function InstallButton() {
                 { os && 
                 <div className='flex flex-row gap-4 justify-center'>
                     <Button onClick={() => handleInstall(`clients/${os}.zip`)}>{os} Client<Download/></Button> 
-                    <Button onClick={() => handleInstall(`clients/Game.zip`)}>Game<Download/></Button>``
+                    <Button onClick={() => handleInstall(`clients/Game.zip`)}>Game<Download/></Button>
                 </div>
                 }                        
 
