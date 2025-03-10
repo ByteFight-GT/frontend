@@ -23,7 +23,7 @@ export function InstallationMd() {
     const [content, setContent] = useState('');
 
     useEffect(() => {
-        fetchMarkdown('/installation.md').then(setContent);
+        fetchMarkdown('/md-files/installation.md').then(setContent);
     }, []);
 
 
@@ -36,7 +36,7 @@ export function CompetitonRulesMd() {
     const [content, setContent] = useState('');
 
     useEffect(() => {
-        fetchMarkdown('/competitionRules.md').then(setContent);
+        fetchMarkdown('/md-files/competitionRules.md').then(setContent);
     }, []);
 
     return (
@@ -48,7 +48,7 @@ export function GameRulesMd() {
     const [content, setContent] = useState('');
     
     useEffect(() => {
-        fetchMarkdown('/gameRules.md').then(setContent);
+        fetchMarkdown('/md-files/gameRules.md').then(setContent);
     }
     , []);
 

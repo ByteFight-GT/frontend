@@ -117,9 +117,9 @@
 </span><span id="L-16"><a href="#L-16"><span class="linenos"> 16</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-17"><a href="#L-17"><span class="linenos"> 17</span></a><span class="sd">        Initializes the queue with specified dimensions and capacity.</span>
 </span><span id="L-18"><a href="#L-18"><span class="linenos"> 18</span></a>
-</span><span id="L-19"><a href="#L-19"><span class="linenos"> 19</span></a><span class="sd">        Parameters:</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos"> 20</span></a><span class="sd">            dim (int, optional): The dimension of the queue. Defaults to 2.</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos"> 21</span></a><span class="sd">            init_capacity (int, optional): The initial capacity of the queue. Defaults to 50.</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos"> 19</span></a><span class="sd">        Parameters:  </span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos"> 20</span></a><span class="sd">            dim (int, optional): The dimension of the queue. Defaults to 2.  </span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos"> 21</span></a><span class="sd">            init_capacity (int, optional): The initial capacity of the queue. Defaults to 50.  </span>
 </span><span id="L-22"><a href="#L-22"><span class="linenos"> 22</span></a><span class="sd">            copy (bool, optional): Whether the queue is initializing as a copy.</span>
 </span><span id="L-23"><a href="#L-23"><span class="linenos"> 23</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-24"><a href="#L-24"><span class="linenos"> 24</span></a>
@@ -135,7 +135,7 @@
 </span><span id="L-34"><a href="#L-34"><span class="linenos"> 34</span></a>
 </span><span id="L-35"><a href="#L-35"><span class="linenos"> 35</span></a>    <span class="k">def</span> <span class="nf">get_copy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Queue&quot;</span><span class="p">:</span>
 </span><span id="L-36"><a href="#L-36"><span class="linenos"> 36</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="L-37"><a href="#L-37"><span class="linenos"> 37</span></a><span class="sd">        Returns: </span>
+</span><span id="L-37"><a href="#L-37"><span class="linenos"> 37</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-38"><a href="#L-38"><span class="linenos"> 38</span></a><span class="sd">            Queue: A deep copy of the current queue.</span>
 </span><span id="L-39"><a href="#L-39"><span class="linenos"> 39</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-40"><a href="#L-40"><span class="linenos"> 40</span></a>        <span class="n">new_q</span> <span class="o">=</span> <span class="n">Queue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">)</span>
@@ -150,7 +150,7 @@
 </span><span id="L-49"><a href="#L-49"><span class="linenos"> 49</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-50"><a href="#L-50"><span class="linenos"> 50</span></a><span class="sd">        Enqueues a value at the tail of the queue.</span>
 </span><span id="L-51"><a href="#L-51"><span class="linenos"> 51</span></a>
-</span><span id="L-52"><a href="#L-52"><span class="linenos"> 52</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-52"><a href="#L-52"><span class="linenos"> 52</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-53"><a href="#L-53"><span class="linenos"> 53</span></a><span class="sd">            move (numpy.ndarray): The value to enqueue.</span>
 </span><span id="L-54"><a href="#L-54"><span class="linenos"> 54</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-55"><a href="#L-55"><span class="linenos"> 55</span></a>        <span class="k">if</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="o">+</span><span class="mi">1</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">):</span>
@@ -174,7 +174,7 @@
 </span><span id="L-73"><a href="#L-73"><span class="linenos"> 73</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-74"><a href="#L-74"><span class="linenos"> 74</span></a><span class="sd">        Retrieves the value at the head of the queue without removing it.</span>
 </span><span id="L-75"><a href="#L-75"><span class="linenos"> 75</span></a>
-</span><span id="L-76"><a href="#L-76"><span class="linenos"> 76</span></a><span class="sd">        Returns:</span>
+</span><span id="L-76"><a href="#L-76"><span class="linenos"> 76</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-77"><a href="#L-77"><span class="linenos"> 77</span></a><span class="sd">            np.array: The value at the head of the queue.</span>
 </span><span id="L-78"><a href="#L-78"><span class="linenos"> 78</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-79"><a href="#L-79"><span class="linenos"> 79</span></a>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">])</span>
@@ -183,7 +183,7 @@
 </span><span id="L-82"><a href="#L-82"><span class="linenos"> 82</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-83"><a href="#L-83"><span class="linenos"> 83</span></a><span class="sd">        Retrieves the value at the tail of the queue without removing it.</span>
 </span><span id="L-84"><a href="#L-84"><span class="linenos"> 84</span></a>
-</span><span id="L-85"><a href="#L-85"><span class="linenos"> 85</span></a><span class="sd">        Returns:</span>
+</span><span id="L-85"><a href="#L-85"><span class="linenos"> 85</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-86"><a href="#L-86"><span class="linenos"> 86</span></a><span class="sd">            np.array: The value at the tail of the queue.</span>
 </span><span id="L-87"><a href="#L-87"><span class="linenos"> 87</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-88"><a href="#L-88"><span class="linenos"> 88</span></a>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">tail</span><span class="p">])</span>
@@ -192,7 +192,7 @@
 </span><span id="L-91"><a href="#L-91"><span class="linenos"> 91</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-92"><a href="#L-92"><span class="linenos"> 92</span></a><span class="sd">        Retrieves all values in the queue without removing them.</span>
 </span><span id="L-93"><a href="#L-93"><span class="linenos"> 93</span></a>
-</span><span id="L-94"><a href="#L-94"><span class="linenos"> 94</span></a><span class="sd">        Returns:</span>
+</span><span id="L-94"><a href="#L-94"><span class="linenos"> 94</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-95"><a href="#L-95"><span class="linenos"> 95</span></a><span class="sd">            numpy.ndarray: A numpy array containing all values in the queue.</span>
 </span><span id="L-96"><a href="#L-96"><span class="linenos"> 96</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-97"><a href="#L-97"><span class="linenos"> 97</span></a>
@@ -209,7 +209,7 @@
 </span><span id="L-108"><a href="#L-108"><span class="linenos">108</span></a><span class="sd">        Parameters:</span>
 </span><span id="L-109"><a href="#L-109"><span class="linenos">109</span></a><span class="sd">            num_moves (int): The number of values to retrieve from the tail toward the head.</span>
 </span><span id="L-110"><a href="#L-110"><span class="linenos">110</span></a>
-</span><span id="L-111"><a href="#L-111"><span class="linenos">111</span></a><span class="sd">        Returns:</span>
+</span><span id="L-111"><a href="#L-111"><span class="linenos">111</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-112"><a href="#L-112"><span class="linenos">112</span></a><span class="sd">            numpy.ndarray: A NumPy array containing the values starting from the tail and progressing toward the head.</span>
 </span><span id="L-113"><a href="#L-113"><span class="linenos">113</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-114"><a href="#L-114"><span class="linenos">114</span></a>        <span class="n">start</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tail</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="n">num_moves</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">)</span><span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span>
@@ -223,10 +223,10 @@
 </span><span id="L-122"><a href="#L-122"><span class="linenos">122</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-123"><a href="#L-123"><span class="linenos">123</span></a><span class="sd">        Retrieves `num_moves` values starting from the head and progressing toward the tail, without removing them.</span>
 </span><span id="L-124"><a href="#L-124"><span class="linenos">124</span></a>
-</span><span id="L-125"><a href="#L-125"><span class="linenos">125</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-125"><a href="#L-125"><span class="linenos">125</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-126"><a href="#L-126"><span class="linenos">126</span></a><span class="sd">            num_moves (int): The number of values to retrieve from the head toward the tail.</span>
 </span><span id="L-127"><a href="#L-127"><span class="linenos">127</span></a>
-</span><span id="L-128"><a href="#L-128"><span class="linenos">128</span></a><span class="sd">        Returns:</span>
+</span><span id="L-128"><a href="#L-128"><span class="linenos">128</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-129"><a href="#L-129"><span class="linenos">129</span></a><span class="sd">            numpy.ndarray: A NumPy array containing the values starting from the head and progressing toward the tail.</span>
 </span><span id="L-130"><a href="#L-130"><span class="linenos">130</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-131"><a href="#L-131"><span class="linenos">131</span></a>
@@ -241,7 +241,7 @@
 </span><span id="L-140"><a href="#L-140"><span class="linenos">140</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-141"><a href="#L-141"><span class="linenos">141</span></a><span class="sd">        Enqueues multiple values at the tail of the queue.</span>
 </span><span id="L-142"><a href="#L-142"><span class="linenos">142</span></a>
-</span><span id="L-143"><a href="#L-143"><span class="linenos">143</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-143"><a href="#L-143"><span class="linenos">143</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-144"><a href="#L-144"><span class="linenos">144</span></a><span class="sd">            moves (numpy.ndarray): The values to enqueue.</span>
 </span><span id="L-145"><a href="#L-145"><span class="linenos">145</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-146"><a href="#L-146"><span class="linenos">146</span></a>
@@ -265,7 +265,7 @@
 </span><span id="L-164"><a href="#L-164"><span class="linenos">164</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-165"><a href="#L-165"><span class="linenos">165</span></a><span class="sd">        Removes and returns a value at the head of the queue.</span>
 </span><span id="L-166"><a href="#L-166"><span class="linenos">166</span></a>
-</span><span id="L-167"><a href="#L-167"><span class="linenos">167</span></a><span class="sd">        Returns:</span>
+</span><span id="L-167"><a href="#L-167"><span class="linenos">167</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-168"><a href="#L-168"><span class="linenos">168</span></a><span class="sd">            numpy.ndarray: The value removed from the head of the queue.</span>
 </span><span id="L-169"><a href="#L-169"><span class="linenos">169</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-170"><a href="#L-170"><span class="linenos">170</span></a>        <span class="k">if</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="o">==</span><span class="mi">0</span><span class="p">):</span>
@@ -280,10 +280,10 @@
 </span><span id="L-179"><a href="#L-179"><span class="linenos">179</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-180"><a href="#L-180"><span class="linenos">180</span></a><span class="sd">        Removes and returns multiple values from the head of the queue.</span>
 </span><span id="L-181"><a href="#L-181"><span class="linenos">181</span></a>
-</span><span id="L-182"><a href="#L-182"><span class="linenos">182</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-182"><a href="#L-182"><span class="linenos">182</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-183"><a href="#L-183"><span class="linenos">183</span></a><span class="sd">            num_moves (int): The number of values to remove from the head of the queue.</span>
 </span><span id="L-184"><a href="#L-184"><span class="linenos">184</span></a>
-</span><span id="L-185"><a href="#L-185"><span class="linenos">185</span></a><span class="sd">        Returns:</span>
+</span><span id="L-185"><a href="#L-185"><span class="linenos">185</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-186"><a href="#L-186"><span class="linenos">186</span></a><span class="sd">            numpy.ndarray: An array containing the values removed from the head of the queue.</span>
 </span><span id="L-187"><a href="#L-187"><span class="linenos">187</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-188"><a href="#L-188"><span class="linenos">188</span></a>
@@ -298,7 +298,7 @@
 </span><span id="L-197"><a href="#L-197"><span class="linenos">197</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-198"><a href="#L-198"><span class="linenos">198</span></a><span class="sd">        Returns whether the queue is empty.</span>
 </span><span id="L-199"><a href="#L-199"><span class="linenos">199</span></a>
-</span><span id="L-200"><a href="#L-200"><span class="linenos">200</span></a><span class="sd">        Returns:</span>
+</span><span id="L-200"><a href="#L-200"><span class="linenos">200</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-201"><a href="#L-201"><span class="linenos">201</span></a><span class="sd">            bool: `True` if the queue is empty, `False` otherwise.</span>
 </span><span id="L-202"><a href="#L-202"><span class="linenos">202</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-203"><a href="#L-203"><span class="linenos">203</span></a>
@@ -334,9 +334,9 @@
 </span><span id="Queue-17"><a href="#Queue-17"><span class="linenos"> 17</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-18"><a href="#Queue-18"><span class="linenos"> 18</span></a><span class="sd">        Initializes the queue with specified dimensions and capacity.</span>
 </span><span id="Queue-19"><a href="#Queue-19"><span class="linenos"> 19</span></a>
-</span><span id="Queue-20"><a href="#Queue-20"><span class="linenos"> 20</span></a><span class="sd">        Parameters:</span>
-</span><span id="Queue-21"><a href="#Queue-21"><span class="linenos"> 21</span></a><span class="sd">            dim (int, optional): The dimension of the queue. Defaults to 2.</span>
-</span><span id="Queue-22"><a href="#Queue-22"><span class="linenos"> 22</span></a><span class="sd">            init_capacity (int, optional): The initial capacity of the queue. Defaults to 50.</span>
+</span><span id="Queue-20"><a href="#Queue-20"><span class="linenos"> 20</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Queue-21"><a href="#Queue-21"><span class="linenos"> 21</span></a><span class="sd">            dim (int, optional): The dimension of the queue. Defaults to 2.  </span>
+</span><span id="Queue-22"><a href="#Queue-22"><span class="linenos"> 22</span></a><span class="sd">            init_capacity (int, optional): The initial capacity of the queue. Defaults to 50.  </span>
 </span><span id="Queue-23"><a href="#Queue-23"><span class="linenos"> 23</span></a><span class="sd">            copy (bool, optional): Whether the queue is initializing as a copy.</span>
 </span><span id="Queue-24"><a href="#Queue-24"><span class="linenos"> 24</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-25"><a href="#Queue-25"><span class="linenos"> 25</span></a>
@@ -352,7 +352,7 @@
 </span><span id="Queue-35"><a href="#Queue-35"><span class="linenos"> 35</span></a>
 </span><span id="Queue-36"><a href="#Queue-36"><span class="linenos"> 36</span></a>    <span class="k">def</span> <span class="nf">get_copy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Queue&quot;</span><span class="p">:</span>
 </span><span id="Queue-37"><a href="#Queue-37"><span class="linenos"> 37</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="Queue-38"><a href="#Queue-38"><span class="linenos"> 38</span></a><span class="sd">        Returns: </span>
+</span><span id="Queue-38"><a href="#Queue-38"><span class="linenos"> 38</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue-39"><a href="#Queue-39"><span class="linenos"> 39</span></a><span class="sd">            Queue: A deep copy of the current queue.</span>
 </span><span id="Queue-40"><a href="#Queue-40"><span class="linenos"> 40</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-41"><a href="#Queue-41"><span class="linenos"> 41</span></a>        <span class="n">new_q</span> <span class="o">=</span> <span class="n">Queue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">)</span>
@@ -367,7 +367,7 @@
 </span><span id="Queue-50"><a href="#Queue-50"><span class="linenos"> 50</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-51"><a href="#Queue-51"><span class="linenos"> 51</span></a><span class="sd">        Enqueues a value at the tail of the queue.</span>
 </span><span id="Queue-52"><a href="#Queue-52"><span class="linenos"> 52</span></a>
-</span><span id="Queue-53"><a href="#Queue-53"><span class="linenos"> 53</span></a><span class="sd">        Parameters:</span>
+</span><span id="Queue-53"><a href="#Queue-53"><span class="linenos"> 53</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Queue-54"><a href="#Queue-54"><span class="linenos"> 54</span></a><span class="sd">            move (numpy.ndarray): The value to enqueue.</span>
 </span><span id="Queue-55"><a href="#Queue-55"><span class="linenos"> 55</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-56"><a href="#Queue-56"><span class="linenos"> 56</span></a>        <span class="k">if</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="o">+</span><span class="mi">1</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">):</span>
@@ -391,7 +391,7 @@
 </span><span id="Queue-74"><a href="#Queue-74"><span class="linenos"> 74</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-75"><a href="#Queue-75"><span class="linenos"> 75</span></a><span class="sd">        Retrieves the value at the head of the queue without removing it.</span>
 </span><span id="Queue-76"><a href="#Queue-76"><span class="linenos"> 76</span></a>
-</span><span id="Queue-77"><a href="#Queue-77"><span class="linenos"> 77</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue-77"><a href="#Queue-77"><span class="linenos"> 77</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue-78"><a href="#Queue-78"><span class="linenos"> 78</span></a><span class="sd">            np.array: The value at the head of the queue.</span>
 </span><span id="Queue-79"><a href="#Queue-79"><span class="linenos"> 79</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-80"><a href="#Queue-80"><span class="linenos"> 80</span></a>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">])</span>
@@ -400,7 +400,7 @@
 </span><span id="Queue-83"><a href="#Queue-83"><span class="linenos"> 83</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-84"><a href="#Queue-84"><span class="linenos"> 84</span></a><span class="sd">        Retrieves the value at the tail of the queue without removing it.</span>
 </span><span id="Queue-85"><a href="#Queue-85"><span class="linenos"> 85</span></a>
-</span><span id="Queue-86"><a href="#Queue-86"><span class="linenos"> 86</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue-86"><a href="#Queue-86"><span class="linenos"> 86</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue-87"><a href="#Queue-87"><span class="linenos"> 87</span></a><span class="sd">            np.array: The value at the tail of the queue.</span>
 </span><span id="Queue-88"><a href="#Queue-88"><span class="linenos"> 88</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-89"><a href="#Queue-89"><span class="linenos"> 89</span></a>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">tail</span><span class="p">])</span>
@@ -409,7 +409,7 @@
 </span><span id="Queue-92"><a href="#Queue-92"><span class="linenos"> 92</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-93"><a href="#Queue-93"><span class="linenos"> 93</span></a><span class="sd">        Retrieves all values in the queue without removing them.</span>
 </span><span id="Queue-94"><a href="#Queue-94"><span class="linenos"> 94</span></a>
-</span><span id="Queue-95"><a href="#Queue-95"><span class="linenos"> 95</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue-95"><a href="#Queue-95"><span class="linenos"> 95</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue-96"><a href="#Queue-96"><span class="linenos"> 96</span></a><span class="sd">            numpy.ndarray: A numpy array containing all values in the queue.</span>
 </span><span id="Queue-97"><a href="#Queue-97"><span class="linenos"> 97</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-98"><a href="#Queue-98"><span class="linenos"> 98</span></a>
@@ -426,7 +426,7 @@
 </span><span id="Queue-109"><a href="#Queue-109"><span class="linenos">109</span></a><span class="sd">        Parameters:</span>
 </span><span id="Queue-110"><a href="#Queue-110"><span class="linenos">110</span></a><span class="sd">            num_moves (int): The number of values to retrieve from the tail toward the head.</span>
 </span><span id="Queue-111"><a href="#Queue-111"><span class="linenos">111</span></a>
-</span><span id="Queue-112"><a href="#Queue-112"><span class="linenos">112</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue-112"><a href="#Queue-112"><span class="linenos">112</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue-113"><a href="#Queue-113"><span class="linenos">113</span></a><span class="sd">            numpy.ndarray: A NumPy array containing the values starting from the tail and progressing toward the head.</span>
 </span><span id="Queue-114"><a href="#Queue-114"><span class="linenos">114</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-115"><a href="#Queue-115"><span class="linenos">115</span></a>        <span class="n">start</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tail</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="n">num_moves</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">)</span><span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span>
@@ -440,10 +440,10 @@
 </span><span id="Queue-123"><a href="#Queue-123"><span class="linenos">123</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-124"><a href="#Queue-124"><span class="linenos">124</span></a><span class="sd">        Retrieves `num_moves` values starting from the head and progressing toward the tail, without removing them.</span>
 </span><span id="Queue-125"><a href="#Queue-125"><span class="linenos">125</span></a>
-</span><span id="Queue-126"><a href="#Queue-126"><span class="linenos">126</span></a><span class="sd">        Parameters:</span>
+</span><span id="Queue-126"><a href="#Queue-126"><span class="linenos">126</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Queue-127"><a href="#Queue-127"><span class="linenos">127</span></a><span class="sd">            num_moves (int): The number of values to retrieve from the head toward the tail.</span>
 </span><span id="Queue-128"><a href="#Queue-128"><span class="linenos">128</span></a>
-</span><span id="Queue-129"><a href="#Queue-129"><span class="linenos">129</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue-129"><a href="#Queue-129"><span class="linenos">129</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue-130"><a href="#Queue-130"><span class="linenos">130</span></a><span class="sd">            numpy.ndarray: A NumPy array containing the values starting from the head and progressing toward the tail.</span>
 </span><span id="Queue-131"><a href="#Queue-131"><span class="linenos">131</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-132"><a href="#Queue-132"><span class="linenos">132</span></a>
@@ -458,7 +458,7 @@
 </span><span id="Queue-141"><a href="#Queue-141"><span class="linenos">141</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-142"><a href="#Queue-142"><span class="linenos">142</span></a><span class="sd">        Enqueues multiple values at the tail of the queue.</span>
 </span><span id="Queue-143"><a href="#Queue-143"><span class="linenos">143</span></a>
-</span><span id="Queue-144"><a href="#Queue-144"><span class="linenos">144</span></a><span class="sd">        Parameters:</span>
+</span><span id="Queue-144"><a href="#Queue-144"><span class="linenos">144</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Queue-145"><a href="#Queue-145"><span class="linenos">145</span></a><span class="sd">            moves (numpy.ndarray): The values to enqueue.</span>
 </span><span id="Queue-146"><a href="#Queue-146"><span class="linenos">146</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-147"><a href="#Queue-147"><span class="linenos">147</span></a>
@@ -482,7 +482,7 @@
 </span><span id="Queue-165"><a href="#Queue-165"><span class="linenos">165</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-166"><a href="#Queue-166"><span class="linenos">166</span></a><span class="sd">        Removes and returns a value at the head of the queue.</span>
 </span><span id="Queue-167"><a href="#Queue-167"><span class="linenos">167</span></a>
-</span><span id="Queue-168"><a href="#Queue-168"><span class="linenos">168</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue-168"><a href="#Queue-168"><span class="linenos">168</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue-169"><a href="#Queue-169"><span class="linenos">169</span></a><span class="sd">            numpy.ndarray: The value removed from the head of the queue.</span>
 </span><span id="Queue-170"><a href="#Queue-170"><span class="linenos">170</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-171"><a href="#Queue-171"><span class="linenos">171</span></a>        <span class="k">if</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="o">==</span><span class="mi">0</span><span class="p">):</span>
@@ -497,10 +497,10 @@
 </span><span id="Queue-180"><a href="#Queue-180"><span class="linenos">180</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-181"><a href="#Queue-181"><span class="linenos">181</span></a><span class="sd">        Removes and returns multiple values from the head of the queue.</span>
 </span><span id="Queue-182"><a href="#Queue-182"><span class="linenos">182</span></a>
-</span><span id="Queue-183"><a href="#Queue-183"><span class="linenos">183</span></a><span class="sd">        Parameters:</span>
+</span><span id="Queue-183"><a href="#Queue-183"><span class="linenos">183</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Queue-184"><a href="#Queue-184"><span class="linenos">184</span></a><span class="sd">            num_moves (int): The number of values to remove from the head of the queue.</span>
 </span><span id="Queue-185"><a href="#Queue-185"><span class="linenos">185</span></a>
-</span><span id="Queue-186"><a href="#Queue-186"><span class="linenos">186</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue-186"><a href="#Queue-186"><span class="linenos">186</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue-187"><a href="#Queue-187"><span class="linenos">187</span></a><span class="sd">            numpy.ndarray: An array containing the values removed from the head of the queue.</span>
 </span><span id="Queue-188"><a href="#Queue-188"><span class="linenos">188</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-189"><a href="#Queue-189"><span class="linenos">189</span></a>
@@ -515,7 +515,7 @@
 </span><span id="Queue-198"><a href="#Queue-198"><span class="linenos">198</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue-199"><a href="#Queue-199"><span class="linenos">199</span></a><span class="sd">        Returns whether the queue is empty.</span>
 </span><span id="Queue-200"><a href="#Queue-200"><span class="linenos">200</span></a>
-</span><span id="Queue-201"><a href="#Queue-201"><span class="linenos">201</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue-201"><a href="#Queue-201"><span class="linenos">201</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue-202"><a href="#Queue-202"><span class="linenos">202</span></a><span class="sd">            bool: `True` if the queue is empty, `False` otherwise.</span>
 </span><span id="Queue-203"><a href="#Queue-203"><span class="linenos">203</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue-204"><a href="#Queue-204"><span class="linenos">204</span></a>
@@ -549,9 +549,9 @@ negative during part of the calculation.</p>
 </span><span id="Queue.__init__-17"><a href="#Queue.__init__-17"><span class="linenos">17</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.__init__-18"><a href="#Queue.__init__-18"><span class="linenos">18</span></a><span class="sd">        Initializes the queue with specified dimensions and capacity.</span>
 </span><span id="Queue.__init__-19"><a href="#Queue.__init__-19"><span class="linenos">19</span></a>
-</span><span id="Queue.__init__-20"><a href="#Queue.__init__-20"><span class="linenos">20</span></a><span class="sd">        Parameters:</span>
-</span><span id="Queue.__init__-21"><a href="#Queue.__init__-21"><span class="linenos">21</span></a><span class="sd">            dim (int, optional): The dimension of the queue. Defaults to 2.</span>
-</span><span id="Queue.__init__-22"><a href="#Queue.__init__-22"><span class="linenos">22</span></a><span class="sd">            init_capacity (int, optional): The initial capacity of the queue. Defaults to 50.</span>
+</span><span id="Queue.__init__-20"><a href="#Queue.__init__-20"><span class="linenos">20</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Queue.__init__-21"><a href="#Queue.__init__-21"><span class="linenos">21</span></a><span class="sd">            dim (int, optional): The dimension of the queue. Defaults to 2.  </span>
+</span><span id="Queue.__init__-22"><a href="#Queue.__init__-22"><span class="linenos">22</span></a><span class="sd">            init_capacity (int, optional): The initial capacity of the queue. Defaults to 50.  </span>
 </span><span id="Queue.__init__-23"><a href="#Queue.__init__-23"><span class="linenos">23</span></a><span class="sd">            copy (bool, optional): Whether the queue is initializing as a copy.</span>
 </span><span id="Queue.__init__-24"><a href="#Queue.__init__-24"><span class="linenos">24</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.__init__-25"><a href="#Queue.__init__-25"><span class="linenos">25</span></a>
@@ -568,9 +568,9 @@ negative during part of the calculation.</p>
 
             <div class="docstring"><p>Initializes the queue with specified dimensions and capacity.</p>
 
-<p>Parameters:
-    dim (int, optional): The dimension of the queue. Defaults to 2.
-    init_capacity (int, optional): The initial capacity of the queue. Defaults to 50.
+<p>Parameters: <br />
+    dim (int, optional): The dimension of the queue. Defaults to 2. <br />
+    init_capacity (int, optional): The initial capacity of the queue. Defaults to 50. <br />
     copy (bool, optional): Whether the queue is initializing as a copy.</p>
 </div>
 
@@ -611,7 +611,7 @@ negative during part of the calculation.</p>
     <a class="headerlink" href="#Queue.get_copy"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="Queue.get_copy-36"><a href="#Queue.get_copy-36"><span class="linenos">36</span></a>    <span class="k">def</span> <span class="nf">get_copy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Queue&quot;</span><span class="p">:</span>
 </span><span id="Queue.get_copy-37"><a href="#Queue.get_copy-37"><span class="linenos">37</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="Queue.get_copy-38"><a href="#Queue.get_copy-38"><span class="linenos">38</span></a><span class="sd">        Returns: </span>
+</span><span id="Queue.get_copy-38"><a href="#Queue.get_copy-38"><span class="linenos">38</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue.get_copy-39"><a href="#Queue.get_copy-39"><span class="linenos">39</span></a><span class="sd">            Queue: A deep copy of the current queue.</span>
 </span><span id="Queue.get_copy-40"><a href="#Queue.get_copy-40"><span class="linenos">40</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.get_copy-41"><a href="#Queue.get_copy-41"><span class="linenos">41</span></a>        <span class="n">new_q</span> <span class="o">=</span> <span class="n">Queue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">)</span>
@@ -624,7 +624,7 @@ negative during part of the calculation.</p>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Returns: 
+            <div class="docstring"><p>Returns: <br />
     Queue: A deep copy of the current queue.</p>
 </div>
 
@@ -645,7 +645,7 @@ negative during part of the calculation.</p>
 </span><span id="Queue.push-50"><a href="#Queue.push-50"><span class="linenos">50</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.push-51"><a href="#Queue.push-51"><span class="linenos">51</span></a><span class="sd">        Enqueues a value at the tail of the queue.</span>
 </span><span id="Queue.push-52"><a href="#Queue.push-52"><span class="linenos">52</span></a>
-</span><span id="Queue.push-53"><a href="#Queue.push-53"><span class="linenos">53</span></a><span class="sd">        Parameters:</span>
+</span><span id="Queue.push-53"><a href="#Queue.push-53"><span class="linenos">53</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Queue.push-54"><a href="#Queue.push-54"><span class="linenos">54</span></a><span class="sd">            move (numpy.ndarray): The value to enqueue.</span>
 </span><span id="Queue.push-55"><a href="#Queue.push-55"><span class="linenos">55</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.push-56"><a href="#Queue.push-56"><span class="linenos">56</span></a>        <span class="k">if</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="o">+</span><span class="mi">1</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">):</span>
@@ -669,7 +669,7 @@ negative during part of the calculation.</p>
 
             <div class="docstring"><p>Enqueues a value at the tail of the queue.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     move (numpy.ndarray): The value to enqueue.</p>
 </div>
 
@@ -690,7 +690,7 @@ negative during part of the calculation.</p>
 </span><span id="Queue.peek_head-74"><a href="#Queue.peek_head-74"><span class="linenos">74</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.peek_head-75"><a href="#Queue.peek_head-75"><span class="linenos">75</span></a><span class="sd">        Retrieves the value at the head of the queue without removing it.</span>
 </span><span id="Queue.peek_head-76"><a href="#Queue.peek_head-76"><span class="linenos">76</span></a>
-</span><span id="Queue.peek_head-77"><a href="#Queue.peek_head-77"><span class="linenos">77</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue.peek_head-77"><a href="#Queue.peek_head-77"><span class="linenos">77</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue.peek_head-78"><a href="#Queue.peek_head-78"><span class="linenos">78</span></a><span class="sd">            np.array: The value at the head of the queue.</span>
 </span><span id="Queue.peek_head-79"><a href="#Queue.peek_head-79"><span class="linenos">79</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.peek_head-80"><a href="#Queue.peek_head-80"><span class="linenos">80</span></a>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">])</span>
@@ -699,7 +699,7 @@ negative during part of the calculation.</p>
 
             <div class="docstring"><p>Retrieves the value at the head of the queue without removing it.</p>
 
-<p>Returns:
+<p>Returns: <br />
     np.array: The value at the head of the queue.</p>
 </div>
 
@@ -720,7 +720,7 @@ negative during part of the calculation.</p>
 </span><span id="Queue.peek_tail-83"><a href="#Queue.peek_tail-83"><span class="linenos">83</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.peek_tail-84"><a href="#Queue.peek_tail-84"><span class="linenos">84</span></a><span class="sd">        Retrieves the value at the tail of the queue without removing it.</span>
 </span><span id="Queue.peek_tail-85"><a href="#Queue.peek_tail-85"><span class="linenos">85</span></a>
-</span><span id="Queue.peek_tail-86"><a href="#Queue.peek_tail-86"><span class="linenos">86</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue.peek_tail-86"><a href="#Queue.peek_tail-86"><span class="linenos">86</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue.peek_tail-87"><a href="#Queue.peek_tail-87"><span class="linenos">87</span></a><span class="sd">            np.array: The value at the tail of the queue.</span>
 </span><span id="Queue.peek_tail-88"><a href="#Queue.peek_tail-88"><span class="linenos">88</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.peek_tail-89"><a href="#Queue.peek_tail-89"><span class="linenos">89</span></a>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">tail</span><span class="p">])</span>
@@ -729,7 +729,7 @@ negative during part of the calculation.</p>
 
             <div class="docstring"><p>Retrieves the value at the tail of the queue without removing it.</p>
 
-<p>Returns:
+<p>Returns: <br />
     np.array: The value at the tail of the queue.</p>
 </div>
 
@@ -750,7 +750,7 @@ negative during part of the calculation.</p>
 </span><span id="Queue.peek_all-92"><a href="#Queue.peek_all-92"><span class="linenos"> 92</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.peek_all-93"><a href="#Queue.peek_all-93"><span class="linenos"> 93</span></a><span class="sd">        Retrieves all values in the queue without removing them.</span>
 </span><span id="Queue.peek_all-94"><a href="#Queue.peek_all-94"><span class="linenos"> 94</span></a>
-</span><span id="Queue.peek_all-95"><a href="#Queue.peek_all-95"><span class="linenos"> 95</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue.peek_all-95"><a href="#Queue.peek_all-95"><span class="linenos"> 95</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue.peek_all-96"><a href="#Queue.peek_all-96"><span class="linenos"> 96</span></a><span class="sd">            numpy.ndarray: A numpy array containing all values in the queue.</span>
 </span><span id="Queue.peek_all-97"><a href="#Queue.peek_all-97"><span class="linenos"> 97</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.peek_all-98"><a href="#Queue.peek_all-98"><span class="linenos"> 98</span></a>
@@ -763,7 +763,7 @@ negative during part of the calculation.</p>
 
             <div class="docstring"><p>Retrieves all values in the queue without removing them.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: A numpy array containing all values in the queue.</p>
 </div>
 
@@ -788,7 +788,7 @@ negative during part of the calculation.</p>
 </span><span id="Queue.peek_many_tail-109"><a href="#Queue.peek_many_tail-109"><span class="linenos">109</span></a><span class="sd">        Parameters:</span>
 </span><span id="Queue.peek_many_tail-110"><a href="#Queue.peek_many_tail-110"><span class="linenos">110</span></a><span class="sd">            num_moves (int): The number of values to retrieve from the tail toward the head.</span>
 </span><span id="Queue.peek_many_tail-111"><a href="#Queue.peek_many_tail-111"><span class="linenos">111</span></a>
-</span><span id="Queue.peek_many_tail-112"><a href="#Queue.peek_many_tail-112"><span class="linenos">112</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue.peek_many_tail-112"><a href="#Queue.peek_many_tail-112"><span class="linenos">112</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue.peek_many_tail-113"><a href="#Queue.peek_many_tail-113"><span class="linenos">113</span></a><span class="sd">            numpy.ndarray: A NumPy array containing the values starting from the tail and progressing toward the head.</span>
 </span><span id="Queue.peek_many_tail-114"><a href="#Queue.peek_many_tail-114"><span class="linenos">114</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.peek_many_tail-115"><a href="#Queue.peek_many_tail-115"><span class="linenos">115</span></a>        <span class="n">start</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tail</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="n">num_moves</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">)</span><span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span>
@@ -806,7 +806,7 @@ Returns values in order starting with closest to head.</p>
 <p>Parameters:
     num_moves (int): The number of values to retrieve from the tail toward the head.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: A NumPy array containing the values starting from the tail and progressing toward the head.</p>
 </div>
 
@@ -827,10 +827,10 @@ Returns values in order starting with closest to head.</p>
 </span><span id="Queue.peek_many_head-123"><a href="#Queue.peek_many_head-123"><span class="linenos">123</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.peek_many_head-124"><a href="#Queue.peek_many_head-124"><span class="linenos">124</span></a><span class="sd">        Retrieves `num_moves` values starting from the head and progressing toward the tail, without removing them.</span>
 </span><span id="Queue.peek_many_head-125"><a href="#Queue.peek_many_head-125"><span class="linenos">125</span></a>
-</span><span id="Queue.peek_many_head-126"><a href="#Queue.peek_many_head-126"><span class="linenos">126</span></a><span class="sd">        Parameters:</span>
+</span><span id="Queue.peek_many_head-126"><a href="#Queue.peek_many_head-126"><span class="linenos">126</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Queue.peek_many_head-127"><a href="#Queue.peek_many_head-127"><span class="linenos">127</span></a><span class="sd">            num_moves (int): The number of values to retrieve from the head toward the tail.</span>
 </span><span id="Queue.peek_many_head-128"><a href="#Queue.peek_many_head-128"><span class="linenos">128</span></a>
-</span><span id="Queue.peek_many_head-129"><a href="#Queue.peek_many_head-129"><span class="linenos">129</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue.peek_many_head-129"><a href="#Queue.peek_many_head-129"><span class="linenos">129</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue.peek_many_head-130"><a href="#Queue.peek_many_head-130"><span class="linenos">130</span></a><span class="sd">            numpy.ndarray: A NumPy array containing the values starting from the head and progressing toward the tail.</span>
 </span><span id="Queue.peek_many_head-131"><a href="#Queue.peek_many_head-131"><span class="linenos">131</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.peek_many_head-132"><a href="#Queue.peek_many_head-132"><span class="linenos">132</span></a>
@@ -845,10 +845,10 @@ Returns values in order starting with closest to head.</p>
 
             <div class="docstring"><p>Retrieves <code>num_moves</code> values starting from the head and progressing toward the tail, without removing them.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     num_moves (int): The number of values to retrieve from the head toward the tail.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: A NumPy array containing the values starting from the head and progressing toward the tail.</p>
 </div>
 
@@ -869,7 +869,7 @@ Returns values in order starting with closest to head.</p>
 </span><span id="Queue.push_many-141"><a href="#Queue.push_many-141"><span class="linenos">141</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.push_many-142"><a href="#Queue.push_many-142"><span class="linenos">142</span></a><span class="sd">        Enqueues multiple values at the tail of the queue.</span>
 </span><span id="Queue.push_many-143"><a href="#Queue.push_many-143"><span class="linenos">143</span></a>
-</span><span id="Queue.push_many-144"><a href="#Queue.push_many-144"><span class="linenos">144</span></a><span class="sd">        Parameters:</span>
+</span><span id="Queue.push_many-144"><a href="#Queue.push_many-144"><span class="linenos">144</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Queue.push_many-145"><a href="#Queue.push_many-145"><span class="linenos">145</span></a><span class="sd">            moves (numpy.ndarray): The values to enqueue.</span>
 </span><span id="Queue.push_many-146"><a href="#Queue.push_many-146"><span class="linenos">146</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.push_many-147"><a href="#Queue.push_many-147"><span class="linenos">147</span></a>
@@ -893,7 +893,7 @@ Returns values in order starting with closest to head.</p>
 
             <div class="docstring"><p>Enqueues multiple values at the tail of the queue.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     moves (numpy.ndarray): The values to enqueue.</p>
 </div>
 
@@ -914,7 +914,7 @@ Returns values in order starting with closest to head.</p>
 </span><span id="Queue.pop-165"><a href="#Queue.pop-165"><span class="linenos">165</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.pop-166"><a href="#Queue.pop-166"><span class="linenos">166</span></a><span class="sd">        Removes and returns a value at the head of the queue.</span>
 </span><span id="Queue.pop-167"><a href="#Queue.pop-167"><span class="linenos">167</span></a>
-</span><span id="Queue.pop-168"><a href="#Queue.pop-168"><span class="linenos">168</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue.pop-168"><a href="#Queue.pop-168"><span class="linenos">168</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue.pop-169"><a href="#Queue.pop-169"><span class="linenos">169</span></a><span class="sd">            numpy.ndarray: The value removed from the head of the queue.</span>
 </span><span id="Queue.pop-170"><a href="#Queue.pop-170"><span class="linenos">170</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.pop-171"><a href="#Queue.pop-171"><span class="linenos">171</span></a>        <span class="k">if</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="o">==</span><span class="mi">0</span><span class="p">):</span>
@@ -929,7 +929,7 @@ Returns values in order starting with closest to head.</p>
 
             <div class="docstring"><p>Removes and returns a value at the head of the queue.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: The value removed from the head of the queue.</p>
 </div>
 
@@ -950,10 +950,10 @@ Returns values in order starting with closest to head.</p>
 </span><span id="Queue.pop_many-180"><a href="#Queue.pop_many-180"><span class="linenos">180</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.pop_many-181"><a href="#Queue.pop_many-181"><span class="linenos">181</span></a><span class="sd">        Removes and returns multiple values from the head of the queue.</span>
 </span><span id="Queue.pop_many-182"><a href="#Queue.pop_many-182"><span class="linenos">182</span></a>
-</span><span id="Queue.pop_many-183"><a href="#Queue.pop_many-183"><span class="linenos">183</span></a><span class="sd">        Parameters:</span>
+</span><span id="Queue.pop_many-183"><a href="#Queue.pop_many-183"><span class="linenos">183</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Queue.pop_many-184"><a href="#Queue.pop_many-184"><span class="linenos">184</span></a><span class="sd">            num_moves (int): The number of values to remove from the head of the queue.</span>
 </span><span id="Queue.pop_many-185"><a href="#Queue.pop_many-185"><span class="linenos">185</span></a>
-</span><span id="Queue.pop_many-186"><a href="#Queue.pop_many-186"><span class="linenos">186</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue.pop_many-186"><a href="#Queue.pop_many-186"><span class="linenos">186</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue.pop_many-187"><a href="#Queue.pop_many-187"><span class="linenos">187</span></a><span class="sd">            numpy.ndarray: An array containing the values removed from the head of the queue.</span>
 </span><span id="Queue.pop_many-188"><a href="#Queue.pop_many-188"><span class="linenos">188</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.pop_many-189"><a href="#Queue.pop_many-189"><span class="linenos">189</span></a>
@@ -968,10 +968,10 @@ Returns values in order starting with closest to head.</p>
 
             <div class="docstring"><p>Removes and returns multiple values from the head of the queue.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     num_moves (int): The number of values to remove from the head of the queue.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: An array containing the values removed from the head of the queue.</p>
 </div>
 
@@ -992,7 +992,7 @@ Returns values in order starting with closest to head.</p>
 </span><span id="Queue.is_empty-198"><a href="#Queue.is_empty-198"><span class="linenos">198</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Queue.is_empty-199"><a href="#Queue.is_empty-199"><span class="linenos">199</span></a><span class="sd">        Returns whether the queue is empty.</span>
 </span><span id="Queue.is_empty-200"><a href="#Queue.is_empty-200"><span class="linenos">200</span></a>
-</span><span id="Queue.is_empty-201"><a href="#Queue.is_empty-201"><span class="linenos">201</span></a><span class="sd">        Returns:</span>
+</span><span id="Queue.is_empty-201"><a href="#Queue.is_empty-201"><span class="linenos">201</span></a><span class="sd">        Returns:  </span>
 </span><span id="Queue.is_empty-202"><a href="#Queue.is_empty-202"><span class="linenos">202</span></a><span class="sd">            bool: `True` if the queue is empty, `False` otherwise.</span>
 </span><span id="Queue.is_empty-203"><a href="#Queue.is_empty-203"><span class="linenos">203</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Queue.is_empty-204"><a href="#Queue.is_empty-204"><span class="linenos">204</span></a>
@@ -1002,7 +1002,7 @@ Returns values in order starting with closest to head.</p>
 
             <div class="docstring"><p>Returns whether the queue is empty.</p>
 
-<p>Returns:
+<p>Returns: <br />
     bool: <code>True</code> if the queue is empty, <code>False</code> otherwise.</p>
 </div>
 

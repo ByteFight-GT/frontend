@@ -33,7 +33,7 @@ Download the unbuilt client from the ByteFight Downloads page and unzip it.
 Open a cmd terminal as Administrator inside the directory that you unzipped (the directory should be `unbuilt-client`)
 
 
-**Pip install**
+**Pip install**  
 Run the following commands and respond yes to any prompts that pop up (this might take a little time to complete executing):
 ```
 py -m pip install --upgrade pip
@@ -45,7 +45,7 @@ npm run electron:build
 
 If all the previous steps ran without failing, in the folder `BotFightRenderer\dist\win-unpacked` should exist `ByteFight Client 2025.exe` and its associated libraries. Double click to start. If you prefer to install the client as an app, then there should be a `exe` installer in `BotFightRenderer\dist`.
 
-**Anaconda Install**
+**Anaconda Install**  
 Alternatively, if you'd prefer to use Anaconda instead of pip, run the following in your terminal, again respond yes to any prompts:
 ```
 cd BotFightRenderer
@@ -70,7 +70,7 @@ Download the unbuilt client from the ByteFight Downloads page and unzip it.
 
 Open a terminal inside the directory that you unzipped (the directory should be `unbuilt-client`)
 
-**Pip install**
+**Pip install**  
 Run the following commands and respond yes to any prompts that pop up (this might take a little time to complete executing):
 ```
 python3 -m pip install --upgrade pip
@@ -82,7 +82,7 @@ npm run electron:build
 
 If all the previous steps ran without failing, in the folder `BotFightRenderer/dist/mac-unpacked` should exist a runnable `ByteFight Client 2025` that you can double-click and its associated libraries. If you prefer to install the client as an app, then there should be an installer in `BotFightRenderer/dist`.
 
-**Anaconda Install**
+**Anaconda Install**  
 Alternatively, if you'd prefer to use Anaconda instead of pip, run the following in your terminal, again respond yes to any prompts:
 ```
 cd BotFightRenderer
@@ -95,7 +95,7 @@ chmod +x "dist/mac-unpacked/ByteFight Client 2025"
 
 Now, cd to`BotFightRenderer/dist/mac-unpacked` and run `"./ByteFight Client 2025"` with quotes to launch the client. You will need to make sure your `bytefight` conda environment is active every time you start your client this way.
 
-## Linux
+## Linux  
 Install Python 3.10 using 
 
 ```
@@ -107,7 +107,7 @@ Download the unbuilt client from the ByteFight Downloads page and unzip it.
 
 Open a terminal inside the directory that you unzipped (the directory should be `unbuilt-client`)
 
-**Pip install**
+**Pip install**  
 Run the following commands and respond yes to any prompts that pop up (this might take a little time to complete executing):
 ```
 sudo apt-get install rpm
@@ -120,7 +120,7 @@ npm run electron:build
 
 If all the previous steps ran without failing, in the folder `BotFightRenderer/dist/inux-unpacked` should exist the runnable `bytefight-client-2025` that you can double click and its associated libraries. If you prefer to install the client as an app, then there should be an `AppImage` and `snap` installer in `BotFightRenderer/dist`.
 
-**Anaconda Install**
+**Anaconda Install**  
 Alternatively, if you'd prefer to use Anaconda instead of pip, run the following in your terminal, respond yes to any prompts:
 ```
 sudo apt-get install rpm

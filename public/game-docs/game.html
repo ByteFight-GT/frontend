@@ -65,11 +65,14 @@ the relevant type of cell</li>
 <li><code>is_valid</code> type functions (i.e. <code>is_valid_action</code>, <code>is_valid_turn</code>): checks if a given action or turn is valid</li>
 <li><code>try_</code> type functions (i.e. <code>try_action</code>, <code>try_trap</code>): returns the outputs of a specific action if it were to occur, without changing the board</li>
 <li><code>apply_</code> type functions (i.e. <code>apply_action</code>, <code>apply_turn</code>): applies a bid, action, or turn to the board. Returns if the operation was successful.</li>
-<li><code>forecast_</code> type functions (i.e. <code>forecast_bid</code>, <code>forecast_turn</code>): : applies a bid, action, or turn to a copy of the board, then returns the board copy along with if the operation was successful
-:
-Both apply_turn and forecast_turn end a turn and pass to the next player, whereas other apply and forecast functions do not.
-<code>PlayerBoard.end_turn()</code> may be used to complete/pass a turn.</li>
+<li><code>forecast_</code> type functions (i.e. <code>forecast_bid</code>, <code>forecast_turn</code>): applies a bid, action, or turn to a copy of the board, then returns the board copy along with if the operation was successful.</li>
 </ul>
+
+<p>Both <code>apply_turn</code> and <code>forecast_turn</code> end a turn and pass to the next player, whereas other apply and forecast functions do not.
+<code>PlayerBoard.end_turn()</code> may be used to complete/pass a turn. Also note that <code>apply_turn</code> and <code>forecast_turn</code> do not automatically
+reverse the perspective of the board - that is, functions will still call as if you are the player and your opponent is the 
+enemy. If you want to call methods for your opponent on the next turn, either use the <code>enemy</code> parameter, call 
+<code>PlayerBoard.reverse_perspective()</code>, or pass the <code>reverse</code> flag into <code>apply_turn</code> and <code>forecast_turn</code>.</p>
 
 <p>Finally, remember that coordinates are returned in (x, y) form, but any arrays representing
 the board should be indexed in the form of [y, x]</p>
@@ -78,7 +81,7 @@ the board should be indexed in the form of [y, x]</p>
 
 <p>If you're lost about where to get started, we recommend that you take a look at
 the following PlayerBoard functions: <code>get_possible_directions</code>, <code>is_valid_turn</code>, <code>is_valid_action</code>, <code>apply_turn</code>, <code>apply_action</code>, <code>forecast_turn</code>, and <code>forecast_action</code>,
-as well as looking at the possible Actions in <code><a href="game/enums.html">game.enums</a></code></p>
+as well as looking at the possible <code>Action</code>s in <code><a href="game/enums.html">game.enums</a></code></p>
 
 <p><strong>Extending the Board</strong></p>
 
@@ -86,7 +89,7 @@ as well as looking at the possible Actions in <code><a href="game/enums.html">ga
 You can write your own methods that use <code>PlayerBoard</code> as a parameter for more complex functionality,
 and you can even wrap the <code>PlayerBoard</code> class in a class that you design.</p>
 
-<p>You can use also methods from the underlying classes that <code>PlayerBoard</code> wraps,
+<p>You can also use methods from the underlying classes that <code>PlayerBoard</code> wraps,
 such as <code>Board</code>, <code>Snake</code>, and <code>Queue</code>. You can do this by accessing the <code>PlayerBoard.game_board</code>
 variable, and using its functions/variables.</p>
 
@@ -117,50 +120,53 @@ source code either from the scaffold we give you or from the documentation.</p>
 </span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a><span class="sd">- `is_valid` type functions (i.e. `is_valid_action`, `is_valid_turn`): checks if a given action or turn is valid</span>
 </span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="sd">- `try_` type functions (i.e. `try_action`, `try_trap`): returns the outputs of a specific action if it were to occur, without changing the board</span>
 </span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="sd">- `apply_` type functions (i.e. `apply_action`, `apply_turn`): applies a bid, action, or turn to the board. Returns if the operation was successful.</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a><span class="sd">- `forecast_` type functions (i.e. `forecast_bid`, `forecast_turn`): : applies a bid, action, or turn to a copy of the board, then returns the board copy along with if the operation was successful</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a><span class="sd">:</span>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="sd">Both apply_turn and forecast_turn end a turn and pass to the next player, whereas other apply and forecast functions do not.</span>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="sd">`PlayerBoard.end_turn()` may be used to complete/pass a turn.</span>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>
-</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a><span class="sd">Finally, remember that coordinates are returned in (x, y) form, but any arrays representing</span>
-</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a><span class="sd">the board should be indexed in the form of [y, x]</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a><span class="sd">- `forecast_` type functions (i.e. `forecast_bid`, `forecast_turn`): applies a bid, action, or turn to a copy of the board, then returns the board copy along with if the operation was successful.</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="sd">Both `apply_turn` and `forecast_turn` end a turn and pass to the next player, whereas other apply and forecast functions do not.</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="sd">`PlayerBoard.end_turn()` may be used to complete/pass a turn. Also note that `apply_turn` and `forecast_turn` do not automatically</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a><span class="sd">reverse the perspective of the board - that is, functions will still call as if you are the player and your opponent is the </span>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a><span class="sd">enemy. If you want to call methods for your opponent on the next turn, either use the `enemy` parameter, call </span>
+</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a><span class="sd">`PlayerBoard.reverse_perspective()`, or pass the `reverse` flag into `apply_turn` and `forecast_turn`.</span>
 </span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a>
-</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a><span class="sd">**Getting Started**</span>
-</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a>
-</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a><span class="sd">If you&#39;re lost about where to get started, we recommend that you take a look at</span>
-</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a><span class="sd">the following PlayerBoard functions: `get_possible_directions`, `is_valid_turn`, `is_valid_action`, `apply_turn`, `apply_action`, `forecast_turn`, and `forecast_action`,</span>
-</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a><span class="sd">as well as looking at the possible Actions in `game.enums`</span>
-</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>
-</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a><span class="sd">**Extending the Board**</span>
-</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a>
-</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a><span class="sd">The `PlayerBoard` class provides basic, low-level ways to interact with the board.</span>
-</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a><span class="sd">You can write your own methods that use `PlayerBoard` as a parameter for more complex functionality,</span>
-</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a><span class="sd">and you can even wrap the `PlayerBoard` class in a class that you design.</span>
-</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>
-</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a><span class="sd">You can use also methods from the underlying classes that `PlayerBoard` wraps,</span>
-</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a><span class="sd">such as `Board`, `Snake`, and `Queue`. You can do this by accessing the `PlayerBoard.game_board`</span>
-</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a><span class="sd">variable, and using its functions/variables.</span>
-</span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a>
-</span><span id="L-44"><a href="#L-44"><span class="linenos">44</span></a><span class="sd">If you want to extend these classes we recommend that you at least read the documentation and if you&#39;re curious read the </span>
-</span><span id="L-45"><a href="#L-45"><span class="linenos">45</span></a><span class="sd">source code either from the scaffold we give you or from the documentation.</span>
-</span><span id="L-46"><a href="#L-46"><span class="linenos">46</span></a><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a>
-</span><span id="L-48"><a href="#L-48"><span class="linenos">48</span></a>
-</span><span id="L-49"><a href="#L-49"><span class="linenos">49</span></a>
+</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a><span class="sd">Finally, remember that coordinates are returned in (x, y) form, but any arrays representing</span>
+</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a><span class="sd">the board should be indexed in the form of [y, x]</span>
+</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a>
+</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a><span class="sd">**Getting Started**</span>
+</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a>
+</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a><span class="sd">If you&#39;re lost about where to get started, we recommend that you take a look at</span>
+</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a><span class="sd">the following PlayerBoard functions: `get_possible_directions`, `is_valid_turn`, `is_valid_action`, `apply_turn`, `apply_action`, `forecast_turn`, and `forecast_action`,</span>
+</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a><span class="sd">as well as looking at the possible `Action`s in `game.enums`</span>
+</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a>
+</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a><span class="sd">**Extending the Board**</span>
+</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>
+</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a><span class="sd">The `PlayerBoard` class provides basic, low-level ways to interact with the board.</span>
+</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a><span class="sd">You can write your own methods that use `PlayerBoard` as a parameter for more complex functionality,</span>
+</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a><span class="sd">and you can even wrap the `PlayerBoard` class in a class that you design.</span>
+</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a>
+</span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a><span class="sd">You can also use methods from the underlying classes that `PlayerBoard` wraps,</span>
+</span><span id="L-44"><a href="#L-44"><span class="linenos">44</span></a><span class="sd">such as `Board`, `Snake`, and `Queue`. You can do this by accessing the `PlayerBoard.game_board`</span>
+</span><span id="L-45"><a href="#L-45"><span class="linenos">45</span></a><span class="sd">variable, and using its functions/variables.</span>
+</span><span id="L-46"><a href="#L-46"><span class="linenos">46</span></a>
+</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a><span class="sd">If you want to extend these classes we recommend that you at least read the documentation and if you&#39;re curious read the </span>
+</span><span id="L-48"><a href="#L-48"><span class="linenos">48</span></a><span class="sd">source code either from the scaffold we give you or from the documentation.</span>
+</span><span id="L-49"><a href="#L-49"><span class="linenos">49</span></a><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-50"><a href="#L-50"><span class="linenos">50</span></a>
-</span><span id="L-51"><a href="#L-51"><span class="linenos">51</span></a><span class="kn">import</span> <span class="nn">glob</span>
-</span><span id="L-52"><a href="#L-52"><span class="linenos">52</span></a><span class="kn">import</span> <span class="nn">os</span>
+</span><span id="L-51"><a href="#L-51"><span class="linenos">51</span></a>
+</span><span id="L-52"><a href="#L-52"><span class="linenos">52</span></a>
 </span><span id="L-53"><a href="#L-53"><span class="linenos">53</span></a>
-</span><span id="L-54"><a href="#L-54"><span class="linenos">54</span></a><span class="kn">from</span> <span class="nn">.</span> <span class="kn">import</span> <span class="n">game_queue</span><span class="p">,</span> <span class="n">board</span><span class="p">,</span> <span class="n">enums</span><span class="p">,</span> <span class="n">game_map</span><span class="p">,</span> <span class="n">player_board</span><span class="p">,</span> <span class="n">snake</span>
-</span><span id="L-55"><a href="#L-55"><span class="linenos">55</span></a>
-</span><span id="L-56"><a href="#L-56"><span class="linenos">56</span></a><span class="n">folder_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>  <span class="c1"># or specify the path directly</span>
-</span><span id="L-57"><a href="#L-57"><span class="linenos">57</span></a><span class="n">py_files</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder_path</span><span class="p">,</span> <span class="s2">&quot;*.py&quot;</span><span class="p">))</span>
+</span><span id="L-54"><a href="#L-54"><span class="linenos">54</span></a><span class="kn">import</span> <span class="nn">glob</span>
+</span><span id="L-55"><a href="#L-55"><span class="linenos">55</span></a><span class="kn">import</span> <span class="nn">os</span>
+</span><span id="L-56"><a href="#L-56"><span class="linenos">56</span></a>
+</span><span id="L-57"><a href="#L-57"><span class="linenos">57</span></a><span class="kn">from</span> <span class="nn">.</span> <span class="kn">import</span> <span class="n">game_queue</span><span class="p">,</span> <span class="n">board</span><span class="p">,</span> <span class="n">enums</span><span class="p">,</span> <span class="n">game_map</span><span class="p">,</span> <span class="n">player_board</span><span class="p">,</span> <span class="n">snake</span>
 </span><span id="L-58"><a href="#L-58"><span class="linenos">58</span></a>
-</span><span id="L-59"><a href="#L-59"><span class="linenos">59</span></a><span class="c1"># Extract the file names without the .py extension</span>
-</span><span id="L-60"><a href="#L-60"><span class="linenos">60</span></a><span class="n">module_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">f</span><span class="p">)[:</span><span class="o">-</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">py_files</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="o">!=</span> <span class="s1">&#39;__init__.py&#39;</span><span class="p">]</span>
+</span><span id="L-59"><a href="#L-59"><span class="linenos">59</span></a><span class="n">folder_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>  <span class="c1"># or specify the path directly</span>
+</span><span id="L-60"><a href="#L-60"><span class="linenos">60</span></a><span class="n">py_files</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder_path</span><span class="p">,</span> <span class="s2">&quot;*.py&quot;</span><span class="p">))</span>
 </span><span id="L-61"><a href="#L-61"><span class="linenos">61</span></a>
-</span><span id="L-62"><a href="#L-62"><span class="linenos">62</span></a><span class="c1"># Set __all__ to the list of module names</span>
-</span><span id="L-63"><a href="#L-63"><span class="linenos">63</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="n">module_names</span>
+</span><span id="L-62"><a href="#L-62"><span class="linenos">62</span></a><span class="c1"># Extract the file names without the .py extension</span>
+</span><span id="L-63"><a href="#L-63"><span class="linenos">63</span></a><span class="n">module_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">f</span><span class="p">)[:</span><span class="o">-</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">py_files</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="o">!=</span> <span class="s1">&#39;__init__.py&#39;</span><span class="p">]</span>
+</span><span id="L-64"><a href="#L-64"><span class="linenos">64</span></a>
+</span><span id="L-65"><a href="#L-65"><span class="linenos">65</span></a><span class="c1"># Set __all__ to the list of module names</span>
+</span><span id="L-66"><a href="#L-66"><span class="linenos">66</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="n">module_names</span>
 </span></pre></div>
 
 

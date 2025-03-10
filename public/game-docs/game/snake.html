@@ -172,8 +172,8 @@
 </span><span id="L-11"><a href="#L-11"><span class="linenos"> 11</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-12"><a href="#L-12"><span class="linenos"> 12</span></a><span class="sd">        Initializes the Snake object with the minimum player size and copy flag.</span>
 </span><span id="L-13"><a href="#L-13"><span class="linenos"> 13</span></a>
-</span><span id="L-14"><a href="#L-14"><span class="linenos"> 14</span></a><span class="sd">        Parameters:</span>
-</span><span id="L-15"><a href="#L-15"><span class="linenos"> 15</span></a><span class="sd">            min_player_size (int, optional): The minimum size of the snake. Defaults to 2.</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos"> 14</span></a><span class="sd">        Parameters:  </span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos"> 15</span></a><span class="sd">            min_player_size (int, optional): The minimum size of the snake. Defaults to 2.  </span>
 </span><span id="L-16"><a href="#L-16"><span class="linenos"> 16</span></a><span class="sd">            copy (bool, optional): Whether to initialize the snake as a copy. Defaults to False.</span>
 </span><span id="L-17"><a href="#L-17"><span class="linenos"> 17</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-18"><a href="#L-18"><span class="linenos"> 18</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">min_player_size</span> <span class="o">=</span> <span class="n">min_player_size</span>
@@ -195,7 +195,7 @@
 </span><span id="L-34"><a href="#L-34"><span class="linenos"> 34</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-35"><a href="#L-35"><span class="linenos"> 35</span></a><span class="sd">        Returns the maximum number of traps that can be placed based on the maximum length of the snake.</span>
 </span><span id="L-36"><a href="#L-36"><span class="linenos"> 36</span></a>
-</span><span id="L-37"><a href="#L-37"><span class="linenos"> 37</span></a><span class="sd">        Returns:</span>
+</span><span id="L-37"><a href="#L-37"><span class="linenos"> 37</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-38"><a href="#L-38"><span class="linenos"> 38</span></a><span class="sd">            int: The maximum number of traps that can be placed. This value is determined by dividing </span>
 </span><span id="L-39"><a href="#L-39"><span class="linenos"> 39</span></a><span class="sd">                the maximum length achieved by 2.</span>
 </span><span id="L-40"><a href="#L-40"><span class="linenos"> 40</span></a><span class="sd">        &quot;&quot;&quot;</span>
@@ -206,7 +206,7 @@
 </span><span id="L-45"><a href="#L-45"><span class="linenos"> 45</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-46"><a href="#L-46"><span class="linenos"> 46</span></a><span class="sd">        Initializes the snake to the starting position and size.</span>
 </span><span id="L-47"><a href="#L-47"><span class="linenos"> 47</span></a>
-</span><span id="L-48"><a href="#L-48"><span class="linenos"> 48</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-48"><a href="#L-48"><span class="linenos"> 48</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-49"><a href="#L-49"><span class="linenos"> 49</span></a><span class="sd">            start_loc (numpy.ndarray): A NumPy array representing the starting location of the snake.</span>
 </span><span id="L-50"><a href="#L-50"><span class="linenos"> 50</span></a><span class="sd">            start_size (int): The initial size of the snake.</span>
 </span><span id="L-51"><a href="#L-51"><span class="linenos"> 51</span></a>
@@ -219,7 +219,7 @@
 </span><span id="L-58"><a href="#L-58"><span class="linenos"> 58</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-59"><a href="#L-59"><span class="linenos"> 59</span></a><span class="sd">        Returns the coefficient by which the snake lengthens when it eats an apple.</span>
 </span><span id="L-60"><a href="#L-60"><span class="linenos"> 60</span></a>
-</span><span id="L-61"><a href="#L-61"><span class="linenos"> 61</span></a><span class="sd">        Returns:</span>
+</span><span id="L-61"><a href="#L-61"><span class="linenos"> 61</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-62"><a href="#L-62"><span class="linenos"> 62</span></a><span class="sd">            int: The amount by which the snake lengthens when it eats an apple.</span>
 </span><span id="L-63"><a href="#L-63"><span class="linenos"> 63</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-64"><a href="#L-64"><span class="linenos"> 64</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lengthen</span>
@@ -241,7 +241,7 @@
 </span><span id="L-80"><a href="#L-80"><span class="linenos"> 80</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-81"><a href="#L-81"><span class="linenos"> 81</span></a><span class="sd">        Retrieves the location of the head of the snake as a (x, y) coordinate.</span>
 </span><span id="L-82"><a href="#L-82"><span class="linenos"> 82</span></a>
-</span><span id="L-83"><a href="#L-83"><span class="linenos"> 83</span></a><span class="sd">        Returns:</span>
+</span><span id="L-83"><a href="#L-83"><span class="linenos"> 83</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-84"><a href="#L-84"><span class="linenos"> 84</span></a><span class="sd">            numpy.ndarray: A numpy array representing the location of the head of the snake.</span>
 </span><span id="L-85"><a href="#L-85"><span class="linenos"> 85</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-86"><a href="#L-86"><span class="linenos"> 86</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_tail</span><span class="p">()</span>
@@ -250,7 +250,7 @@
 </span><span id="L-89"><a href="#L-89"><span class="linenos"> 89</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-90"><a href="#L-90"><span class="linenos"> 90</span></a><span class="sd">        Retrieves the location of the tail of the snake as a (x, y) coordinate.</span>
 </span><span id="L-91"><a href="#L-91"><span class="linenos"> 91</span></a>
-</span><span id="L-92"><a href="#L-92"><span class="linenos"> 92</span></a><span class="sd">        Returns:</span>
+</span><span id="L-92"><a href="#L-92"><span class="linenos"> 92</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-93"><a href="#L-93"><span class="linenos"> 93</span></a><span class="sd">            numpy.ndarray: A numpy array representing the location of the tail of the snake.</span>
 </span><span id="L-94"><a href="#L-94"><span class="linenos"> 94</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-95"><a href="#L-95"><span class="linenos"> 95</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_head</span><span class="p">()</span>
@@ -259,7 +259,7 @@
 </span><span id="L-98"><a href="#L-98"><span class="linenos"> 98</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-99"><a href="#L-99"><span class="linenos"> 99</span></a><span class="sd">        Retrieves the locations of all parts of the snake as an array of (x, y) coordinates.</span>
 </span><span id="L-100"><a href="#L-100"><span class="linenos">100</span></a>
-</span><span id="L-101"><a href="#L-101"><span class="linenos">101</span></a><span class="sd">        Returns:</span>
+</span><span id="L-101"><a href="#L-101"><span class="linenos">101</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-102"><a href="#L-102"><span class="linenos">102</span></a><span class="sd">            numpy.ndarray: A numpy array containing the locations of all parts of the snake.</span>
 </span><span id="L-103"><a href="#L-103"><span class="linenos">103</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-104"><a href="#L-104"><span class="linenos">104</span></a>
@@ -269,7 +269,7 @@
 </span><span id="L-108"><a href="#L-108"><span class="linenos">108</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-109"><a href="#L-109"><span class="linenos">109</span></a><span class="sd">        Retrieves the current direction of the snake.</span>
 </span><span id="L-110"><a href="#L-110"><span class="linenos">110</span></a>
-</span><span id="L-111"><a href="#L-111"><span class="linenos">111</span></a><span class="sd">        Returns:</span>
+</span><span id="L-111"><a href="#L-111"><span class="linenos">111</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-112"><a href="#L-112"><span class="linenos">112</span></a><span class="sd">            Action: An Action enum value representing the current direction of the snake (e.g., Action.NORTH, Action.SOUTH).</span>
 </span><span id="L-113"><a href="#L-113"><span class="linenos">113</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-114"><a href="#L-114"><span class="linenos">114</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">direction</span>
@@ -279,7 +279,7 @@
 </span><span id="L-118"><a href="#L-118"><span class="linenos">118</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-119"><a href="#L-119"><span class="linenos">119</span></a><span class="sd">        Retrieves the current physical length of the snake (discounts queued length)</span>
 </span><span id="L-120"><a href="#L-120"><span class="linenos">120</span></a>
-</span><span id="L-121"><a href="#L-121"><span class="linenos">121</span></a><span class="sd">        Returns:</span>
+</span><span id="L-121"><a href="#L-121"><span class="linenos">121</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-122"><a href="#L-122"><span class="linenos">122</span></a><span class="sd">            int: The physical length of the snake</span>
 </span><span id="L-123"><a href="#L-123"><span class="linenos">123</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-124"><a href="#L-124"><span class="linenos">124</span></a>
@@ -289,7 +289,7 @@
 </span><span id="L-128"><a href="#L-128"><span class="linenos">128</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-129"><a href="#L-129"><span class="linenos">129</span></a><span class="sd">        Retrieves the current total length of the snake, including any pending length from apples eaten.</span>
 </span><span id="L-130"><a href="#L-130"><span class="linenos">130</span></a>
-</span><span id="L-131"><a href="#L-131"><span class="linenos">131</span></a><span class="sd">        Returns:</span>
+</span><span id="L-131"><a href="#L-131"><span class="linenos">131</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-132"><a href="#L-132"><span class="linenos">132</span></a><span class="sd">            int: The total length of the snake, including any length gained from eating apples.</span>
 </span><span id="L-133"><a href="#L-133"><span class="linenos">133</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-134"><a href="#L-134"><span class="linenos">134</span></a>
@@ -299,11 +299,11 @@
 </span><span id="L-138"><a href="#L-138"><span class="linenos">138</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-139"><a href="#L-139"><span class="linenos">139</span></a><span class="sd">        Simulates the location of the snake&#39;s head if the given action is taken.</span>
 </span><span id="L-140"><a href="#L-140"><span class="linenos">140</span></a>
-</span><span id="L-141"><a href="#L-141"><span class="linenos">141</span></a><span class="sd">        Parameters:</span>
-</span><span id="L-142"><a href="#L-142"><span class="linenos">142</span></a><span class="sd">            action (enums.Action): The action to simulate (e.g., Action.NORTH, Action.SOUTH).</span>
+</span><span id="L-141"><a href="#L-141"><span class="linenos">141</span></a><span class="sd">        Parameters:  </span>
+</span><span id="L-142"><a href="#L-142"><span class="linenos">142</span></a><span class="sd">            action (enums.Action): The action to simulate (e.g., Action.NORTH, Action.SOUTH).  </span>
 </span><span id="L-143"><a href="#L-143"><span class="linenos">143</span></a><span class="sd">            head_loc (numpy.ndarray, optional): The current location of the snake&#39;s head to simulate the movement from. If not provided, the current head location is used.</span>
 </span><span id="L-144"><a href="#L-144"><span class="linenos">144</span></a>
-</span><span id="L-145"><a href="#L-145"><span class="linenos">145</span></a><span class="sd">        Returns:</span>
+</span><span id="L-145"><a href="#L-145"><span class="linenos">145</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-146"><a href="#L-146"><span class="linenos">146</span></a><span class="sd">            - numpy.ndarray: The simulated location of the snake&#39;s head after taking the action.</span>
 </span><span id="L-147"><a href="#L-147"><span class="linenos">147</span></a><span class="sd">                </span>
 </span><span id="L-148"><a href="#L-148"><span class="linenos">148</span></a><span class="sd">        &quot;&quot;&quot;</span>
@@ -343,10 +343,10 @@
 </span><span id="L-182"><a href="#L-182"><span class="linenos">182</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-183"><a href="#L-183"><span class="linenos">183</span></a><span class="sd">        Checks if a bid is valid for the snake based on its current length.</span>
 </span><span id="L-184"><a href="#L-184"><span class="linenos">184</span></a>
-</span><span id="L-185"><a href="#L-185"><span class="linenos">185</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-185"><a href="#L-185"><span class="linenos">185</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-186"><a href="#L-186"><span class="linenos">186</span></a><span class="sd">            bid (int): The bid to be validated.</span>
 </span><span id="L-187"><a href="#L-187"><span class="linenos">187</span></a>
-</span><span id="L-188"><a href="#L-188"><span class="linenos">188</span></a><span class="sd">        Returns:</span>
+</span><span id="L-188"><a href="#L-188"><span class="linenos">188</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-189"><a href="#L-189"><span class="linenos">189</span></a><span class="sd">            bool: True if the bid is valid (i.e., the snake&#39;s length minus the bid is greater than or equal to the minimum player size), otherwise False.</span>
 </span><span id="L-190"><a href="#L-190"><span class="linenos">190</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-191"><a href="#L-191"><span class="linenos">191</span></a>
@@ -357,11 +357,11 @@
 </span><span id="L-196"><a href="#L-196"><span class="linenos">196</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-197"><a href="#L-197"><span class="linenos">197</span></a><span class="sd">        Checks if the snake can trap based on length and unqueued length.</span>
 </span><span id="L-198"><a href="#L-198"><span class="linenos">198</span></a>
-</span><span id="L-199"><a href="#L-199"><span class="linenos">199</span></a><span class="sd">        Parameters:</span>
-</span><span id="L-200"><a href="#L-200"><span class="linenos">200</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.</span>
+</span><span id="L-199"><a href="#L-199"><span class="linenos">199</span></a><span class="sd">        Parameters:  </span>
+</span><span id="L-200"><a href="#L-200"><span class="linenos">200</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.  </span>
 </span><span id="L-201"><a href="#L-201"><span class="linenos">201</span></a><span class="sd">            unqueued (int, optional): The unqueued length of the snake. If not provided, the current unqueued length is used.</span>
 </span><span id="L-202"><a href="#L-202"><span class="linenos">202</span></a>
-</span><span id="L-203"><a href="#L-203"><span class="linenos">203</span></a><span class="sd">        Returns:</span>
+</span><span id="L-203"><a href="#L-203"><span class="linenos">203</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-204"><a href="#L-204"><span class="linenos">204</span></a><span class="sd">            bool: True if the snake can trap (i.e., unqueued length is greater than 1 and total length is greater than the minimum player size), otherwise False.</span>
 </span><span id="L-205"><a href="#L-205"><span class="linenos">205</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-206"><a href="#L-206"><span class="linenos">206</span></a>
@@ -379,11 +379,11 @@
 </span><span id="L-218"><a href="#L-218"><span class="linenos">218</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-219"><a href="#L-219"><span class="linenos">219</span></a><span class="sd">        Checks if a given action is a valid direction based on the current direction of the snake.</span>
 </span><span id="L-220"><a href="#L-220"><span class="linenos">220</span></a>
-</span><span id="L-221"><a href="#L-221"><span class="linenos">221</span></a><span class="sd">        Parameters:</span>
-</span><span id="L-222"><a href="#L-222"><span class="linenos">222</span></a><span class="sd">            action (enums.Action): The action to be validated (e.g., Action.NORTH, Action.SOUTH).</span>
+</span><span id="L-221"><a href="#L-221"><span class="linenos">221</span></a><span class="sd">        Parameters:  </span>
+</span><span id="L-222"><a href="#L-222"><span class="linenos">222</span></a><span class="sd">            action (enums.Action): The action to be validated (e.g., Action.NORTH, Action.SOUTH).  </span>
 </span><span id="L-223"><a href="#L-223"><span class="linenos">223</span></a><span class="sd">            direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.</span>
 </span><span id="L-224"><a href="#L-224"><span class="linenos">224</span></a>
-</span><span id="L-225"><a href="#L-225"><span class="linenos">225</span></a><span class="sd">        Returns:</span>
+</span><span id="L-225"><a href="#L-225"><span class="linenos">225</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-226"><a href="#L-226"><span class="linenos">226</span></a><span class="sd">            bool: True if the action is a valid direction to move (i.e., not opposite or invalid relative to the current direction), otherwise False.</span>
 </span><span id="L-227"><a href="#L-227"><span class="linenos">227</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-228"><a href="#L-228"><span class="linenos">228</span></a>
@@ -397,11 +397,11 @@
 </span><span id="L-236"><a href="#L-236"><span class="linenos">236</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-237"><a href="#L-237"><span class="linenos">237</span></a><span class="sd">        Checks if the snake can perform a sacrifice based on its length and the specified sacrifice value.</span>
 </span><span id="L-238"><a href="#L-238"><span class="linenos">238</span></a>
-</span><span id="L-239"><a href="#L-239"><span class="linenos">239</span></a><span class="sd">        Parameters:</span>
-</span><span id="L-240"><a href="#L-240"><span class="linenos">240</span></a><span class="sd">            sacrifice (int, optional): The value representing the sacrifice. If not provided, it defaults to None.</span>
+</span><span id="L-239"><a href="#L-239"><span class="linenos">239</span></a><span class="sd">        Parameters:  </span>
+</span><span id="L-240"><a href="#L-240"><span class="linenos">240</span></a><span class="sd">            sacrifice (int, optional): The value representing the sacrifice. If not provided, it defaults to None.  </span>
 </span><span id="L-241"><a href="#L-241"><span class="linenos">241</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.</span>
 </span><span id="L-242"><a href="#L-242"><span class="linenos">242</span></a>
-</span><span id="L-243"><a href="#L-243"><span class="linenos">243</span></a><span class="sd">        Returns:</span>
+</span><span id="L-243"><a href="#L-243"><span class="linenos">243</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-244"><a href="#L-244"><span class="linenos">244</span></a><span class="sd">            bool: If the sacrifice is valid.</span>
 </span><span id="L-245"><a href="#L-245"><span class="linenos">245</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-246"><a href="#L-246"><span class="linenos">246</span></a>
@@ -417,13 +417,13 @@
 </span><span id="L-256"><a href="#L-256"><span class="linenos">256</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-257"><a href="#L-257"><span class="linenos">257</span></a><span class="sd">        Checks if the snake can make a move based on the specified action, sacrifice, and direction.</span>
 </span><span id="L-258"><a href="#L-258"><span class="linenos">258</span></a>
-</span><span id="L-259"><a href="#L-259"><span class="linenos">259</span></a><span class="sd">        Parameters:</span>
-</span><span id="L-260"><a href="#L-260"><span class="linenos">260</span></a><span class="sd">            action (enums.Action): The action representing the move to be made (e.g., Action.NORTH, Action.SOUTH).</span>
-</span><span id="L-261"><a href="#L-261"><span class="linenos">261</span></a><span class="sd">            sacrifice (int, optional): The sacrifice value to check. If not provided, the current sacrifice value is used.</span>
-</span><span id="L-262"><a href="#L-262"><span class="linenos">262</span></a><span class="sd">            direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.</span>
+</span><span id="L-259"><a href="#L-259"><span class="linenos">259</span></a><span class="sd">        Parameters:  </span>
+</span><span id="L-260"><a href="#L-260"><span class="linenos">260</span></a><span class="sd">            action (enums.Action): The action representing the move to be made (e.g., Action.NORTH, Action.SOUTH).  </span>
+</span><span id="L-261"><a href="#L-261"><span class="linenos">261</span></a><span class="sd">            sacrifice (int, optional): The sacrifice value to check. If not provided, the current sacrifice value is used.  </span>
+</span><span id="L-262"><a href="#L-262"><span class="linenos">262</span></a><span class="sd">            direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.  </span>
 </span><span id="L-263"><a href="#L-263"><span class="linenos">263</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.</span>
 </span><span id="L-264"><a href="#L-264"><span class="linenos">264</span></a>
-</span><span id="L-265"><a href="#L-265"><span class="linenos">265</span></a><span class="sd">        Returns:</span>
+</span><span id="L-265"><a href="#L-265"><span class="linenos">265</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-266"><a href="#L-266"><span class="linenos">266</span></a><span class="sd">            bool: True if the move is valid (i.e., the sacrifice is within acceptable limits, and the direction is not invalid), otherwise False.</span>
 </span><span id="L-267"><a href="#L-267"><span class="linenos">267</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-268"><a href="#L-268"><span class="linenos">268</span></a>
@@ -448,12 +448,12 @@
 </span><span id="L-287"><a href="#L-287"><span class="linenos">287</span></a>
 </span><span id="L-288"><a href="#L-288"><span class="linenos">288</span></a>    <span class="k">def</span> <span class="nf">get_valid_directions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">Action</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
 </span><span id="L-289"><a href="#L-289"><span class="linenos">289</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="L-290"><a href="#L-290"><span class="linenos">290</span></a><span class="sd">        Retrieves the possible directions the snake can move in, without considering the board state.</span>
+</span><span id="L-290"><a href="#L-290"><span class="linenos">290</span></a><span class="sd">        Retrieves the possible directions the snake can move in, without considering the board state.  </span>
 </span><span id="L-291"><a href="#L-291"><span class="linenos">291</span></a>
-</span><span id="L-292"><a href="#L-292"><span class="linenos">292</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-292"><a href="#L-292"><span class="linenos">292</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-293"><a href="#L-293"><span class="linenos">293</span></a><span class="sd">            direction (Action, optional): The current direction of the snake. If not provided, the current direction is used.</span>
 </span><span id="L-294"><a href="#L-294"><span class="linenos">294</span></a>
-</span><span id="L-295"><a href="#L-295"><span class="linenos">295</span></a><span class="sd">        Returns:</span>
+</span><span id="L-295"><a href="#L-295"><span class="linenos">295</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-296"><a href="#L-296"><span class="linenos">296</span></a><span class="sd">            list: A list of valid directions (as Action enum values) that the snake can move in.</span>
 </span><span id="L-297"><a href="#L-297"><span class="linenos">297</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-298"><a href="#L-298"><span class="linenos">298</span></a>
@@ -481,7 +481,7 @@
 </span><span id="L-320"><a href="#L-320"><span class="linenos">320</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-321"><a href="#L-321"><span class="linenos">321</span></a><span class="sd">        Retrieves the total number of apples the snake has eaten.</span>
 </span><span id="L-322"><a href="#L-322"><span class="linenos">322</span></a>
-</span><span id="L-323"><a href="#L-323"><span class="linenos">323</span></a><span class="sd">        Returns:</span>
+</span><span id="L-323"><a href="#L-323"><span class="linenos">323</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-324"><a href="#L-324"><span class="linenos">324</span></a><span class="sd">            int: The total number of apples eaten by the snake.</span>
 </span><span id="L-325"><a href="#L-325"><span class="linenos">325</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-326"><a href="#L-326"><span class="linenos">326</span></a>
@@ -491,7 +491,7 @@
 </span><span id="L-330"><a href="#L-330"><span class="linenos">330</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-331"><a href="#L-331"><span class="linenos">331</span></a><span class="sd">        Decreases the snake&#39;s length by the specified bid amount for the first turn.</span>
 </span><span id="L-332"><a href="#L-332"><span class="linenos">332</span></a>
-</span><span id="L-333"><a href="#L-333"><span class="linenos">333</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-333"><a href="#L-333"><span class="linenos">333</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-334"><a href="#L-334"><span class="linenos">334</span></a><span class="sd">            bid (int): The amount by which the snake&#39;s length will be decreased.</span>
 </span><span id="L-335"><a href="#L-335"><span class="linenos">335</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-336"><a href="#L-336"><span class="linenos">336</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">length_queued</span> <span class="o">-=</span> <span class="n">bid</span>
@@ -500,10 +500,10 @@
 </span><span id="L-339"><a href="#L-339"><span class="linenos">339</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-340"><a href="#L-340"><span class="linenos">340</span></a><span class="sd">        Retrieves the last `num_cells` cells from the tail side of the snake.</span>
 </span><span id="L-341"><a href="#L-341"><span class="linenos">341</span></a>
-</span><span id="L-342"><a href="#L-342"><span class="linenos">342</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-342"><a href="#L-342"><span class="linenos">342</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-343"><a href="#L-343"><span class="linenos">343</span></a><span class="sd">            num_cells (int, optional): The number of tail-side cells to retrieve. Defaults to 1.</span>
 </span><span id="L-344"><a href="#L-344"><span class="linenos">344</span></a>
-</span><span id="L-345"><a href="#L-345"><span class="linenos">345</span></a><span class="sd">        Returns:</span>
+</span><span id="L-345"><a href="#L-345"><span class="linenos">345</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-346"><a href="#L-346"><span class="linenos">346</span></a><span class="sd">            numpy.ndarray: a numpy array representing the  last cells of the snake as num_cells (x, y)</span>
 </span><span id="L-347"><a href="#L-347"><span class="linenos">347</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-348"><a href="#L-348"><span class="linenos">348</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_many_head</span><span class="p">(</span><span class="n">num_cells</span><span class="p">)</span>
@@ -512,10 +512,10 @@
 </span><span id="L-351"><a href="#L-351"><span class="linenos">351</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-352"><a href="#L-352"><span class="linenos">352</span></a><span class="sd">        Retrieves the first `num_cells` cells from the head side of the snake.</span>
 </span><span id="L-353"><a href="#L-353"><span class="linenos">353</span></a>
-</span><span id="L-354"><a href="#L-354"><span class="linenos">354</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-354"><a href="#L-354"><span class="linenos">354</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-355"><a href="#L-355"><span class="linenos">355</span></a><span class="sd">            num_cells (int, optional): The number of head-side cells to retrieve. Defaults to 1.</span>
 </span><span id="L-356"><a href="#L-356"><span class="linenos">356</span></a>
-</span><span id="L-357"><a href="#L-357"><span class="linenos">357</span></a><span class="sd">        Returns:</span>
+</span><span id="L-357"><a href="#L-357"><span class="linenos">357</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-358"><a href="#L-358"><span class="linenos">358</span></a><span class="sd">            numpy.ndarray: a numpy array representing the first cells of a the snake as num_cells (x, y)</span>
 </span><span id="L-359"><a href="#L-359"><span class="linenos">359</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-360"><a href="#L-360"><span class="linenos">360</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_many_tail</span><span class="p">(</span><span class="n">num_cells</span><span class="p">)</span>
@@ -525,10 +525,10 @@
 </span><span id="L-364"><a href="#L-364"><span class="linenos">364</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-365"><a href="#L-365"><span class="linenos">365</span></a><span class="sd">        Returns the cells that would be removed from the tail of the snake if a sacrifice is applied.</span>
 </span><span id="L-366"><a href="#L-366"><span class="linenos">366</span></a>
-</span><span id="L-367"><a href="#L-367"><span class="linenos">367</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-367"><a href="#L-367"><span class="linenos">367</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-368"><a href="#L-368"><span class="linenos">368</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice. If not provided, the current sacrifice value is used.</span>
 </span><span id="L-369"><a href="#L-369"><span class="linenos">369</span></a>
-</span><span id="L-370"><a href="#L-370"><span class="linenos">370</span></a><span class="sd">        Returns:</span>
+</span><span id="L-370"><a href="#L-370"><span class="linenos">370</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-371"><a href="#L-371"><span class="linenos">371</span></a><span class="sd">            numpy.ndarray: An array of cells that would be removed from the tail of the snake if the sacrifice is applied.</span>
 </span><span id="L-372"><a href="#L-372"><span class="linenos">372</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-373"><a href="#L-373"><span class="linenos">373</span></a>
@@ -546,10 +546,10 @@
 </span><span id="L-385"><a href="#L-385"><span class="linenos">385</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-386"><a href="#L-386"><span class="linenos">386</span></a><span class="sd">        Applies the sacrifice to the snake and returns the cells to be removed from the tail.</span>
 </span><span id="L-387"><a href="#L-387"><span class="linenos">387</span></a>
-</span><span id="L-388"><a href="#L-388"><span class="linenos">388</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-388"><a href="#L-388"><span class="linenos">388</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-389"><a href="#L-389"><span class="linenos">389</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice to apply. If not provided, the current sacrifice value is used.</span>
 </span><span id="L-390"><a href="#L-390"><span class="linenos">390</span></a>
-</span><span id="L-391"><a href="#L-391"><span class="linenos">391</span></a><span class="sd">        Returns:</span>
+</span><span id="L-391"><a href="#L-391"><span class="linenos">391</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-392"><a href="#L-392"><span class="linenos">392</span></a><span class="sd">            list: A list of cells that are removed from the tail of the snake after the sacrifice is applied.</span>
 </span><span id="L-393"><a href="#L-393"><span class="linenos">393</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-394"><a href="#L-394"><span class="linenos">394</span></a>
@@ -569,10 +569,10 @@
 </span><span id="L-408"><a href="#L-408"><span class="linenos">408</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-409"><a href="#L-409"><span class="linenos">409</span></a><span class="sd">        Moves the head to the next location according to the action taken and updates the direction.</span>
 </span><span id="L-410"><a href="#L-410"><span class="linenos">410</span></a>
-</span><span id="L-411"><a href="#L-411"><span class="linenos">411</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-411"><a href="#L-411"><span class="linenos">411</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-412"><a href="#L-412"><span class="linenos">412</span></a><span class="sd">            action (enums.Action): The action representing the direction in which the snake&#39;s head should move.</span>
 </span><span id="L-413"><a href="#L-413"><span class="linenos">413</span></a>
-</span><span id="L-414"><a href="#L-414"><span class="linenos">414</span></a><span class="sd">        Returns:</span>
+</span><span id="L-414"><a href="#L-414"><span class="linenos">414</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-415"><a href="#L-415"><span class="linenos">415</span></a><span class="sd">            numpy.ndarray: The new location of the snake&#39;s head after the move.</span>
 </span><span id="L-416"><a href="#L-416"><span class="linenos">416</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-417"><a href="#L-417"><span class="linenos">417</span></a>        <span class="n">head_loc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_head_loc</span><span class="p">()</span>
@@ -611,7 +611,7 @@
 </span><span id="L-450"><a href="#L-450"><span class="linenos">450</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-451"><a href="#L-451"><span class="linenos">451</span></a><span class="sd">        Returns the cell at the tail of the snake, which would represent the trap.</span>
 </span><span id="L-452"><a href="#L-452"><span class="linenos">452</span></a>
-</span><span id="L-453"><a href="#L-453"><span class="linenos">453</span></a><span class="sd">        Returns:</span>
+</span><span id="L-453"><a href="#L-453"><span class="linenos">453</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-454"><a href="#L-454"><span class="linenos">454</span></a><span class="sd">            numpy.ndarray: The cell at the tail of the snake.</span>
 </span><span id="L-455"><a href="#L-455"><span class="linenos">455</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-456"><a href="#L-456"><span class="linenos">456</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_head</span><span class="p">()</span>
@@ -622,12 +622,12 @@
 </span><span id="L-461"><a href="#L-461"><span class="linenos">461</span></a><span class="sd">        as well as the new head location.</span>
 </span><span id="L-462"><a href="#L-462"><span class="linenos">462</span></a>
 </span><span id="L-463"><a href="#L-463"><span class="linenos">463</span></a><span class="sd">        Parameters:</span>
-</span><span id="L-464"><a href="#L-464"><span class="linenos">464</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.</span>
+</span><span id="L-464"><a href="#L-464"><span class="linenos">464</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.  </span>
 </span><span id="L-465"><a href="#L-465"><span class="linenos">465</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice. Defaults to the current sacrifice value if not provided.</span>
 </span><span id="L-466"><a href="#L-466"><span class="linenos">466</span></a>
-</span><span id="L-467"><a href="#L-467"><span class="linenos">467</span></a><span class="sd">        Returns:</span>
-</span><span id="L-468"><a href="#L-468"><span class="linenos">468</span></a><span class="sd">            tuple: A tuple containing:</span>
-</span><span id="L-469"><a href="#L-469"><span class="linenos">469</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.</span>
+</span><span id="L-467"><a href="#L-467"><span class="linenos">467</span></a><span class="sd">        Returns:  </span>
+</span><span id="L-468"><a href="#L-468"><span class="linenos">468</span></a><span class="sd">            tuple: A tuple containing:  </span>
+</span><span id="L-469"><a href="#L-469"><span class="linenos">469</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.  </span>
 </span><span id="L-470"><a href="#L-470"><span class="linenos">470</span></a><span class="sd">                - list: The cells that would be lost from the tail if the move is applied.</span>
 </span><span id="L-471"><a href="#L-471"><span class="linenos">471</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-472"><a href="#L-472"><span class="linenos">472</span></a>
@@ -644,7 +644,7 @@
 </span><span id="L-483"><a href="#L-483"><span class="linenos">483</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-484"><a href="#L-484"><span class="linenos">484</span></a><span class="sd">        Removes and returns the cell at the tail of the snake, representing the trap created.</span>
 </span><span id="L-485"><a href="#L-485"><span class="linenos">485</span></a>
-</span><span id="L-486"><a href="#L-486"><span class="linenos">486</span></a><span class="sd">        Returns:</span>
+</span><span id="L-486"><a href="#L-486"><span class="linenos">486</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-487"><a href="#L-487"><span class="linenos">487</span></a><span class="sd">            numpy.ndarray: The cell at the tail of the snake.</span>
 </span><span id="L-488"><a href="#L-488"><span class="linenos">488</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-489"><a href="#L-489"><span class="linenos">489</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">traps_placed</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -654,7 +654,7 @@
 </span><span id="L-493"><a href="#L-493"><span class="linenos">493</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-494"><a href="#L-494"><span class="linenos">494</span></a><span class="sd">        Enqueues the snake&#39;s new head location into the interanal queue.</span>
 </span><span id="L-495"><a href="#L-495"><span class="linenos">495</span></a>
-</span><span id="L-496"><a href="#L-496"><span class="linenos">496</span></a><span class="sd">        Parameters:</span>
+</span><span id="L-496"><a href="#L-496"><span class="linenos">496</span></a><span class="sd">        Parameters:  </span>
 </span><span id="L-497"><a href="#L-497"><span class="linenos">497</span></a><span class="sd">            loc (numpy.ndarray): The head location to enqueue.</span>
 </span><span id="L-498"><a href="#L-498"><span class="linenos">498</span></a>
 </span><span id="L-499"><a href="#L-499"><span class="linenos">499</span></a><span class="sd">        &quot;&quot;&quot;</span>
@@ -668,13 +668,13 @@
 </span><span id="L-507"><a href="#L-507"><span class="linenos">507</span></a><span class="sd">        Applies the move and returns the tail cells that would be lost, </span>
 </span><span id="L-508"><a href="#L-508"><span class="linenos">508</span></a><span class="sd">        as well as the new head location. Does not enqueue the new location (could potentially require portal transformation).</span>
 </span><span id="L-509"><a href="#L-509"><span class="linenos">509</span></a>
-</span><span id="L-510"><a href="#L-510"><span class="linenos">510</span></a><span class="sd">        Parameters:</span>
-</span><span id="L-511"><a href="#L-511"><span class="linenos">511</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.</span>
+</span><span id="L-510"><a href="#L-510"><span class="linenos">510</span></a><span class="sd">        Parameters:  </span>
+</span><span id="L-511"><a href="#L-511"><span class="linenos">511</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.  </span>
 </span><span id="L-512"><a href="#L-512"><span class="linenos">512</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice. Defaults to the current sacrifice value if not provided.</span>
 </span><span id="L-513"><a href="#L-513"><span class="linenos">513</span></a>
-</span><span id="L-514"><a href="#L-514"><span class="linenos">514</span></a><span class="sd">        Returns:</span>
-</span><span id="L-515"><a href="#L-515"><span class="linenos">515</span></a><span class="sd">            tuple: A tuple containing:</span>
-</span><span id="L-516"><a href="#L-516"><span class="linenos">516</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.</span>
+</span><span id="L-514"><a href="#L-514"><span class="linenos">514</span></a><span class="sd">        Returns:  </span>
+</span><span id="L-515"><a href="#L-515"><span class="linenos">515</span></a><span class="sd">            tuple: A tuple containing:  </span>
+</span><span id="L-516"><a href="#L-516"><span class="linenos">516</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.  </span>
 </span><span id="L-517"><a href="#L-517"><span class="linenos">517</span></a><span class="sd">                - list: The cells that would be lost from the tail if the move is applied.</span>
 </span><span id="L-518"><a href="#L-518"><span class="linenos">518</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-519"><a href="#L-519"><span class="linenos">519</span></a>
@@ -694,7 +694,7 @@
 </span><span id="L-533"><a href="#L-533"><span class="linenos">533</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="L-534"><a href="#L-534"><span class="linenos">534</span></a><span class="sd">        Return a deep copy of the snake.</span>
 </span><span id="L-535"><a href="#L-535"><span class="linenos">535</span></a>
-</span><span id="L-536"><a href="#L-536"><span class="linenos">536</span></a><span class="sd">        Returns:</span>
+</span><span id="L-536"><a href="#L-536"><span class="linenos">536</span></a><span class="sd">        Returns:  </span>
 </span><span id="L-537"><a href="#L-537"><span class="linenos">537</span></a><span class="sd">            Snake: A deep copy of the current snake object.</span>
 </span><span id="L-538"><a href="#L-538"><span class="linenos">538</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="L-539"><a href="#L-539"><span class="linenos">539</span></a>
@@ -734,8 +734,8 @@
 </span><span id="Snake-12"><a href="#Snake-12"><span class="linenos"> 12</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-13"><a href="#Snake-13"><span class="linenos"> 13</span></a><span class="sd">        Initializes the Snake object with the minimum player size and copy flag.</span>
 </span><span id="Snake-14"><a href="#Snake-14"><span class="linenos"> 14</span></a>
-</span><span id="Snake-15"><a href="#Snake-15"><span class="linenos"> 15</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake-16"><a href="#Snake-16"><span class="linenos"> 16</span></a><span class="sd">            min_player_size (int, optional): The minimum size of the snake. Defaults to 2.</span>
+</span><span id="Snake-15"><a href="#Snake-15"><span class="linenos"> 15</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake-16"><a href="#Snake-16"><span class="linenos"> 16</span></a><span class="sd">            min_player_size (int, optional): The minimum size of the snake. Defaults to 2.  </span>
 </span><span id="Snake-17"><a href="#Snake-17"><span class="linenos"> 17</span></a><span class="sd">            copy (bool, optional): Whether to initialize the snake as a copy. Defaults to False.</span>
 </span><span id="Snake-18"><a href="#Snake-18"><span class="linenos"> 18</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-19"><a href="#Snake-19"><span class="linenos"> 19</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">min_player_size</span> <span class="o">=</span> <span class="n">min_player_size</span>
@@ -757,7 +757,7 @@
 </span><span id="Snake-35"><a href="#Snake-35"><span class="linenos"> 35</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-36"><a href="#Snake-36"><span class="linenos"> 36</span></a><span class="sd">        Returns the maximum number of traps that can be placed based on the maximum length of the snake.</span>
 </span><span id="Snake-37"><a href="#Snake-37"><span class="linenos"> 37</span></a>
-</span><span id="Snake-38"><a href="#Snake-38"><span class="linenos"> 38</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-38"><a href="#Snake-38"><span class="linenos"> 38</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-39"><a href="#Snake-39"><span class="linenos"> 39</span></a><span class="sd">            int: The maximum number of traps that can be placed. This value is determined by dividing </span>
 </span><span id="Snake-40"><a href="#Snake-40"><span class="linenos"> 40</span></a><span class="sd">                the maximum length achieved by 2.</span>
 </span><span id="Snake-41"><a href="#Snake-41"><span class="linenos"> 41</span></a><span class="sd">        &quot;&quot;&quot;</span>
@@ -768,7 +768,7 @@
 </span><span id="Snake-46"><a href="#Snake-46"><span class="linenos"> 46</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-47"><a href="#Snake-47"><span class="linenos"> 47</span></a><span class="sd">        Initializes the snake to the starting position and size.</span>
 </span><span id="Snake-48"><a href="#Snake-48"><span class="linenos"> 48</span></a>
-</span><span id="Snake-49"><a href="#Snake-49"><span class="linenos"> 49</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-49"><a href="#Snake-49"><span class="linenos"> 49</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-50"><a href="#Snake-50"><span class="linenos"> 50</span></a><span class="sd">            start_loc (numpy.ndarray): A NumPy array representing the starting location of the snake.</span>
 </span><span id="Snake-51"><a href="#Snake-51"><span class="linenos"> 51</span></a><span class="sd">            start_size (int): The initial size of the snake.</span>
 </span><span id="Snake-52"><a href="#Snake-52"><span class="linenos"> 52</span></a>
@@ -781,7 +781,7 @@
 </span><span id="Snake-59"><a href="#Snake-59"><span class="linenos"> 59</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-60"><a href="#Snake-60"><span class="linenos"> 60</span></a><span class="sd">        Returns the coefficient by which the snake lengthens when it eats an apple.</span>
 </span><span id="Snake-61"><a href="#Snake-61"><span class="linenos"> 61</span></a>
-</span><span id="Snake-62"><a href="#Snake-62"><span class="linenos"> 62</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-62"><a href="#Snake-62"><span class="linenos"> 62</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-63"><a href="#Snake-63"><span class="linenos"> 63</span></a><span class="sd">            int: The amount by which the snake lengthens when it eats an apple.</span>
 </span><span id="Snake-64"><a href="#Snake-64"><span class="linenos"> 64</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-65"><a href="#Snake-65"><span class="linenos"> 65</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lengthen</span>
@@ -803,7 +803,7 @@
 </span><span id="Snake-81"><a href="#Snake-81"><span class="linenos"> 81</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-82"><a href="#Snake-82"><span class="linenos"> 82</span></a><span class="sd">        Retrieves the location of the head of the snake as a (x, y) coordinate.</span>
 </span><span id="Snake-83"><a href="#Snake-83"><span class="linenos"> 83</span></a>
-</span><span id="Snake-84"><a href="#Snake-84"><span class="linenos"> 84</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-84"><a href="#Snake-84"><span class="linenos"> 84</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-85"><a href="#Snake-85"><span class="linenos"> 85</span></a><span class="sd">            numpy.ndarray: A numpy array representing the location of the head of the snake.</span>
 </span><span id="Snake-86"><a href="#Snake-86"><span class="linenos"> 86</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-87"><a href="#Snake-87"><span class="linenos"> 87</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_tail</span><span class="p">()</span>
@@ -812,7 +812,7 @@
 </span><span id="Snake-90"><a href="#Snake-90"><span class="linenos"> 90</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-91"><a href="#Snake-91"><span class="linenos"> 91</span></a><span class="sd">        Retrieves the location of the tail of the snake as a (x, y) coordinate.</span>
 </span><span id="Snake-92"><a href="#Snake-92"><span class="linenos"> 92</span></a>
-</span><span id="Snake-93"><a href="#Snake-93"><span class="linenos"> 93</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-93"><a href="#Snake-93"><span class="linenos"> 93</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-94"><a href="#Snake-94"><span class="linenos"> 94</span></a><span class="sd">            numpy.ndarray: A numpy array representing the location of the tail of the snake.</span>
 </span><span id="Snake-95"><a href="#Snake-95"><span class="linenos"> 95</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-96"><a href="#Snake-96"><span class="linenos"> 96</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_head</span><span class="p">()</span>
@@ -821,7 +821,7 @@
 </span><span id="Snake-99"><a href="#Snake-99"><span class="linenos"> 99</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-100"><a href="#Snake-100"><span class="linenos">100</span></a><span class="sd">        Retrieves the locations of all parts of the snake as an array of (x, y) coordinates.</span>
 </span><span id="Snake-101"><a href="#Snake-101"><span class="linenos">101</span></a>
-</span><span id="Snake-102"><a href="#Snake-102"><span class="linenos">102</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-102"><a href="#Snake-102"><span class="linenos">102</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-103"><a href="#Snake-103"><span class="linenos">103</span></a><span class="sd">            numpy.ndarray: A numpy array containing the locations of all parts of the snake.</span>
 </span><span id="Snake-104"><a href="#Snake-104"><span class="linenos">104</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-105"><a href="#Snake-105"><span class="linenos">105</span></a>
@@ -831,7 +831,7 @@
 </span><span id="Snake-109"><a href="#Snake-109"><span class="linenos">109</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-110"><a href="#Snake-110"><span class="linenos">110</span></a><span class="sd">        Retrieves the current direction of the snake.</span>
 </span><span id="Snake-111"><a href="#Snake-111"><span class="linenos">111</span></a>
-</span><span id="Snake-112"><a href="#Snake-112"><span class="linenos">112</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-112"><a href="#Snake-112"><span class="linenos">112</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-113"><a href="#Snake-113"><span class="linenos">113</span></a><span class="sd">            Action: An Action enum value representing the current direction of the snake (e.g., Action.NORTH, Action.SOUTH).</span>
 </span><span id="Snake-114"><a href="#Snake-114"><span class="linenos">114</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-115"><a href="#Snake-115"><span class="linenos">115</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">direction</span>
@@ -841,7 +841,7 @@
 </span><span id="Snake-119"><a href="#Snake-119"><span class="linenos">119</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-120"><a href="#Snake-120"><span class="linenos">120</span></a><span class="sd">        Retrieves the current physical length of the snake (discounts queued length)</span>
 </span><span id="Snake-121"><a href="#Snake-121"><span class="linenos">121</span></a>
-</span><span id="Snake-122"><a href="#Snake-122"><span class="linenos">122</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-122"><a href="#Snake-122"><span class="linenos">122</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-123"><a href="#Snake-123"><span class="linenos">123</span></a><span class="sd">            int: The physical length of the snake</span>
 </span><span id="Snake-124"><a href="#Snake-124"><span class="linenos">124</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-125"><a href="#Snake-125"><span class="linenos">125</span></a>
@@ -851,7 +851,7 @@
 </span><span id="Snake-129"><a href="#Snake-129"><span class="linenos">129</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-130"><a href="#Snake-130"><span class="linenos">130</span></a><span class="sd">        Retrieves the current total length of the snake, including any pending length from apples eaten.</span>
 </span><span id="Snake-131"><a href="#Snake-131"><span class="linenos">131</span></a>
-</span><span id="Snake-132"><a href="#Snake-132"><span class="linenos">132</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-132"><a href="#Snake-132"><span class="linenos">132</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-133"><a href="#Snake-133"><span class="linenos">133</span></a><span class="sd">            int: The total length of the snake, including any length gained from eating apples.</span>
 </span><span id="Snake-134"><a href="#Snake-134"><span class="linenos">134</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-135"><a href="#Snake-135"><span class="linenos">135</span></a>
@@ -861,11 +861,11 @@
 </span><span id="Snake-139"><a href="#Snake-139"><span class="linenos">139</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-140"><a href="#Snake-140"><span class="linenos">140</span></a><span class="sd">        Simulates the location of the snake&#39;s head if the given action is taken.</span>
 </span><span id="Snake-141"><a href="#Snake-141"><span class="linenos">141</span></a>
-</span><span id="Snake-142"><a href="#Snake-142"><span class="linenos">142</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake-143"><a href="#Snake-143"><span class="linenos">143</span></a><span class="sd">            action (enums.Action): The action to simulate (e.g., Action.NORTH, Action.SOUTH).</span>
+</span><span id="Snake-142"><a href="#Snake-142"><span class="linenos">142</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake-143"><a href="#Snake-143"><span class="linenos">143</span></a><span class="sd">            action (enums.Action): The action to simulate (e.g., Action.NORTH, Action.SOUTH).  </span>
 </span><span id="Snake-144"><a href="#Snake-144"><span class="linenos">144</span></a><span class="sd">            head_loc (numpy.ndarray, optional): The current location of the snake&#39;s head to simulate the movement from. If not provided, the current head location is used.</span>
 </span><span id="Snake-145"><a href="#Snake-145"><span class="linenos">145</span></a>
-</span><span id="Snake-146"><a href="#Snake-146"><span class="linenos">146</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-146"><a href="#Snake-146"><span class="linenos">146</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-147"><a href="#Snake-147"><span class="linenos">147</span></a><span class="sd">            - numpy.ndarray: The simulated location of the snake&#39;s head after taking the action.</span>
 </span><span id="Snake-148"><a href="#Snake-148"><span class="linenos">148</span></a><span class="sd">                </span>
 </span><span id="Snake-149"><a href="#Snake-149"><span class="linenos">149</span></a><span class="sd">        &quot;&quot;&quot;</span>
@@ -905,10 +905,10 @@
 </span><span id="Snake-183"><a href="#Snake-183"><span class="linenos">183</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-184"><a href="#Snake-184"><span class="linenos">184</span></a><span class="sd">        Checks if a bid is valid for the snake based on its current length.</span>
 </span><span id="Snake-185"><a href="#Snake-185"><span class="linenos">185</span></a>
-</span><span id="Snake-186"><a href="#Snake-186"><span class="linenos">186</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-186"><a href="#Snake-186"><span class="linenos">186</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-187"><a href="#Snake-187"><span class="linenos">187</span></a><span class="sd">            bid (int): The bid to be validated.</span>
 </span><span id="Snake-188"><a href="#Snake-188"><span class="linenos">188</span></a>
-</span><span id="Snake-189"><a href="#Snake-189"><span class="linenos">189</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-189"><a href="#Snake-189"><span class="linenos">189</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-190"><a href="#Snake-190"><span class="linenos">190</span></a><span class="sd">            bool: True if the bid is valid (i.e., the snake&#39;s length minus the bid is greater than or equal to the minimum player size), otherwise False.</span>
 </span><span id="Snake-191"><a href="#Snake-191"><span class="linenos">191</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-192"><a href="#Snake-192"><span class="linenos">192</span></a>
@@ -919,11 +919,11 @@
 </span><span id="Snake-197"><a href="#Snake-197"><span class="linenos">197</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-198"><a href="#Snake-198"><span class="linenos">198</span></a><span class="sd">        Checks if the snake can trap based on length and unqueued length.</span>
 </span><span id="Snake-199"><a href="#Snake-199"><span class="linenos">199</span></a>
-</span><span id="Snake-200"><a href="#Snake-200"><span class="linenos">200</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake-201"><a href="#Snake-201"><span class="linenos">201</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.</span>
+</span><span id="Snake-200"><a href="#Snake-200"><span class="linenos">200</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake-201"><a href="#Snake-201"><span class="linenos">201</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.  </span>
 </span><span id="Snake-202"><a href="#Snake-202"><span class="linenos">202</span></a><span class="sd">            unqueued (int, optional): The unqueued length of the snake. If not provided, the current unqueued length is used.</span>
 </span><span id="Snake-203"><a href="#Snake-203"><span class="linenos">203</span></a>
-</span><span id="Snake-204"><a href="#Snake-204"><span class="linenos">204</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-204"><a href="#Snake-204"><span class="linenos">204</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-205"><a href="#Snake-205"><span class="linenos">205</span></a><span class="sd">            bool: True if the snake can trap (i.e., unqueued length is greater than 1 and total length is greater than the minimum player size), otherwise False.</span>
 </span><span id="Snake-206"><a href="#Snake-206"><span class="linenos">206</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-207"><a href="#Snake-207"><span class="linenos">207</span></a>
@@ -941,11 +941,11 @@
 </span><span id="Snake-219"><a href="#Snake-219"><span class="linenos">219</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-220"><a href="#Snake-220"><span class="linenos">220</span></a><span class="sd">        Checks if a given action is a valid direction based on the current direction of the snake.</span>
 </span><span id="Snake-221"><a href="#Snake-221"><span class="linenos">221</span></a>
-</span><span id="Snake-222"><a href="#Snake-222"><span class="linenos">222</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake-223"><a href="#Snake-223"><span class="linenos">223</span></a><span class="sd">            action (enums.Action): The action to be validated (e.g., Action.NORTH, Action.SOUTH).</span>
+</span><span id="Snake-222"><a href="#Snake-222"><span class="linenos">222</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake-223"><a href="#Snake-223"><span class="linenos">223</span></a><span class="sd">            action (enums.Action): The action to be validated (e.g., Action.NORTH, Action.SOUTH).  </span>
 </span><span id="Snake-224"><a href="#Snake-224"><span class="linenos">224</span></a><span class="sd">            direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.</span>
 </span><span id="Snake-225"><a href="#Snake-225"><span class="linenos">225</span></a>
-</span><span id="Snake-226"><a href="#Snake-226"><span class="linenos">226</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-226"><a href="#Snake-226"><span class="linenos">226</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-227"><a href="#Snake-227"><span class="linenos">227</span></a><span class="sd">            bool: True if the action is a valid direction to move (i.e., not opposite or invalid relative to the current direction), otherwise False.</span>
 </span><span id="Snake-228"><a href="#Snake-228"><span class="linenos">228</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-229"><a href="#Snake-229"><span class="linenos">229</span></a>
@@ -959,11 +959,11 @@
 </span><span id="Snake-237"><a href="#Snake-237"><span class="linenos">237</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-238"><a href="#Snake-238"><span class="linenos">238</span></a><span class="sd">        Checks if the snake can perform a sacrifice based on its length and the specified sacrifice value.</span>
 </span><span id="Snake-239"><a href="#Snake-239"><span class="linenos">239</span></a>
-</span><span id="Snake-240"><a href="#Snake-240"><span class="linenos">240</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake-241"><a href="#Snake-241"><span class="linenos">241</span></a><span class="sd">            sacrifice (int, optional): The value representing the sacrifice. If not provided, it defaults to None.</span>
+</span><span id="Snake-240"><a href="#Snake-240"><span class="linenos">240</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake-241"><a href="#Snake-241"><span class="linenos">241</span></a><span class="sd">            sacrifice (int, optional): The value representing the sacrifice. If not provided, it defaults to None.  </span>
 </span><span id="Snake-242"><a href="#Snake-242"><span class="linenos">242</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.</span>
 </span><span id="Snake-243"><a href="#Snake-243"><span class="linenos">243</span></a>
-</span><span id="Snake-244"><a href="#Snake-244"><span class="linenos">244</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-244"><a href="#Snake-244"><span class="linenos">244</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-245"><a href="#Snake-245"><span class="linenos">245</span></a><span class="sd">            bool: If the sacrifice is valid.</span>
 </span><span id="Snake-246"><a href="#Snake-246"><span class="linenos">246</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-247"><a href="#Snake-247"><span class="linenos">247</span></a>
@@ -979,13 +979,13 @@
 </span><span id="Snake-257"><a href="#Snake-257"><span class="linenos">257</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-258"><a href="#Snake-258"><span class="linenos">258</span></a><span class="sd">        Checks if the snake can make a move based on the specified action, sacrifice, and direction.</span>
 </span><span id="Snake-259"><a href="#Snake-259"><span class="linenos">259</span></a>
-</span><span id="Snake-260"><a href="#Snake-260"><span class="linenos">260</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake-261"><a href="#Snake-261"><span class="linenos">261</span></a><span class="sd">            action (enums.Action): The action representing the move to be made (e.g., Action.NORTH, Action.SOUTH).</span>
-</span><span id="Snake-262"><a href="#Snake-262"><span class="linenos">262</span></a><span class="sd">            sacrifice (int, optional): The sacrifice value to check. If not provided, the current sacrifice value is used.</span>
-</span><span id="Snake-263"><a href="#Snake-263"><span class="linenos">263</span></a><span class="sd">            direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.</span>
+</span><span id="Snake-260"><a href="#Snake-260"><span class="linenos">260</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake-261"><a href="#Snake-261"><span class="linenos">261</span></a><span class="sd">            action (enums.Action): The action representing the move to be made (e.g., Action.NORTH, Action.SOUTH).  </span>
+</span><span id="Snake-262"><a href="#Snake-262"><span class="linenos">262</span></a><span class="sd">            sacrifice (int, optional): The sacrifice value to check. If not provided, the current sacrifice value is used.  </span>
+</span><span id="Snake-263"><a href="#Snake-263"><span class="linenos">263</span></a><span class="sd">            direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.  </span>
 </span><span id="Snake-264"><a href="#Snake-264"><span class="linenos">264</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.</span>
 </span><span id="Snake-265"><a href="#Snake-265"><span class="linenos">265</span></a>
-</span><span id="Snake-266"><a href="#Snake-266"><span class="linenos">266</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-266"><a href="#Snake-266"><span class="linenos">266</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-267"><a href="#Snake-267"><span class="linenos">267</span></a><span class="sd">            bool: True if the move is valid (i.e., the sacrifice is within acceptable limits, and the direction is not invalid), otherwise False.</span>
 </span><span id="Snake-268"><a href="#Snake-268"><span class="linenos">268</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-269"><a href="#Snake-269"><span class="linenos">269</span></a>
@@ -1010,12 +1010,12 @@
 </span><span id="Snake-288"><a href="#Snake-288"><span class="linenos">288</span></a>
 </span><span id="Snake-289"><a href="#Snake-289"><span class="linenos">289</span></a>    <span class="k">def</span> <span class="nf">get_valid_directions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">Action</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
 </span><span id="Snake-290"><a href="#Snake-290"><span class="linenos">290</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="Snake-291"><a href="#Snake-291"><span class="linenos">291</span></a><span class="sd">        Retrieves the possible directions the snake can move in, without considering the board state.</span>
+</span><span id="Snake-291"><a href="#Snake-291"><span class="linenos">291</span></a><span class="sd">        Retrieves the possible directions the snake can move in, without considering the board state.  </span>
 </span><span id="Snake-292"><a href="#Snake-292"><span class="linenos">292</span></a>
-</span><span id="Snake-293"><a href="#Snake-293"><span class="linenos">293</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-293"><a href="#Snake-293"><span class="linenos">293</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-294"><a href="#Snake-294"><span class="linenos">294</span></a><span class="sd">            direction (Action, optional): The current direction of the snake. If not provided, the current direction is used.</span>
 </span><span id="Snake-295"><a href="#Snake-295"><span class="linenos">295</span></a>
-</span><span id="Snake-296"><a href="#Snake-296"><span class="linenos">296</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-296"><a href="#Snake-296"><span class="linenos">296</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-297"><a href="#Snake-297"><span class="linenos">297</span></a><span class="sd">            list: A list of valid directions (as Action enum values) that the snake can move in.</span>
 </span><span id="Snake-298"><a href="#Snake-298"><span class="linenos">298</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-299"><a href="#Snake-299"><span class="linenos">299</span></a>
@@ -1043,7 +1043,7 @@
 </span><span id="Snake-321"><a href="#Snake-321"><span class="linenos">321</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-322"><a href="#Snake-322"><span class="linenos">322</span></a><span class="sd">        Retrieves the total number of apples the snake has eaten.</span>
 </span><span id="Snake-323"><a href="#Snake-323"><span class="linenos">323</span></a>
-</span><span id="Snake-324"><a href="#Snake-324"><span class="linenos">324</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-324"><a href="#Snake-324"><span class="linenos">324</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-325"><a href="#Snake-325"><span class="linenos">325</span></a><span class="sd">            int: The total number of apples eaten by the snake.</span>
 </span><span id="Snake-326"><a href="#Snake-326"><span class="linenos">326</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-327"><a href="#Snake-327"><span class="linenos">327</span></a>
@@ -1053,7 +1053,7 @@
 </span><span id="Snake-331"><a href="#Snake-331"><span class="linenos">331</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-332"><a href="#Snake-332"><span class="linenos">332</span></a><span class="sd">        Decreases the snake&#39;s length by the specified bid amount for the first turn.</span>
 </span><span id="Snake-333"><a href="#Snake-333"><span class="linenos">333</span></a>
-</span><span id="Snake-334"><a href="#Snake-334"><span class="linenos">334</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-334"><a href="#Snake-334"><span class="linenos">334</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-335"><a href="#Snake-335"><span class="linenos">335</span></a><span class="sd">            bid (int): The amount by which the snake&#39;s length will be decreased.</span>
 </span><span id="Snake-336"><a href="#Snake-336"><span class="linenos">336</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-337"><a href="#Snake-337"><span class="linenos">337</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">length_queued</span> <span class="o">-=</span> <span class="n">bid</span>
@@ -1062,10 +1062,10 @@
 </span><span id="Snake-340"><a href="#Snake-340"><span class="linenos">340</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-341"><a href="#Snake-341"><span class="linenos">341</span></a><span class="sd">        Retrieves the last `num_cells` cells from the tail side of the snake.</span>
 </span><span id="Snake-342"><a href="#Snake-342"><span class="linenos">342</span></a>
-</span><span id="Snake-343"><a href="#Snake-343"><span class="linenos">343</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-343"><a href="#Snake-343"><span class="linenos">343</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-344"><a href="#Snake-344"><span class="linenos">344</span></a><span class="sd">            num_cells (int, optional): The number of tail-side cells to retrieve. Defaults to 1.</span>
 </span><span id="Snake-345"><a href="#Snake-345"><span class="linenos">345</span></a>
-</span><span id="Snake-346"><a href="#Snake-346"><span class="linenos">346</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-346"><a href="#Snake-346"><span class="linenos">346</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-347"><a href="#Snake-347"><span class="linenos">347</span></a><span class="sd">            numpy.ndarray: a numpy array representing the  last cells of the snake as num_cells (x, y)</span>
 </span><span id="Snake-348"><a href="#Snake-348"><span class="linenos">348</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-349"><a href="#Snake-349"><span class="linenos">349</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_many_head</span><span class="p">(</span><span class="n">num_cells</span><span class="p">)</span>
@@ -1074,10 +1074,10 @@
 </span><span id="Snake-352"><a href="#Snake-352"><span class="linenos">352</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-353"><a href="#Snake-353"><span class="linenos">353</span></a><span class="sd">        Retrieves the first `num_cells` cells from the head side of the snake.</span>
 </span><span id="Snake-354"><a href="#Snake-354"><span class="linenos">354</span></a>
-</span><span id="Snake-355"><a href="#Snake-355"><span class="linenos">355</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-355"><a href="#Snake-355"><span class="linenos">355</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-356"><a href="#Snake-356"><span class="linenos">356</span></a><span class="sd">            num_cells (int, optional): The number of head-side cells to retrieve. Defaults to 1.</span>
 </span><span id="Snake-357"><a href="#Snake-357"><span class="linenos">357</span></a>
-</span><span id="Snake-358"><a href="#Snake-358"><span class="linenos">358</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-358"><a href="#Snake-358"><span class="linenos">358</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-359"><a href="#Snake-359"><span class="linenos">359</span></a><span class="sd">            numpy.ndarray: a numpy array representing the first cells of a the snake as num_cells (x, y)</span>
 </span><span id="Snake-360"><a href="#Snake-360"><span class="linenos">360</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-361"><a href="#Snake-361"><span class="linenos">361</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_many_tail</span><span class="p">(</span><span class="n">num_cells</span><span class="p">)</span>
@@ -1087,10 +1087,10 @@
 </span><span id="Snake-365"><a href="#Snake-365"><span class="linenos">365</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-366"><a href="#Snake-366"><span class="linenos">366</span></a><span class="sd">        Returns the cells that would be removed from the tail of the snake if a sacrifice is applied.</span>
 </span><span id="Snake-367"><a href="#Snake-367"><span class="linenos">367</span></a>
-</span><span id="Snake-368"><a href="#Snake-368"><span class="linenos">368</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-368"><a href="#Snake-368"><span class="linenos">368</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-369"><a href="#Snake-369"><span class="linenos">369</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice. If not provided, the current sacrifice value is used.</span>
 </span><span id="Snake-370"><a href="#Snake-370"><span class="linenos">370</span></a>
-</span><span id="Snake-371"><a href="#Snake-371"><span class="linenos">371</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-371"><a href="#Snake-371"><span class="linenos">371</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-372"><a href="#Snake-372"><span class="linenos">372</span></a><span class="sd">            numpy.ndarray: An array of cells that would be removed from the tail of the snake if the sacrifice is applied.</span>
 </span><span id="Snake-373"><a href="#Snake-373"><span class="linenos">373</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-374"><a href="#Snake-374"><span class="linenos">374</span></a>
@@ -1108,10 +1108,10 @@
 </span><span id="Snake-386"><a href="#Snake-386"><span class="linenos">386</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-387"><a href="#Snake-387"><span class="linenos">387</span></a><span class="sd">        Applies the sacrifice to the snake and returns the cells to be removed from the tail.</span>
 </span><span id="Snake-388"><a href="#Snake-388"><span class="linenos">388</span></a>
-</span><span id="Snake-389"><a href="#Snake-389"><span class="linenos">389</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-389"><a href="#Snake-389"><span class="linenos">389</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-390"><a href="#Snake-390"><span class="linenos">390</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice to apply. If not provided, the current sacrifice value is used.</span>
 </span><span id="Snake-391"><a href="#Snake-391"><span class="linenos">391</span></a>
-</span><span id="Snake-392"><a href="#Snake-392"><span class="linenos">392</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-392"><a href="#Snake-392"><span class="linenos">392</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-393"><a href="#Snake-393"><span class="linenos">393</span></a><span class="sd">            list: A list of cells that are removed from the tail of the snake after the sacrifice is applied.</span>
 </span><span id="Snake-394"><a href="#Snake-394"><span class="linenos">394</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-395"><a href="#Snake-395"><span class="linenos">395</span></a>
@@ -1131,10 +1131,10 @@
 </span><span id="Snake-409"><a href="#Snake-409"><span class="linenos">409</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-410"><a href="#Snake-410"><span class="linenos">410</span></a><span class="sd">        Moves the head to the next location according to the action taken and updates the direction.</span>
 </span><span id="Snake-411"><a href="#Snake-411"><span class="linenos">411</span></a>
-</span><span id="Snake-412"><a href="#Snake-412"><span class="linenos">412</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-412"><a href="#Snake-412"><span class="linenos">412</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-413"><a href="#Snake-413"><span class="linenos">413</span></a><span class="sd">            action (enums.Action): The action representing the direction in which the snake&#39;s head should move.</span>
 </span><span id="Snake-414"><a href="#Snake-414"><span class="linenos">414</span></a>
-</span><span id="Snake-415"><a href="#Snake-415"><span class="linenos">415</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-415"><a href="#Snake-415"><span class="linenos">415</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-416"><a href="#Snake-416"><span class="linenos">416</span></a><span class="sd">            numpy.ndarray: The new location of the snake&#39;s head after the move.</span>
 </span><span id="Snake-417"><a href="#Snake-417"><span class="linenos">417</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-418"><a href="#Snake-418"><span class="linenos">418</span></a>        <span class="n">head_loc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_head_loc</span><span class="p">()</span>
@@ -1173,7 +1173,7 @@
 </span><span id="Snake-451"><a href="#Snake-451"><span class="linenos">451</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-452"><a href="#Snake-452"><span class="linenos">452</span></a><span class="sd">        Returns the cell at the tail of the snake, which would represent the trap.</span>
 </span><span id="Snake-453"><a href="#Snake-453"><span class="linenos">453</span></a>
-</span><span id="Snake-454"><a href="#Snake-454"><span class="linenos">454</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-454"><a href="#Snake-454"><span class="linenos">454</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-455"><a href="#Snake-455"><span class="linenos">455</span></a><span class="sd">            numpy.ndarray: The cell at the tail of the snake.</span>
 </span><span id="Snake-456"><a href="#Snake-456"><span class="linenos">456</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-457"><a href="#Snake-457"><span class="linenos">457</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_head</span><span class="p">()</span>
@@ -1184,12 +1184,12 @@
 </span><span id="Snake-462"><a href="#Snake-462"><span class="linenos">462</span></a><span class="sd">        as well as the new head location.</span>
 </span><span id="Snake-463"><a href="#Snake-463"><span class="linenos">463</span></a>
 </span><span id="Snake-464"><a href="#Snake-464"><span class="linenos">464</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake-465"><a href="#Snake-465"><span class="linenos">465</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.</span>
+</span><span id="Snake-465"><a href="#Snake-465"><span class="linenos">465</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.  </span>
 </span><span id="Snake-466"><a href="#Snake-466"><span class="linenos">466</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice. Defaults to the current sacrifice value if not provided.</span>
 </span><span id="Snake-467"><a href="#Snake-467"><span class="linenos">467</span></a>
-</span><span id="Snake-468"><a href="#Snake-468"><span class="linenos">468</span></a><span class="sd">        Returns:</span>
-</span><span id="Snake-469"><a href="#Snake-469"><span class="linenos">469</span></a><span class="sd">            tuple: A tuple containing:</span>
-</span><span id="Snake-470"><a href="#Snake-470"><span class="linenos">470</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.</span>
+</span><span id="Snake-468"><a href="#Snake-468"><span class="linenos">468</span></a><span class="sd">        Returns:  </span>
+</span><span id="Snake-469"><a href="#Snake-469"><span class="linenos">469</span></a><span class="sd">            tuple: A tuple containing:  </span>
+</span><span id="Snake-470"><a href="#Snake-470"><span class="linenos">470</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.  </span>
 </span><span id="Snake-471"><a href="#Snake-471"><span class="linenos">471</span></a><span class="sd">                - list: The cells that would be lost from the tail if the move is applied.</span>
 </span><span id="Snake-472"><a href="#Snake-472"><span class="linenos">472</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-473"><a href="#Snake-473"><span class="linenos">473</span></a>
@@ -1206,7 +1206,7 @@
 </span><span id="Snake-484"><a href="#Snake-484"><span class="linenos">484</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-485"><a href="#Snake-485"><span class="linenos">485</span></a><span class="sd">        Removes and returns the cell at the tail of the snake, representing the trap created.</span>
 </span><span id="Snake-486"><a href="#Snake-486"><span class="linenos">486</span></a>
-</span><span id="Snake-487"><a href="#Snake-487"><span class="linenos">487</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-487"><a href="#Snake-487"><span class="linenos">487</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-488"><a href="#Snake-488"><span class="linenos">488</span></a><span class="sd">            numpy.ndarray: The cell at the tail of the snake.</span>
 </span><span id="Snake-489"><a href="#Snake-489"><span class="linenos">489</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-490"><a href="#Snake-490"><span class="linenos">490</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">traps_placed</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -1216,7 +1216,7 @@
 </span><span id="Snake-494"><a href="#Snake-494"><span class="linenos">494</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-495"><a href="#Snake-495"><span class="linenos">495</span></a><span class="sd">        Enqueues the snake&#39;s new head location into the interanal queue.</span>
 </span><span id="Snake-496"><a href="#Snake-496"><span class="linenos">496</span></a>
-</span><span id="Snake-497"><a href="#Snake-497"><span class="linenos">497</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake-497"><a href="#Snake-497"><span class="linenos">497</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake-498"><a href="#Snake-498"><span class="linenos">498</span></a><span class="sd">            loc (numpy.ndarray): The head location to enqueue.</span>
 </span><span id="Snake-499"><a href="#Snake-499"><span class="linenos">499</span></a>
 </span><span id="Snake-500"><a href="#Snake-500"><span class="linenos">500</span></a><span class="sd">        &quot;&quot;&quot;</span>
@@ -1230,13 +1230,13 @@
 </span><span id="Snake-508"><a href="#Snake-508"><span class="linenos">508</span></a><span class="sd">        Applies the move and returns the tail cells that would be lost, </span>
 </span><span id="Snake-509"><a href="#Snake-509"><span class="linenos">509</span></a><span class="sd">        as well as the new head location. Does not enqueue the new location (could potentially require portal transformation).</span>
 </span><span id="Snake-510"><a href="#Snake-510"><span class="linenos">510</span></a>
-</span><span id="Snake-511"><a href="#Snake-511"><span class="linenos">511</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake-512"><a href="#Snake-512"><span class="linenos">512</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.</span>
+</span><span id="Snake-511"><a href="#Snake-511"><span class="linenos">511</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake-512"><a href="#Snake-512"><span class="linenos">512</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.  </span>
 </span><span id="Snake-513"><a href="#Snake-513"><span class="linenos">513</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice. Defaults to the current sacrifice value if not provided.</span>
 </span><span id="Snake-514"><a href="#Snake-514"><span class="linenos">514</span></a>
-</span><span id="Snake-515"><a href="#Snake-515"><span class="linenos">515</span></a><span class="sd">        Returns:</span>
-</span><span id="Snake-516"><a href="#Snake-516"><span class="linenos">516</span></a><span class="sd">            tuple: A tuple containing:</span>
-</span><span id="Snake-517"><a href="#Snake-517"><span class="linenos">517</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.</span>
+</span><span id="Snake-515"><a href="#Snake-515"><span class="linenos">515</span></a><span class="sd">        Returns:  </span>
+</span><span id="Snake-516"><a href="#Snake-516"><span class="linenos">516</span></a><span class="sd">            tuple: A tuple containing:  </span>
+</span><span id="Snake-517"><a href="#Snake-517"><span class="linenos">517</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.  </span>
 </span><span id="Snake-518"><a href="#Snake-518"><span class="linenos">518</span></a><span class="sd">                - list: The cells that would be lost from the tail if the move is applied.</span>
 </span><span id="Snake-519"><a href="#Snake-519"><span class="linenos">519</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-520"><a href="#Snake-520"><span class="linenos">520</span></a>
@@ -1256,7 +1256,7 @@
 </span><span id="Snake-534"><a href="#Snake-534"><span class="linenos">534</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake-535"><a href="#Snake-535"><span class="linenos">535</span></a><span class="sd">        Return a deep copy of the snake.</span>
 </span><span id="Snake-536"><a href="#Snake-536"><span class="linenos">536</span></a>
-</span><span id="Snake-537"><a href="#Snake-537"><span class="linenos">537</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake-537"><a href="#Snake-537"><span class="linenos">537</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake-538"><a href="#Snake-538"><span class="linenos">538</span></a><span class="sd">            Snake: A deep copy of the current snake object.</span>
 </span><span id="Snake-539"><a href="#Snake-539"><span class="linenos">539</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake-540"><a href="#Snake-540"><span class="linenos">540</span></a>
@@ -1294,8 +1294,8 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.__init__-12"><a href="#Snake.__init__-12"><span class="linenos">12</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.__init__-13"><a href="#Snake.__init__-13"><span class="linenos">13</span></a><span class="sd">        Initializes the Snake object with the minimum player size and copy flag.</span>
 </span><span id="Snake.__init__-14"><a href="#Snake.__init__-14"><span class="linenos">14</span></a>
-</span><span id="Snake.__init__-15"><a href="#Snake.__init__-15"><span class="linenos">15</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake.__init__-16"><a href="#Snake.__init__-16"><span class="linenos">16</span></a><span class="sd">            min_player_size (int, optional): The minimum size of the snake. Defaults to 2.</span>
+</span><span id="Snake.__init__-15"><a href="#Snake.__init__-15"><span class="linenos">15</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake.__init__-16"><a href="#Snake.__init__-16"><span class="linenos">16</span></a><span class="sd">            min_player_size (int, optional): The minimum size of the snake. Defaults to 2.  </span>
 </span><span id="Snake.__init__-17"><a href="#Snake.__init__-17"><span class="linenos">17</span></a><span class="sd">            copy (bool, optional): Whether to initialize the snake as a copy. Defaults to False.</span>
 </span><span id="Snake.__init__-18"><a href="#Snake.__init__-18"><span class="linenos">18</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.__init__-19"><a href="#Snake.__init__-19"><span class="linenos">19</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">min_player_size</span> <span class="o">=</span> <span class="n">min_player_size</span>
@@ -1316,8 +1316,8 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Initializes the Snake object with the minimum player size and copy flag.</p>
 
-<p>Parameters:
-    min_player_size (int, optional): The minimum size of the snake. Defaults to 2.
+<p>Parameters: <br />
+    min_player_size (int, optional): The minimum size of the snake. Defaults to 2. <br />
     copy (bool, optional): Whether to initialize the snake as a copy. Defaults to False.</p>
 </div>
 
@@ -1349,7 +1349,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_max_traps-35"><a href="#Snake.get_max_traps-35"><span class="linenos">35</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_max_traps-36"><a href="#Snake.get_max_traps-36"><span class="linenos">36</span></a><span class="sd">        Returns the maximum number of traps that can be placed based on the maximum length of the snake.</span>
 </span><span id="Snake.get_max_traps-37"><a href="#Snake.get_max_traps-37"><span class="linenos">37</span></a>
-</span><span id="Snake.get_max_traps-38"><a href="#Snake.get_max_traps-38"><span class="linenos">38</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_max_traps-38"><a href="#Snake.get_max_traps-38"><span class="linenos">38</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_max_traps-39"><a href="#Snake.get_max_traps-39"><span class="linenos">39</span></a><span class="sd">            int: The maximum number of traps that can be placed. This value is determined by dividing </span>
 </span><span id="Snake.get_max_traps-40"><a href="#Snake.get_max_traps-40"><span class="linenos">40</span></a><span class="sd">                the maximum length achieved by 2.</span>
 </span><span id="Snake.get_max_traps-41"><a href="#Snake.get_max_traps-41"><span class="linenos">41</span></a><span class="sd">        &quot;&quot;&quot;</span>
@@ -1359,7 +1359,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Returns the maximum number of traps that can be placed based on the maximum length of the snake.</p>
 
-<p>Returns:
+<p>Returns: <br />
     int: The maximum number of traps that can be placed. This value is determined by dividing 
         the maximum length achieved by 2.</p>
 </div>
@@ -1381,7 +1381,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.start-46"><a href="#Snake.start-46"><span class="linenos">46</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.start-47"><a href="#Snake.start-47"><span class="linenos">47</span></a><span class="sd">        Initializes the snake to the starting position and size.</span>
 </span><span id="Snake.start-48"><a href="#Snake.start-48"><span class="linenos">48</span></a>
-</span><span id="Snake.start-49"><a href="#Snake.start-49"><span class="linenos">49</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.start-49"><a href="#Snake.start-49"><span class="linenos">49</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.start-50"><a href="#Snake.start-50"><span class="linenos">50</span></a><span class="sd">            start_loc (numpy.ndarray): A NumPy array representing the starting location of the snake.</span>
 </span><span id="Snake.start-51"><a href="#Snake.start-51"><span class="linenos">51</span></a><span class="sd">            start_size (int): The initial size of the snake.</span>
 </span><span id="Snake.start-52"><a href="#Snake.start-52"><span class="linenos">52</span></a>
@@ -1394,7 +1394,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Initializes the snake to the starting position and size.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     start_loc (numpy.ndarray): A NumPy array representing the starting location of the snake.
     start_size (int): The initial size of the snake.</p>
 </div>
@@ -1416,7 +1416,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_lengthen_coef-59"><a href="#Snake.get_lengthen_coef-59"><span class="linenos">59</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_lengthen_coef-60"><a href="#Snake.get_lengthen_coef-60"><span class="linenos">60</span></a><span class="sd">        Returns the coefficient by which the snake lengthens when it eats an apple.</span>
 </span><span id="Snake.get_lengthen_coef-61"><a href="#Snake.get_lengthen_coef-61"><span class="linenos">61</span></a>
-</span><span id="Snake.get_lengthen_coef-62"><a href="#Snake.get_lengthen_coef-62"><span class="linenos">62</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_lengthen_coef-62"><a href="#Snake.get_lengthen_coef-62"><span class="linenos">62</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_lengthen_coef-63"><a href="#Snake.get_lengthen_coef-63"><span class="linenos">63</span></a><span class="sd">            int: The amount by which the snake lengthens when it eats an apple.</span>
 </span><span id="Snake.get_lengthen_coef-64"><a href="#Snake.get_lengthen_coef-64"><span class="linenos">64</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_lengthen_coef-65"><a href="#Snake.get_lengthen_coef-65"><span class="linenos">65</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lengthen</span>
@@ -1425,7 +1425,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Returns the coefficient by which the snake lengthens when it eats an apple.</p>
 
-<p>Returns:
+<p>Returns: <br />
     int: The amount by which the snake lengthens when it eats an apple.</p>
 </div>
 
@@ -1495,7 +1495,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_head_loc-81"><a href="#Snake.get_head_loc-81"><span class="linenos">81</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_head_loc-82"><a href="#Snake.get_head_loc-82"><span class="linenos">82</span></a><span class="sd">        Retrieves the location of the head of the snake as a (x, y) coordinate.</span>
 </span><span id="Snake.get_head_loc-83"><a href="#Snake.get_head_loc-83"><span class="linenos">83</span></a>
-</span><span id="Snake.get_head_loc-84"><a href="#Snake.get_head_loc-84"><span class="linenos">84</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_head_loc-84"><a href="#Snake.get_head_loc-84"><span class="linenos">84</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_head_loc-85"><a href="#Snake.get_head_loc-85"><span class="linenos">85</span></a><span class="sd">            numpy.ndarray: A numpy array representing the location of the head of the snake.</span>
 </span><span id="Snake.get_head_loc-86"><a href="#Snake.get_head_loc-86"><span class="linenos">86</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_head_loc-87"><a href="#Snake.get_head_loc-87"><span class="linenos">87</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_tail</span><span class="p">()</span>
@@ -1504,7 +1504,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Retrieves the location of the head of the snake as a (x, y) coordinate.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: A numpy array representing the location of the head of the snake.</p>
 </div>
 
@@ -1525,7 +1525,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_tail_loc-90"><a href="#Snake.get_tail_loc-90"><span class="linenos">90</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_tail_loc-91"><a href="#Snake.get_tail_loc-91"><span class="linenos">91</span></a><span class="sd">        Retrieves the location of the tail of the snake as a (x, y) coordinate.</span>
 </span><span id="Snake.get_tail_loc-92"><a href="#Snake.get_tail_loc-92"><span class="linenos">92</span></a>
-</span><span id="Snake.get_tail_loc-93"><a href="#Snake.get_tail_loc-93"><span class="linenos">93</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_tail_loc-93"><a href="#Snake.get_tail_loc-93"><span class="linenos">93</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_tail_loc-94"><a href="#Snake.get_tail_loc-94"><span class="linenos">94</span></a><span class="sd">            numpy.ndarray: A numpy array representing the location of the tail of the snake.</span>
 </span><span id="Snake.get_tail_loc-95"><a href="#Snake.get_tail_loc-95"><span class="linenos">95</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_tail_loc-96"><a href="#Snake.get_tail_loc-96"><span class="linenos">96</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_head</span><span class="p">()</span>
@@ -1534,7 +1534,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Retrieves the location of the tail of the snake as a (x, y) coordinate.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: A numpy array representing the location of the tail of the snake.</p>
 </div>
 
@@ -1555,7 +1555,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_all_loc-99"><a href="#Snake.get_all_loc-99"><span class="linenos"> 99</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_all_loc-100"><a href="#Snake.get_all_loc-100"><span class="linenos">100</span></a><span class="sd">        Retrieves the locations of all parts of the snake as an array of (x, y) coordinates.</span>
 </span><span id="Snake.get_all_loc-101"><a href="#Snake.get_all_loc-101"><span class="linenos">101</span></a>
-</span><span id="Snake.get_all_loc-102"><a href="#Snake.get_all_loc-102"><span class="linenos">102</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_all_loc-102"><a href="#Snake.get_all_loc-102"><span class="linenos">102</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_all_loc-103"><a href="#Snake.get_all_loc-103"><span class="linenos">103</span></a><span class="sd">            numpy.ndarray: A numpy array containing the locations of all parts of the snake.</span>
 </span><span id="Snake.get_all_loc-104"><a href="#Snake.get_all_loc-104"><span class="linenos">104</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_all_loc-105"><a href="#Snake.get_all_loc-105"><span class="linenos">105</span></a>
@@ -1565,7 +1565,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Retrieves the locations of all parts of the snake as an array of (x, y) coordinates.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: A numpy array containing the locations of all parts of the snake.</p>
 </div>
 
@@ -1586,7 +1586,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_direction-109"><a href="#Snake.get_direction-109"><span class="linenos">109</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_direction-110"><a href="#Snake.get_direction-110"><span class="linenos">110</span></a><span class="sd">        Retrieves the current direction of the snake.</span>
 </span><span id="Snake.get_direction-111"><a href="#Snake.get_direction-111"><span class="linenos">111</span></a>
-</span><span id="Snake.get_direction-112"><a href="#Snake.get_direction-112"><span class="linenos">112</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_direction-112"><a href="#Snake.get_direction-112"><span class="linenos">112</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_direction-113"><a href="#Snake.get_direction-113"><span class="linenos">113</span></a><span class="sd">            Action: An Action enum value representing the current direction of the snake (e.g., Action.NORTH, Action.SOUTH).</span>
 </span><span id="Snake.get_direction-114"><a href="#Snake.get_direction-114"><span class="linenos">114</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_direction-115"><a href="#Snake.get_direction-115"><span class="linenos">115</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">direction</span>
@@ -1595,7 +1595,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Retrieves the current direction of the snake.</p>
 
-<p>Returns:
+<p>Returns: <br />
     Action: An Action enum value representing the current direction of the snake (e.g., Action.NORTH, Action.SOUTH).</p>
 </div>
 
@@ -1616,7 +1616,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_unqueued_length-119"><a href="#Snake.get_unqueued_length-119"><span class="linenos">119</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_unqueued_length-120"><a href="#Snake.get_unqueued_length-120"><span class="linenos">120</span></a><span class="sd">        Retrieves the current physical length of the snake (discounts queued length)</span>
 </span><span id="Snake.get_unqueued_length-121"><a href="#Snake.get_unqueued_length-121"><span class="linenos">121</span></a>
-</span><span id="Snake.get_unqueued_length-122"><a href="#Snake.get_unqueued_length-122"><span class="linenos">122</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_unqueued_length-122"><a href="#Snake.get_unqueued_length-122"><span class="linenos">122</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_unqueued_length-123"><a href="#Snake.get_unqueued_length-123"><span class="linenos">123</span></a><span class="sd">            int: The physical length of the snake</span>
 </span><span id="Snake.get_unqueued_length-124"><a href="#Snake.get_unqueued_length-124"><span class="linenos">124</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_unqueued_length-125"><a href="#Snake.get_unqueued_length-125"><span class="linenos">125</span></a>
@@ -1626,7 +1626,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Retrieves the current physical length of the snake (discounts queued length)</p>
 
-<p>Returns:
+<p>Returns: <br />
     int: The physical length of the snake</p>
 </div>
 
@@ -1647,7 +1647,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_length-129"><a href="#Snake.get_length-129"><span class="linenos">129</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_length-130"><a href="#Snake.get_length-130"><span class="linenos">130</span></a><span class="sd">        Retrieves the current total length of the snake, including any pending length from apples eaten.</span>
 </span><span id="Snake.get_length-131"><a href="#Snake.get_length-131"><span class="linenos">131</span></a>
-</span><span id="Snake.get_length-132"><a href="#Snake.get_length-132"><span class="linenos">132</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_length-132"><a href="#Snake.get_length-132"><span class="linenos">132</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_length-133"><a href="#Snake.get_length-133"><span class="linenos">133</span></a><span class="sd">            int: The total length of the snake, including any length gained from eating apples.</span>
 </span><span id="Snake.get_length-134"><a href="#Snake.get_length-134"><span class="linenos">134</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_length-135"><a href="#Snake.get_length-135"><span class="linenos">135</span></a>
@@ -1657,7 +1657,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Retrieves the current total length of the snake, including any pending length from apples eaten.</p>
 
-<p>Returns:
+<p>Returns: <br />
     int: The total length of the snake, including any length gained from eating apples.</p>
 </div>
 
@@ -1678,11 +1678,11 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_next_loc-139"><a href="#Snake.get_next_loc-139"><span class="linenos">139</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_next_loc-140"><a href="#Snake.get_next_loc-140"><span class="linenos">140</span></a><span class="sd">        Simulates the location of the snake&#39;s head if the given action is taken.</span>
 </span><span id="Snake.get_next_loc-141"><a href="#Snake.get_next_loc-141"><span class="linenos">141</span></a>
-</span><span id="Snake.get_next_loc-142"><a href="#Snake.get_next_loc-142"><span class="linenos">142</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake.get_next_loc-143"><a href="#Snake.get_next_loc-143"><span class="linenos">143</span></a><span class="sd">            action (enums.Action): The action to simulate (e.g., Action.NORTH, Action.SOUTH).</span>
+</span><span id="Snake.get_next_loc-142"><a href="#Snake.get_next_loc-142"><span class="linenos">142</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake.get_next_loc-143"><a href="#Snake.get_next_loc-143"><span class="linenos">143</span></a><span class="sd">            action (enums.Action): The action to simulate (e.g., Action.NORTH, Action.SOUTH).  </span>
 </span><span id="Snake.get_next_loc-144"><a href="#Snake.get_next_loc-144"><span class="linenos">144</span></a><span class="sd">            head_loc (numpy.ndarray, optional): The current location of the snake&#39;s head to simulate the movement from. If not provided, the current head location is used.</span>
 </span><span id="Snake.get_next_loc-145"><a href="#Snake.get_next_loc-145"><span class="linenos">145</span></a>
-</span><span id="Snake.get_next_loc-146"><a href="#Snake.get_next_loc-146"><span class="linenos">146</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_next_loc-146"><a href="#Snake.get_next_loc-146"><span class="linenos">146</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_next_loc-147"><a href="#Snake.get_next_loc-147"><span class="linenos">147</span></a><span class="sd">            - numpy.ndarray: The simulated location of the snake&#39;s head after taking the action.</span>
 </span><span id="Snake.get_next_loc-148"><a href="#Snake.get_next_loc-148"><span class="linenos">148</span></a><span class="sd">                </span>
 </span><span id="Snake.get_next_loc-149"><a href="#Snake.get_next_loc-149"><span class="linenos">149</span></a><span class="sd">        &quot;&quot;&quot;</span>
@@ -1721,11 +1721,11 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Simulates the location of the snake's head if the given action is taken.</p>
 
-<p>Parameters:
-    action (enums.Action): The action to simulate (e.g., Action.NORTH, Action.SOUTH).
+<p>Parameters: <br />
+    action (enums.Action): The action to simulate (e.g., Action.NORTH, Action.SOUTH). <br />
     head_loc (numpy.ndarray, optional): The current location of the snake's head to simulate the movement from. If not provided, the current head location is used.</p>
 
-<p>Returns:
+<p>Returns: <br />
     - numpy.ndarray: The simulated location of the snake's head after taking the action.</p>
 </div>
 
@@ -1746,10 +1746,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.is_valid_bid-183"><a href="#Snake.is_valid_bid-183"><span class="linenos">183</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.is_valid_bid-184"><a href="#Snake.is_valid_bid-184"><span class="linenos">184</span></a><span class="sd">        Checks if a bid is valid for the snake based on its current length.</span>
 </span><span id="Snake.is_valid_bid-185"><a href="#Snake.is_valid_bid-185"><span class="linenos">185</span></a>
-</span><span id="Snake.is_valid_bid-186"><a href="#Snake.is_valid_bid-186"><span class="linenos">186</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.is_valid_bid-186"><a href="#Snake.is_valid_bid-186"><span class="linenos">186</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.is_valid_bid-187"><a href="#Snake.is_valid_bid-187"><span class="linenos">187</span></a><span class="sd">            bid (int): The bid to be validated.</span>
 </span><span id="Snake.is_valid_bid-188"><a href="#Snake.is_valid_bid-188"><span class="linenos">188</span></a>
-</span><span id="Snake.is_valid_bid-189"><a href="#Snake.is_valid_bid-189"><span class="linenos">189</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.is_valid_bid-189"><a href="#Snake.is_valid_bid-189"><span class="linenos">189</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.is_valid_bid-190"><a href="#Snake.is_valid_bid-190"><span class="linenos">190</span></a><span class="sd">            bool: True if the bid is valid (i.e., the snake&#39;s length minus the bid is greater than or equal to the minimum player size), otherwise False.</span>
 </span><span id="Snake.is_valid_bid-191"><a href="#Snake.is_valid_bid-191"><span class="linenos">191</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.is_valid_bid-192"><a href="#Snake.is_valid_bid-192"><span class="linenos">192</span></a>
@@ -1759,10 +1759,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Checks if a bid is valid for the snake based on its current length.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     bid (int): The bid to be validated.</p>
 
-<p>Returns:
+<p>Returns: <br />
     bool: True if the bid is valid (i.e., the snake's length minus the bid is greater than or equal to the minimum player size), otherwise False.</p>
 </div>
 
@@ -1783,11 +1783,11 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.is_valid_trap-197"><a href="#Snake.is_valid_trap-197"><span class="linenos">197</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.is_valid_trap-198"><a href="#Snake.is_valid_trap-198"><span class="linenos">198</span></a><span class="sd">        Checks if the snake can trap based on length and unqueued length.</span>
 </span><span id="Snake.is_valid_trap-199"><a href="#Snake.is_valid_trap-199"><span class="linenos">199</span></a>
-</span><span id="Snake.is_valid_trap-200"><a href="#Snake.is_valid_trap-200"><span class="linenos">200</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake.is_valid_trap-201"><a href="#Snake.is_valid_trap-201"><span class="linenos">201</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.</span>
+</span><span id="Snake.is_valid_trap-200"><a href="#Snake.is_valid_trap-200"><span class="linenos">200</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake.is_valid_trap-201"><a href="#Snake.is_valid_trap-201"><span class="linenos">201</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.  </span>
 </span><span id="Snake.is_valid_trap-202"><a href="#Snake.is_valid_trap-202"><span class="linenos">202</span></a><span class="sd">            unqueued (int, optional): The unqueued length of the snake. If not provided, the current unqueued length is used.</span>
 </span><span id="Snake.is_valid_trap-203"><a href="#Snake.is_valid_trap-203"><span class="linenos">203</span></a>
-</span><span id="Snake.is_valid_trap-204"><a href="#Snake.is_valid_trap-204"><span class="linenos">204</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.is_valid_trap-204"><a href="#Snake.is_valid_trap-204"><span class="linenos">204</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.is_valid_trap-205"><a href="#Snake.is_valid_trap-205"><span class="linenos">205</span></a><span class="sd">            bool: True if the snake can trap (i.e., unqueued length is greater than 1 and total length is greater than the minimum player size), otherwise False.</span>
 </span><span id="Snake.is_valid_trap-206"><a href="#Snake.is_valid_trap-206"><span class="linenos">206</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.is_valid_trap-207"><a href="#Snake.is_valid_trap-207"><span class="linenos">207</span></a>
@@ -1805,11 +1805,11 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Checks if the snake can trap based on length and unqueued length.</p>
 
-<p>Parameters:
-    length (int, optional): The current length of the snake. If not provided, the current length is used.
+<p>Parameters: <br />
+    length (int, optional): The current length of the snake. If not provided, the current length is used. <br />
     unqueued (int, optional): The unqueued length of the snake. If not provided, the current unqueued length is used.</p>
 
-<p>Returns:
+<p>Returns: <br />
     bool: True if the snake can trap (i.e., unqueued length is greater than 1 and total length is greater than the minimum player size), otherwise False.</p>
 </div>
 
@@ -1830,11 +1830,11 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.is_valid_direction-219"><a href="#Snake.is_valid_direction-219"><span class="linenos">219</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.is_valid_direction-220"><a href="#Snake.is_valid_direction-220"><span class="linenos">220</span></a><span class="sd">        Checks if a given action is a valid direction based on the current direction of the snake.</span>
 </span><span id="Snake.is_valid_direction-221"><a href="#Snake.is_valid_direction-221"><span class="linenos">221</span></a>
-</span><span id="Snake.is_valid_direction-222"><a href="#Snake.is_valid_direction-222"><span class="linenos">222</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake.is_valid_direction-223"><a href="#Snake.is_valid_direction-223"><span class="linenos">223</span></a><span class="sd">            action (enums.Action): The action to be validated (e.g., Action.NORTH, Action.SOUTH).</span>
+</span><span id="Snake.is_valid_direction-222"><a href="#Snake.is_valid_direction-222"><span class="linenos">222</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake.is_valid_direction-223"><a href="#Snake.is_valid_direction-223"><span class="linenos">223</span></a><span class="sd">            action (enums.Action): The action to be validated (e.g., Action.NORTH, Action.SOUTH).  </span>
 </span><span id="Snake.is_valid_direction-224"><a href="#Snake.is_valid_direction-224"><span class="linenos">224</span></a><span class="sd">            direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.</span>
 </span><span id="Snake.is_valid_direction-225"><a href="#Snake.is_valid_direction-225"><span class="linenos">225</span></a>
-</span><span id="Snake.is_valid_direction-226"><a href="#Snake.is_valid_direction-226"><span class="linenos">226</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.is_valid_direction-226"><a href="#Snake.is_valid_direction-226"><span class="linenos">226</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.is_valid_direction-227"><a href="#Snake.is_valid_direction-227"><span class="linenos">227</span></a><span class="sd">            bool: True if the action is a valid direction to move (i.e., not opposite or invalid relative to the current direction), otherwise False.</span>
 </span><span id="Snake.is_valid_direction-228"><a href="#Snake.is_valid_direction-228"><span class="linenos">228</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.is_valid_direction-229"><a href="#Snake.is_valid_direction-229"><span class="linenos">229</span></a>
@@ -1847,11 +1847,11 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Checks if a given action is a valid direction based on the current direction of the snake.</p>
 
-<p>Parameters:
-    action (enums.Action): The action to be validated (e.g., Action.NORTH, Action.SOUTH).
+<p>Parameters: <br />
+    action (enums.Action): The action to be validated (e.g., Action.NORTH, Action.SOUTH). <br />
     direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.</p>
 
-<p>Returns:
+<p>Returns: <br />
     bool: True if the action is a valid direction to move (i.e., not opposite or invalid relative to the current direction), otherwise False.</p>
 </div>
 
@@ -1872,11 +1872,11 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.is_valid_sacrifice-237"><a href="#Snake.is_valid_sacrifice-237"><span class="linenos">237</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.is_valid_sacrifice-238"><a href="#Snake.is_valid_sacrifice-238"><span class="linenos">238</span></a><span class="sd">        Checks if the snake can perform a sacrifice based on its length and the specified sacrifice value.</span>
 </span><span id="Snake.is_valid_sacrifice-239"><a href="#Snake.is_valid_sacrifice-239"><span class="linenos">239</span></a>
-</span><span id="Snake.is_valid_sacrifice-240"><a href="#Snake.is_valid_sacrifice-240"><span class="linenos">240</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake.is_valid_sacrifice-241"><a href="#Snake.is_valid_sacrifice-241"><span class="linenos">241</span></a><span class="sd">            sacrifice (int, optional): The value representing the sacrifice. If not provided, it defaults to None.</span>
+</span><span id="Snake.is_valid_sacrifice-240"><a href="#Snake.is_valid_sacrifice-240"><span class="linenos">240</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake.is_valid_sacrifice-241"><a href="#Snake.is_valid_sacrifice-241"><span class="linenos">241</span></a><span class="sd">            sacrifice (int, optional): The value representing the sacrifice. If not provided, it defaults to None.  </span>
 </span><span id="Snake.is_valid_sacrifice-242"><a href="#Snake.is_valid_sacrifice-242"><span class="linenos">242</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.</span>
 </span><span id="Snake.is_valid_sacrifice-243"><a href="#Snake.is_valid_sacrifice-243"><span class="linenos">243</span></a>
-</span><span id="Snake.is_valid_sacrifice-244"><a href="#Snake.is_valid_sacrifice-244"><span class="linenos">244</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.is_valid_sacrifice-244"><a href="#Snake.is_valid_sacrifice-244"><span class="linenos">244</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.is_valid_sacrifice-245"><a href="#Snake.is_valid_sacrifice-245"><span class="linenos">245</span></a><span class="sd">            bool: If the sacrifice is valid.</span>
 </span><span id="Snake.is_valid_sacrifice-246"><a href="#Snake.is_valid_sacrifice-246"><span class="linenos">246</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.is_valid_sacrifice-247"><a href="#Snake.is_valid_sacrifice-247"><span class="linenos">247</span></a>
@@ -1892,11 +1892,11 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Checks if the snake can perform a sacrifice based on its length and the specified sacrifice value.</p>
 
-<p>Parameters:
-    sacrifice (int, optional): The value representing the sacrifice. If not provided, it defaults to None.
+<p>Parameters: <br />
+    sacrifice (int, optional): The value representing the sacrifice. If not provided, it defaults to None. <br />
     length (int, optional): The current length of the snake. If not provided, the current length is used.</p>
 
-<p>Returns:
+<p>Returns: <br />
     bool: If the sacrifice is valid.</p>
 </div>
 
@@ -1917,13 +1917,13 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.can_move-257"><a href="#Snake.can_move-257"><span class="linenos">257</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.can_move-258"><a href="#Snake.can_move-258"><span class="linenos">258</span></a><span class="sd">        Checks if the snake can make a move based on the specified action, sacrifice, and direction.</span>
 </span><span id="Snake.can_move-259"><a href="#Snake.can_move-259"><span class="linenos">259</span></a>
-</span><span id="Snake.can_move-260"><a href="#Snake.can_move-260"><span class="linenos">260</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake.can_move-261"><a href="#Snake.can_move-261"><span class="linenos">261</span></a><span class="sd">            action (enums.Action): The action representing the move to be made (e.g., Action.NORTH, Action.SOUTH).</span>
-</span><span id="Snake.can_move-262"><a href="#Snake.can_move-262"><span class="linenos">262</span></a><span class="sd">            sacrifice (int, optional): The sacrifice value to check. If not provided, the current sacrifice value is used.</span>
-</span><span id="Snake.can_move-263"><a href="#Snake.can_move-263"><span class="linenos">263</span></a><span class="sd">            direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.</span>
+</span><span id="Snake.can_move-260"><a href="#Snake.can_move-260"><span class="linenos">260</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake.can_move-261"><a href="#Snake.can_move-261"><span class="linenos">261</span></a><span class="sd">            action (enums.Action): The action representing the move to be made (e.g., Action.NORTH, Action.SOUTH).  </span>
+</span><span id="Snake.can_move-262"><a href="#Snake.can_move-262"><span class="linenos">262</span></a><span class="sd">            sacrifice (int, optional): The sacrifice value to check. If not provided, the current sacrifice value is used.  </span>
+</span><span id="Snake.can_move-263"><a href="#Snake.can_move-263"><span class="linenos">263</span></a><span class="sd">            direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.  </span>
 </span><span id="Snake.can_move-264"><a href="#Snake.can_move-264"><span class="linenos">264</span></a><span class="sd">            length (int, optional): The current length of the snake. If not provided, the current length is used.</span>
 </span><span id="Snake.can_move-265"><a href="#Snake.can_move-265"><span class="linenos">265</span></a>
-</span><span id="Snake.can_move-266"><a href="#Snake.can_move-266"><span class="linenos">266</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.can_move-266"><a href="#Snake.can_move-266"><span class="linenos">266</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.can_move-267"><a href="#Snake.can_move-267"><span class="linenos">267</span></a><span class="sd">            bool: True if the move is valid (i.e., the sacrifice is within acceptable limits, and the direction is not invalid), otherwise False.</span>
 </span><span id="Snake.can_move-268"><a href="#Snake.can_move-268"><span class="linenos">268</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.can_move-269"><a href="#Snake.can_move-269"><span class="linenos">269</span></a>
@@ -1949,13 +1949,13 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Checks if the snake can make a move based on the specified action, sacrifice, and direction.</p>
 
-<p>Parameters:
-    action (enums.Action): The action representing the move to be made (e.g., Action.NORTH, Action.SOUTH).
-    sacrifice (int, optional): The sacrifice value to check. If not provided, the current sacrifice value is used.
-    direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used.
+<p>Parameters: <br />
+    action (enums.Action): The action representing the move to be made (e.g., Action.NORTH, Action.SOUTH). <br />
+    sacrifice (int, optional): The sacrifice value to check. If not provided, the current sacrifice value is used. <br />
+    direction (enums.Action, optional): The current direction of the snake. If not provided, the current direction is used. <br />
     length (int, optional): The current length of the snake. If not provided, the current length is used.</p>
 
-<p>Returns:
+<p>Returns: <br />
     bool: True if the move is valid (i.e., the sacrifice is within acceptable limits, and the direction is not invalid), otherwise False.</p>
 </div>
 
@@ -1974,12 +1974,12 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
     <a class="headerlink" href="#Snake.get_valid_directions"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="Snake.get_valid_directions-289"><a href="#Snake.get_valid_directions-289"><span class="linenos">289</span></a>    <span class="k">def</span> <span class="nf">get_valid_directions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">Action</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
 </span><span id="Snake.get_valid_directions-290"><a href="#Snake.get_valid_directions-290"><span class="linenos">290</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span id="Snake.get_valid_directions-291"><a href="#Snake.get_valid_directions-291"><span class="linenos">291</span></a><span class="sd">        Retrieves the possible directions the snake can move in, without considering the board state.</span>
+</span><span id="Snake.get_valid_directions-291"><a href="#Snake.get_valid_directions-291"><span class="linenos">291</span></a><span class="sd">        Retrieves the possible directions the snake can move in, without considering the board state.  </span>
 </span><span id="Snake.get_valid_directions-292"><a href="#Snake.get_valid_directions-292"><span class="linenos">292</span></a>
-</span><span id="Snake.get_valid_directions-293"><a href="#Snake.get_valid_directions-293"><span class="linenos">293</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.get_valid_directions-293"><a href="#Snake.get_valid_directions-293"><span class="linenos">293</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.get_valid_directions-294"><a href="#Snake.get_valid_directions-294"><span class="linenos">294</span></a><span class="sd">            direction (Action, optional): The current direction of the snake. If not provided, the current direction is used.</span>
 </span><span id="Snake.get_valid_directions-295"><a href="#Snake.get_valid_directions-295"><span class="linenos">295</span></a>
-</span><span id="Snake.get_valid_directions-296"><a href="#Snake.get_valid_directions-296"><span class="linenos">296</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_valid_directions-296"><a href="#Snake.get_valid_directions-296"><span class="linenos">296</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_valid_directions-297"><a href="#Snake.get_valid_directions-297"><span class="linenos">297</span></a><span class="sd">            list: A list of valid directions (as Action enum values) that the snake can move in.</span>
 </span><span id="Snake.get_valid_directions-298"><a href="#Snake.get_valid_directions-298"><span class="linenos">298</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_valid_directions-299"><a href="#Snake.get_valid_directions-299"><span class="linenos">299</span></a>
@@ -1993,12 +1993,12 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span></pre></div>
 
 
-            <div class="docstring"><p>Retrieves the possible directions the snake can move in, without considering the board state.</p>
+            <div class="docstring"><p>Retrieves the possible directions the snake can move in, without considering the board state.  </p>
 
-<p>Parameters:
+<p>Parameters: <br />
     direction (Action, optional): The current direction of the snake. If not provided, the current direction is used.</p>
 
-<p>Returns:
+<p>Returns: <br />
     list: A list of valid directions (as Action enum values) that the snake can move in.</p>
 </div>
 
@@ -2048,7 +2048,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_apples_eaten-321"><a href="#Snake.get_apples_eaten-321"><span class="linenos">321</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_apples_eaten-322"><a href="#Snake.get_apples_eaten-322"><span class="linenos">322</span></a><span class="sd">        Retrieves the total number of apples the snake has eaten.</span>
 </span><span id="Snake.get_apples_eaten-323"><a href="#Snake.get_apples_eaten-323"><span class="linenos">323</span></a>
-</span><span id="Snake.get_apples_eaten-324"><a href="#Snake.get_apples_eaten-324"><span class="linenos">324</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_apples_eaten-324"><a href="#Snake.get_apples_eaten-324"><span class="linenos">324</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_apples_eaten-325"><a href="#Snake.get_apples_eaten-325"><span class="linenos">325</span></a><span class="sd">            int: The total number of apples eaten by the snake.</span>
 </span><span id="Snake.get_apples_eaten-326"><a href="#Snake.get_apples_eaten-326"><span class="linenos">326</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_apples_eaten-327"><a href="#Snake.get_apples_eaten-327"><span class="linenos">327</span></a>
@@ -2058,7 +2058,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Retrieves the total number of apples the snake has eaten.</p>
 
-<p>Returns:
+<p>Returns: <br />
     int: The total number of apples eaten by the snake.</p>
 </div>
 
@@ -2079,7 +2079,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.apply_bid-331"><a href="#Snake.apply_bid-331"><span class="linenos">331</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.apply_bid-332"><a href="#Snake.apply_bid-332"><span class="linenos">332</span></a><span class="sd">        Decreases the snake&#39;s length by the specified bid amount for the first turn.</span>
 </span><span id="Snake.apply_bid-333"><a href="#Snake.apply_bid-333"><span class="linenos">333</span></a>
-</span><span id="Snake.apply_bid-334"><a href="#Snake.apply_bid-334"><span class="linenos">334</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.apply_bid-334"><a href="#Snake.apply_bid-334"><span class="linenos">334</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.apply_bid-335"><a href="#Snake.apply_bid-335"><span class="linenos">335</span></a><span class="sd">            bid (int): The amount by which the snake&#39;s length will be decreased.</span>
 </span><span id="Snake.apply_bid-336"><a href="#Snake.apply_bid-336"><span class="linenos">336</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.apply_bid-337"><a href="#Snake.apply_bid-337"><span class="linenos">337</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">length_queued</span> <span class="o">-=</span> <span class="n">bid</span>
@@ -2088,7 +2088,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Decreases the snake's length by the specified bid amount for the first turn.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     bid (int): The amount by which the snake's length will be decreased.</p>
 </div>
 
@@ -2109,10 +2109,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_last_cells-340"><a href="#Snake.get_last_cells-340"><span class="linenos">340</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_last_cells-341"><a href="#Snake.get_last_cells-341"><span class="linenos">341</span></a><span class="sd">        Retrieves the last `num_cells` cells from the tail side of the snake.</span>
 </span><span id="Snake.get_last_cells-342"><a href="#Snake.get_last_cells-342"><span class="linenos">342</span></a>
-</span><span id="Snake.get_last_cells-343"><a href="#Snake.get_last_cells-343"><span class="linenos">343</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.get_last_cells-343"><a href="#Snake.get_last_cells-343"><span class="linenos">343</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.get_last_cells-344"><a href="#Snake.get_last_cells-344"><span class="linenos">344</span></a><span class="sd">            num_cells (int, optional): The number of tail-side cells to retrieve. Defaults to 1.</span>
 </span><span id="Snake.get_last_cells-345"><a href="#Snake.get_last_cells-345"><span class="linenos">345</span></a>
-</span><span id="Snake.get_last_cells-346"><a href="#Snake.get_last_cells-346"><span class="linenos">346</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_last_cells-346"><a href="#Snake.get_last_cells-346"><span class="linenos">346</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_last_cells-347"><a href="#Snake.get_last_cells-347"><span class="linenos">347</span></a><span class="sd">            numpy.ndarray: a numpy array representing the  last cells of the snake as num_cells (x, y)</span>
 </span><span id="Snake.get_last_cells-348"><a href="#Snake.get_last_cells-348"><span class="linenos">348</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_last_cells-349"><a href="#Snake.get_last_cells-349"><span class="linenos">349</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_many_head</span><span class="p">(</span><span class="n">num_cells</span><span class="p">)</span>
@@ -2121,10 +2121,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Retrieves the last <code>num_cells</code> cells from the tail side of the snake.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     num_cells (int, optional): The number of tail-side cells to retrieve. Defaults to 1.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: a numpy array representing the  last cells of the snake as num_cells (x, y)</p>
 </div>
 
@@ -2145,10 +2145,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.get_first_cells-352"><a href="#Snake.get_first_cells-352"><span class="linenos">352</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_first_cells-353"><a href="#Snake.get_first_cells-353"><span class="linenos">353</span></a><span class="sd">        Retrieves the first `num_cells` cells from the head side of the snake.</span>
 </span><span id="Snake.get_first_cells-354"><a href="#Snake.get_first_cells-354"><span class="linenos">354</span></a>
-</span><span id="Snake.get_first_cells-355"><a href="#Snake.get_first_cells-355"><span class="linenos">355</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.get_first_cells-355"><a href="#Snake.get_first_cells-355"><span class="linenos">355</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.get_first_cells-356"><a href="#Snake.get_first_cells-356"><span class="linenos">356</span></a><span class="sd">            num_cells (int, optional): The number of head-side cells to retrieve. Defaults to 1.</span>
 </span><span id="Snake.get_first_cells-357"><a href="#Snake.get_first_cells-357"><span class="linenos">357</span></a>
-</span><span id="Snake.get_first_cells-358"><a href="#Snake.get_first_cells-358"><span class="linenos">358</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_first_cells-358"><a href="#Snake.get_first_cells-358"><span class="linenos">358</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_first_cells-359"><a href="#Snake.get_first_cells-359"><span class="linenos">359</span></a><span class="sd">            numpy.ndarray: a numpy array representing the first cells of a the snake as num_cells (x, y)</span>
 </span><span id="Snake.get_first_cells-360"><a href="#Snake.get_first_cells-360"><span class="linenos">360</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_first_cells-361"><a href="#Snake.get_first_cells-361"><span class="linenos">361</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_many_tail</span><span class="p">(</span><span class="n">num_cells</span><span class="p">)</span>
@@ -2157,10 +2157,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Retrieves the first <code>num_cells</code> cells from the head side of the snake.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     num_cells (int, optional): The number of head-side cells to retrieve. Defaults to 1.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: a numpy array representing the first cells of a the snake as num_cells (x, y)</p>
 </div>
 
@@ -2181,10 +2181,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.try_sacrifice-365"><a href="#Snake.try_sacrifice-365"><span class="linenos">365</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.try_sacrifice-366"><a href="#Snake.try_sacrifice-366"><span class="linenos">366</span></a><span class="sd">        Returns the cells that would be removed from the tail of the snake if a sacrifice is applied.</span>
 </span><span id="Snake.try_sacrifice-367"><a href="#Snake.try_sacrifice-367"><span class="linenos">367</span></a>
-</span><span id="Snake.try_sacrifice-368"><a href="#Snake.try_sacrifice-368"><span class="linenos">368</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.try_sacrifice-368"><a href="#Snake.try_sacrifice-368"><span class="linenos">368</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.try_sacrifice-369"><a href="#Snake.try_sacrifice-369"><span class="linenos">369</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice. If not provided, the current sacrifice value is used.</span>
 </span><span id="Snake.try_sacrifice-370"><a href="#Snake.try_sacrifice-370"><span class="linenos">370</span></a>
-</span><span id="Snake.try_sacrifice-371"><a href="#Snake.try_sacrifice-371"><span class="linenos">371</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.try_sacrifice-371"><a href="#Snake.try_sacrifice-371"><span class="linenos">371</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.try_sacrifice-372"><a href="#Snake.try_sacrifice-372"><span class="linenos">372</span></a><span class="sd">            numpy.ndarray: An array of cells that would be removed from the tail of the snake if the sacrifice is applied.</span>
 </span><span id="Snake.try_sacrifice-373"><a href="#Snake.try_sacrifice-373"><span class="linenos">373</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.try_sacrifice-374"><a href="#Snake.try_sacrifice-374"><span class="linenos">374</span></a>
@@ -2202,10 +2202,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Returns the cells that would be removed from the tail of the snake if a sacrifice is applied.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     sacrifice (int, optional): The amount of sacrifice. If not provided, the current sacrifice value is used.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: An array of cells that would be removed from the tail of the snake if the sacrifice is applied.</p>
 </div>
 
@@ -2226,10 +2226,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.apply_sacrifice-386"><a href="#Snake.apply_sacrifice-386"><span class="linenos">386</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.apply_sacrifice-387"><a href="#Snake.apply_sacrifice-387"><span class="linenos">387</span></a><span class="sd">        Applies the sacrifice to the snake and returns the cells to be removed from the tail.</span>
 </span><span id="Snake.apply_sacrifice-388"><a href="#Snake.apply_sacrifice-388"><span class="linenos">388</span></a>
-</span><span id="Snake.apply_sacrifice-389"><a href="#Snake.apply_sacrifice-389"><span class="linenos">389</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.apply_sacrifice-389"><a href="#Snake.apply_sacrifice-389"><span class="linenos">389</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.apply_sacrifice-390"><a href="#Snake.apply_sacrifice-390"><span class="linenos">390</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice to apply. If not provided, the current sacrifice value is used.</span>
 </span><span id="Snake.apply_sacrifice-391"><a href="#Snake.apply_sacrifice-391"><span class="linenos">391</span></a>
-</span><span id="Snake.apply_sacrifice-392"><a href="#Snake.apply_sacrifice-392"><span class="linenos">392</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.apply_sacrifice-392"><a href="#Snake.apply_sacrifice-392"><span class="linenos">392</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.apply_sacrifice-393"><a href="#Snake.apply_sacrifice-393"><span class="linenos">393</span></a><span class="sd">            list: A list of cells that are removed from the tail of the snake after the sacrifice is applied.</span>
 </span><span id="Snake.apply_sacrifice-394"><a href="#Snake.apply_sacrifice-394"><span class="linenos">394</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.apply_sacrifice-395"><a href="#Snake.apply_sacrifice-395"><span class="linenos">395</span></a>
@@ -2249,10 +2249,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Applies the sacrifice to the snake and returns the cells to be removed from the tail.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     sacrifice (int, optional): The amount of sacrifice to apply. If not provided, the current sacrifice value is used.</p>
 
-<p>Returns:
+<p>Returns: <br />
     list: A list of cells that are removed from the tail of the snake after the sacrifice is applied.</p>
 </div>
 
@@ -2273,10 +2273,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.apply_head_move-409"><a href="#Snake.apply_head_move-409"><span class="linenos">409</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.apply_head_move-410"><a href="#Snake.apply_head_move-410"><span class="linenos">410</span></a><span class="sd">        Moves the head to the next location according to the action taken and updates the direction.</span>
 </span><span id="Snake.apply_head_move-411"><a href="#Snake.apply_head_move-411"><span class="linenos">411</span></a>
-</span><span id="Snake.apply_head_move-412"><a href="#Snake.apply_head_move-412"><span class="linenos">412</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.apply_head_move-412"><a href="#Snake.apply_head_move-412"><span class="linenos">412</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.apply_head_move-413"><a href="#Snake.apply_head_move-413"><span class="linenos">413</span></a><span class="sd">            action (enums.Action): The action representing the direction in which the snake&#39;s head should move.</span>
 </span><span id="Snake.apply_head_move-414"><a href="#Snake.apply_head_move-414"><span class="linenos">414</span></a>
-</span><span id="Snake.apply_head_move-415"><a href="#Snake.apply_head_move-415"><span class="linenos">415</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.apply_head_move-415"><a href="#Snake.apply_head_move-415"><span class="linenos">415</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.apply_head_move-416"><a href="#Snake.apply_head_move-416"><span class="linenos">416</span></a><span class="sd">            numpy.ndarray: The new location of the snake&#39;s head after the move.</span>
 </span><span id="Snake.apply_head_move-417"><a href="#Snake.apply_head_move-417"><span class="linenos">417</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.apply_head_move-418"><a href="#Snake.apply_head_move-418"><span class="linenos">418</span></a>        <span class="n">head_loc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_head_loc</span><span class="p">()</span>
@@ -2315,10 +2315,10 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Moves the head to the next location according to the action taken and updates the direction.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     action (enums.Action): The action representing the direction in which the snake's head should move.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: The new location of the snake's head after the move.</p>
 </div>
 
@@ -2339,7 +2339,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.try_trap-451"><a href="#Snake.try_trap-451"><span class="linenos">451</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.try_trap-452"><a href="#Snake.try_trap-452"><span class="linenos">452</span></a><span class="sd">        Returns the cell at the tail of the snake, which would represent the trap.</span>
 </span><span id="Snake.try_trap-453"><a href="#Snake.try_trap-453"><span class="linenos">453</span></a>
-</span><span id="Snake.try_trap-454"><a href="#Snake.try_trap-454"><span class="linenos">454</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.try_trap-454"><a href="#Snake.try_trap-454"><span class="linenos">454</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.try_trap-455"><a href="#Snake.try_trap-455"><span class="linenos">455</span></a><span class="sd">            numpy.ndarray: The cell at the tail of the snake.</span>
 </span><span id="Snake.try_trap-456"><a href="#Snake.try_trap-456"><span class="linenos">456</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.try_trap-457"><a href="#Snake.try_trap-457"><span class="linenos">457</span></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">peek_head</span><span class="p">()</span>
@@ -2348,7 +2348,7 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 
             <div class="docstring"><p>Returns the cell at the tail of the snake, which would represent the trap.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: The cell at the tail of the snake.</p>
 </div>
 
@@ -2371,12 +2371,12 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 </span><span id="Snake.try_move-462"><a href="#Snake.try_move-462"><span class="linenos">462</span></a><span class="sd">        as well as the new head location.</span>
 </span><span id="Snake.try_move-463"><a href="#Snake.try_move-463"><span class="linenos">463</span></a>
 </span><span id="Snake.try_move-464"><a href="#Snake.try_move-464"><span class="linenos">464</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake.try_move-465"><a href="#Snake.try_move-465"><span class="linenos">465</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.</span>
+</span><span id="Snake.try_move-465"><a href="#Snake.try_move-465"><span class="linenos">465</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.  </span>
 </span><span id="Snake.try_move-466"><a href="#Snake.try_move-466"><span class="linenos">466</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice. Defaults to the current sacrifice value if not provided.</span>
 </span><span id="Snake.try_move-467"><a href="#Snake.try_move-467"><span class="linenos">467</span></a>
-</span><span id="Snake.try_move-468"><a href="#Snake.try_move-468"><span class="linenos">468</span></a><span class="sd">        Returns:</span>
-</span><span id="Snake.try_move-469"><a href="#Snake.try_move-469"><span class="linenos">469</span></a><span class="sd">            tuple: A tuple containing:</span>
-</span><span id="Snake.try_move-470"><a href="#Snake.try_move-470"><span class="linenos">470</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.</span>
+</span><span id="Snake.try_move-468"><a href="#Snake.try_move-468"><span class="linenos">468</span></a><span class="sd">        Returns:  </span>
+</span><span id="Snake.try_move-469"><a href="#Snake.try_move-469"><span class="linenos">469</span></a><span class="sd">            tuple: A tuple containing:  </span>
+</span><span id="Snake.try_move-470"><a href="#Snake.try_move-470"><span class="linenos">470</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.  </span>
 </span><span id="Snake.try_move-471"><a href="#Snake.try_move-471"><span class="linenos">471</span></a><span class="sd">                - list: The cells that would be lost from the tail if the move is applied.</span>
 </span><span id="Snake.try_move-472"><a href="#Snake.try_move-472"><span class="linenos">472</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.try_move-473"><a href="#Snake.try_move-473"><span class="linenos">473</span></a>
@@ -2394,12 +2394,12 @@ around the numpy-vectorized queue <code><a href="game_queue.html">game.game_queu
 as well as the new head location.</p>
 
 <p>Parameters:
-    action (enums.Action): The action representing the direction the snake will move.
+    action (enums.Action): The action representing the direction the snake will move. <br />
     sacrifice (int, optional): The amount of sacrifice. Defaults to the current sacrifice value if not provided.</p>
 
-<p>Returns:
-    tuple: A tuple containing:
-        - numpy.ndarray: The new location of the snake's head.
+<p>Returns: <br />
+    tuple: A tuple containing: <br />
+        - numpy.ndarray: The new location of the snake's head. <br />
         - list: The cells that would be lost from the tail if the move is applied.</p>
 </div>
 
@@ -2420,7 +2420,7 @@ as well as the new head location.</p>
 </span><span id="Snake.push_trap-484"><a href="#Snake.push_trap-484"><span class="linenos">484</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.push_trap-485"><a href="#Snake.push_trap-485"><span class="linenos">485</span></a><span class="sd">        Removes and returns the cell at the tail of the snake, representing the trap created.</span>
 </span><span id="Snake.push_trap-486"><a href="#Snake.push_trap-486"><span class="linenos">486</span></a>
-</span><span id="Snake.push_trap-487"><a href="#Snake.push_trap-487"><span class="linenos">487</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.push_trap-487"><a href="#Snake.push_trap-487"><span class="linenos">487</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.push_trap-488"><a href="#Snake.push_trap-488"><span class="linenos">488</span></a><span class="sd">            numpy.ndarray: The cell at the tail of the snake.</span>
 </span><span id="Snake.push_trap-489"><a href="#Snake.push_trap-489"><span class="linenos">489</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.push_trap-490"><a href="#Snake.push_trap-490"><span class="linenos">490</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">traps_placed</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -2430,7 +2430,7 @@ as well as the new head location.</p>
 
             <div class="docstring"><p>Removes and returns the cell at the tail of the snake, representing the trap created.</p>
 
-<p>Returns:
+<p>Returns: <br />
     numpy.ndarray: The cell at the tail of the snake.</p>
 </div>
 
@@ -2451,7 +2451,7 @@ as well as the new head location.</p>
 </span><span id="Snake.push_head_cell-494"><a href="#Snake.push_head_cell-494"><span class="linenos">494</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.push_head_cell-495"><a href="#Snake.push_head_cell-495"><span class="linenos">495</span></a><span class="sd">        Enqueues the snake&#39;s new head location into the interanal queue.</span>
 </span><span id="Snake.push_head_cell-496"><a href="#Snake.push_head_cell-496"><span class="linenos">496</span></a>
-</span><span id="Snake.push_head_cell-497"><a href="#Snake.push_head_cell-497"><span class="linenos">497</span></a><span class="sd">        Parameters:</span>
+</span><span id="Snake.push_head_cell-497"><a href="#Snake.push_head_cell-497"><span class="linenos">497</span></a><span class="sd">        Parameters:  </span>
 </span><span id="Snake.push_head_cell-498"><a href="#Snake.push_head_cell-498"><span class="linenos">498</span></a><span class="sd">            loc (numpy.ndarray): The head location to enqueue.</span>
 </span><span id="Snake.push_head_cell-499"><a href="#Snake.push_head_cell-499"><span class="linenos">499</span></a>
 </span><span id="Snake.push_head_cell-500"><a href="#Snake.push_head_cell-500"><span class="linenos">500</span></a><span class="sd">        &quot;&quot;&quot;</span>
@@ -2462,7 +2462,7 @@ as well as the new head location.</p>
 
             <div class="docstring"><p>Enqueues the snake's new head location into the interanal queue.</p>
 
-<p>Parameters:
+<p>Parameters: <br />
     loc (numpy.ndarray): The head location to enqueue.</p>
 </div>
 
@@ -2484,13 +2484,13 @@ as well as the new head location.</p>
 </span><span id="Snake.push_move-508"><a href="#Snake.push_move-508"><span class="linenos">508</span></a><span class="sd">        Applies the move and returns the tail cells that would be lost, </span>
 </span><span id="Snake.push_move-509"><a href="#Snake.push_move-509"><span class="linenos">509</span></a><span class="sd">        as well as the new head location. Does not enqueue the new location (could potentially require portal transformation).</span>
 </span><span id="Snake.push_move-510"><a href="#Snake.push_move-510"><span class="linenos">510</span></a>
-</span><span id="Snake.push_move-511"><a href="#Snake.push_move-511"><span class="linenos">511</span></a><span class="sd">        Parameters:</span>
-</span><span id="Snake.push_move-512"><a href="#Snake.push_move-512"><span class="linenos">512</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.</span>
+</span><span id="Snake.push_move-511"><a href="#Snake.push_move-511"><span class="linenos">511</span></a><span class="sd">        Parameters:  </span>
+</span><span id="Snake.push_move-512"><a href="#Snake.push_move-512"><span class="linenos">512</span></a><span class="sd">            action (enums.Action): The action representing the direction the snake will move.  </span>
 </span><span id="Snake.push_move-513"><a href="#Snake.push_move-513"><span class="linenos">513</span></a><span class="sd">            sacrifice (int, optional): The amount of sacrifice. Defaults to the current sacrifice value if not provided.</span>
 </span><span id="Snake.push_move-514"><a href="#Snake.push_move-514"><span class="linenos">514</span></a>
-</span><span id="Snake.push_move-515"><a href="#Snake.push_move-515"><span class="linenos">515</span></a><span class="sd">        Returns:</span>
-</span><span id="Snake.push_move-516"><a href="#Snake.push_move-516"><span class="linenos">516</span></a><span class="sd">            tuple: A tuple containing:</span>
-</span><span id="Snake.push_move-517"><a href="#Snake.push_move-517"><span class="linenos">517</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.</span>
+</span><span id="Snake.push_move-515"><a href="#Snake.push_move-515"><span class="linenos">515</span></a><span class="sd">        Returns:  </span>
+</span><span id="Snake.push_move-516"><a href="#Snake.push_move-516"><span class="linenos">516</span></a><span class="sd">            tuple: A tuple containing:  </span>
+</span><span id="Snake.push_move-517"><a href="#Snake.push_move-517"><span class="linenos">517</span></a><span class="sd">                - numpy.ndarray: The new location of the snake&#39;s head.  </span>
 </span><span id="Snake.push_move-518"><a href="#Snake.push_move-518"><span class="linenos">518</span></a><span class="sd">                - list: The cells that would be lost from the tail if the move is applied.</span>
 </span><span id="Snake.push_move-519"><a href="#Snake.push_move-519"><span class="linenos">519</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.push_move-520"><a href="#Snake.push_move-520"><span class="linenos">520</span></a>
@@ -2510,13 +2510,13 @@ as well as the new head location.</p>
             <div class="docstring"><p>Applies the move and returns the tail cells that would be lost, 
 as well as the new head location. Does not enqueue the new location (could potentially require portal transformation).</p>
 
-<p>Parameters:
-    action (enums.Action): The action representing the direction the snake will move.
+<p>Parameters: <br />
+    action (enums.Action): The action representing the direction the snake will move. <br />
     sacrifice (int, optional): The amount of sacrifice. Defaults to the current sacrifice value if not provided.</p>
 
-<p>Returns:
-    tuple: A tuple containing:
-        - numpy.ndarray: The new location of the snake's head.
+<p>Returns: <br />
+    tuple: A tuple containing: <br />
+        - numpy.ndarray: The new location of the snake's head. <br />
         - list: The cells that would be lost from the tail if the move is applied.</p>
 </div>
 
@@ -2537,7 +2537,7 @@ as well as the new head location. Does not enqueue the new location (could poten
 </span><span id="Snake.get_copy-534"><a href="#Snake.get_copy-534"><span class="linenos">534</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span id="Snake.get_copy-535"><a href="#Snake.get_copy-535"><span class="linenos">535</span></a><span class="sd">        Return a deep copy of the snake.</span>
 </span><span id="Snake.get_copy-536"><a href="#Snake.get_copy-536"><span class="linenos">536</span></a>
-</span><span id="Snake.get_copy-537"><a href="#Snake.get_copy-537"><span class="linenos">537</span></a><span class="sd">        Returns:</span>
+</span><span id="Snake.get_copy-537"><a href="#Snake.get_copy-537"><span class="linenos">537</span></a><span class="sd">        Returns:  </span>
 </span><span id="Snake.get_copy-538"><a href="#Snake.get_copy-538"><span class="linenos">538</span></a><span class="sd">            Snake: A deep copy of the current snake object.</span>
 </span><span id="Snake.get_copy-539"><a href="#Snake.get_copy-539"><span class="linenos">539</span></a><span class="sd">        &quot;&quot;&quot;</span>
 </span><span id="Snake.get_copy-540"><a href="#Snake.get_copy-540"><span class="linenos">540</span></a>
@@ -2558,7 +2558,7 @@ as well as the new head location. Does not enqueue the new location (could poten
 
             <div class="docstring"><p>Return a deep copy of the snake.</p>
 
-<p>Returns:
+<p>Returns: <br />
     Snake: A deep copy of the current snake object.</p>
 </div>
 
