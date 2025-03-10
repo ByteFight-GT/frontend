@@ -18,8 +18,7 @@ export default async function LeaderboardPage() {
                     Leaderboard
                 </h1> 
                 <div className="flex flex-col">
-                    {/* {<EventClock/>} */}
-
+                    <EventClock/>
                 </div>
                 
                 </div>

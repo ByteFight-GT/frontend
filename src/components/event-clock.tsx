@@ -27,7 +27,7 @@ function EventClock() {
         if (!lastEvent) return;
         const eventTime = moment.tz(lastEvent.creationDateTime, 'America/New_York'); // interpret as EST
         const localEventTime = eventTime.local(); // convert to local time
-        const nextEvent = new Date(localEventTime.add(1, 'hour').toISOString());
+        const nextEvent = new Date(localEventTime.add(2, 'hour').toISOString());
         const calculateTimeLeft = (): CountdownTimeLeft => {
           let timeLeft: CountdownTimeLeft = {};
 
