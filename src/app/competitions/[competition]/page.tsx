@@ -5,7 +5,7 @@ import { SubmissionForm } from "../components";
 import { getTeam } from "@/api/get";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { DocsButton, InfoAccordion } from "./components";
+import { DocsButton, InfoAccordion, InstallButton } from "./components";
 
 
 
@@ -82,7 +82,8 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
       </div>
       <div className="flex flex-col gap-4">
           <InfoAccordion/>
-        <div className="flex flex-row justify-center">
+        <div className="flex flex-row justify-center space-x-4">
+          <InstallButton/>
           <DocsButton/>
         </div>
       </div>

@@ -11,6 +11,27 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFileAlt } from '@fortawesome/free-solid-svg-icons';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
+import { Download } from 'lucide-react';
+import {
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    Dialog,
+    DialogTrigger
+  } from "@/components/ui/dialog"
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectLabel,
+    SelectTrigger,
+    SelectValue,
+  } from "@/components/ui/select"
+  import { Label } from '@/components/ui/label';
+
 // The markdown content as a string
 
 
@@ -88,7 +109,71 @@ export function DocsButton() {
     }
 
     return (   
-    <Button onClick={routeToDocs}>
+    <Button variant={"secondary"} onClick={routeToDocs}>
             Documentation <FontAwesomeIcon icon={faFileAlt} className="mr-2" /> 
       </Button>)
+}
+
+export function InstallButton() {
+        const [error, setError] = useState<string | null>(null);        
+        const [os, setOs] = useState<string | null>(null);
+        const [isDialogOpen, setIsDialogOpen] = useState(false);    
+
+    async function handleInstall(filePath: string) {
+        try {
+        const response = await fetch(`/api/generateSignedUrl?path=${encodeURIComponent(filePath)}`);
+        const data = await response.json();
+    
+        if (response.ok) {
+        window.open(data.url, "_blank");
+        } else {
+        setError(data.error || "Failed to generate download link.");
+        }
+    } catch (error) {
+        console.error("Error fetching signed URL:", error);
+        setError("Failed to generate download link.");
+    }
+    }
+
+    return (
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+                <Button onClick={() => setIsDialogOpen(true)}>
+                Download<Download/>
+                </Button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Installation</DialogTitle>
+                    <DialogDescription>
+                        Please Downlaod the Client and Game
+                    </DialogDescription>
+                </DialogHeader>
+                <Label>
+                    Operating System
+                </Label>
+                <Select onValueChange={setOs}>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select Your Operating System"/>
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectItem value="Windows">Windows</SelectItem>
+                            <SelectItem value="Mac Silicon">Mac Silicon</SelectItem>
+                            <SelectItem value="Linux">Linux</SelectItem>
+                            <SelectItem value="Unbuilt">Unbuilt</SelectItem>
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
+                { os && 
+                <div className='flex flex-row gap-4 justify-center'>
+                    <Button onClick={() => handleInstall(`clients/${os}.zip`)}>{os} Client<Download/></Button> 
+                    <Button onClick={() => handleInstall(`clients/Game.zip`)}>Game<Download/></Button>``
+                </div>
+                }                        
+
+            </DialogContent>            
+        </Dialog>
+
+    )
 }
