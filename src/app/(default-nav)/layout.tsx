@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bytefight.org/"),
   title: "ByteFight",
   description: "Code for Glory",
 };
@@ -24,11 +25,11 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-            <Navbar />
-            <main className="flex-1">
-              {children}
-            </main>
-            <Toaster />
+          <Navbar />
+          <main className="flex-1">
+            {children}
+          </main>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

@@ -5,6 +5,7 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bytefight.org/"),
   title: "ByteFight",
   description: "Code for Glory",
 };
@@ -23,10 +24,10 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-            <main className="flex-1">
-              {children}
-            </main>
-            <Toaster />
+          <main className="flex-1">
+            {children}
+          </main>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
