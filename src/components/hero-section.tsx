@@ -24,12 +24,12 @@ export default function Hero() {
             animate="visible"
         >
             {/* Heading */}
-            <h1 className="font-sans text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem] text-zinc-50 z-10 leading-normal text-center">
+            <h1 className="font-sans text-5xl sm:text-6xl md:text-7xl xl:text-[5.75rem] text-zinc-50 z-10 leading-normal text-center flex flex-col gap-4 xl:mt-2">
                 <motion.span variants={fadeUpVariants} className="block">
                     Level up your
                 </motion.span>
                 <motion.span
-                    className="block font-cursive text-[3.1rem] sm:text-7xl md:text-8xl xl:text-[7rem]"
+                    className="block font-cursive text-[3.1rem] sm:text-7xl md:text-8xl xl:text-[7.75rem]"
                     variants={fadeUpVariants}
                 >
                     algo knowledge
@@ -41,7 +41,7 @@ export default function Hero() {
 
             {/* Date */}
             <motion.p
-                className="text-2xl sm:text-3xl text-zinc-400 flex items-center"
+                className="text-2xl sm:text-3xl text-zinc-400 flex items-center mt-6"
                 variants={fadeUpVariants}
             >
                 <IconCalendarWeekFilled className="mr-2" size={36} /> March 10th - April 6th
