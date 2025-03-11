@@ -174,6 +174,42 @@ export function InstallButton() {
 
             </DialogContent>            
         </Dialog>
-
     )
 }
+
+interface YouTubeVideoProps {
+    videoId: string
+    title?: string
+    className?: string
+  }
+  
+  export const YouTubeVideo: React.FC<YouTubeVideoProps> = ({ 
+    videoId, 
+    title = 'YouTube video player', 
+    className = '' 
+  }) => {
+    return (
+      <div className={`relative w-full pt-[56.25%] ${className}`}>
+        <iframe
+          className="absolute top-0 left-0 w-full h-full rounded-lg"
+          src={`https://www.youtube.com/embed/${videoId}`}
+          title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        ></iframe>
+      </div>
+    )
+  }
+  
+  export const YouTubeGallery: React.FC<{videos: {id: string, title: string}[]}> = ({ videos }) => {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-8">
+        {videos.map((video) => (
+          <div key={video.id} className="flex flex-col gap-2">
+            <h3 className="text-lg font-semibold">{video.title}</h3>
+            <YouTubeVideo videoId={video.id} title={video.title} />
+          </div>
+        ))}
+      </div>
+    )
+  }

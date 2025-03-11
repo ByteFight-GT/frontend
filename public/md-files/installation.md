@@ -18,6 +18,8 @@ If it is, you can simply download the associated zip/installer for your computer
 ## Unbuilt Clients
 If your OS and architecture combination is not included in the prebuilt clients, don't worry! The process to build the client for your own computer isn't complicated. The following sections give instructions for how to build for Windows, Mac, and Linux. They are accompanied by videos of the process.
 
+[video walkthrough](https://youtu.be/C_jBaz-t_RU)
+
 Note that as an alternative to any pip requirements in the below instructions, you may use anaconda instead and launch the application from your anaconda terminal.
 
 If you have any issues with installing, developers can meet with you and help you build a version of the client for your architecture. 

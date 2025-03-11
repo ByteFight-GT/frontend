@@ -5,7 +5,7 @@ import { SubmissionForm } from "../components";
 import { getTeam } from "@/api/get";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { DocsButton, InfoAccordion, InstallButton } from "./components";
+import { DocsButton, InfoAccordion, InstallButton, YouTubeGallery } from "./components";
 
 
 
@@ -40,7 +40,11 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
       status = "No Submission";
     }
   }
-    
+
+  const videos = [
+    {id: "MxfUBHBlwfk", title:"Getting Started"},
+    {id: "C_jBaz-t_RU", title:"Installation"},
+  ]       
 
   return (
     <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
@@ -82,6 +86,10 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
       </div>
       <div className="flex flex-col gap-4">
           <InfoAccordion/>
+        <div className="flex flex-col gap-4">
+        <h3 className="text-2xl font-bold justify-center text-yellow-400 mt-4">Tutorial Videos</h3>
+        <YouTubeGallery videos={videos} />
+      </div>
         <div className="flex flex-row justify-center space-x-4">
           <InstallButton/>
           <DocsButton/>
