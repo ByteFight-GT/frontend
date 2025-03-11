@@ -111,7 +111,7 @@ export function About({session}: SessionProps) {
     };
 
     return (
-    <section className="w-full bg-background flex flex-col items-center justify-center w-full h-full pb-24">
+    <section className="w-full bg-background flex flex-col items-center justify-center h-full pb-24">
         <div className="container justify-between mx-auto flex flex-col pt-4 pb-4 md:flex-row mb-12">
         <Card className="w-screen md:w-[350px] ">
                 <CardHeader> 

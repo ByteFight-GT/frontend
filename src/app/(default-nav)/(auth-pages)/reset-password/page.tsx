@@ -1,4 +1,4 @@
-import { resetPasswordAction } from "@/app/(auth-pages)/actions";
+import { resetPasswordAction } from "@/app/(default-nav)/(auth-pages)/actions";
 import { SubmitButton } from "@/components/submit-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

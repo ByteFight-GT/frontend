@@ -9,11 +9,10 @@ import {
 import { Button } from './ui/button'
 import { User } from 'lucide-react'
 import Link from 'next/link'
-import { signout } from '@/app/(auth-pages)/actions';
+import { signout } from '@/app/(default-nav)/(auth-pages)/actions';
 import { useState, useEffect } from 'react'
-import { useTeamStore } from '@/app/team/teamStore'
-import { toast } from 'sonner'
-
+import { useTeamStore } from '@/app/(default-nav)/team/teamStore'
+import { IconUserFilled } from "@tabler/icons-react";
 
 interface Player {
   name: string,
@@ -31,21 +30,21 @@ export default function ProfileDropdown({ session }: SessionProps) {
 
   const { hasTeam } = useTeamStore();
   const jwt = session?.access_token;
-  const fetchTeam = useTeamStore((state) => state.fetchTeam);  
+  const fetchTeam = useTeamStore((state) => state.fetchTeam);
 
   useEffect(() => {
-      if (jwt) {
-        fetchTeam(jwt);
-      }
-    }, [jwt, fetchTeam]);
+    if (jwt) {
+      fetchTeam(jwt);
+    }
+  }, [jwt, fetchTeam]);
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <User className="h-5 w-5" />
+        <button className="text-zinc-50 cursor-pointer bg-zinc-800 hover:bg-zinc-700 transition rounded-md w-10 h-10 p-2 flex items-center justify-center">
+          <IconUserFilled className="w-5 h-5"/>
           <span className="sr-only">User menu</span>
-        </Button>
+        </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {!session ? (

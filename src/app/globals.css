@@ -5,10 +5,12 @@
 @tailwind utilities;
 
 
-/*
-* -> Shadcn has been imported
-* -> I set the color theming to be black+yellow to make it more GT themed
-*/
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
+
+.font-cursive {
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+}
 
 body {
     font-family: 'Inter', Arial, Helvetica, sans-serif;

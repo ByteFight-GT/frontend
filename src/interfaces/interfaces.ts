@@ -1,4 +1,4 @@
-import { metadata } from "@/app/layout";
+import { metadata } from "@/app/(default-nav)/layout";
 
 export interface TeamData {
     name: string;
