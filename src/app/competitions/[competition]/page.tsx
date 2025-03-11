@@ -42,6 +42,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
   }
 
   const videos = [
+    {id: "tb2jSBv8pIg", title:"Kickoff"},
     {id: "MxfUBHBlwfk", title:"Getting Started"},
     {id: "C_jBaz-t_RU", title:"Installation"},
   ]       
