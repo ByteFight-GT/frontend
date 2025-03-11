@@ -1,129 +1,57 @@
-'use client'
+'use server';
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { useTheme } from 'next-themes'
-import { Button } from '@/components/ui/button'
-import {
-    Sheet,
-    SheetContent,
-    SheetHeader,
-    SheetTitle,
-    SheetTrigger,
-} from "@/components/ui/sheet"
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { Menu, Moon, Sun, User } from 'lucide-react'
-import Image from 'next/image'
+import Link from "next/link";
+import { IconBrandDiscordFilled, IconBrandInstagram } from "@tabler/icons-react";
+import MobileMenu from '@/components/mobile-menu';
+import ProfileDropdown from "./profile-dropdown";
+import { createClient } from '@/utils/server';
 
-const Navbar = () => {
-    const { setTheme } = useTheme()
-    const [isOpen, setIsOpen] = useState(false)
+const navItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Compete', href: '/competitions/Snake' },
+    { label: 'Leaderboard', href: '/leaderboard' },
+    { label: 'Request Form', href: 'https://forms.gle/JTSxyVFMk5QNK1FS6' },
+];
 
-    const navLinks = [
-        { href: "/", label: "Home" },
-        { href: "/leaderboard", label: "Leaderboard" },
-        { href: "/resources", label: "Resources" },
-        { href: "/about", label: "About" },
-    ]
+export default async function Navbar() {
+
+    const supabase = await createClient();
+
+    const {
+        data: { session },
+    } = await supabase.auth.getSession();
 
     return (
-        <nav className="border-b bg-background" role="navigation">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
-                    {/* Logo */}
-                    <div className="flex-shrink-0">
-                        <Link href="/" className="flex items-center">
-                            <span className="text-xl font-bold">ByteFight</span>
+        <header className="bg-zinc-900 border-zinc-800 border-2 shadow-2xl z-50 max-h-16 sm:max-h-20 flex items-center rounded-xl m-6 mb-12 lg:mb-16 xl:mb-20 pr-2 pl-4 w-[90%] mx-auto">
+            <nav className="flex items-center justify-between w-full">
+
+                <a className="hover:text-zinc-50 text-xl font-bold transition duration-300 text-amber-400 hover:cursor-pointer px-2 py-4" href="/">ByteFight</a>
+
+                <ul className="lg:flex gap-x-4 text-zinc-50 items-center justify-center hidden">
+                    {navItems.map(({ label, href }, index) => (
+                        <Link
+                            key={index}
+                            href={href}
+                            className="text-sm uppercase font-medium tracking-wider transition duration-300 hover:text-amber-400 p-5"
+                        >
+                            {label}
                         </Link>
-                    </div>
-                    <Image src="/logo.png" width={40} height={40} alt="Logo" />
+                    ))}
+                </ul>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:block">
-                        <div className="ml-10 flex items-center space-x-4">
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    className="px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-yellow-400 hover:text-black"
-                                >
-                                    {link.label}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
+                <div className="items-center gap-4 text-zinc-400 lg:flex hidden">
+                    <a href="https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr" target="_blank" rel="noopener noreferrer">
+                        <IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-amber-400 transition" />
+                    </a>
 
-                    {/* Right side buttons */}
-                    <div className="flex items-center space-x-4">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon">
-                                    <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                                    <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                                    <span className="sr-only">Toggle theme</span>
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                                <DropdownMenuItem onClick={() => setTheme("light")}>Light</DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => setTheme("dark")}>Dark</DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => setTheme("system")}>System</DropdownMenuItem>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-
-                        {/* User Profile Dropdown */}
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon">
-                                    <User className="h-5 w-5" />
-                                    <span className="sr-only">User menu</span>
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                                <DropdownMenuItem><Link href={'/profile'}>Profile</Link></DropdownMenuItem>
-                                <DropdownMenuItem><Link href={'/team'}>Team</Link></DropdownMenuItem>
-                                <DropdownMenuItem><Link href={'/settings'}>Settings</Link></DropdownMenuItem>
-                                <DropdownMenuItem className='text-red-600'>Sign out</DropdownMenuItem>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-
-                        {/* Mobile Menu Button */}
-                        <div className="md:hidden">
-                        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-                            <SheetTrigger asChild>
-                                <Button variant="ghost" size="icon">
-                                    <Menu className="h-6 w-6" />
-                                    <span className="sr-only">Open menu</span>
-                                </Button>
-                            </SheetTrigger>
-                            <SheetContent side="right">
-                                <SheetHeader>
-                                    <SheetTitle>Navigation Menu</SheetTitle>
-                                </SheetHeader>
-                                <div className="flex flex-col space-y-4 mt-4">
-                                    {navLinks.map((link) => (
-                                        <Link
-                                            key={link.href}
-                                            href={link.href}
-                                            className="px-3 py-2 rounded-md text-sm font-medium hover:bg-accent hover:text-accent-foreground"
-                                            onClick={() => setIsOpen(false)}
-                                        >
-                                            {link.label}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </SheetContent>
-                        </Sheet>
-                    </div>
-                    </div>
+                    <a href="https://discord.gg/uakrHEcAaN" target="_blank" rel="noopener noreferrer">
+                        <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-amber-400 transition" />
+                    </a>
+                    <ProfileDropdown session={session} />
                 </div>
-            </div>
-        </nav>
-    )
-}
 
-export default Navbar
+                <MobileMenu session={session} />
+            </nav>
+        </header>
+    );
+}

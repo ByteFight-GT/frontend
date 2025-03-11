@@ -48,7 +48,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
   ]       
 
   return (
-    <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
+    <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8 pb-12">
       {/* <Breadcrumb> */}
         {/* <BreadcrumbList>
           <BreadcrumbItem>

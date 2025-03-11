@@ -1,18 +1,21 @@
 import Link from "next/link";
 import { IconBrandDiscordFilled, IconBrandInstagram } from "@tabler/icons-react";
 
+const email = "tkwok7@gatech.edu";
+
 const footerNavItems = [
     { label: 'Home', href: '/' },
     { label: 'Compete', href: '/competitions/Snake' },
     { label: 'Leaderboard', href: '/leaderboard' },
     { label: 'Request Form', href: 'https://forms.gle/JTSxyVFMk5QNK1FS6' },
-    { label: 'Signup', href: '/signup' },
+    { label: 'Sign Up', href: '/signup' },
+    { label: 'Sponsor', href: ('mailto:' + email) },
 ];
 
 export default function Footer() {
     return (
         <footer className="w-full flex items-center justify-center mt-12 lg:mt-24 relative overflow-hidden group">
-            <div data-aos="fade-up" data-aos-easing="ease-sine" data-aos-anchor-placement="center-bottom" data-aos-once="true" className="max-w-[1500px] w-full mx-4 md:mx-8 bg-zinc-900 rounded-t-4xl relative overflow-hidden flex p-12 flex-col items-center text-center gap-2 lg:gap-0">
+            <div data-aos="fade-up" data-aos-easing="ease-sine" data-aos-anchor-placement="center-bottom" data-aos-once="true" className="max-w-[1500px] w-full mx-4 md:mx-8 bg-zinc-900 rounded-t-[2rem] relative overflow-hidden flex p-12 flex-col items-center text-center gap-2 lg:gap-0">
                 <svg
                     className="opacity-30 lg:opacity-40 absolute text-zinc-800 w-[600px] h-[600px] right-[-150px] top-[-50px] bottom-[-50px] -rotate-12 pointer-events-none group-hover:-rotate-[18deg] transition-all duration-300"
                     viewBox="0 0 600 481.13"
