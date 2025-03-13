@@ -543,7 +543,6 @@ export function MatchHistoryCard({ match, thisTeamName, isPublic, myTeamId }: Ma
     } else {
         matchStatus = 'Draw';
     }
-    const currentTeamId = match.teamOneName === thisTeamName ? match.teamOneId : match.teamTwoId;
     return (
         <div className="flex flex-row items-center justify-between space-x-4 p-1">
         
@@ -561,7 +560,7 @@ export function MatchHistoryCard({ match, thisTeamName, isPublic, myTeamId }: Ma
                 <p className='text-lg'>Match played: {formattedDate} {formattedTime}</p>
                 {isPublic ? null : (
           match.reason !== 'VALIDATION' ? (
-            <NewTabLink href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${matchStatus}`}>Replay</NewTabLink>
+            <NewTabLink href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${matchStatus}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`}>Replay</NewTabLink>
           ) : (
             <p className='text-lg'>No Replay</p>
           )

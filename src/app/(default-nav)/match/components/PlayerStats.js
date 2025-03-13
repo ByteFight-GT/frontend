@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 
-export default function PlayerStats({ currentMatchStateIndex, matchStates }) {
+export default function PlayerStats({ teamOne, teamTwo, currentMatchStateIndex, matchStates }) {
   const currentMatchState = matchStates ? matchStates[currentMatchStateIndex] : null;
-
+  
   if (!currentMatchState) {
     return <div>Loading Player Stats...</div>;
   }
@@ -15,15 +15,15 @@ export default function PlayerStats({ currentMatchStateIndex, matchStates }) {
       <h2 className="text-lg font-bold mb-4">Player Stats</h2>
       <div className="flex flex-col gap-2">
         <div>
-          <strong>Player <span className='text-green-400'>A</span>:</strong> 
+          <strong><span className='text-green-400'>{teamOne}</span>:</strong> 
           <span> Apples Eaten: {a_apples_eaten}, Length: {a_length}</span>
         </div>
         <div>
-          <strong>Player <span className='text-blue-400'>B</span>:</strong> 
+          <strong><span className='text-blue-400'>{teamTwo}</span>:</strong> 
           <span> Apples Eaten: {b_apples_eaten}, Length: {b_length}</span>
         </div>
         <div>
-          <strong>Turn:</strong> {a_to_play ? "Player A" : "Player B"}
+          <strong>Turn:</strong> {a_to_play ? <span className='text-green-400'>{teamOne}</span> : <span className='text-blue-400'>{teamTwo}</span>}
         </div>
         <div className="flex flex-row justify-between">
             <div className="space-x-2 flex flex-col"> 

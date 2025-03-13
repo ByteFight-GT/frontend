@@ -9,7 +9,7 @@ import PlayerStats from './PlayerStats';
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
-export default function Renderer({matchId: incomingMatchId, playerOrder: queryPlayerOrder, matchStatus:queryMatchStatus ,showSelector = true}){
+export default function Renderer({matchId: incomingMatchId, playerOrder: queryPlayerOrder, matchStatus:queryMatchStatus ,showSelector = true, teamOne: queryTeamOne, teamTwo: queryTeamTwo}) {
   useEffect(() => {
     if (incomingMatchId) {
       setMatchId(incomingMatchId);
@@ -130,6 +130,8 @@ const handleSpeedChange = (event) => {
    <div className='flex flex-col items-center justify-center gap-4'>
       {showSelector && <Selector setMatchId={setMatchId}/>}         
      <PlayerStats
+      teamOne={queryTeamOne}
+      teamTwo={queryTeamTwo}
       currentMatchStateIndex={currentMatchStateIndex}
       matchStates={matchStates}
      />
