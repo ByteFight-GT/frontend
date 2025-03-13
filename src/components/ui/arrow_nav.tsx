@@ -13,7 +13,7 @@ const ArrowNav: React.FC<ArrowNavProps> = ({ index, setIndex, pages }) => {
         <button onClick={() => setIndex(index - 1)} disabled={index === 0}>
             <ArrowLeft />
         </button>
-        <p>{index + 1} of {pages}</p>
+        <p>{pages != 0? index + 1: 0} of {pages}</p>
         <button onClick={() => setIndex(index + 1)} disabled={index >= pages - 1}>
             <ArrowRight />
         </button>
