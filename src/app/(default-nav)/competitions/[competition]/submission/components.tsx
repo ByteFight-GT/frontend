@@ -27,6 +27,7 @@ import { getTeamSubmissions } from "@/api/get";
 import useSWR, { mutate } from "swr";
 import { DialogTrigger } from "@radix-ui/react-dialog";
 import { deleteSubmission } from "@/api/delete";
+import { toast } from "sonner";
 
 
 
@@ -160,6 +161,16 @@ export function DeleteDialog({submission, current, jwt}: DeleteDialogProps) {
  const [isLoading, setIsLoading] = useState(false);
  const [error, setError] = useState<string | null>(null);
 
+ function handleTrashClick() {
+  if (current == submission.id) {
+    toast("Cannot delete current submission!")
+  } else if (submission.validity == "NOT_EVALUATED") {
+    toast("Cannot delete not evaluate submission!")
+  } else {
+    setIsDialogOpen(true);
+  }
+ }
+
 
  async function handleDelete() {
    if (current != submission.id) {
@@ -182,27 +193,25 @@ export function DeleteDialog({submission, current, jwt}: DeleteDialogProps) {
 
 
  return (
-   <Dialog open={isDialogOpen} onOpenChange={(open) => {setIsDialogOpen(open)}}>
-     <DialogTrigger>
-       <Trash2 className="hover:text-red-600 h-4 w-4"/>
-     </DialogTrigger>
-     <DialogContent className="w-96">
-       <DialogHeader>
-         <DialogTitle>{submission.id == current ? "Cannot delete current submission!" : "Are you sure?"}</DialogTitle>
-         <DialogDescription>
-           {submission.id == current ?
-           "Make another submission your current submission to delete this one."
-           :
-           `This will delete your submission: ${submission.name}`}
-         </DialogDescription>
-       </DialogHeader>
-       {error && <div className="text-sm text-red-600 text-center sm:text-left">{error}</div>}
-       <DialogFooter className="mr-auto ml-auto">
-         <Button className="w-32" onClick={handleDelete}>
-           {submission.id == current ? "Ok" : isLoading ? "Deleting..." : "Yes"}
-         </Button>
-       </DialogFooter>
-     </DialogContent>
-   </Dialog>
+  <Dialog open={isDialogOpen} onOpenChange={(open) => {setIsDialogOpen(open)}}>
+    <Trash2 className="hover:text-red-600 h-4 w-4" onClick={handleTrashClick}/>
+    <DialogContent className="w-96">
+      <DialogHeader>
+        <DialogTitle>{submission.id == current ? "Cannot delete current submission!" : "Are you sure?"}</DialogTitle>
+        <DialogDescription>
+          {submission.id == current ?
+          "Make another submission your current submission to delete this one."
+          :
+          `This will delete your submission: ${submission.name}`}
+        </DialogDescription>
+      </DialogHeader>
+      {error && <div className="text-sm text-red-600 text-center sm:text-left">{error}</div>}
+      <DialogFooter className="mr-auto ml-auto">
+        <Button className="w-32" onClick={handleDelete}>
+          {submission.id == current ? "Ok" : isLoading ? "Deleting..." : "Yes"}
+        </Button>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
  )
 }
