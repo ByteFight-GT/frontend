@@ -2,198 +2,207 @@
 
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+ Table,
+ TableBody,
+ TableCaption,
+ TableCell,
+ TableHead,
+ TableHeader,
+ TableRow,
 } from "@/components/ui/table";
-import { Download } from "lucide-react";
+import { Download, Trash, Trash2 } from "lucide-react";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
+ Dialog,
+ DialogContent,
+ DialogDescription,
+ DialogFooter,
+ DialogHeader,
+ DialogTitle,
 } from "@/components/ui/dialog"
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { postDeleteSubmission, postSetCurrentSubmission } from "@/api/post";
+import { postSetCurrentSubmission } from "@/api/post";
 import generateV4ReadSignedUrl from "@/lib/actions";
 import { getTeamSubmissions } from "@/api/get";
 import useSWR, { mutate } from "swr";
-import { Trash } from "lucide-react";
-import { toast } from "sonner";
-import { refresh } from "aos";
+import { DialogTrigger } from "@radix-ui/react-dialog";
+import { deleteSubmission } from "@/api/delete";
+
+
+
 
 interface SubmissionHistoryProps {
-  jwt: string
-  team: any
+ jwt: string
+ team: any
 }
 
+
 export function SubmissionHistory({jwt, team}:SubmissionHistoryProps) {
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [current, setCurrent] = useState(team.currentSubmissionDTO ? team.currentSubmissionDTO.id : 0);
-  const [newCurrent, setNewCurrent] = useState<number>()
-  const [toDelete, setToDelete] = useState<number>()
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [submissionName, setSubmissionName] = useState<string>("");
+ const [isDialogOpen, setIsDialogOpen] = useState(false)
+ const [current, setCurrent] = useState(team.currentSubmissionDTO ? team.currentSubmissionDTO.id : 0);
+ const [newCurrent, setNewCurrent] = useState<number>()
+ const [isLoading, setIsLoading] = useState(false);
+ const [error, setError] = useState<string | null>(null);
 
-  const { data: submissions, error: submissionsError } = useSWR('/api/v1/submission/team', () => getTeamSubmissions(jwt));
 
-  if (submissionsError) return <div>Error loading submissions</div>;
-  if (!submissions) return <div>Loading...</div>;
+ const { data: submissions, error: submissionsError } = useSWR('/api/v1/submission/team', () => getTeamSubmissions(jwt));
 
-  function handleCheckboxClick(id: number) {
-    if (id === current) {
-      toast("Cannot delete current submission")
-    } else {
-      setNewCurrent(id)
-      setError(null)
-      setIsDialogOpen(true)
-    }
-  }
 
-  function handleTrashClick(id: number, submissionName: string) {
-    if (id === current) {
-      toast.error("Cannot delete current submission")
-    } else {
-         setIsDeleting(true)
-         setIsDialogOpen(true)
-         setToDelete(id)
-         setSubmissionName(submissionName)
-    }
-  }
+ if (submissionsError) return <div>Error loading submissions</div>;
+ if (!submissions) return <div>Loading...</div>;
 
-  async function handleCurrentChange() {
-    if (newCurrent) {
-      setIsLoading(true);
+
+ function handleCheckboxClick(id: number) {
+   if (id === current) {
+     return
+   } else {
+     setNewCurrent(id)
+     setError(null)
+     setIsDialogOpen(true)
+   }
+ }
+
+
+ async function handleCurrentChange() {
+   if (newCurrent) {
+     setIsLoading(true);
       try {
-        const result = await postSetCurrentSubmission(jwt, newCurrent);
-        setCurrent(newCurrent)
-        console.log("Current submission updated successfully:", result);
-        setIsDialogOpen(false);
-        setError(null)
-      } catch (error) {
-        console.error("Error uploading submission:", error);
-        setError("Current Submission Must be Validated!")
-      } finally {
-        setIsLoading(false);
-      }
-      
-    }
-  }
+       const result = await postSetCurrentSubmission(jwt, newCurrent);
+       setCurrent(newCurrent)
+       console.log("Current submission updated successfully:", result);
+       setIsDialogOpen(false);
+       setError(null)
+     } catch (error) {
+       setError("Current Submission Must be Validated!")
+     } finally {
+       setIsLoading(false);
+     }
+    
+   }
+ }
 
-  async function handleDelete() {
-    if (toDelete) {
-      setIsLoading(true);
-        try {
-          const result = await postDeleteSubmission(jwt, toDelete);
-          console.log("Submission deleted successfully:", result);
-          setIsDialogOpen(false);
-          setError(null)          
-          mutate('/api/v1/submission/team')
-        } catch (error) {
-          console.error("Error deleting submission:", error);
-          setError("error " + error)
-        } finally {
-          setIsLoading(false);
-        }      
-    }
-  }
 
-  async function handleDownload(filePath: string) {
-    try {
-      const response = await fetch(`/api/generateSignedUrl?path=${encodeURIComponent(filePath)}`);
-      const data = await response.json();
-  
+ async function handleDownload(filePath: string) {
+   try {
+     const response = await fetch(`/api/generateSignedUrl?path=${encodeURIComponent(filePath)}`);
+     const data = await response.json();
       if (response.ok) {
-        window.open(data.url, "_blank");
-      } else {
-        setError(data.error || "Failed to generate download link.");
-      }
-    } catch (error) {
-      console.error("Error fetching signed URL:", error);
-      setError("Failed to generate download link.");
-    }
-  }
-  
-  function setSubmissionDialog() {
-    return <Dialog open={isDialogOpen} onOpenChange={(open) => {setIsDialogOpen(open)}}>
-    <DialogContent className="w-96">
-      <DialogHeader>
-        <DialogTitle>Are you sure?</DialogTitle>
-        <DialogDescription>
-          This will change your current submission.
-        </DialogDescription>
-      </DialogHeader>
-      {error && <div className="text-sm text-red-600 text-center sm:text-left">{error}</div>}
-      <DialogFooter className="mr-auto ml-auto">
-        <Button className="w-32" onClick={handleCurrentChange}>
-          {isLoading ? "Updating..." : "Yes"}
-        </Button>
-      </DialogFooter>
-    </DialogContent>
-  </Dialog>
-  }
-
-  function deleteSubmissionDialog() {
-    return <Dialog open={isDialogOpen} onOpenChange={(open) => {setIsDialogOpen(open)}}>
-    <DialogContent className="w-96">
-      <DialogHeader>
-        <DialogTitle>Are you sure you want to delete {submissionName}?</DialogTitle>
-        <DialogDescription>
-          This is irreversible.
-        </DialogDescription>
-      </DialogHeader>
-      {error && <div className="text-sm text-red-600 text-center sm:text-left">{error}</div>}
-      <DialogFooter className="mr-auto ml-auto">
-        <Button className="w-32" onClick={handleDelete}>
-          {isLoading ? "Updating..." : "Yes"}
-        </Button>
-      </DialogFooter>
-    </DialogContent>
-  </Dialog>
-  }
-  
-  
+       window.open(data.url, "_blank");
+     } else {
+       setError(data.error || "Failed to generate download link.");
+     }
+   } catch (error) {
+     console.error("Error fetching signed URL:", error);
+     setError("Failed to generate download link.");
+   }
+ }
   return (
-    <div>
-      {isDeleting ? deleteSubmissionDialog() : setSubmissionDialog()}
-      <Table>
-        <TableCaption>Submissions by {team.name}.</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-[125px]">Current</TableHead>
-            <TableHead>Validity</TableHead>
-            <TableHead>File</TableHead>
-            <TableHead className="text-right">Date</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {submissions.map((submission: any) => (
-            <TableRow key={submission.id}>
-              <TableCell className="pl-7 flex flex-row space-x-4">
-                <Checkbox checked={submission.id === current} onClick={() => {handleCheckboxClick(submission.id)}}/>
-                <Trash className="mt-[-4px] cursor-pointer" onClick={() => handleTrashClick(submission.id, submission.name)}/>
-              </TableCell>
-              <TableCell>{submission.validity}</TableCell>
-              <TableCell>
-                <div className="flex items-center gap-2">
-                  {submission.name}
-                  <Download className="w-4 h-4 cursor-pointer" onClick={() => handleDownload(submission.storagePath)}/>
-                </div>
-              </TableCell>
-              <TableCell className="text-right">{new Date(submission.createdAt).toLocaleString()}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
-  );
+   <div>
+     <Dialog open={isDialogOpen} onOpenChange={(open) => {setIsDialogOpen(open)}}>
+       <DialogContent className="w-96">
+         <DialogHeader>
+           <DialogTitle>Are you sure?</DialogTitle>
+           <DialogDescription>
+             This will change your current submission.
+           </DialogDescription>
+         </DialogHeader>
+         {error && <div className="text-sm text-red-600 text-center sm:text-left">{error}</div>}
+         <DialogFooter className="mr-auto ml-auto">
+           <Button className="w-32" onClick={handleCurrentChange}>
+             {isLoading ? "Updating..." : "Yes"}
+           </Button>
+         </DialogFooter>
+       </DialogContent>
+     </Dialog>
+     <Table>
+       <TableCaption>Submissions by {team.name}.</TableCaption>
+       <TableHeader>
+         <TableRow>
+           <TableHead className="w-[125px]">Current</TableHead>
+           <TableHead>Validity</TableHead>
+           <TableHead>File</TableHead>
+           <TableHead className="text-right">Date</TableHead>
+         </TableRow>
+       </TableHeader>
+       <TableBody>
+         {submissions.map((submission: any) => (
+           <TableRow key={submission.id}>
+             <TableCell className="pl-7">
+               <Checkbox checked={submission.id === current} onClick={() => {handleCheckboxClick(submission.id)}}/>
+             </TableCell>
+             <TableCell>{submission.validity}</TableCell>
+             <TableCell>
+               <div className="flex items-center gap-2">
+                 {submission.name}
+                 <Download className="w-4 h-4 cursor-pointer" onClick={() => handleDownload(submission.storagePath)}/>
+               </div>
+             </TableCell>
+             <TableCell className="text-right">{new Date(submission.createdAt).toLocaleString()}</TableCell>
+             <TableCell className="flex justify-center">
+               <DeleteDialog submission={submission} current={current} jwt={jwt}/>
+             </TableCell>
+           </TableRow>
+         ))}
+       </TableBody>
+     </Table>
+   </div>
+ );
+}
+
+
+interface DeleteDialogProps {
+ jwt: string
+ submission: any
+ current: number
+}
+export function DeleteDialog({submission, current, jwt}: DeleteDialogProps) {
+ const [isDialogOpen, setIsDialogOpen] = useState(false)
+ const [isLoading, setIsLoading] = useState(false);
+ const [error, setError] = useState<string | null>(null);
+
+
+ async function handleDelete() {
+   if (current != submission.id) {
+     setIsLoading(true);
+      try {
+       await deleteSubmission(jwt, submission.id)
+       setIsDialogOpen(false);
+       mutate('/api/v1/submission/team')
+       setError(null)
+     } catch (error) {
+       console.error(error);
+       setError("Failed to delete submission!");
+     } finally {
+       setIsLoading(false);
+     }
+   } else {
+     setIsDialogOpen(false);
+   }
+ }
+
+
+ return (
+   <Dialog open={isDialogOpen} onOpenChange={(open) => {setIsDialogOpen(open)}}>
+     <DialogTrigger>
+       <Trash2 className="hover:text-red-600 h-4 w-4"/>
+     </DialogTrigger>
+     <DialogContent className="w-96">
+       <DialogHeader>
+         <DialogTitle>{submission.id == current ? "Cannot delete current submission!" : "Are you sure?"}</DialogTitle>
+         <DialogDescription>
+           {submission.id == current ?
+           "Make another submission your current submission to delete this one."
+           :
+           `This will delete your submission: ${submission.name}`}
+         </DialogDescription>
+       </DialogHeader>
+       {error && <div className="text-sm text-red-600 text-center sm:text-left">{error}</div>}
+       <DialogFooter className="mr-auto ml-auto">
+         <Button className="w-32" onClick={handleDelete}>
+           {submission.id == current ? "Ok" : isLoading ? "Deleting..." : "Yes"}
+         </Button>
+       </DialogFooter>
+     </DialogContent>
+   </Dialog>
+ )
 }
