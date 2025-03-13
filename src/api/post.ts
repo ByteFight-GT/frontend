@@ -39,6 +39,22 @@ export async function postSetCurrentSubmission(jwt: string, submissionId: number
   return;
 }
 
+export async function postDeleteSubmission(jwt: string, submissionId: number) {  
+  const response = await fetch(`${WEBSERVER}/api/v1/submission?submissionId=${submissionId.toString()}`, {
+    method: 'DELETE',
+    headers: {
+      'Authorization': `Bearer ${jwt}`,
+    }
+  });
+  
+  if (!response.ok) {
+    console.log(response)
+    throw new Error(`Failed to delete submission`)
+  }
+
+  return
+}
+
 export async function postSetPlayerName(jwt: string, name: string) {
   const response = await fetch(`${WEBSERVER}/api/v1/player/name?name=${name}`, {
     method: 'POST',
