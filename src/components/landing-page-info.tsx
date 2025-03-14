@@ -80,7 +80,7 @@ export default function LandingPageInfo() {
                             <AccordionItem value="first-place">
                                 <AccordionTrigger>1st Place (~$750 value)</AccordionTrigger>
                                 <AccordionContent>
-                                    <p>2 QK75N Mechanical Keyboards (barebones)</p>
+                                    <p>Two KeyChron Q1 Max (barebones)</p>
                                     <p>Up to $150 toward keycaps and switches</p>
                                     <p>Commemorative Plaque</p>
                                 </AccordionContent>
