@@ -47,7 +47,8 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
     {id: "C_jBaz-t_RU", title:"Installation"},
     {id: "9nGF0M1AYyE", title:"Your First Bot"},
     {id:"rFuI1gfk9uw", title:"DFS and Minimax"},
-    {id: "TlvcWqYJ6c0", title:"Advanced Gameplaying"}
+    {id: "TlvcWqYJ6c0", title:"Advanced Gameplaying"},
+    {id: "GpGqJbBeRnY", title: "FSM and state machines"}
   ]       
 
   return (
