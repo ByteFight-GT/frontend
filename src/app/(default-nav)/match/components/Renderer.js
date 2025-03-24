@@ -7,6 +7,7 @@ import Navigation from './Navigation';
 import { processData} from "../replay_snake/process_replay"
 import PlayerStats from './PlayerStats';
 import StackTrace from './StackTrace';
+
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 export default function Renderer({matchId: incomingMatchId, playerOrder: queryPlayerOrder, matchStatus:queryMatchStatus ,showSelector = true, teamOne: queryTeamOne, teamTwo: queryTeamTwo}) {

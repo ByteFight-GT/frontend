@@ -68,7 +68,7 @@ export default function PlayerStats({ teamOne, teamTwo, currentMatchStateIndex, 
         </div>
         {
           showWin && aWin && 
-          <div className="flex rounded-md bg-green-600 w-full text-xs justify-center items-center text-zinc-300 mt-2">
+          <div className="flex rounded-md bg-green-600 w-full text-xs justify-center items-center text-black mt-2 font-bold">
             Won by {win_reason}
           </div>
         }
@@ -93,7 +93,7 @@ export default function PlayerStats({ teamOne, teamTwo, currentMatchStateIndex, 
 
         {
           showWin && bWin && 
-          <div className="flex rounded-md bg-blue-600 w-full text-xs justify-center items-center text-zinc-300 mt-2">
+          <div className="flex rounded-md bg-blue-600 w-full text-xs justify-center items-center text-black mt-2 font-bold">
             Won by {win_reason}
           </div>
         }
