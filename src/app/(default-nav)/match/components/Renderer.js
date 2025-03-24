@@ -6,7 +6,7 @@ import Selector from './Selector';
 import Navigation from './Navigation';
 import { processData} from "../replay_snake/process_replay"
 import PlayerStats from './PlayerStats';
-
+import StackTrace from './StackTrace';
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 export default function Renderer({matchId: incomingMatchId, playerOrder: queryPlayerOrder, matchStatus:queryMatchStatus ,showSelector = true, teamOne: queryTeamOne, teamTwo: queryTeamTwo}) {
@@ -36,6 +36,9 @@ export default function Renderer({matchId: incomingMatchId, playerOrder: queryPl
  const [playSpeed, setPlaySpeed] = useState(200);
  const [matchStates, setMatchStates] = useState(null);
  const [matchId, setMatchId] = useState(incomingMatchId);
+ const[errLogA, setErrLogA] = useState(null);
+ const[errLogB, setErrLogB] = useState(null); 
+ const [matchInfo, setMatchInfo] = useState(null)
  const [winReason, setWinReason] = useState(null);
 
  const handleBack = () => {
@@ -92,9 +95,12 @@ const handleSpeedChange = (event) => {
         } else {
           setValidationMatch(false)
           const matchLog = await JSON.parse(data["matchLog"]);
-          const m = await processData(matchLog);
+          const m = await processData(matchLog);          
           setMatchStates(m.match_states);
           setWinReason(m.win_reason);
+          setErrLogA(matchLog.errlog_a);
+          setErrLogB(matchLog.errlog_b);          
+          setMatchInfo([m.bid_a, m.bid_b, m.win_reason, m.result])
         }
       } catch (error) {
         console.error("Error processing match data ", error);
@@ -129,12 +135,15 @@ const handleSpeedChange = (event) => {
  return (
    <div className='flex flex-col items-center justify-center gap-4'>
       {showSelector && <Selector setMatchId={setMatchId}/>}         
+      <div className="flex w-1/2 gap-2">
      <PlayerStats
       teamOne={queryTeamOne}
       teamTwo={queryTeamTwo}
       currentMatchStateIndex={currentMatchStateIndex}
       matchStates={matchStates}
-     />
+      matchInfo={matchInfo}
+     />   
+     </div>
      <Game
        currentMatchStateIndex={currentMatchStateIndex}
        matchStates={matchStates}
@@ -152,6 +161,10 @@ const handleSpeedChange = (event) => {
         onSpeedChange={handleSpeedChange}
       />
       )}
+      <StackTrace
+       errLogA={errLogA}
+       errLogB={errLogB}
+     />
    </div>
  );
 }

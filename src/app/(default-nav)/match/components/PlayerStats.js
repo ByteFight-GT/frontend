@@ -1,40 +1,108 @@
-import React, { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-export default function PlayerStats({ teamOne, teamTwo, currentMatchStateIndex, matchStates }) {
+export default function PlayerStats({ teamOne, teamTwo, currentMatchStateIndex, matchStates, matchInfo }) {
   const currentMatchState = matchStates ? matchStates[currentMatchStateIndex] : null;
-  
+  const [isRunningInElectron, setIsRunningInElectron] = useState(false);
+
+  useEffect(() => {
+    const checkElectron = () => {
+      return (
+        navigator.userAgent.indexOf('Electron') !== -1 ||
+        !!(window.process && window.process.versions && window.process.versions.electron)
+      );
+    };
+
+    setIsRunningInElectron(checkElectron());
+  }, []);
+
   if (!currentMatchState) {
-    return <div>Loading Player Stats...</div>;
+    if (isRunningInElectron) {
+      return (
+        <div className="p-4 border border-zinc-700 rounded-lg shadow-md w-full text-zinc-500 h-[16.5rem] flex justify-center items-center italic text-lg bg-zinc-900">
+          Play a match to view stats
+        </div>
+      );
+    }
+    return (
+      <div className="p-4 border border-zinc-700 rounded-lg shadow-md w-full text-zinc-500 h-[16.5rem] flex justify-center items-center italic text-lg bg-zinc-900">
+        Loading match states...
+      </div>
+    )
   }
-  console.log(currentMatchState);
+
   const { a_apples_eaten, b_apples_eaten, a_length, b_length, a_to_play, time_a, time_b } = currentMatchState;
-  console.log(time_a, time_b)
+  
+  let showWin = false
+  let aWin = false
+  let bWin = false
+  let win_reason = ""
+  if(matchInfo){
+    const [bid_a, bid_b, reason, result] = matchInfo
+    console.log("dadsads ", currentMatchStateIndex)
+    console.log( matchStates.length)
+    showWin = matchStates.length-1 == currentMatchStateIndex
+    win_reason = reason
+    aWin = result == 0
+    bWin = result == 1
+  } 
+  
+
+  
+
+
+
 
   return (
-    <div className="player-stats p-4 border rounded shadow-md w-full max-w-md">
-      <h2 className="text-lg font-bold mb-4">Player Stats</h2>
-      <div className="flex flex-col gap-2">
-        <div>
-          <strong><span className='text-green-400'>{teamOne}</span>:</strong> 
-          <span> Apples Eaten: {a_apples_eaten}, Length: {a_length}</span>
+    <div className="player-stats p-4  rounded-lg shadow-md w-full text-white flex flex-row gap-4 h-[16.5rem]">
+      <div className={`flex flex-col items-center p-4 rounded-lg bg-zinc-900 w-full text-center gap-2 border-2 ${a_to_play ? "border-green-800" : "border-zinc-800"}`}>
+        <h3 className="mb-2"> <span className="text-green-500 font-bold">{teamOne} {showWin && aWin && <span className='text-yellow-400'>★</span>}</span></h3>
+        
+        <div className="flex p-2 rounded-md bg-zinc-800 w-full text-sm justify-center items-center text-zinc-300">
+            Apples:<span className="text-zinc-50 font-bold ml-1">{a_apples_eaten}</span>
         </div>
-        <div>
-          <strong><span className='text-blue-400'>{teamTwo}</span>:</strong> 
-          <span> Apples Eaten: {b_apples_eaten}, Length: {b_length}</span>
+        <div className="flex p-2 rounded-md bg-zinc-800 w-full text-sm justify-center items-center text-zinc-300">
+            Length:<span className="text-zinc-50 font-bold ml-1">{a_length}</span>
         </div>
-        <div>
-          <strong>Turn:</strong> {a_to_play ? <span className='text-green-400'>{teamOne}</span> : <span className='text-blue-400'>{teamTwo}</span>}
+        <div className="flex p-2 rounded-md bg-zinc-800 w-full text-sm justify-center items-center text-zinc-300">
+            Time:<span className="text-zinc-50 font-bold ml-1">{time_a.toFixed(2)}</span>
         </div>
-        <div className="flex flex-row justify-between">
-            <div className="space-x-2 flex flex-col"> 
-              <strong>Player A Time:</strong>
-              <span>{time_a.toFixed(2)}</span>
-            </div>
-            <div className="space-x-2"> 
-              <strong>Player B Time:</strong>
-              <span>{time_b.toFixed(2)}</span>
-            </div>
+        {
+          showWin && aWin && 
+          <div className="flex rounded-md bg-green-600 w-full text-xs justify-center items-center text-zinc-300 mt-2">
+            Won by {win_reason}
+          </div>
+        }
+        {
+          (!showWin || !aWin) && 
+          <div className="flex p-2 rounded-md bg-green-600 w-full text-sm justify-center items-center text-zinc-300 mt-2"></div>
+        }
+
+      </div>
+      
+      <div className={`flex flex-col items-center p-4 rounded-lg bg-zinc-900 w-full text-center gap-2 border-2 ${a_to_play ? "border-zinc-800" : "border-blue-800"}`}>
+        <h3 className="mb-2"><span className="text-blue-500 font-bold">{teamTwo} {showWin && bWin && <span className='text-yellow-400'>★</span>}</span></h3>
+        <div className="flex p-3 rounded-md bg-zinc-800 w-full text-sm justify-center items-center text-zinc-300">
+            Apples:<span className="text-zinc-50 font-bold ml-1">{b_apples_eaten}</span>
         </div>
+        <div className="flex p-2 rounded-md bg-zinc-800 w-full text-sm justify-center items-center text-zinc-300">
+            Length:<span className="text-zinc-50 font-bold ml-1">{b_length}</span>
+        </div>
+        <div className="flex p-2 rounded-md bg-zinc-800 w-full text-sm justify-center items-center text-zinc-300">
+            Time:<span className="text-zinc-50 font-bold ml-1">{time_b.toFixed(2)}</span>
+        </div>
+
+        {
+          showWin && bWin && 
+          <div className="flex rounded-md bg-blue-600 w-full text-xs justify-center items-center text-zinc-300 mt-2">
+            Won by {win_reason}
+          </div>
+        }
+        {
+          (!showWin || !bWin) && 
+          <div className="flex p-2 rounded-md bg-blue-600 w-full text-sm justify-center items-center text-zinc-300 mt-2"></div>
+        }
+
+        
       </div>
     </div>
   );
