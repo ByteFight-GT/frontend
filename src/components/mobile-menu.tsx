@@ -67,7 +67,6 @@ export default function MobileMenu({ session }: MobileMenuProps) {
                     <IconX size={48} />
                 </button>
             </div>
-
         </>
 
     )
