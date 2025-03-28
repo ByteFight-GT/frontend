@@ -106,7 +106,7 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
                 <p className="text-sm text-muted-foreground">Created</p>
                 <p className="text-lg font-medium">{formatDateTime(team.creationDateTime)}</p>
             </div>
-            <div>
+           <div>
                 <p className="text-sm text-muted-foreground">Team Code</p>
                 <p className="text-lg font-medium">{team.teamCode}</p>
             </div>
@@ -522,9 +522,10 @@ interface MatchHistoryProps {
 }
 
 export function MatchHistoryCard({ match, thisTeamName, isPublic, myTeamId }: MatchHistoryProps) {
-    const processedDate = new Date(match.processedAt);
+    const processedDate = new Date(match.processedAt);    
     const formattedDate = processedDate.toLocaleDateString();
     const formattedTime = processedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const formattedDateTime = `${formattedDate} ${formattedTime}`;
     const playerOrder = match.teamOneName === thisTeamName ? 'GREEN' : 'BLUE';
 
     let matchStatus = '';
@@ -540,9 +541,22 @@ export function MatchHistoryCard({ match, thisTeamName, isPublic, myTeamId }: Ma
         } else {
             matchStatus = 'Loss';
         }
-    } else {
+    } else if (match.status === 'DRAW') {
         matchStatus = 'Draw';
+    } else if (match.status === 'WAITING') {
+        matchStatus = 'In Progress';
+    } else {
+        matchStatus = 'Unknown';
     }
+
+    const statusColors = new Map([
+      ['Win', 'text-green-600'],
+      ['Loss', 'text-red-600'],
+      ['Draw', 'text-yellow-500'],
+      ['In Progress', 'text-blue-500'],
+      ['Unknown', 'text-gray-500'], // Fallback for unknown statuses
+    ]);
+    
     return (
         <div className="flex flex-row items-center justify-between space-x-4 p-1">
         
@@ -550,16 +564,16 @@ export function MatchHistoryCard({ match, thisTeamName, isPublic, myTeamId }: Ma
             <LinkedTeamName teamName={match.teamOneName} teamId={match.teamOneId} myTeamId={myTeamId}/>
                 <p className='text-xl font-bold'>VS</p>                
                 <LinkedTeamName teamName={match.teamTwoName} teamId={match.teamTwoId} myTeamId={myTeamId}/>
-                <p className={`text-lg ${matchStatus === 'Win' ? 'text-green-600' : 'text-red-600'}`}>
+                <p className={`text-lg ${statusColors.get(matchStatus) || 'text-gray-500'}`}>
                     <span className="text-white">Result:</span> {matchStatus}
                 </p>
                 <p className='text-lg'>Match Type: {match.reason}</p>
                 <p className='text-lg'>Map: {match.map}</p>
             </div>
             <div className="ml-auto flex items-center space-x-4">
-                <p className='text-lg'>Match played: {formattedDate} {formattedTime}</p>
+                {match.status !== "WAITING" && <p className='text-lg'>Match played: {formattedDateTime}</p>}
                 {isPublic ? null : (
-          match.reason !== 'VALIDATION' ? (
+          match.reason !== 'VALIDATION' && match.status !== "WAITING" ? (
             <NewTabLink href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${matchStatus}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`}>Replay</NewTabLink>
           ) : (
             <p className='text-lg'>No Replay</p>
@@ -790,10 +804,10 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   
       if (!result.title) {
         setIsDialogOpen(false);
-        toast("Successfully submitted scrimmages");
+        toast.success("Successfully submitted scrimmages");
       } else {
         setIsDialogOpen(false);
-        toast("Submissions failed: " + result.detail);
+        toast.error("Submissions failed: " + result.detail);
       }
 
       setIsUploading(false);
