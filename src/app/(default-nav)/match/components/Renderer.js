@@ -162,10 +162,6 @@ const handleSpeedChange = (event) => {
         onSpeedChange={handleSpeedChange}
       />
       )}
-      <StackTrace
-       errLogA={errLogA}
-       errLogB={errLogB}
-     />
    </div>
  );
 }
