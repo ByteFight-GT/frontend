@@ -24,7 +24,7 @@ export default async function TeamManagementPage() {
                 {/* Team Info Card */}
                 <CreateTeamCard jwt={session?.access_token}/>
                 {/* Stats Card */}
-                <StatsCard jwt={session?.access_token}/>
+                {/* <StatsCard jwt={session?.access_token}/> */}
                 {/* Team Members Card */}
             </div>
         </div>
