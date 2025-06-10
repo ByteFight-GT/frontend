@@ -8,6 +8,7 @@ import {
  SelectTrigger,
  SelectValue,
 } from "@/components/ui/select"
+
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 export default function Selector({setMatchId}) {
@@ -15,13 +16,17 @@ export default function Selector({setMatchId}) {
   useEffect(() => {
   fetch(`${WEBSERVER}/api/v1/public/game-match-log/ids`)
       .then(response => response.json())
-      .then(data => {          
+      .then(data => {
+
           setIds(data);
         })    }, []);
  
   const handleChange = (value) => {
       setMatchId(value);
   }
+
+
+
 
 return (
   <Select onValueChange={handleChange}>

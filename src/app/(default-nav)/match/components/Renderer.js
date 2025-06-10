@@ -4,13 +4,11 @@ import React, { useEffect ,useState } from 'react';
 import Game from './Game';
 import Selector from './Selector';
 import Navigation from './Navigation';
-import { processData} from "../replay_snake/process_replay"
-import PlayerStats from './PlayerStats';
-import StackTrace from './StackTrace';
+import { processData} from "../replay/process_replay"
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
-export default function Renderer({matchId: incomingMatchId, playerOrder: queryPlayerOrder, matchStatus:queryMatchStatus ,showSelector = true, teamOne: queryTeamOne, teamTwo: queryTeamTwo}) {
+export default function Renderer({matchId: incomingMatchId, playerOrder: queryPlayerOrder, matchStatus:queryMatchStatus ,showSelector = true}){
   useEffect(() => {
     if (incomingMatchId) {
       setMatchId(incomingMatchId);
@@ -37,10 +35,8 @@ export default function Renderer({matchId: incomingMatchId, playerOrder: queryPl
  const [playSpeed, setPlaySpeed] = useState(200);
  const [matchStates, setMatchStates] = useState(null);
  const [matchId, setMatchId] = useState(incomingMatchId);
- const[errLogA, setErrLogA] = useState(null);
- const[errLogB, setErrLogB] = useState(null); 
- const [matchInfo, setMatchInfo] = useState(null)
  const [winReason, setWinReason] = useState(null);
+
 
  const handleBack = () => {
    setCurrentMatchStateIndex((prevIndex) => Math.max(prevIndex - 1, 0));
@@ -85,23 +81,20 @@ const handleSpeedChange = (event) => {
    const fetchData = async () => {
      if (matchId) {
       try {
-        const response = await fetch(`${WEBSERVER}/api/v1/public/game-match-log/from-match-id?id=${matchId}`);                      
+        const response = await fetch(`${WEBSERVER}/api/v1/public/game-match-log/from-match-id?id=${matchId}`);
         if (!response.ok) {
           throw new Error('Failed to fetch match data ', response.status);
         }
         const data = await response.json();
-        console.log("Data ", data)
+
         if (data["matchLog"] == "Validation match, no game played") {
           setValidationMatch(true)
         } else {
           setValidationMatch(false)
           const matchLog = await JSON.parse(data["matchLog"]);
-          const m = await processData(matchLog);          
+          const m = await processData(matchLog);
+          setWinReason(m.win_reason.replace("Player A", 'Green').replace("Player B", 'Blue'));
           setMatchStates(m.match_states);
-          setWinReason(m.win_reason);
-          setErrLogA(matchLog.errlog_a);
-          setErrLogB(matchLog.errlog_b);          
-          setMatchInfo([m.bid_a, m.bid_b, m.win_reason, m.result])
         }
       } catch (error) {
         console.error("Error processing match data ", error);
@@ -135,16 +128,16 @@ const handleSpeedChange = (event) => {
 
  return (
    <div className='flex flex-col items-center justify-center gap-4'>
-      {showSelector && <Selector setMatchId={setMatchId}/>}         
-      <div className="flex w-1/2 gap-2">
-     <PlayerStats
-      teamOne={queryTeamOne}
-      teamTwo={queryTeamTwo}
-      currentMatchStateIndex={currentMatchStateIndex}
-      matchStates={matchStates}
-      matchInfo={matchInfo}
-     />   
-     </div>
+      {showSelector && <Selector setMatchId={setMatchId}/>}
+     {
+          playerOrder === 'GREEN' ? (
+          <p className='text-green-500'>You are Green</p>
+        ) : playerOrder === 'BLUE' ? (                    
+          <p className='text-blue-500'>You are Blue</p>
+        ) : (
+          <p>Player Order is not specified</p>
+        )
+     }
      <Game
        currentMatchStateIndex={currentMatchStateIndex}
        matchStates={matchStates}
@@ -162,6 +155,7 @@ const handleSpeedChange = (event) => {
         onSpeedChange={handleSpeedChange}
       />
       )}
-   </div>
+      <p>Result: {matchStatus} beacause {winReason}</p>
+      </div>
  );
 }

@@ -2,252 +2,117 @@
 
 
 import { useEffect, useRef, useState } from 'react';
-import { Action } from '../replay_snake/game_engine';
+import { Direction } from '../replay/game_engine';
 
 
 const GridValues = {
-   EMPTY: 0,
-   WALL: 1,
-   APPLE: 2,
-   SNAKE_A_HEAD: 3,
-   SNAKE_A_BODY: 4,
-   SNAKE_B_HEAD: 5,
-   SNAKE_B_BODY: 6,
-   PORTAL:7
+  EMPTY: 0,
+  PLAYER_A: 1,
+  PLAYER_B: 2,
+  WALL:3
 }
+
 
 
 export default function Game({ currentMatchStateIndex,  matchStates }) {
  const canvasRef = useRef(null);
- const [cellSize, setCellSize] = useState(30);
-
+ const cellSize = 50;
 
  useEffect(() => {
 
   const canvas = canvasRef.current;
   const ctx = canvas.getContext('2d');
 
-  let drawTile = (x, y, color) => {
+  const drawTile = (x, y, color) => {
     ctx.fillStyle = color;
     ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
   }
 
-  if (matchStates != null  && matchStates.length > 0 && matchStates[0] != null) {
+  if (matchStates) {
+    
     const gridSizeWidth = matchStates[0].map_state.length;
     const gridSizeHeight = matchStates[0].map_state[0].length;
 
 
-    const maxSize = 512
-
-    let cellCalc = Math.min(maxSize/gridSizeWidth, maxSize/gridSizeHeight)
-    const minSize = 15
-    cellCalc = Math.max(cellCalc, minSize)
-
-    setCellSize(cellCalc)
-
-    drawTile = (x, y, color) => {
-      ctx.fillStyle = color;
-      ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
-    }
-
-    const width =  gridSizeHeight * cellSize;
-    const height = gridSizeWidth * cellSize;
+    const width = gridSizeWidth * cellSize;
+    const height = gridSizeHeight * cellSize;
 
 
     canvas.width = width;
     canvas.height = height;
 
-
-    let drawSnake = (x, y, color) => {
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(
-          x * cellSize + cellSize / 2,  // center x
-          y * cellSize + cellSize / 2,  // center y
-          cellSize / 2.2,                 // radius
-          0,                           // start angle
-          Math.PI * 2                  // end angle (full circle)
-        );
-        ctx.fill();   
-    }
-
-
-    let drawFood = (x, y) => {
-      ctx.fillStyle = 'red';
-      ctx.beginPath();
-      ctx.arc(
-        x * cellSize + cellSize / 2,
-        y * cellSize + cellSize / 2,
-        cellSize / 4,
-        0,
-        Math.PI * 2
-      );
-      ctx.fill();
-    
-      // Border
-      // ctx.strokeStyle = 'darkred';
-      // ctx.lineWidth = 2;
-      // ctx.stroke();
-      }
-    
-    let drawSnakeHead = (x, y, color, direction) => {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(
-        x * cellSize + cellSize / 2,
-        y * cellSize + cellSize / 2,
-        cellSize / 2.2,
-        0,
-        Math.PI * 2
-      );
-      ctx.fill();
-      // ctx.strokeStyle = 'black';
-      // ctx.lineWidth = 2;
-      // ctx.stroke();
-
-
-      ctx.fillStyle = 'white';
-
-      let  drawEyes=(x1, y1, x2, y2)=> {
-        ctx.fillStyle = 'white';
-        ctx.beginPath();
-        ctx.arc(x1 * cellSize, y1 * cellSize, 2*cellSize /15, 0, Math.PI * 2);
-        ctx.arc(x2 * cellSize, y2 * cellSize, 2*cellSize /15, 0, Math.PI * 2);
-        ctx.fill();
-        
-        ctx.fillStyle = 'black';
-        ctx.beginPath();
-        ctx.arc(x1 * cellSize, y1 * cellSize, cellSize /15, 0, Math.PI * 2);
-        ctx.arc(x2 * cellSize, y2 * cellSize, cellSize /15, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      
-      switch(direction) {
-        case Action.EAST:
-          drawEyes(x + 3/4, y + 1/3, x + 3/4, y + 2/3);
-          break;
-        case Action.WEST:
-          drawEyes(x + 1/4, y + 1/3, x + 1/4, y + 2/3);
-          break;
-        case Action.NORTH:
-          drawEyes(x + 1/3, y + 1/4, x + 2/3, y + 1/4);
-          break;
-        case Action.SOUTH:
-          drawEyes(x + 1/3, y + 3/4, x + 2/3, y + 3/4);
-          break;
-        case Action.NORTHEAST:
-          drawEyes(x + 9/16, y + 1/5, x + 4/5, y + 7/16);
-          break;
-        case Action.NORTHWEST:
-          drawEyes(x + 7/16, y + 1/5, x + 1/5, y + 7/16);
-          break;
-        case Action.SOUTHEAST:
-          drawEyes(x + 9/16, y + 4/5, x + 4/5, y + 9/16);
-          break;
-        case Action.SOUTHWEST:
-          drawEyes(x + 7/16, y + 4/5, x + 1/5, y + 9/16);
-          break;
-      } 
-    }
-
-
-    let drawWall = (x, y, color) => {
+    const drawPlayer = (x, y, color) => {
       const padding = 4;
-      const cornerRadius = 4;
-    
-      const left = x * cellSize + padding;
-      const top = y * cellSize + padding;
-      const width = cellSize - 2 * padding;
-      const height = cellSize - 2 * padding;
-    
-      ctx.fillStyle = color;
-    
-      ctx.beginPath();
-      ctx.moveTo(left + cornerRadius, top);
-      ctx.lineTo(left + width - cornerRadius, top); // Top edge
-      ctx.quadraticCurveTo(left + width, top, left + width, top + cornerRadius); // Top-right corner
-      ctx.lineTo(left + width, top + height - cornerRadius); // Right edge
-      ctx.quadraticCurveTo(left + width, top + height, left + width - cornerRadius, top + height); // Bottom-right corner
-      ctx.lineTo(left + cornerRadius, top + height); // Bottom edge
-      ctx.quadraticCurveTo(left, top + height, left, top + height - cornerRadius); // Bottom-left corner
-      ctx.lineTo(left, top + cornerRadius); // Left edge
-      ctx.quadraticCurveTo(left, top, left + cornerRadius, top); // Top-left corner
-      ctx.closePath();
-      ctx.fill();
+      const startX = x * cellSize;
+      const startY = y * cellSize;
+
+      const notchWidth = 8;
+      const notchHeight = 5;
+
+      const topMargin = 2;
+
+      const topHeight = 6;
+      const bodyMargin = 7;
+      const baseHeight = 10;
+
+      const rookWidth = cellSize - 2 * padding;
+      const rookHeight = cellSize - 2 * padding;
+
+      ctx.fillStyle = color; 
+      ctx.fillRect(startX + padding + topMargin, startY + padding + notchHeight, rookWidth-2 *topMargin, topHeight); // top
+      ctx.fillRect(startX + padding, startY + padding + rookHeight - baseHeight, rookWidth, baseHeight); // base
+
+      ctx.fillRect(startX + padding+bodyMargin, startY + padding +notchHeight, rookWidth - 2 * bodyMargin, rookHeight -notchHeight); // body
+
+      // Draw the notches on the top of the rook
+      ctx.fillRect(startX + padding+ topMargin, startY + padding, notchWidth, notchHeight); // left notch
+      ctx.fillRect(startX + padding + rookWidth - notchWidth- topMargin, startY + padding, notchWidth, notchHeight); // right notch
+      ctx.fillRect(startX + cellSize/ 2 - notchWidth / 2, startY + padding, notchWidth, notchHeight); // centered notch
+
     }
 
-    const drawOccupancy = (x, y) => {
+
+      const drawWall = (x, y) => {
+        const padding = 4;
+        const cornerRadius = 4;
       
-      switch (matchStates[currentMatchStateIndex].map_state[y][x]) {
-        case GridValues.WALL:
-            drawWall(x, y, 'brown');
-            break;
-        case GridValues.SNAKE_A_HEAD:
-            drawSnakeHead(x, y, 'green', matchStates[currentMatchStateIndex].a_dir);
-            break;
-        case GridValues.SNAKE_A_BODY:
-            drawSnake(x, y, 'green');
-            break;
-        case GridValues.SNAKE_B_HEAD:
-            drawSnakeHead(x, y, 'blue',  matchStates[currentMatchStateIndex].b_dir);
-            break;
-        case GridValues.SNAKE_B_BODY:
-            drawSnake(x, y, 'blue');
-            break;
-      }
-    }
-
-    const drawPortal = (x, y) => {
-      if(matchStates[currentMatchStateIndex].portals[y][x] >= 0){
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        const left = x * cellSize + padding;
+        const top = y * cellSize + padding;
+        const width = cellSize - 2 * padding;
+        const height = cellSize - 2 * padding;
+      
+        ctx.fillStyle = 'brown';
+      
         ctx.beginPath();
-        ctx.arc(
-          x * cellSize + cellSize / 2,
-          y * cellSize + cellSize / 2,
-          cellSize / 2.2,
-          0,
-          Math.PI * 2
-        );
+        ctx.moveTo(left + cornerRadius, top);
+        ctx.lineTo(left + width - cornerRadius, top); // Top edge
+        ctx.quadraticCurveTo(left + width, top, left + width, top + cornerRadius); // Top-right corner
+        ctx.lineTo(left + width, top + height - cornerRadius); // Right edge
+        ctx.quadraticCurveTo(left + width, top + height, left + width - cornerRadius, top + height); // Bottom-right corner
+        ctx.lineTo(left + cornerRadius, top + height); // Bottom edge
+        ctx.quadraticCurveTo(left, top + height, left, top + height - cornerRadius); // Bottom-left corner
+        ctx.lineTo(left, top + cornerRadius); // Left edge
+        ctx.quadraticCurveTo(left, top, left + cornerRadius, top); // Top-left corner
+        ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = 'black';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        
       }
+
+
+      const drawCell = (x, y) => {
+        switch (matchStates[currentMatchStateIndex].map_state[x][y]) {
+          case GridValues.WALL:
+              drawWall(y, x);
+              break;
+          case GridValues.PLAYER_A:
+              drawPlayer(y, x, 'green');
+              break;
+          case GridValues.PLAYER_B:
+              drawPlayer(y, x, 'blue');
+              break;
+        }
     }
 
 
-    const drawApple = (x, y) => {
-      if(matchStates[currentMatchStateIndex].apple_state[y][x] > 0){
-        drawFood(x, y)
-      }
-    }
-
-    const drawTrap = (x, y) => {
-      switch(matchStates[currentMatchStateIndex].trap_state[y][x]){
-        case 1:
-          drawWall(x, y, 'rgba(0, 255, 0, 0.5)');
-          break;
-        case 2:
-          drawWall(x, y, 'rgba(0, 0, 255, 0.5)');
-          break;
-        default:
-          break;
-      }
-    }
-
-    const drawCell = (x, y) => {
-      drawPortal(x, y)
-      drawApple(x, y) 
-      drawOccupancy(x, y)
-      if (matchStates[currentMatchStateIndex].map_state[y][x] === GridValues.EMPTY) {
-        drawTrap(x, y);
-      }
-         
-      
-      
-    }
     
     for (let x = 0; x < gridSizeHeight; x++) {
         for (let y = 0; y < gridSizeWidth; y++) {
@@ -295,7 +160,7 @@ export default function Game({ currentMatchStateIndex,  matchStates }) {
       }
   }
   }
- }, [matchStates, currentMatchStateIndex, cellSize]);
+ }, [matchStates, currentMatchStateIndex]);
 
 
   return (
