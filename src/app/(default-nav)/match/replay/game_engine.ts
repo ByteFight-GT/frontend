@@ -23,7 +23,7 @@ export class Board {
     play_turn(move: (string|number)[]): void{
         let turn = 0
         let x:number = Number(move[0])
-        let y:number = Number(move[1y])
+        let y:number = Number(move[1])
 
         let arr:number[] = [];
         let player_enum:number = 0;

@@ -14,5 +14,5 @@ export default function MatchPage() {
   const matchStatus = searchParams.get('matchStatus');
   const matchId = params.matchId;
 
-  return <Renderer matchId={matchId} playerOrder={playerOrder} matchStatus={matchStatus} showSelector={false} teamOne={teamOne} teamTwo={teamTwo}/>;
+  return <Renderer matchId={matchId} playerOrder={playerOrder} matchStatus={matchStatus} showSelector={false} />;
 }

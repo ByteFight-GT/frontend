@@ -1,4 +1,4 @@
-import {Direction, Board} from './game_engine'
+import {Board} from './game_engine'
 
 
 class Match{
