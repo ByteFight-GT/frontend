@@ -1,4 +1,5 @@
 import { MatchSubmissionRequest } from "@/interfaces/interfaces";
+import apiFetch from "./apiFetch";
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
@@ -37,6 +38,16 @@ export async function postSetCurrentSubmission(jwt: string, submissionId: number
   }
 
   return;
+}
+
+export async function postCreatePlayer(name: string) {
+  const params = new URLSearchParams({
+      name: name,
+  });
+
+  await apiFetch(`/api/v1/player/create?${params}`, {
+    method: 'POST',
+  })
 }
 
 export async function postSetPlayerName(jwt: string, name: string) {

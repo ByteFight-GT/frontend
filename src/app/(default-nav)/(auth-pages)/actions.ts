@@ -7,116 +7,110 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/server'
 import { encodedRedirect } from '@/utils/utils';
 import { isNameExist } from '@/api/get';
+import { cookies } from 'next/headers';
+import { postCreatePlayer } from '@/api/post';
 
 
 export async function login(formData: FormData) {
   const supabase = await createClient();
-  
+
   // type-casting here for convenience
   // in practice, you should validate your inputs
   const dat = {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
   };
-  
+
   const { data, error } = await supabase.auth.signInWithPassword(dat);
   const token = data.session?.access_token;
-  
+
   if (error) {
     // Instead of redirect, return the error
-    return { 
-      success: false, 
-      error: error.message 
+    return {
+      success: false,
+      error: error.message
     };
   }
-  
+
   // If successful, revalidate the layout
   revalidatePath('/', 'layout');
-  
+
   // Return success data instead of redirecting
-  return { 
-    success: true, 
+  return {
+    success: true,
     user: data.user,
-    token 
+    token
   };
 }
 
 export async function signup(formData: FormData) {
   const supabase = await createClient();
-  
+
   const name = formData.get('name')?.toString();
   const email = formData.get('email')?.toString();
   const password = formData.get('password')?.toString();
-  
+
   if (!email || !password || !name) {
-    return { 
-      success: false, 
-      error: "All fields are required!" 
+    return {
+      success: false,
+      error: "All fields are required!"
     };
   }
-  
-  if(!email.includes('@gatech.edu')) {
-    return { 
-      success: false, 
-      error: "Only Georgia Tech emails are allowed" 
+
+  if (!email.includes('@gatech.edu')) {
+    return {
+      success: false,
+      error: "Only Georgia Tech emails are allowed"
     };
   }
-  
-  const exists = await isNameExist(name);
-  if (!exists.available) {
-    return { 
-      success: false, 
-      error: "Name already exists" 
-    };
-  } 
-  
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password
+
+  const res = await fetch(`${WEBSERVER}/api/v1/auth/signup`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  })
+
+  if (!res.ok) {
+    return { success: false, error: await res.text() || 'Signup failed' };
+  }
+
+  const user = res.json();
+
+  const loginRes = await fetch(`${WEBSERVER}/api/v1/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
   });
-  
-  if (error) {
-    console.error(error.code + " " + error.message);
-    return { 
-      success: false, 
-      error: error.message 
-    };
+
+  if (!loginRes.ok) {
+    return { success: false, error: await loginRes.text() || 'Login after signup failed' };
   }
-  
-  const token = data.session?.access_token;
-  
+
+  const { token, expiresIn } = await loginRes.json();
+
+  const cookieStore = await cookies();
+  cookieStore.set('auth_token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: typeof expiresIn === 'number' ? expiresIn : 60 * 60,
+  });
+
   try {
-    const params = new URLSearchParams({
-      email: email,
-      name: name,
-    });
-    
-    const response = await fetch(`${WEBSERVER}/api/v1/player/create?${params}`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-      }
-    });
-    
-    if (!response.ok) {
-      return { 
-        success: false, 
-        error: "Error creating player profile" 
-      };
-    }
-    
+    postCreatePlayer(name);
+
     revalidatePath('/', 'layout');
-    
-    return { 
-      success: true, 
-      user: data.user,
-      token 
+
+    return {
+      success: true,
+      user
     };
   } catch (err) {
     console.error("Error creating player:", err);
-    return { 
-      success: false, 
-      error: "Failed to create player profile" 
+    return {
+      success: false,
+      error: "Failed to create player profile"
     };
   }
 }
