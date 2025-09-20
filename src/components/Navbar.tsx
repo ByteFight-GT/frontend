@@ -5,6 +5,7 @@ import { IconBrandDiscordFilled, IconBrandInstagram } from "@tabler/icons-react"
 import MobileMenu from '@/components/mobile-menu';
 import ProfileDropdown from "./profile-dropdown";
 import { createClient } from '@/utils/server';
+import { getSession } from "@/api/get";
 
 const navItems = [
     { label: 'Home', href: '/' },
@@ -16,6 +17,7 @@ const navItems = [
 export default async function Navbar() {
 
     const supabase = await createClient();
+    const userSession = await getSession();
 
     const {
         data: { session },
@@ -47,7 +49,7 @@ export default async function Navbar() {
                     <a href="https://discord.gg/uakrHEcAaN" target="_blank" rel="noopener noreferrer">
                         <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-amber-400 transition" />
                     </a>
-                    <ProfileDropdown session={session} />
+                    <ProfileDropdown session={userSession} />
                 </div>
 
                 <MobileMenu session={session} />

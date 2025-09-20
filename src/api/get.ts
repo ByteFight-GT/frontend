@@ -1,4 +1,27 @@
+"use server";
+
+import { cookies } from "next/headers";
+import apiFetch from "./apiFetch";
+
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
+
+export async function getSession() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get('auth_token')?.value;
+  if (!token) return { isAuthenticated: false, user: null };
+
+  const res = await apiFetch(`/api/v1/auth/me`, {
+    cache: 'no-store',
+  });
+
+  if (!res.ok) {
+    return { isAuthenticated: false, user: null };
+  }
+  const user = await res.json();
+  return { isAuthenticated: true, user };
+}
+
+
 export async function getLeaderboardPublicAll() {
   const data = await fetch(`${WEBSERVER}/api/v1/public/leaderboard/all`)
   const leaderboard = await data.json()

@@ -22,11 +22,7 @@ interface Player {
   hasTeam: boolean
 }
 
-interface SessionProps {
-  session: any
-}
-
-export default function ProfileDropdown({ session }: SessionProps) {
+export default function ProfileDropdown({ session }: any) {
 
   const { hasTeam } = useTeamStore();
   const jwt = session?.access_token;
@@ -47,7 +43,7 @@ export default function ProfileDropdown({ session }: SessionProps) {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {!session ? (
+        {!session.isAuthenticated ? (
           <>
             <Link href="/login">
               <DropdownMenuItem>Login</DropdownMenuItem>
