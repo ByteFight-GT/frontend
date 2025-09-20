@@ -20,24 +20,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { postSetPlayerName } from '@/api/post';
 import { toast } from 'sonner';
+import { PlayerDTO } from '@/api/dto/common';
 
 interface UserInfoCardProps {
     session: any
 }
 
-interface Player {
-    name: string,
-    email: string,
-    creationDateTime: string,
-    badges: string[]
-}
-
-export function UserInfoCard({session}: UserInfoCardProps) {
-    const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer(session.access_token));
-
-    if (error) return <div>Error loading user data</div>;
-    if (!player) return <div>Loading...</div>;
-    
+export function UserInfoCard({player}: {player: PlayerDTO}) {    
     return (
         <Card>
             <CardHeader>
@@ -60,7 +49,7 @@ export function UserInfoCard({session}: UserInfoCardProps) {
                     <p className="text-sm text-muted-foreground">Member Since</p>
                     <p className="text-lg font-medium">{new Date(player.creationDateTime).toLocaleDateString()}</p>
                 </div>
-                <EditProfile jwt={session.access_token} currentName={player.name}/>
+                {/* <EditProfile currentName={player.name}/> */}
             </CardContent>
         </Card>
     )
@@ -203,7 +192,7 @@ export function TeamInfoCard({session}: UserInfoCardProps) {
 }
 
 export function AchievementsCard({session}: UserInfoCardProps) {
-    const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer(session.access_token));
+    const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer());
 
     if (error) return <div>Error loading user data</div>;
     if (!player) return <div>Loading...</div>;
