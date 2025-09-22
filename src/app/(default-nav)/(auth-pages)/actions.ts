@@ -21,16 +21,26 @@ export async function login(formData: FormData) {
     password: formData.get('password') as string,
   };
 
-  const { data, error } = await supabase.auth.signInWithPassword(dat);
-  const token = data.session?.access_token;
+  const loginRes = await fetch(`${WEBSERVER}/api/v1/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(dat),
+  });
 
-  if (error) {
-    // Instead of redirect, return the error
-    return {
-      success: false,
-      error: error.message
-    };
+  if (!loginRes.ok) {
+    return { success: false, error: await loginRes.text() || 'Login failed' };
   }
+
+  const { token, expiresIn } = await loginRes.json();
+
+  const cookieStore = await cookies();
+  cookieStore.set('auth_token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: typeof expiresIn === 'number' ? expiresIn : 60 * 60,
+  });  
 
   // If successful, revalidate the layout
   revalidatePath('/', 'layout');
@@ -38,14 +48,11 @@ export async function login(formData: FormData) {
   // Return success data instead of redirecting
   return {
     success: true,
-    user: data.user,
     token
   };
 }
 
 export async function signup(formData: FormData) {
-  const supabase = await createClient();
-
   const name = formData.get('name')?.toString();
   const email = formData.get('email')?.toString();
   const password = formData.get('password')?.toString();
@@ -68,7 +75,7 @@ export async function signup(formData: FormData) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password })
-  })
+  });
 
   if (!res.ok) {
     return { success: false, error: await res.text() || 'Signup failed' };
