@@ -141,7 +141,7 @@ interface Team {
 }
 
 export function TeamInfoCard({session}: UserInfoCardProps) {
-    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam());
     
     if (error) return <div>Error fetching data</div>;
     if (!team) return <div>Loading...</div>;
