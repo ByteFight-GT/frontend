@@ -73,7 +73,7 @@ interface Team {
 
 
 export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPublic}: TeamInfoProps) {
-  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));  
+  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam());  
 
   if (error) return <div>Error loading team data</div>;
   if (!team) return <div>Loading...</div>;
@@ -123,7 +123,7 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
           </div>
           {!isPublic && 
           <div className='flex flex-row justify-between'>
-          <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>
+          {/* <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/> */}
           <ViewSubmission/>
           {/* <LeaveTeam jwt={session.access_token}/> */}
           </div>
@@ -303,7 +303,7 @@ export function EditTeam({jwt, currentName, currentQuote, teamId}: EditTeamProps
 }
 
 export function StatsInfoCard({ session, teamId, isPublic }: TeamInfoProps) {
-  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));
+  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam());
 
   if (error) return <div>Error loading team data</div>;
   if (!team) return <div>Loading...</div>;
@@ -342,7 +342,7 @@ export function StatsInfoCard({ session, teamId, isPublic }: TeamInfoProps) {
 export function PieChartCard({ session, teamId, isPublic }: TeamInfoProps) {
   const { data: team, error } = isPublic && teamId 
     ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) 
-    : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+    : useSWR('/api/v1/team/my-team', () => getTeam());
   
   const [matchType, setMatchType] = useState('ALL');
   const [winLossData, setWinLossData] = useState<{ name: string; value: number }[]>([]);
@@ -602,11 +602,11 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   };
   const { data: team, error: teamError } = isPublic && teamId 
     ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) 
-    : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+    : useSWR('/api/v1/team/my-team', () => getTeam());
 
   const { data: myTeam, error: myTeamError } = useSWR(
     session?.access_token ? '/api/v1/team/my-team' : null,
-    () => getTeam(session.access_token)
+    () => getTeam()
   );
 
   // Use a stable key that doesn't change with typing
@@ -776,7 +776,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
 
     const { data: myTeam, error: myTeamError } = useSWR(
       session?.access_token ? '/api/v1/team/my-team' : null,
-      () => getTeam(session.access_token)
+      () => getTeam()
     );
     const isSelf = !teamId;
     if (!teamId) {

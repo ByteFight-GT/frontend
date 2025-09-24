@@ -12,7 +12,7 @@ interface SessionProps {
   jwt: string;
 }
 
-export function CreateTeamCard({ jwt }: SessionProps) {
+export function CreateTeamCard() {
   const [teamName, setTeamName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -20,7 +20,7 @@ export function CreateTeamCard({ jwt }: SessionProps) {
   
   const handleCreateTeam = async () => {
     setIsLoading(true);
-    const response = await postCreateTeam(jwt, teamName);
+    const response = await postCreateTeam(teamName);
     console.log("RESPONSE ", response);                  
     const data = response instanceof Response ? await response.json() : response;            
     if (data.error || data.detail) {
@@ -30,7 +30,7 @@ export function CreateTeamCard({ jwt }: SessionProps) {
     }
     
     // Success - valid team object returned
-    await fetchTeam(jwt);
+    await fetchTeam();
     toast.success('Team created successfully');
     setIsLoading(false);
     router.push('/');
@@ -79,7 +79,7 @@ export function StatsCard({ jwt }: SessionProps) {
       setIsLoading(false);
       return { success: false };
     }
-    await fetchTeam(jwt);
+    await fetchTeam();
     toast.success('Team joined successfully');
     router.push('/');
   };

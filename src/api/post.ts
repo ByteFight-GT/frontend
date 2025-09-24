@@ -1,3 +1,5 @@
+"use server";
+
 import { MatchSubmissionRequest } from "@/interfaces/interfaces";
 import apiFetch from "./apiFetch";
 
@@ -42,7 +44,7 @@ export async function postSetCurrentSubmission(jwt: string, submissionId: number
 
 export async function postCreatePlayer(name: string) {
   const params = new URLSearchParams({
-      name: name,
+    name: name,
   });
 
   await apiFetch(`/api/v1/player/create?${params}`, {
@@ -93,18 +95,14 @@ export async function postSetTeamQuote(jwt: string, teamId: number, quote: strin
   return response;
 }
 
-export async function postCreateTeam(jwt: string, name: string) {
+export async function postCreateTeam(name: string) {
   console.log(`${WEBSERVER}/api/v1/team?name=Team ${name}`)
-  console.log(jwt)
-  const response = await fetch(`${WEBSERVER}/api/v1/team?name=${name}`, {
-    method: 'POST', 
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
-    }
-    });    
-    console.log("RESPONSE IN MEthOD " + response)
-    
-    return response.json();
+  const response = await apiFetch(`/api/v1/team?name=${name}`, {
+    method: 'POST'
+  });
+  console.log("RESPONSE IN MEthOD " + response)
+
+  return response.json();
 }
 
 export async function postLeaveTeam(jwt: string) {
@@ -113,9 +111,9 @@ export async function postLeaveTeam(jwt: string) {
   const response = await fetch(`${WEBSERVER}/api/v1/player/leave-team`, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${jwt}`,  
-  }
-});
+      'Authorization': `Bearer ${jwt}`,
+    }
+  });
   if (!response.ok) {
     console.log(response)
     throw new Error(`Failed to leave team`)
@@ -135,9 +133,9 @@ export async function postJoinTeam(jwt: string, teamCode: string) {
 }
 
 export async function postScrimmage(
-  jwt: string, 
+  jwt: string,
   otherTeamId: number,
-  num: number, 
+  num: number,
   map: string
 ) {
   const response = await fetch(`${WEBSERVER}/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {

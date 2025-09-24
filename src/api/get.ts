@@ -42,9 +42,6 @@ export async function getLeaderboardPublicPage(page: number, pageSize: number) {
 export async function getPlayer() {
   const response = await apiFetch(`/api/v1/player/me`, {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    }
   });
   const player = await response.json();
   return player;
@@ -63,13 +60,9 @@ export async function getPlayersByTeamId(teamId: number, jwt: string) {
   return players;
 }
 
-export async function getTeam(jwt: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/my-team`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${jwt}`
-    }
+export async function getTeam() {
+  const response = await apiFetch(`/api/v1/team/my-team`, {
+    method: 'GET'
   });
   if (!response.ok) {
     if (response.status === 404) {
