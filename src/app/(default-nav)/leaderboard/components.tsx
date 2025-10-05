@@ -105,7 +105,7 @@ export function LeaderboardTable({
 
     const { data: myTeam, error: teamError } = useSWR(
         session?.access_token ? '/api/v1/team/my-team' : null,
-        () => getTeam(session.access_token)
+        () => getTeam()
     );
 
     const { data, error } = useSWR(
