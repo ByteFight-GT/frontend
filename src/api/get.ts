@@ -170,12 +170,11 @@ export async function getSearchedLogsPage(page: number, teamId: string, otherTea
 }
 
 
-export async function getTeamSubmissions(jwt: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/submission/team`, {
+export async function getTeamSubmissions() {
+  const response = await apiFetch(`/api/v1/submission/team`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${jwt}`
     }
   });
   const logs = await response.json();

@@ -2,7 +2,7 @@
 
 import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../components";
-import { getTeam } from "@/api/get";
+import { getSession, getTeam } from "@/api/get";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { DocsButton, InfoAccordion, InstallButton, YouTubeGallery } from "./components";
@@ -16,23 +16,20 @@ interface CompetitionPageProps {
 export default async function CompetitionDetailsPage({params}: CompetitionPageProps) {
   const { competition } = await params
 
-  const supabase = await createClient();
-    
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
+  const session = await getSession();
 
   let team;
 
   if (session) {
-    team = await getTeam(session.access_token);
+    team = await getTeam();
   }
 
   let status = "No Team";
   let hasSubmission = false;
 
   if (session) {
-    const team = await getTeam(session.access_token);
+    const team = await getTeam();
+    console.log(team);
     if (team.currentSubmissionDTO) {
       hasSubmission = true
       status = team.currentSubmissionDTO.validity;
@@ -82,7 +79,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
                   </Link>
                 </Button>
               :
-                <SubmissionForm competition={competition} team={team} jwt={session?.access_token}/>
+                <SubmissionForm session={session} competition={competition} team={team} />
             }
           </div>
           

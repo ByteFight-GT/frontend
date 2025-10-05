@@ -775,7 +775,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
     const maps = ["pillars", "great_divide", "cage", "empty", "empty_large", "ssspline", "combustible_lemons", "arena", "ladder", "compasss", "recurve", "ssspiral", "diamonds", "attrition"];
 
     const { data: myTeam, error: myTeamError } = useSWR(
-      session?.access_token ? '/api/v1/team/my-team' : null,
+      '/api/v1/team/my-team',
       () => getTeam()
     );
     const isSelf = !teamId;
@@ -799,7 +799,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
       setIsUploading(true);
       setError(null);
 
-      const result = await postScrimmage(session.access_token, Number(teamId), numScrimmages, selectedMap);
+      const result = await postScrimmage(Number(teamId), numScrimmages, selectedMap);
       console.log(result)
   
       if (!result.title) {

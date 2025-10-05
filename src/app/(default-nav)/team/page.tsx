@@ -18,7 +18,7 @@ export default async function TeamPage() {
     <div className="min-h-screen p-8">
       <div className="flex flex-row justify-between">
         <h1 className="text-3xl font-bold mb-6">Team Dashboard</h1>
-        {/* <ScrimmageButton session={session} teamId={null}/> */}
+        <ScrimmageButton session={session} teamId={null}/>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         <TeamInfoCard session={session} isPublic={false} />

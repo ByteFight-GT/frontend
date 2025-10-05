@@ -53,12 +53,12 @@ import { getTeam, getTeamsWithSubmission } from "@/api/get";
 import useSWR, {mutate} from "swr";
 
 interface SubmissionFormProps {
+  session: any;
   competition: string;
   team: any;
-  jwt: string | undefined;
 }
 
-export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
+export function SubmissionForm({ session, competition, team }: SubmissionFormProps) {
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -82,13 +82,13 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
   };
 
   const handleFileUpload = async () => {
-    if (!file || !jwt) return;
+    if (!file) return;
 
     setIsUploading(true);
     setError(null); 
 
     try {
-      const result = await postUploadSubmission(jwt, file, currentCheck);      
+      const result = await postUploadSubmission(file, currentCheck);      
       setIsDialogOpen(false);
       router.push(`/competitions/${competition}/submission`);
     } catch (error) {
@@ -108,7 +108,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
 
   return (
     <>
-      {jwt && !team.error ?
+      {!team.error ?
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={() => {
@@ -167,7 +167,7 @@ export function SubmissionForm({ competition, team, jwt}: SubmissionFormProps) {
         </Dialog>
         :
         <Button asChild>
-          {jwt ?
+          {session ?
             <Link href='/team-management'>
                 Join Team
             </Link>
@@ -194,8 +194,8 @@ const competitionsData: Competition[] = [
 
 export default function CompetitionTable({session}: {session: any}) {
   const { data: team, error: teamError } = useSWR(
-    session?.access_token ? '/api/v1/team/my-team' : null,
-    () => getTeam(session.access_token)
+    '/api/v1/team/my-team',
+    () => getTeam()
   );
 
   // Fetch number of teams (always called in the same order)

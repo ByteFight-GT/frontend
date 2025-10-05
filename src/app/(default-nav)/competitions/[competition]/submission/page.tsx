@@ -1,7 +1,7 @@
 import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../../components";
 import { SubmissionHistory } from "./components";
-import { getTeam, getTeamSubmissions } from "@/api/get";
+import { getSession, getTeam, getTeamSubmissions } from "@/api/get";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -20,17 +20,13 @@ interface SubmissionPageProps {
 export default async function SubmissionPage({params}: SubmissionPageProps) {
   const { competition } = await params
 
-  const supabase = await createClient();
-      
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
+  const session = await getSession();
   
 
   let team:any = null;
 
   if (session) {
-    team = await getTeam(session.access_token);
+    team = await getTeam();
   } else {
     redirect('/')
   }
@@ -63,13 +59,13 @@ export default async function SubmissionPage({params}: SubmissionPageProps) {
           <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
             Submissions
           </h1> 
-          <SubmissionForm competition={competition} team={team} jwt={session?.access_token}/>
+          <SubmissionForm session={session} competition={competition} team={team} />
         </div>
         <p className="leading-7">
           View and edit your submissions for {competition}.
         </p>
       </div>
-      <SubmissionHistory team={team} jwt={session.access_token}/>
+      <SubmissionHistory team={team} />
     </div>
   )
 }

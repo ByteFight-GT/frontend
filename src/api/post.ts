@@ -5,16 +5,13 @@ import apiFetch from "./apiFetch";
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
-export async function postUploadSubmission(jwt: string, file: File, isAutoSet: boolean) {
+export async function postUploadSubmission(file: File, isAutoSet: boolean) {
   const formData = new FormData();
   formData.append('file', file);
   formData.append('isAutoSet', isAutoSet.toString());
 
-  const response = await fetch(`${WEBSERVER}/api/v1/submission`, {
+  const response = await apiFetch(`/api/v1/submission`, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
-    },
     body: formData,
   });
 
@@ -26,13 +23,10 @@ export async function postUploadSubmission(jwt: string, file: File, isAutoSet: b
   return response.json();
 }
 
-export async function postSetCurrentSubmission(jwt: string, submissionId: number) {
+export async function postSetCurrentSubmission(submissionId: number) {
 
-  const response = await fetch(`${WEBSERVER}/api/v1/team/set-submission?submissionId=${submissionId.toString()}`, {
+  const response = await apiFetch(`/api/v1/team/set-submission?submissionId=${submissionId.toString()}`, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
-    }
   });
 
   if (!response.ok) {
@@ -133,16 +127,12 @@ export async function postJoinTeam(jwt: string, teamCode: string) {
 }
 
 export async function postScrimmage(
-  jwt: string,
   otherTeamId: number,
   num: number,
   map: string
 ) {
-  const response = await fetch(`${WEBSERVER}/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {
+  const response = await apiFetch(`/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`
-    },
   });
 
   return response.json();
