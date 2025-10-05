@@ -12,8 +12,6 @@ import { postCreatePlayer } from '@/api/post';
 
 
 export async function login(formData: FormData) {
-  const supabase = await createClient();
-
   // type-casting here for convenience
   // in practice, you should validate your inputs
   const dat = {

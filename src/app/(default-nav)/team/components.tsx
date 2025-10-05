@@ -463,7 +463,7 @@ export function PieChartCard({ session, teamId, isPublic }: TeamInfoProps) {
 export function EloGraph({ session, teamId, isPublic }: TeamInfoProps) {
     const { data: glickoHistory, error: historyError } = isPublic && teamId ? 
       useSWR('/api/v1/team/public/glicko-history?teamId=' + teamId, () => getPublicGlickoHistory(teamId)) : 
-      useSWR('/api/v1/team/glicko-history', () => getMyGlickoHistory(session.access_token));
+      useSWR('/api/v1/team/glicko-history', () => getMyGlickoHistory());
 
     if (!glickoHistory) return <div>Loading...</div>;    
     const formattedData = glickoHistory.map((entry: any) => ({
@@ -622,7 +622,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
       } else if (isPublic && teamId) {
         return getPublicLogsPage(index, teamId);
       } else {
-        return getMyLogsPage(session.access_token, index);
+        return getMyLogsPage(index);
       }
     }
   );

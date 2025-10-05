@@ -23,16 +23,14 @@ interface Player {
 }
 
 export default function ProfileDropdown({ session }: any) {
-
   const { hasTeam } = useTeamStore();
-  const jwt = session?.access_token;
   const fetchTeam = useTeamStore((state) => state.fetchTeam);
 
   useEffect(() => {
-    if (jwt) {
-      fetchTeam(jwt);
+    if (session.isAuthenticated) {
+      fetchTeam();
     }
-  }, [jwt, fetchTeam]);
+  }, [fetchTeam]);
 
   return (
     <DropdownMenu>

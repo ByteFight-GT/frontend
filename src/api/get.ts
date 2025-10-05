@@ -75,7 +75,7 @@ export async function getTeam() {
 }
 
 export async function getPublicTeamById(teamId: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/public/team?teamId=${teamId}`, {
+  const response = await apiFetch(`/api/v1/team/public/team?teamId=${teamId}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -86,7 +86,7 @@ export async function getPublicTeamById(teamId: string) {
 }
 
 export async function getPublicGlickoHistory(teamId: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/public/glicko-history?teamId=${teamId}`, {
+  const response = await apiFetch(`/api/v1/team/public/glicko-history?teamId=${teamId}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -97,12 +97,11 @@ export async function getPublicGlickoHistory(teamId: string) {
   return history;
 }
 
-export async function getMyGlickoHistory(jwt: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/team/my-glicko-history`, {
+export async function getMyGlickoHistory() {
+  const response = await apiFetch(`/api/v1/team/my-glicko-history`, {
     method: 'GET',
     headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${jwt}`
+      'Content-Type': 'application/json'
     }
   })
   const history = await response.json();
@@ -122,7 +121,7 @@ export async function getMyLogs(jwt: string) {
   return some;
 }
 export async function getPublicLogsPage(page: number, teamId: string) {
-  const data = await fetch(`${WEBSERVER}/api/v1/game-match/public/logs/paginated?teamId=${teamId}&page=${page}&size=${10}`, {
+  const data = await apiFetch(`/api/v1/game-match/public/logs/paginated?teamId=${teamId}&page=${page}&size=${10}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -132,12 +131,11 @@ export async function getPublicLogsPage(page: number, teamId: string) {
   return logs
 }
 
-export async function getMyLogsPage(jwt: string, page: number) {
-  const data = await fetch(`${WEBSERVER}/api/v1/game-match/my-logs/paginated?page=${page}&size=${10}`, {
+export async function getMyLogsPage(page: number) {
+  const data = await apiFetch(`/api/v1/game-match/my-logs/paginated?page=${page}&size=${10}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${jwt}`
     }
   });
   const logs = await data.json()
@@ -160,7 +158,7 @@ export async function getSearchedLogsPage(page: number, teamId: string, otherTea
 
   console.log(searchParams.toString())
   console.log(`${WEBSERVER}/api/v1/public/search/match?teamId=${teamId}&page=${page}&size=${10}&${searchParams}`)
-  const data = await fetch(`${WEBSERVER}/api/v1/public/search/match?teamId=${teamId}&page=${page}&size=${10}&${searchParams}`, {
+  const data = await apiFetch(`/api/v1/public/search/match?teamId=${teamId}&page=${page}&size=${10}&${searchParams}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
