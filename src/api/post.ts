@@ -10,30 +10,16 @@ export async function postUploadSubmission(file: File, isAutoSet: boolean) {
   formData.append('file', file);
   formData.append('isAutoSet', isAutoSet.toString());
 
-  const response = await apiFetch(`/api/v1/submission`, {
+  return await apiFetch(`/api/v1/submission`, {
     method: 'POST',
     body: formData,
   });
-
-  if (!response.ok) {
-    const errorDetails = await response.json();
-    throw new Error(`Failed to upload submission: ${response.status} ${errorDetails.message || 'Unknown error'}`);
-  }
-
-  return response.json();
 }
 
 export async function postSetCurrentSubmission(submissionId: number) {
-
-  const response = await apiFetch(`/api/v1/team/set-submission?submissionId=${submissionId.toString()}`, {
+  return await apiFetch(`/api/v1/team/set-submission?submissionId=${submissionId.toString()}`, {
     method: 'POST',
   });
-
-  if (!response.ok) {
-    throw new Error(`Failed to upload submission`)
-  }
-
-  return;
 }
 
 export async function postCreatePlayer(name: string) {
@@ -90,13 +76,9 @@ export async function postSetTeamQuote(jwt: string, teamId: number, quote: strin
 }
 
 export async function postCreateTeam(name: string) {
-  console.log(`${WEBSERVER}/api/v1/team?name=Team ${name}`)
-  const response = await apiFetch(`/api/v1/team?name=${name}`, {
+  return await apiFetch(`/api/v1/team?name=${name}`, {
     method: 'POST'
   });
-  console.log("RESPONSE IN MEthOD " + response)
-
-  return response.json();
 }
 
 export async function postLeaveTeam(jwt: string) {
@@ -131,9 +113,7 @@ export async function postScrimmage(
   num: number,
   map: string
 ) {
-  const response = await apiFetch(`/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {
+  return await apiFetch(`/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {
     method: 'POST',
   });
-
-  return response.json();
 }
