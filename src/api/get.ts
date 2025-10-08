@@ -10,15 +10,10 @@ export async function getSession() {
   const token = cookieStore.get('auth_token')?.value;
   if (!token) return { isAuthenticated: false, user: null };
 
-  const res = await apiFetch(`/api/v1/auth/me`, {
-    cache: 'no-store',
-  });
-
   try {
-    if (!res.ok) {
-      return { isAuthenticated: false, user: null };
-    }
-    const user = await res.json();
+    const user = await apiFetch(`/api/v1/auth/me`, {
+      cache: 'no-store',
+    });
     return { isAuthenticated: true, user };
   } catch (e) {
     return { isAuthenticated: false, user: null };
@@ -40,11 +35,9 @@ export async function getLeaderboardPublicPage(page: number, pageSize: number) {
 }
 
 export async function getPlayer() {
-  const response = await apiFetch(`/api/v1/player/me`, {
+  return await apiFetch(`/api/v1/player/me`, {
     method: 'GET',
   });
-  const player = await response.json();
-  return player;
 }
 
 export async function getPlayersByTeamId(teamId: number, jwt: string) {
@@ -61,51 +54,41 @@ export async function getPlayersByTeamId(teamId: number, jwt: string) {
 }
 
 export async function getTeam() {
-  const response = await apiFetch(`/api/v1/team/my-team`, {
-    method: 'GET'
-  });
-  if (!response.ok) {
-    if (response.status === 404) {
-      return { error: 'Team not found!' };
-    }
-    return { error: "No team" };
+  try {
+    return await apiFetch(`/api/v1/team/my-team`, {
+      method: 'GET'
+    });
+  } catch(e) {
+    return { error: 'Team not found!' };
   }
-  const team = await response.json();
-  return team;
 }
 
 export async function getPublicTeamById(teamId: string) {
-  const response = await apiFetch(`/api/v1/team/public/team?teamId=${teamId}`, {
+  return await apiFetch(`/api/v1/team/public/team?teamId=${teamId}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
     }
   });
-  const team = await response.json();
-  return team;
 }
 
 export async function getPublicGlickoHistory(teamId: string) {
-  const response = await apiFetch(`/api/v1/team/public/glicko-history?teamId=${teamId}`, {
+  return await apiFetch(`/api/v1/team/public/glicko-history?teamId=${teamId}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
     }
   }
   );
-  const history = await response.json();
-  return history;
 }
 
 export async function getMyGlickoHistory() {
-  const response = await apiFetch(`/api/v1/team/my-glicko-history`, {
+  return await apiFetch(`/api/v1/team/my-glicko-history`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json'
     }
   })
-  const history = await response.json();
-  return history;
 }
 
 export async function getMyLogs(jwt: string) {
@@ -121,25 +104,21 @@ export async function getMyLogs(jwt: string) {
   return some;
 }
 export async function getPublicLogsPage(page: number, teamId: string) {
-  const data = await apiFetch(`/api/v1/game-match/public/logs/paginated?teamId=${teamId}&page=${page}&size=${10}`, {
+  return await apiFetch(`/api/v1/game-match/public/logs/paginated?teamId=${teamId}&page=${page}&size=${10}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
     }
   });
-  const logs = await data.json()
-  return logs
 }
 
 export async function getMyLogsPage(page: number) {
-  const data = await apiFetch(`/api/v1/game-match/my-logs/paginated?page=${page}&size=${10}`, {
+  return await apiFetch(`/api/v1/game-match/my-logs/paginated?page=${page}&size=${10}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
     }
   });
-  const logs = await data.json()
-  return logs
 }
 
 export async function getSearchedLogsPage(page: number, teamId: string, otherTeam: string, matchType: string, map: string) {
@@ -158,27 +137,22 @@ export async function getSearchedLogsPage(page: number, teamId: string, otherTea
 
   console.log(searchParams.toString())
   console.log(`${WEBSERVER}/api/v1/public/search/match?teamId=${teamId}&page=${page}&size=${10}&${searchParams}`)
-  const data = await apiFetch(`/api/v1/public/search/match?teamId=${teamId}&page=${page}&size=${10}&${searchParams}`, {
+  return await apiFetch(`/api/v1/public/search/match?teamId=${teamId}&page=${page}&size=${10}&${searchParams}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
     }
   });
-  const logs = await data.json()
-  console.log(logs)
-  return logs
 }
 
 
 export async function getTeamSubmissions() {
-  const response = await apiFetch(`/api/v1/submission/team`, {
+  return await apiFetch(`/api/v1/submission/team`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
     }
   });
-  const logs = await response.json();
-  return logs;
 }
 
 export async function getTeamsWithSubmission() {

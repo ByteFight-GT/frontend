@@ -13,31 +13,29 @@ interface SignUpFrameProps {
 
 export default function SignUpFrame({ message }: SignUpFrameProps) {
   const router = useRouter();
+
+  const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
+
   const handleSignup = async (formData: FormData) => {
-    try {
-      const result = await signup(formData);
+    setFieldErrors({});
 
-      if (!result.success) {
-        // Show error toast
-        toast(
-          "Sign up failed " + result.error
-        );
-        return;
-      }
+    const result: any = await signup(formData);
 
-      // Show success toast
-      toast("Welcome to ByteFight! Your account has been created successfully.");
+    if (!result.success) {
+      toast.error("Sign up failed", { description: result.error });
 
-      // Redirect to home page
-      router.push("/");
+      if (result.fieldErrors) setFieldErrors(result.fieldErrors);
+
+      const first = Object.keys(result.fieldErrors ?? {})[0];
+      if (first) document.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
+
       return;
-
-    } catch (error) {
-      console.error("Signup error:", error);
-      toast("Sign up failed" + error);
     }
-  };
 
+    toast.success("Welcome to ByteFight! Your account has been created successfully.");
+
+    router.push("/");
+  };
 
   return (
     <div className="flex items-center justify-center p-4">
@@ -60,24 +58,23 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
         <form className="mt-8 space-y-6 bg-card p-8 rounded-lg border shadow-sm">
           <div className="space-y-4">
             <div className="space-y-2">
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-foreground"
-              >
+              <label htmlFor="name" className="block text-sm font-medium text-foreground">
                 Username
               </label>
               <input
                 id="name"
                 name="name"
                 required
+                aria-invalid={!!fieldErrors.name}
                 className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               />
+              {fieldErrors.name && (
+                <p className="text-sm text-red-600">{fieldErrors.name}</p>
+              )}
             </div>
+
             <div className="space-y-2">
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-foreground"
-              >
+              <label htmlFor="email" className="block text-sm font-medium text-foreground">
                 GT Email
               </label>
               <input
@@ -85,15 +82,16 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
                 name="email"
                 type="email"
                 required
+                aria-invalid={!!fieldErrors.email}
                 className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               />
+              {fieldErrors.email && (
+                <p className="text-sm text-red-600">{fieldErrors.email}</p>
+              )}
             </div>
 
             <div className="space-y-2">
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-foreground"
-              >
+              <label htmlFor="password" className="block text-sm font-medium text-foreground">
                 Password
               </label>
               <input
@@ -102,16 +100,24 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
                 type="password"
                 required
                 minLength={6}
+                aria-invalid={!!fieldErrors.password}
                 className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               />
+              {fieldErrors.password && (
+                <p className="text-sm text-red-600">{fieldErrors.password}</p>
+              )}
             </div>
           </div>
+
           <SubmitButton formAction={handleSignup} pendingText="Signing up...">
             Sign up
           </SubmitButton>
-          {message && <div className="flex flex-col gap-2 w-full max-w-md text-sm">
-            <div className="text-foreground border-l-2 px-4">{message.error}</div>
-          </div>}
+
+          {message && (
+            <div className="flex flex-col gap-2 w-full max-w-md text-sm">
+              <div className="text-foreground border-l-2 px-4">{message.error}</div>
+            </div>
+          )}
         </form>
       </div>
     </div>

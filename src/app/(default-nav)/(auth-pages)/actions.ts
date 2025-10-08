@@ -9,7 +9,13 @@ import { encodedRedirect } from '@/utils/utils';
 import { isNameExist } from '@/api/get';
 import { cookies } from 'next/headers';
 import { postCreatePlayer } from '@/api/post';
+import apiFetch from '@/api/apiFetch';
+import { ProblemDetail } from '@/app/types/problem-detail';
+import { ApiError } from '@/app/types/api-error';
 
+export type ActionResult =
+  | { success: true; data: any }
+  | { success: false; error?: string; fieldErrors?: Record<string, string> };
 
 export async function login(formData: FormData) {
   // type-casting here for convenience
@@ -38,7 +44,7 @@ export async function login(formData: FormData) {
     sameSite: 'lax',
     path: '/',
     maxAge: typeof expiresIn === 'number' ? expiresIn : 60 * 60,
-  });  
+  });
 
   // If successful, revalidate the layout
   revalidatePath('/', 'layout');
@@ -50,73 +56,67 @@ export async function login(formData: FormData) {
   };
 }
 
-export async function signup(formData: FormData) {
-  const name = formData.get('name')?.toString();
-  const email = formData.get('email')?.toString();
-  const password = formData.get('password')?.toString();
-
-  if (!email || !password || !name) {
-    return {
-      success: false,
-      error: "All fields are required!"
-    };
-  }
-
-  if (!email.includes('@gatech.edu')) {
-    return {
-      success: false,
-      error: "Only Georgia Tech emails are allowed"
-    };
-  }
-
-  const res = await fetch(`${WEBSERVER}/api/v1/auth/signup`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password })
-  });
-
-  if (!res.ok) {
-    return { success: false, error: await res.text() || 'Signup failed' };
-  }
-
-  const user = res.json();
-
-  const loginRes = await fetch(`${WEBSERVER}/api/v1/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
-
-  if (!loginRes.ok) {
-    return { success: false, error: await loginRes.text() || 'Login after signup failed' };
-  }
-
-  const { token, expiresIn } = await loginRes.json();
-
-  const cookieStore = await cookies();
-  cookieStore.set('auth_token', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-    maxAge: typeof expiresIn === 'number' ? expiresIn : 60 * 60,
-  });
-
+export async function signup(formData: FormData): Promise<ActionResult> {
   try {
-    postCreatePlayer(name);
+    const name = formData.get('name')?.toString();
+    const email = formData.get('email')?.toString();
+    const password = formData.get('password')?.toString();
+
+    if (!email || !password || !name) {
+      return {
+        success: false,
+        error: "All fields are required!"
+      };
+    }
+
+    if (!email.includes('@gatech.edu')) {
+      return {
+        success: false,
+        error: "Only Georgia Tech emails are allowed"
+      };
+    }
+
+    const user = await apiFetch(`/api/v1/auth/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password })
+    });
+
+    const { token, expiresIn } = await apiFetch(`/api/v1/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const cookieStore = await cookies();
+    cookieStore.set('auth_token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: typeof expiresIn === 'number' ? expiresIn : 60 * 60,
+    });
 
     revalidatePath('/', 'layout');
 
     return {
       success: true,
-      user
+      data: user
     };
-  } catch (err) {
-    console.error("Error creating player:", err);
-    return {
-      success: false,
-      error: "Failed to create player profile"
-    };
+  } catch (e) {
+    if(e instanceof ApiError) {
+      return {
+        success: false,
+        error: e.problem?.detail,
+        fieldErrors: e.problem?.errors
+      };
+    } else {
+      console.error(e);
+      return {
+        success: false,
+        error: "Network error"
+      };
+    }
   }
 }
 

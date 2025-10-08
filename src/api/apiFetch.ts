@@ -1,10 +1,12 @@
 'use server';
 
+import { ApiError } from '@/app/types/api-error';
+import { ProblemDetail } from '@/app/types/problem-detail';
 import { cookies } from 'next/headers';
 
 const BASE = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
-export default async function apiFetch(path: string, init: RequestInit = {}) {
+export default async function apiFetch<T = any>(path: string, init: RequestInit = {}) {
   const cookieStore = await cookies();
   const token = cookieStore.get('auth_token')?.value;
 
@@ -25,10 +27,30 @@ export default async function apiFetch(path: string, init: RequestInit = {}) {
 
   if (token) headers.set('Authorization', `Bearer ${token}`);
 
-  return fetch(`${BASE}${path}`, {
+  console.log(finalBody);
+
+  const res = await fetch(`${BASE}${path}`, {
     ...init,
     headers,
     body: finalBody,
     cache: 'no-store',
   });
+
+  console.log(res);
+
+  if(!res.ok) {
+    let problem: ProblemDetail | undefined;
+    try {
+      problem = await res.json();
+    } catch {
+      /* ignore */
+    }
+    throw new ApiError(res.status, problem);
+  }
+
+  const ct = res.headers.get('Content-Type') ?? '';
+  if (res.status === 204 || !ct.includes('application/json'))
+    return undefined as T;
+
+  return (await res.json()) as T;
 }
