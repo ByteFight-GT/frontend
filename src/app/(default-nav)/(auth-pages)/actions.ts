@@ -18,42 +18,48 @@ export type ActionResult =
   | { success: false; error?: string; fieldErrors?: Record<string, string> };
 
 export async function login(formData: FormData) {
-  // type-casting here for convenience
-  // in practice, you should validate your inputs
-  const dat = {
-    email: formData.get('email') as string,
-    password: formData.get('password') as string,
-  };
+  try {
+    const dat = {
+      email: formData.get('email') as string,
+      password: formData.get('password') as string,
+    };
 
-  const loginRes = await fetch(`${WEBSERVER}/api/v1/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(dat),
-  });
+    const { token, expiresIn } = await apiFetch(`/api/v1/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dat),
+    });
 
-  if (!loginRes.ok) {
-    return { success: false, error: await loginRes.text() || 'Login failed' };
+    const cookieStore = await cookies();
+    cookieStore.set('auth_token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: typeof expiresIn === 'number' ? expiresIn : 60 * 60,
+    });
+
+    revalidatePath('/', 'layout');
+
+    return {
+      success: true,
+      token
+    };
+  } catch (e) {
+    if(e instanceof ApiError) {
+      return {
+        success: false,
+        error: e.problem?.detail,
+        fieldErrors: e.problem?.errors
+      };
+    } else {
+      console.error(e);
+      return {
+        success: false,
+        error: "Network error"
+      };
+    }
   }
-
-  const { token, expiresIn } = await loginRes.json();
-
-  const cookieStore = await cookies();
-  cookieStore.set('auth_token', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-    maxAge: typeof expiresIn === 'number' ? expiresIn : 60 * 60,
-  });
-
-  // If successful, revalidate the layout
-  revalidatePath('/', 'layout');
-
-  // Return success data instead of redirecting
-  return {
-    success: true,
-    token
-  };
 }
 
 export async function signup(formData: FormData): Promise<ActionResult> {
