@@ -127,9 +127,8 @@ export async function signup(formData: FormData): Promise<ActionResult> {
 }
 
 export async function signout() {
-  const supabase = await createClient();
-
-  await supabase.auth.signOut();
+  const cookieStore = await cookies();
+  cookieStore.delete('auth_token');
 
   revalidatePath('/', 'layout');
   redirect('/');
