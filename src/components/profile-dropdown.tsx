@@ -13,6 +13,7 @@ import { signout } from '@/app/(default-nav)/(auth-pages)/actions';
 import { useState, useEffect } from 'react'
 import { useTeamStore } from '@/app/(default-nav)/team/teamStore'
 import { IconUserFilled } from "@tabler/icons-react";
+import { toast } from 'sonner'
 
 interface Player {
   name: string,
@@ -64,7 +65,10 @@ export default function ProfileDropdown({ session }: any) {
                 <DropdownMenuItem>Find Team</DropdownMenuItem>
               </Link>
             )}
-            <DropdownMenuItem onClick={async () => await signout()} className="cursor-pointer text-red-600">
+            <DropdownMenuItem onClick={async () => {
+              toast.info("Signed out");
+              await signout();
+            }} className="cursor-pointer text-red-600">
               Sign out
             </DropdownMenuItem>
           </>

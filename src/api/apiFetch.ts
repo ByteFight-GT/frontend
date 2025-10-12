@@ -15,10 +15,6 @@ export default async function apiFetch<T = any>(path: string, init: RequestInit 
 
   const token = session?.access_token;
 
-  console.log(path)
-
-  console.log(token)
-
   const headers = new Headers(init.headers);
   const body = (init as any).body;
 
