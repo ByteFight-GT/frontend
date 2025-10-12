@@ -6,10 +6,6 @@ import apiFetch from "./apiFetch";
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 export async function getSession() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('auth_token')?.value;
-  if (!token) return { isAuthenticated: false, user: null };
-
   try {
     const user = await apiFetch(`/api/v1/auth/me`, {
       cache: 'no-store',

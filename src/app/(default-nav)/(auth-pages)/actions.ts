@@ -12,54 +12,36 @@ import { postCreatePlayer } from '@/api/post';
 import apiFetch from '@/api/apiFetch';
 import { ProblemDetail } from '@/app/types/problem-detail';
 import { ApiError } from '@/app/types/api-error';
+import { supabase } from '@/utils/supabase';
 
 export type ActionResult =
   | { success: true; data: any }
   | { success: false; error?: string; fieldErrors?: Record<string, string> };
 
 export async function login(formData: FormData) {
-  try {
-    const dat = {
-      email: formData.get('email') as string,
-      password: formData.get('password') as string,
-    };
+  const supabase = await createClient();
 
-    const { token, expiresIn } = await apiFetch(`/api/v1/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(dat),
-    });
+  const dat = {
+    email: formData.get('email') as string,
+    password: formData.get('password') as string,
+  };
 
-    const cookieStore = await cookies();
-    cookieStore.set('auth_token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
-      maxAge: typeof expiresIn === 'number' ? expiresIn : 60 * 60,
-    });
+  const { data, error } = await supabase.auth.signInWithPassword(dat);
+  const token = data.session?.access_token;
 
-    revalidatePath('/', 'layout');
-
+  if (error) {
     return {
-      success: true,
-      token
+      success: false,
+      error: error.message
     };
-  } catch (e) {
-    if(e instanceof ApiError) {
-      return {
-        success: false,
-        error: e.problem?.detail,
-        fieldErrors: e.problem?.errors
-      };
-    } else {
-      console.error(e);
-      return {
-        success: false,
-        error: "Network error"
-      };
-    }
   }
+
+  revalidatePath('/', 'layout');
+
+  return {
+    success: true,
+    token
+  };
 }
 
 export async function signup(formData: FormData): Promise<ActionResult> {
@@ -88,29 +70,12 @@ export async function signup(formData: FormData): Promise<ActionResult> {
       body: JSON.stringify({ name, email, password })
     });
 
-    const { token, expiresIn } = await apiFetch(`/api/v1/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    });
-
-    const cookieStore = await cookies();
-    cookieStore.set('auth_token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
-      maxAge: typeof expiresIn === 'number' ? expiresIn : 60 * 60,
-    });
-
-    revalidatePath('/', 'layout');
-
     return {
       success: true,
       data: user
     };
   } catch (e) {
-    if(e instanceof ApiError) {
+    if (e instanceof ApiError) {
       return {
         success: false,
         error: e.problem?.detail,
@@ -127,8 +92,7 @@ export async function signup(formData: FormData): Promise<ActionResult> {
 }
 
 export async function signout() {
-  const cookieStore = await cookies();
-  cookieStore.delete('auth_token');
+  await supabase.auth.signOut();
 
   revalidatePath('/', 'layout');
   redirect('/');

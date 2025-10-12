@@ -34,7 +34,7 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
 
     toast.success("Welcome to ByteFight! Your account has been created successfully.");
 
-    router.push("/");
+    router.push("/login");
   };
 
   return (

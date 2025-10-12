@@ -2,13 +2,22 @@
 
 import { ApiError } from '@/app/types/api-error';
 import { ProblemDetail } from '@/app/types/problem-detail';
+import { createClient } from '@/utils/server';
 import { cookies } from 'next/headers';
 
 const BASE = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 export default async function apiFetch<T = any>(path: string, init: RequestInit = {}) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('auth_token')?.value;
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  const token = session?.access_token;
+
+  console.log(path)
+
+  console.log(token)
 
   const headers = new Headers(init.headers);
   const body = (init as any).body;
@@ -27,8 +36,6 @@ export default async function apiFetch<T = any>(path: string, init: RequestInit 
 
   if (token) headers.set('Authorization', `Bearer ${token}`);
 
-  console.log(finalBody);
-
   const res = await fetch(`${BASE}${path}`, {
     ...init,
     headers,
@@ -36,9 +43,7 @@ export default async function apiFetch<T = any>(path: string, init: RequestInit 
     cache: 'no-store',
   });
 
-  console.log(res);
-
-  if(!res.ok) {
+  if (!res.ok) {
     let problem: ProblemDetail | undefined;
     try {
       problem = await res.json();

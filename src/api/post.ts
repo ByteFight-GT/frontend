@@ -2,6 +2,7 @@
 
 import { MatchSubmissionRequest } from "@/interfaces/interfaces";
 import apiFetch from "./apiFetch";
+import { ApiError } from "@/app/types/api-error";
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
@@ -76,9 +77,23 @@ export async function postSetTeamQuote(jwt: string, teamId: number, quote: strin
 }
 
 export async function postCreateTeam(name: string) {
-  return await apiFetch(`/api/v1/team?name=${name}`, {
-    method: 'POST'
-  });
+  try {
+    const response = await apiFetch(`/api/v1/team?name=${name}`, {
+      method: 'POST'
+    });
+    return {
+      success: true,
+      data: response
+    }
+  } catch (e) {
+    if (e instanceof ApiError) {
+      return {
+        success: false,
+        error: e.problem?.detail,
+        fieldErrors: e.problem?.errors
+      };
+    }
+  }
 }
 
 export async function postLeaveTeam(jwt: string) {
