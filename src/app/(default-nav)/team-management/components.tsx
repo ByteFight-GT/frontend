@@ -8,10 +8,6 @@ import { postCreateTeam, postJoinTeam } from '@/api/post';
 import { useTeamStore } from '../team/teamStore';
 import { toast } from 'sonner';
 
-interface SessionProps {
-  jwt: string;
-}
-
 export function CreateTeamCard() {
   const [teamName, setTeamName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -62,7 +58,7 @@ export function CreateTeamCard() {
   );
 }
 
-export function StatsCard({ jwt }: SessionProps) {
+export function StatsCard() {
   const [teamCode, setTeamCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -72,7 +68,7 @@ export function StatsCard({ jwt }: SessionProps) {
     if (!teamCode.trim()) return;
 
     setIsLoading(true);
-    const data = await postJoinTeam(jwt, teamCode);
+    const data = await postJoinTeam(teamCode);
 
     if (data.error || data.detail) {
       toast.error(data.detail || data.error || 'Failed to create team');

@@ -33,15 +33,25 @@ export async function postCreatePlayer(name: string) {
   })
 }
 
-export async function postSetPlayerName(jwt: string, name: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/player/name?name=${name}`, {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
-    }
-  });
+export async function postSetPlayerName(name: string) {
+  try {
+    const data = await apiFetch(`/api/v1/player/name?name=${name}`, {
+      method: 'POST',
+    });
 
-  return response.json();
+    return {
+      success: true,
+      data: data
+    }
+  } catch (e) {
+    if (e instanceof ApiError) {
+      return {
+        success: false,
+        error: e.problem?.detail,
+        fieldErrors: e.problem?.errors
+      };
+    }
+  }
 
 }
 
@@ -112,15 +122,10 @@ export async function postLeaveTeam(jwt: string) {
   return response;
 }
 
-export async function postJoinTeam(jwt: string, teamCode: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/player/join-team?teamCode=${teamCode}`, {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
-    }
+export async function postJoinTeam(teamCode: string) {
+  return await apiFetch(`/api/v1/player/join-team?teamCode=${teamCode}`, {
+    method: 'POST'
   });
-
-  return response.json();
 }
 
 export async function postScrimmage(

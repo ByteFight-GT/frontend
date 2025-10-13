@@ -49,18 +49,17 @@ export function UserInfoCard({player}: {player: PlayerDTO}) {
                     <p className="text-sm text-muted-foreground">Member Since</p>
                     <p className="text-lg font-medium">{new Date(player.creationDateTime).toLocaleDateString()}</p>
                 </div>
-                {/* <EditProfile currentName={player.name}/> */}
+                <EditProfile currentName={player.name}/>
             </CardContent>
         </Card>
     )
 }
 
 interface EditProfileProps {
-    jwt: any
     currentName: string;
 }
 
-export function EditProfile({jwt, currentName}: EditProfileProps) {
+export function EditProfile({currentName}: EditProfileProps) {
     const [isDialogOpen, setIsDialogOpen] = useState(false);    
     const [name, setName] = useState<string>(currentName);
     const [isSaving, setIsSaving] = useState(false);
@@ -75,11 +74,11 @@ export function EditProfile({jwt, currentName}: EditProfileProps) {
 
         setIsSaving(true);     
     
-        const data = await postSetPlayerName(jwt, name);
-        if (data.error || data.detail) {
-            toast.error(data.detail || data.error || 'Failed to set name');
-            setIsDialogOpen(false);
-            setIsSaving(false);
+        const result = await postSetPlayerName(name);
+        setIsDialogOpen(false);
+        setIsSaving(false);
+        if(!result?.success) {
+            toast.error("Failed to set name", { description: result?.error });
             return { success: false };
         }
 
@@ -87,7 +86,7 @@ export function EditProfile({jwt, currentName}: EditProfileProps) {
         setIsDialogOpen(false);
         setIsSaving(false);
         mutate('/api/v1/player/me');
-        return { success: true, data };
+        return { success: true, data: result?.data };
     }
 
     return (
