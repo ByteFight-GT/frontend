@@ -1,6 +1,8 @@
 import { createClient } from "@/utils/server";
 import { redirect } from "next/navigation";
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bytefight.org";
+
 export async function GET(request: Request) {
   // The `/auth/callback` route is required for the server-side auth flow implemented
   // by the SSR package. It exchanges an auth code for the user's session.
@@ -15,9 +17,9 @@ export async function GET(request: Request) {
   }
 
   if (redirectTo) {
-    return redirect(`https://bytefight.org/${redirectTo}`);
+    return redirect(`${baseUrl}/${redirectTo}`);
   }
 
   // URL to redirect to after sign up process completes
-  return redirect(`https://bytefight.org/profile`);
+  return redirect(`${baseUrl}/profile`);
 }

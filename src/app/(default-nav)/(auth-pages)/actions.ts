@@ -101,73 +101,76 @@ export async function signout() {
   redirect('/');
 }
 
-export const forgotPasswordAction = async (formData: FormData) => {
-  const email = formData.get("email")?.toString();
-  const supabase = await createClient();
-  // const header = await headers();
-  // const origin = header.get("origin");
-  const callbackUrl = formData.get("callbackUrl")?.toString();
+  export const forgotPasswordAction = async (formData: FormData) => {
+    const email = formData.get("email")?.toString();
+    const supabase = await createClient();
+    // const header = await headers();
+    // const origin = header.get("origin");
+    const callbackUrl = formData.get("callbackUrl")?.toString();
 
-  if (!email) {
-    return encodedRedirect("error", "/forgot-password", "Email is required");
-  }
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `https://bytefight.org/auth/callback?redirect_to=reset-password`
-  });
+    if (!email) {
+      return encodedRedirect("error", "/forgot-password", "Email is required");
+    }
+    
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bytefight.org";
 
-  if (error) {
-    console.error(error.message);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${baseUrl}/auth/callback?redirect_to=reset-password`
+    });
+
+    if (error) {
+      console.error(error.message);
+      return encodedRedirect(
+        "error",
+        "/forgot-password",
+        "Could not reset password",
+      );
+    }
+
+    if (callbackUrl) {
+      return redirect(callbackUrl);
+    }
+
     return encodedRedirect(
-      "error",
+      "success",
       "/forgot-password",
-      "Could not reset password",
+      "Check your email for a link to reset your password.",
     );
-  }
+  };
 
-  if (callbackUrl) {
-    return redirect(callbackUrl);
-  }
+  export const resetPasswordAction = async (formData: FormData) => {
+    const supabase = await createClient();
 
-  return encodedRedirect(
-    "success",
-    "/forgot-password",
-    "Check your email for a link to reset your password.",
-  );
-};
+    const password = formData.get("password") as string;
+    const confirmPassword = formData.get("confirmPassword") as string;
 
-export const resetPasswordAction = async (formData: FormData) => {
-  const supabase = await createClient();
+    if (!password || !confirmPassword) {
+      encodedRedirect(
+        "error",
+        "/reset-password",
+        "Password and confirm password are required",
+      );
+    }
 
-  const password = formData.get("password") as string;
-  const confirmPassword = formData.get("confirmPassword") as string;
+    if (password !== confirmPassword) {
+      encodedRedirect(
+        "error",
+        "/reset-password",
+        "Passwords do not match",
+      );
+    }
 
-  if (!password || !confirmPassword) {
-    encodedRedirect(
-      "error",
-      "/reset-password",
-      "Password and confirm password are required",
-    );
-  }
+    const { error } = await supabase.auth.updateUser({
+      password: password,
+    });
 
-  if (password !== confirmPassword) {
-    encodedRedirect(
-      "error",
-      "/reset-password",
-      "Passwords do not match",
-    );
-  }
+    if (error) {
+      encodedRedirect(
+        "error",
+        "/reset-password",
+        "Password update failed",
+      );
+    }
 
-  const { error } = await supabase.auth.updateUser({
-    password: password,
-  });
-
-  if (error) {
-    encodedRedirect(
-      "error",
-      "/reset-password",
-      "Password update failed",
-    );
-  }
-
-  encodedRedirect("success", "/reset-password", "Password updated");
-};
+    encodedRedirect("success", "/reset-password", "Password updated");
+  };
