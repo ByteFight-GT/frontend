@@ -168,7 +168,7 @@ export async function signout() {
       encodedRedirect(
         "error",
         "/reset-password",
-        "Password update failed",
+        `Password update failed: ${error.message}`,
       );
     }
 
