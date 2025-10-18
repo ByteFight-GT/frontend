@@ -40,7 +40,7 @@ export default function MobileMenu({ session }: MobileMenuProps) {
         setMenuOpen(!menuOpen);
     }
 
-    const navItems = session ? loggedInMobileNav : loggedOutMobileNav;
+    const navItems = session.isAuthenticated ? loggedInMobileNav : loggedOutMobileNav;
 
     return (
         <>

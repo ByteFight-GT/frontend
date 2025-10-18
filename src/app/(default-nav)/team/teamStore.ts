@@ -7,7 +7,7 @@ interface TeamState {
   hasTeam: boolean;
   isLoading: boolean;
   error: string | null;
-  fetchTeam: (jwt: string) => Promise<void>;
+  fetchTeam: () => Promise<void>;
   clearTeam: () => void;
 }
 
@@ -17,10 +17,10 @@ export const useTeamStore = create<TeamState>((set) => ({
   isLoading: false,
   error: null,
   
-  fetchTeam: async (jwt: string) => {
+  fetchTeam: async () => {
     set({ isLoading: true, error: null });
     try {
-      const result = await getTeam(jwt);
+      const result = await getTeam();
       console.log(result)
       if (result.error) {
         console.log("ERROR")

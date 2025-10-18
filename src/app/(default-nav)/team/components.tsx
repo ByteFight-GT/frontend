@@ -73,7 +73,7 @@ interface Team {
 
 
 export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPublic}: TeamInfoProps) {
-  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));  
+  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam());  
 
   if (error) return <div>Error loading team data</div>;
   if (!team) return <div>Loading...</div>;
@@ -123,7 +123,7 @@ export function TeamInfoCard({session: session, teamId: teamId, isPublic: isPubl
           </div>
           {!isPublic && 
           <div className='flex flex-row justify-between'>
-          <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/>
+          {/* <EditTeam jwt={session.access_token} currentName={team.name} currentQuote={team.quote} teamId={team.id}/> */}
           <ViewSubmission/>
           {/* <LeaveTeam jwt={session.access_token}/> */}
           </div>
@@ -303,7 +303,7 @@ export function EditTeam({jwt, currentName, currentQuote, teamId}: EditTeamProps
 }
 
 export function StatsInfoCard({ session, teamId, isPublic }: TeamInfoProps) {
-  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam(session.access_token));
+  const { data: team, error } = isPublic && teamId ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) : useSWR ('/api/v1/team/my-team', () => getTeam());
 
   if (error) return <div>Error loading team data</div>;
   if (!team) return <div>Loading...</div>;
@@ -342,7 +342,7 @@ export function StatsInfoCard({ session, teamId, isPublic }: TeamInfoProps) {
 export function PieChartCard({ session, teamId, isPublic }: TeamInfoProps) {
   const { data: team, error } = isPublic && teamId 
     ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) 
-    : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+    : useSWR('/api/v1/team/my-team', () => getTeam());
   
   const [matchType, setMatchType] = useState('ALL');
   const [winLossData, setWinLossData] = useState<{ name: string; value: number }[]>([]);
@@ -463,7 +463,7 @@ export function PieChartCard({ session, teamId, isPublic }: TeamInfoProps) {
 export function EloGraph({ session, teamId, isPublic }: TeamInfoProps) {
     const { data: glickoHistory, error: historyError } = isPublic && teamId ? 
       useSWR('/api/v1/team/public/glicko-history?teamId=' + teamId, () => getPublicGlickoHistory(teamId)) : 
-      useSWR('/api/v1/team/glicko-history', () => getMyGlickoHistory(session.access_token));
+      useSWR('/api/v1/team/glicko-history', () => getMyGlickoHistory());
 
     if (!glickoHistory) return <div>Loading...</div>;    
     const formattedData = glickoHistory.map((entry: any) => ({
@@ -602,11 +602,11 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
   };
   const { data: team, error: teamError } = isPublic && teamId 
     ? useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) 
-    : useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+    : useSWR('/api/v1/team/my-team', () => getTeam());
 
   const { data: myTeam, error: myTeamError } = useSWR(
     session?.access_token ? '/api/v1/team/my-team' : null,
-    () => getTeam(session.access_token)
+    () => getTeam()
   );
 
   // Use a stable key that doesn't change with typing
@@ -622,7 +622,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
       } else if (isPublic && teamId) {
         return getPublicLogsPage(index, teamId);
       } else {
-        return getMyLogsPage(session.access_token, index);
+        return getMyLogsPage(index);
       }
     }
   );
@@ -775,8 +775,8 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
     const maps = ["pillars", "great_divide", "cage", "empty", "empty_large", "ssspline", "combustible_lemons", "arena", "ladder", "compasss", "recurve", "ssspiral", "diamonds", "attrition"];
 
     const { data: myTeam, error: myTeamError } = useSWR(
-      session?.access_token ? '/api/v1/team/my-team' : null,
-      () => getTeam(session.access_token)
+      '/api/v1/team/my-team',
+      () => getTeam()
     );
     const isSelf = !teamId;
     if (!teamId) {
@@ -799,7 +799,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
       setIsUploading(true);
       setError(null);
 
-      const result = await postScrimmage(session.access_token, Number(teamId), numScrimmages, selectedMap);
+      const result = await postScrimmage(Number(teamId), numScrimmages, selectedMap);
       console.log(result)
   
       if (!result.title) {

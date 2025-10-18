@@ -1,53 +1,57 @@
+"use server";
+
 import { MatchSubmissionRequest } from "@/interfaces/interfaces";
+import apiFetch from "./apiFetch";
+import { ApiError } from "@/app/types/api-error";
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
-export async function postUploadSubmission(jwt: string, file: File, isAutoSet: boolean) {
+export async function postUploadSubmission(file: File, isAutoSet: boolean) {
   const formData = new FormData();
   formData.append('file', file);
   formData.append('isAutoSet', isAutoSet.toString());
 
-  const response = await fetch(`${WEBSERVER}/api/v1/submission`, {
+  return await apiFetch(`/api/v1/submission`, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
-    },
     body: formData,
   });
-
-  if (!response.ok) {
-    const errorDetails = await response.json();
-    throw new Error(`Failed to upload submission: ${response.status} ${errorDetails.message || 'Unknown error'}`);
-  }
-
-  return response.json();
 }
 
-export async function postSetCurrentSubmission(jwt: string, submissionId: number) {
-
-  const response = await fetch(`${WEBSERVER}/api/v1/team/set-submission?submissionId=${submissionId.toString()}`, {
+export async function postSetCurrentSubmission(submissionId: number) {
+  return await apiFetch(`/api/v1/team/set-submission?submissionId=${submissionId.toString()}`, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
-    }
   });
-
-  if (!response.ok) {
-    throw new Error(`Failed to upload submission`)
-  }
-
-  return;
 }
 
-export async function postSetPlayerName(jwt: string, name: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/player/name?name=${name}`, {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
-    }
+export async function postCreatePlayer(name: string) {
+  const params = new URLSearchParams({
+    name: name,
   });
 
-  return response.json();
+  await apiFetch(`/api/v1/player/create?${params}`, {
+    method: 'POST',
+  })
+}
+
+export async function postSetPlayerName(name: string) {
+  try {
+    const data = await apiFetch(`/api/v1/player/name?name=${name}`, {
+      method: 'POST',
+    });
+
+    return {
+      success: true,
+      data: data
+    }
+  } catch (e) {
+    if (e instanceof ApiError) {
+      return {
+        success: false,
+        error: e.problem?.detail,
+        fieldErrors: e.problem?.errors
+      };
+    }
+  }
 
 }
 
@@ -82,18 +86,24 @@ export async function postSetTeamQuote(jwt: string, teamId: number, quote: strin
   return response;
 }
 
-export async function postCreateTeam(jwt: string, name: string) {
-  console.log(`${WEBSERVER}/api/v1/team?name=Team ${name}`)
-  console.log(jwt)
-  const response = await fetch(`${WEBSERVER}/api/v1/team?name=${name}`, {
-    method: 'POST', 
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
+export async function postCreateTeam(name: string) {
+  try {
+    const response = await apiFetch(`/api/v1/team?name=${name}`, {
+      method: 'POST'
+    });
+    return {
+      success: true,
+      data: response
     }
-    });    
-    console.log("RESPONSE IN MEthOD " + response)
-    
-    return response.json();
+  } catch (e) {
+    if (e instanceof ApiError) {
+      return {
+        success: false,
+        error: e.problem?.detail,
+        fieldErrors: e.problem?.errors
+      };
+    }
+  }
 }
 
 export async function postLeaveTeam(jwt: string) {
@@ -102,9 +112,9 @@ export async function postLeaveTeam(jwt: string) {
   const response = await fetch(`${WEBSERVER}/api/v1/player/leave-team`, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${jwt}`,  
-  }
-});
+      'Authorization': `Bearer ${jwt}`,
+    }
+  });
   if (!response.ok) {
     console.log(response)
     throw new Error(`Failed to leave team`)
@@ -112,29 +122,18 @@ export async function postLeaveTeam(jwt: string) {
   return response;
 }
 
-export async function postJoinTeam(jwt: string, teamCode: string) {
-  const response = await fetch(`${WEBSERVER}/api/v1/player/join-team?teamCode=${teamCode}`, {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`,
-    }
+export async function postJoinTeam(teamCode: string) {
+  return await apiFetch(`/api/v1/player/join-team?teamCode=${teamCode}`, {
+    method: 'POST'
   });
-
-  return response.json();
 }
 
 export async function postScrimmage(
-  jwt: string, 
   otherTeamId: number,
-  num: number, 
+  num: number,
   map: string
 ) {
-  const response = await fetch(`${WEBSERVER}/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {
+  return await apiFetch(`/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${jwt}`
-    },
   });
-
-  return response.json();
 }

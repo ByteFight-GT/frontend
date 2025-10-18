@@ -1,13 +1,16 @@
 'use server';
 
+import { getSession } from '@/api/get';
 import { TeamInfoCard, StatsInfoCard, PieChartCard, EloGraph, MatchHistory, ScrimmageButton } from './components';
 import { createClient } from '@/utils/server';
 import { redirect } from 'next/navigation';
 
 export default async function TeamPage() {
+  const userSession = await getSession();
+
   const supabase = await createClient();
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session) {
+  if (!userSession.isAuthenticated) {
     redirect('/login');
   }
 

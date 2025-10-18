@@ -7,30 +7,26 @@ import { SubmitButton } from "@/components/submit-button";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation";
 
-export default function LoginFrame() {    
-    const router = useRouter();
+export default function LoginFrame() {
+  const router = useRouter();
 
-    const handleLogin = async (formData: FormData) => {
-        try {
-          const result = await login(formData);
-          
-          if (!result.success) {
-            // Show error toast
-            toast("login failed: " + result.error);
-            return;
-          }
-          
-          // Show success toast
-          toast("login successful");
-          
-          // Redirect to home page
-          router.push("/");
-          return ;          
-        } catch (error) {
-          toast("login failed: " + error);
-        }
-      };
-    
+  const handleLogin = async (formData: FormData) => {
+    const result = await login(formData);
+
+    if (!result.success) {
+      // Show error toast
+      toast.error("Login Failed ", { description: result.error });
+      return;
+    }
+
+    // Show success toast
+    toast.success("Login Successful!");
+
+    // Redirect to home page
+    router.push("/");
+    return;
+  };
+
   return (
     <div className="flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-8">
@@ -45,15 +41,15 @@ export default function LoginFrame() {
             Don't have an account?{" "}
             <Link className="hover:text-primary font-medium underline" href="/signup">
               Sign up
-            </Link>          
+            </Link>
           </p>
         </div>
 
         <form className="mt-8 space-y-6 bg-card p-8 rounded-lg border shadow-sm">
           <div className="space-y-4">
             <div className="space-y-2">
-              <label 
-                htmlFor="email" 
+              <label
+                htmlFor="email"
                 className="block text-sm font-medium text-foreground"
               >
                 Email
@@ -68,8 +64,8 @@ export default function LoginFrame() {
             </div>
             <div className="space-y-2">
               <div className="flex flex-row gap-2">
-                <label 
-                  htmlFor="password" 
+                <label
+                  htmlFor="password"
                   className="block text-sm font-medium text-foreground"
                 >
                   Password
