@@ -1,17 +1,13 @@
 'use client'
 
 import React from 'react'
-import useSWR from 'swr';
-import { getTeam } from '@/api/get';
 import Link from "next/link";
-
 
 interface LinkedTeamNameProps {
   teamName: string;
-  teamId: string;
-  myTeamId?: string | null;
-} 
-
+  teamId: number;
+  myTeamId?: number;
+}
 export default function LinkedTeamName({ teamName, teamId, myTeamId}: LinkedTeamNameProps) {
   return (
     <div>
