@@ -1,0 +1,28 @@
+.match-history-filters {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.match-history-content {
+	width: 100%;
+	margin-top: 0.5rem;
+	border-collapse: collapse; 
+	border-spacing: 0;
+}
+.match-history-content td {
+	padding: 0.1rem 0;
+}
+.match-history-card-statustext {
+	color: hsl(var(--color));
+	background-color: hsla(var(--color), 0.2);
+	padding: 0.1rem 0.2rem;
+	border-radius: var(--radius2);
+	font-weight: 700;
+	text-align: center;
+}
+.match-history-card-info {
+	font-size: 0.8rem;
+	text-align: center;
+	color: hsl(var(--muted-foreground));
+}

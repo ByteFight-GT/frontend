@@ -1,0 +1,17 @@
+.team-elo-history-container {
+	height: 32rem;
+	width: 100%;
+	overflow: hidden;
+}
+
+.team-elo-chart-tooltip {
+	background-color: hsl(var(--border));
+	padding: 0.25rem 0.5rem;
+	border: 1px solid hsl(var(--border));
+	border-radius: 0.25rem;
+}
+.team-elo-chart-info-row {
+	display: flex;
+	justify-content: space-between;
+	color: hsl(var(--foreground));
+}

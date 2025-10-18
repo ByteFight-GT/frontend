@@ -1,8 +1,16 @@
 'use server';
 
-import { TeamInfoCard, StatsInfoCard, PieChartCard, EloGraph, MatchHistory, ScrimmageButton } from './components';
+import { MatchHistory } from './v2/MatchHistory';
 import { createClient } from '@/utils/server';
 import { redirect } from 'next/navigation';
+import { TeamInfoHeaderLeft } from './v2/TeamInfoHeaderLeft';
+import { EloGraph } from './v2/EloHistory';
+
+import './page.css';
+import { TeamInfoHeaderRight } from './v2/TeamInfoHeaderRight';
+import { TeamTitleLine } from './v2/TeamTitleLine';
+import Footer from '@/components/footer';
+import { WDLView } from './v2/WDLView';
 
 export default async function TeamPage() {
   const supabase = await createClient();
@@ -12,18 +20,32 @@ export default async function TeamPage() {
   }
 
   return (
-    <div className="min-h-screen p-8">
-      <div className="flex flex-row justify-between">
-        <h1 className="text-3xl font-bold mb-6">Team Dashboard</h1>
-        <ScrimmageButton session={session} teamId={null}/>
+    <>
+      <div className="team-info-page">
+
+        <TeamTitleLine />
+        <div className='flex justify-between flex-wrap gap-8'>
+          <TeamInfoHeaderLeft />
+          <TeamInfoHeaderRight session={session} />
+        </div>
+
+        <br /><br />
+
+        <div className='team-page-cards-layout'>
+          <div className='row-span-2 col-span-1'>
+            <MatchHistory session={session} teamId={null} isPublic={false} />
+          </div>
+
+          <div className='row-span-1 col-span-1'>
+            <WDLView />
+          </div>
+          <div className='row-span-1 col-span-1'>
+            <EloGraph session={session} isPublic={false}/>
+          </div>
+        </div>
+
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
-        <TeamInfoCard session={session} isPublic={false} />
-        <StatsInfoCard session={session} isPublic={false}/>
-        <PieChartCard session={session} isPublic={false} />
-        <EloGraph session={session} isPublic={false}/>
-        <MatchHistory session={session} isPublic={false}/>
-      </div>
-    </div>
+      <Footer />
+    </>
   );
 }
