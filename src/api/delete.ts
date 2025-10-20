@@ -1,12 +1,11 @@
+import apiFetch from "./apiFetch";
+
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 
-export async function deleteSubmission(jwt: string, submissionId: number) {
- const response = await fetch(`${WEBSERVER}/api/v1/submission?submissionId=${submissionId.toString()}`, {
-   method: 'DELETE',
-   headers: {
-     'Authorization': `Bearer ${jwt}`,
-   },
+export async function deleteSubmission(submissionId: number) {
+ const response = await apiFetch(`/api/v1/submission?submissionId=${submissionId.toString()}`, {
+   method: 'DELETE'
  });
 
 

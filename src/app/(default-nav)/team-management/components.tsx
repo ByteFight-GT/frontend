@@ -8,35 +8,31 @@ import { postCreateTeam, postJoinTeam } from '@/api/post';
 import { useTeamStore } from '../team/teamStore';
 import { toast } from 'sonner';
 
-interface SessionProps {
-  jwt: string;
-}
-
-export function CreateTeamCard({ jwt }: SessionProps) {
+export function CreateTeamCard() {
   const [teamName, setTeamName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const fetchTeam = useTeamStore(state => state.fetchTeam);
-  
+
   const handleCreateTeam = async () => {
     setIsLoading(true);
-    const response = await postCreateTeam(jwt, teamName);
-    console.log("RESPONSE ", response);                  
-    const data = response instanceof Response ? await response.json() : response;            
-    if (data.error || data.detail) {
-      toast.error(data.detail || data.error || 'Failed to create team');
+    toast.promise(async () => {
+      const response = await postCreateTeam(teamName);
       setIsLoading(false);
-      return { success: false };
-    }
-    
-    // Success - valid team object returned
-    await fetchTeam(jwt);
-    toast.success('Team created successfully');
-    setIsLoading(false);
-    router.push('/');
-    return { success: true, data };
+      if(!response?.success) {
+        throw new Error(response?.error);
+      } else {
+        await fetchTeam();
+        router.push('/');
+        return response.data;
+      }
+    }, {
+      loading: "Creating team...",
+      success: "Team created!",
+      error: (err) => err.message
+    })
   };
-  
+
   return (
     <Card className='md:w-1/2'>
       <CardHeader>
@@ -50,8 +46,8 @@ export function CreateTeamCard({ jwt }: SessionProps) {
           onChange={(e) => setTeamName(e.target.value)}
           disabled={isLoading}
         />
-        <Button 
-          onClick={handleCreateTeam} 
+        <Button
+          onClick={handleCreateTeam}
           className="mt-5"
           disabled={isLoading}
         >
@@ -62,28 +58,28 @@ export function CreateTeamCard({ jwt }: SessionProps) {
   );
 }
 
-export function StatsCard({ jwt }: SessionProps) {
+export function StatsCard() {
   const [teamCode, setTeamCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const fetchTeam = useTeamStore(state => state.fetchTeam);
-  
+
   const handleJoinTeam = async () => {
     if (!teamCode.trim()) return;
-    
+
     setIsLoading(true);
-    const data = await postJoinTeam(jwt, teamCode);
-                      
+    const data = await postJoinTeam(teamCode);
+
     if (data.error || data.detail) {
       toast.error(data.detail || data.error || 'Failed to create team');
       setIsLoading(false);
       return { success: false };
     }
-    await fetchTeam(jwt);
+    await fetchTeam();
     toast.success('Team joined successfully');
     router.push('/');
   };
-  
+
   return (
     <Card className='md:w-1/2 md:ml-4 md:mt-0 mt-4'>
       <CardHeader>
@@ -91,14 +87,14 @@ export function StatsCard({ jwt }: SessionProps) {
       </CardHeader>
       <CardContent>
         <p>Team Code<span className="text-red-400">*</span></p>
-        <Input 
+        <Input
           placeholder="Enter Team Code"
           value={teamCode}
           onChange={(e) => setTeamCode(e.target.value)}
           disabled={isLoading}
         />
-        <Button 
-          onClick={handleJoinTeam} 
+        <Button
+          onClick={handleJoinTeam}
           className="mt-5"
           disabled={isLoading}
         >

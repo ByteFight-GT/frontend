@@ -33,12 +33,11 @@ import { toast } from "sonner";
 
 
 interface SubmissionHistoryProps {
- jwt: string
  team: any
 }
 
 
-export function SubmissionHistory({jwt, team}:SubmissionHistoryProps) {
+export function SubmissionHistory({team}:SubmissionHistoryProps) {
  const [isDialogOpen, setIsDialogOpen] = useState(false)
  const [current, setCurrent] = useState(team.currentSubmissionDTO ? team.currentSubmissionDTO.id : 0);
  const [newCurrent, setNewCurrent] = useState<number>()
@@ -46,7 +45,7 @@ export function SubmissionHistory({jwt, team}:SubmissionHistoryProps) {
  const [error, setError] = useState<string | null>(null);
 
 
- const { data: submissions, error: submissionsError } = useSWR('/api/v1/submission/team', () => getTeamSubmissions(jwt));
+ const { data: submissions, error: submissionsError } = useSWR('/api/v1/submission/team', () => getTeamSubmissions());
 
 
  if (submissionsError) return <div>Error loading submissions</div>;
@@ -68,7 +67,7 @@ export function SubmissionHistory({jwt, team}:SubmissionHistoryProps) {
    if (newCurrent) {
      setIsLoading(true);
       try {
-       const result = await postSetCurrentSubmission(jwt, newCurrent);
+       const result = await postSetCurrentSubmission(newCurrent);
        setCurrent(newCurrent)
        console.log("Current submission updated successfully:", result);
        setIsDialogOpen(false);
@@ -140,7 +139,7 @@ export function SubmissionHistory({jwt, team}:SubmissionHistoryProps) {
              </TableCell>
              <TableCell className="text-right">{new Date(submission.createdAt).toLocaleString()}</TableCell>
              <TableCell className="flex justify-center">
-               <DeleteDialog submission={submission} current={current} jwt={jwt}/>
+               <DeleteDialog submission={submission} current={current}/>
              </TableCell>
            </TableRow>
          ))}
@@ -152,11 +151,10 @@ export function SubmissionHistory({jwt, team}:SubmissionHistoryProps) {
 
 
 interface DeleteDialogProps {
- jwt: string
  submission: any
  current: number
 }
-export function DeleteDialog({submission, current, jwt}: DeleteDialogProps) {
+export function DeleteDialog({submission, current}: DeleteDialogProps) {
  const [isDialogOpen, setIsDialogOpen] = useState(false)
  const [isLoading, setIsLoading] = useState(false);
  const [error, setError] = useState<string | null>(null);
@@ -176,7 +174,7 @@ export function DeleteDialog({submission, current, jwt}: DeleteDialogProps) {
    if (current != submission.id) {
      setIsLoading(true);
       try {
-       await deleteSubmission(jwt, submission.id)
+       await deleteSubmission(submission.id)
        setIsDialogOpen(false);
        mutate('/api/v1/submission/team')
        setError(null)

@@ -93,9 +93,9 @@ export function ScrimmageButton({ session, teamId }: ScrimmageButtonProps) {
   
   const maps = ["pillars", "great_divide", "cage", "empty", "empty_large", "ssspline", "combustible_lemons", "arena", "ladder", "compasss", "recurve", "ssspiral", "diamonds", "attrition"];
 
-  const { data: myTeam, error: myTeamError } = useSWR(
+  const { data: myTeam, error: _myTeamError } = useSWR(
     session?.access_token ? '/api/v1/team/my-team' : null,
-    () => getTeam(session.access_token)
+    () => getTeam()
   );
   const isSelf = !teamId;
   if (!teamId) {
@@ -118,7 +118,7 @@ export function ScrimmageButton({ session, teamId }: ScrimmageButtonProps) {
     setIsUploading(true);
     setError(null);
 
-    const result = await postScrimmage(session.access_token, Number(teamId), numScrimmages, selectedMap);
+    const result = await postScrimmage(Number(teamId), numScrimmages, selectedMap);
     console.log(result)
 
     if (!result.title) {

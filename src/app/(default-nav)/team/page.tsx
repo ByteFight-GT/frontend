@@ -1,6 +1,7 @@
 'use server';
 
 import { MatchHistory } from './v2/MatchHistory';
+import { getSession } from '@/api/get';
 import { createClient } from '@/utils/server';
 import { redirect } from 'next/navigation';
 import { TeamInfoHeaderLeft } from './v2/TeamInfoHeaderLeft';
@@ -13,9 +14,11 @@ import Footer from '@/components/footer';
 import { WDLView } from './v2/WDLView';
 
 export default async function TeamPage() {
+  const userSession = await getSession();
+
   const supabase = await createClient();
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session) {
+  if (!session || !userSession.isAuthenticated) {
     redirect('/login');
   }
 

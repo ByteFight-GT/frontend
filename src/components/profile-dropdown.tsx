@@ -13,6 +13,7 @@ import { signout } from '@/app/(default-nav)/(auth-pages)/actions';
 import { useState, useEffect } from 'react'
 import { useTeamStore } from '@/app/(default-nav)/team/teamStore'
 import { IconUserFilled } from "@tabler/icons-react";
+import { toast } from 'sonner'
 
 interface Player {
   name: string,
@@ -22,21 +23,15 @@ interface Player {
   hasTeam: boolean
 }
 
-interface SessionProps {
-  session: any
-}
-
-export default function ProfileDropdown({ session }: SessionProps) {
-
+export default function ProfileDropdown({ session }: any) {
   const { hasTeam } = useTeamStore();
-  const jwt = session?.access_token;
   const fetchTeam = useTeamStore((state) => state.fetchTeam);
 
   useEffect(() => {
-    if (jwt) {
-      fetchTeam(jwt);
+    if (session.isAuthenticated) {
+      fetchTeam();
     }
-  }, [jwt, fetchTeam]);
+  }, [fetchTeam]);
 
   return (
     <DropdownMenu>
@@ -47,7 +42,7 @@ export default function ProfileDropdown({ session }: SessionProps) {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {!session ? (
+        {!session.isAuthenticated ? (
           <>
             <Link href="/login">
               <DropdownMenuItem>Login</DropdownMenuItem>
@@ -70,7 +65,10 @@ export default function ProfileDropdown({ session }: SessionProps) {
                 <DropdownMenuItem>Find Team</DropdownMenuItem>
               </Link>
             )}
-            <DropdownMenuItem onClick={async () => await signout()} className="cursor-pointer text-red-600">
+            <DropdownMenuItem onClick={async () => {
+              toast.info("Signed out");
+              await signout();
+            }} className="cursor-pointer text-red-600">
               Sign out
             </DropdownMenuItem>
           </>

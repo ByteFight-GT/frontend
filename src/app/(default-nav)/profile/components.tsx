@@ -20,24 +20,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { postSetPlayerName } from '@/api/post';
 import { toast } from 'sonner';
+import { PlayerDTO } from '@/api/dto/common';
 
 interface UserInfoCardProps {
     session: any
 }
 
-interface Player {
-    name: string,
-    email: string,
-    creationDateTime: string,
-    badges: string[]
-}
-
-export function UserInfoCard({session}: UserInfoCardProps) {
-    const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer(session.access_token));
-
-    if (error) return <div>Error loading user data</div>;
-    if (!player) return <div>Loading...</div>;
-    
+export function UserInfoCard({player}: {player: PlayerDTO}) {    
     return (
         <Card>
             <CardHeader>
@@ -60,18 +49,17 @@ export function UserInfoCard({session}: UserInfoCardProps) {
                     <p className="text-sm text-muted-foreground">Member Since</p>
                     <p className="text-lg font-medium">{new Date(player.creationDateTime).toLocaleDateString()}</p>
                 </div>
-                <EditProfile jwt={session.access_token} currentName={player.name}/>
+                <EditProfile currentName={player.name}/>
             </CardContent>
         </Card>
     )
 }
 
 interface EditProfileProps {
-    jwt: any
     currentName: string;
 }
 
-export function EditProfile({jwt, currentName}: EditProfileProps) {
+export function EditProfile({currentName}: EditProfileProps) {
     const [isDialogOpen, setIsDialogOpen] = useState(false);    
     const [name, setName] = useState<string>(currentName);
     const [isSaving, setIsSaving] = useState(false);
@@ -86,11 +74,11 @@ export function EditProfile({jwt, currentName}: EditProfileProps) {
 
         setIsSaving(true);     
     
-        const data = await postSetPlayerName(jwt, name);
-        if (data.error || data.detail) {
-            toast.error(data.detail || data.error || 'Failed to set name');
-            setIsDialogOpen(false);
-            setIsSaving(false);
+        const result = await postSetPlayerName(name);
+        setIsDialogOpen(false);
+        setIsSaving(false);
+        if(!result?.success) {
+            toast.error("Failed to set name", { description: result?.error });
             return { success: false };
         }
 
@@ -98,7 +86,7 @@ export function EditProfile({jwt, currentName}: EditProfileProps) {
         setIsDialogOpen(false);
         setIsSaving(false);
         mutate('/api/v1/player/me');
-        return { success: true, data };
+        return { success: true, data: result?.data };
     }
 
     return (
@@ -152,7 +140,7 @@ interface Team {
 }
 
 export function TeamInfoCard({session}: UserInfoCardProps) {
-    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam(session.access_token));
+    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam());
     
     if (error) return <div>Error fetching data</div>;
     if (!team) return <div>Loading...</div>;
@@ -203,7 +191,7 @@ export function TeamInfoCard({session}: UserInfoCardProps) {
 }
 
 export function AchievementsCard({session}: UserInfoCardProps) {
-    const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer(session.access_token));
+    const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer());
 
     if (error) return <div>Error loading user data</div>;
     if (!player) return <div>Loading...</div>;
