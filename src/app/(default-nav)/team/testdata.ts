@@ -11,7 +11,7 @@ export const TESTDATA_matchHistory = {
 	},
 	content: Array.from({ length: 20 }, (_, i) => ({
 		id: i,
-		teamOneName: randomChoice(['Silicon Geese', 'best team', 'the byte fighers', 'presidnet jhon f kenedy', 'Team AAaAb']),
+		teamOneName: randomChoice(['Silicon Geese', 'The best team', 'The byte fighters', 'The Avengers 2', 'Team ABCD']),
 		teamOneId: randomChoice([0, 1, 3, 4, 5, 6]),
 		teamTwoName: `<us>`,
 		teamTwoId: 2,
