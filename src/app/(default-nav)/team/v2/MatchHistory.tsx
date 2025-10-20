@@ -7,7 +7,7 @@ import './MatchHistory.css';
 
 import { useTeamStore } from '../teamStore';
 import { MatchData, TeamInfoProps } from '../types';
-import { getMyLogsPage, getPublicLogsPage, getPublicTeamById, getSearchedLogsPage, getTeam } from '@/api/get';
+import { getPublicTeamById, getTeam } from '@/api/get';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -33,7 +33,7 @@ export function MatchHistory({ session, teamId, isPublic }: TeamInfoProps) {
 		isPublic && teamId? 
 			useSWR('/api/v1/team/team?teamId=' + teamId, () => getPublicTeamById(teamId)) :
 		session?.access_token?
-			useSWR('/api/v1/team/my-team', () => getTeam(session?.access_token)) :
+			useSWR('/api/v1/team/my-team', () => getTeam()) :
 		// else:
 			{ data: null, error: 'Unauthorized!' };
 

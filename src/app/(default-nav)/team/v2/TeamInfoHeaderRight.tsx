@@ -17,9 +17,9 @@ export const TeamInfoHeaderRight = ({session}: {session: Session}) => {
 	return (
 		<div>
 			<div className='team-info-page-actions'>
-				<ScrimmageButton session={session} teamId={null}/>
+				<ScrimmageButton />
 				<EditTeam session={session}/>
 			</div>
 		</div>
-	)
+	);
 };
