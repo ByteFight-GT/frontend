@@ -4,10 +4,7 @@ import React from 'react'
 
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
-import { useState } from 'react';
-import { getTeam } from '@/api/get';
 
-import useSWR from 'swr';
 import {
   DialogContent,
   DialogDescription,
@@ -31,8 +28,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { toast } from 'sonner';
-import { SwordsIcon  } from 'lucide-react';
-import { Session } from '@supabase/supabase-js';
+import { SwordsIcon } from 'lucide-react';
 
 export function ViewSubmission() {
   const competition = 'Snake'
@@ -50,7 +46,7 @@ interface LeaveTeamProps {
 }
 export function LeaveTeam({jwt}: LeaveTeamProps) {
   const router = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = React.useState(false);
   const clearTeam = useTeamStore(state => state.clearTeam);
   
   const onLeaveTeam = async () => {
@@ -81,25 +77,22 @@ export function LeaveTeam({jwt}: LeaveTeamProps) {
 }
 
 interface ScrimmageButtonProps {
-  session: Session;
-  teamId: string | null;
+  teamId?: string
 }
-export function ScrimmageButton({ session, teamId }: ScrimmageButtonProps) {
-  const [error, setError] = useState<string | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-  const [selectedMap, setSelectedMap] = useState<string | null>(null);
-  const [numScrimmages, setNumScrimmages] = useState<number>(1)
+export function ScrimmageButton({ teamId }: ScrimmageButtonProps) {
+  const [error, setError] = React.useState<string | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+  const [isUploading, setIsUploading] = React.useState(false);
+  const [selectedMap, setSelectedMap] = React.useState<string | null>(null);
+  const [numScrimmages, setNumScrimmages] = React.useState<number>(1)
   
   const maps = ["pillars", "great_divide", "cage", "empty", "empty_large", "ssspline", "combustible_lemons", "arena", "ladder", "compasss", "recurve", "ssspiral", "diamonds", "attrition"];
 
-  const { data: myTeam, error: _myTeamError } = useSWR(
-    session?.access_token ? '/api/v1/team/my-team' : null,
-    () => getTeam()
-  );
+  const teamStore = useTeamStore();
+
   const isSelf = !teamId;
   if (!teamId) {
-    teamId = myTeam?.id;
+    teamId = teamStore.team?.id;
   }
 
   const handleCancel = () => {
@@ -109,7 +102,7 @@ export function ScrimmageButton({ session, teamId }: ScrimmageButtonProps) {
   };
 
   const handleSubmit = async () => {
-    if (!selectedMap || !myTeam) {
+    if (!selectedMap || !teamStore.team) {
       setError("Please select a map and ensure you have a team.");
       return;
     }
@@ -134,7 +127,7 @@ export function ScrimmageButton({ session, teamId }: ScrimmageButtonProps) {
 
   return (
     <>
-      {myTeam && !myTeam.error &&
+      {teamStore.team && !teamStore.team.error &&
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={() => {
