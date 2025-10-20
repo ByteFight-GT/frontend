@@ -1,6 +1,5 @@
 "use server";
 
-import { MatchSubmissionRequest } from "@/interfaces/interfaces";
 import apiFetch from "./apiFetch";
 import { ApiError } from "@/app/types/api-error";
 
