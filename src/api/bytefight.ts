@@ -5,7 +5,6 @@
  * OpenAPI spec version: v0
  */
 import type {
-  AssignTeamParams,
   ChallongeMatchDTO,
   CheckUsernameAvailability200,
   CreateScrimmageMatchParams,
@@ -142,32 +141,6 @@ export const addPlayers = async (
   });
 };
 
-export const getCreateTeamUrl = (params: CreateTeamParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/team?${stringifiedParams}`
-    : `/api/v1/team`;
-};
-
-export const createTeam = async (
-  params: CreateTeamParams,
-  options?: RequestInit,
-): Promise<SelfTeamDto> => {
-  return orvalServerMutator<SelfTeamDto>(getCreateTeamUrl(params), {
-    ...options,
-    method: "POST",
-  });
-};
-
 export const getSetCurrentSubmissionUrl = (
   params: SetCurrentSubmissionParams,
 ) => {
@@ -191,6 +164,32 @@ export const setCurrentSubmission = async (
   options?: RequestInit,
 ): Promise<void> => {
   return orvalServerMutator<void>(getSetCurrentSubmissionUrl(params), {
+    ...options,
+    method: "POST",
+  });
+};
+
+export const getCreateTeamUrl = (params: CreateTeamParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/team/new?${stringifiedParams}`
+    : `/api/v1/team/new`;
+};
+
+export const createTeam = async (
+  params: CreateTeamParams,
+  options?: RequestInit,
+): Promise<SelfTeamDto> => {
+  return orvalServerMutator<SelfTeamDto>(getCreateTeamUrl(params), {
     ...options,
     method: "POST",
   });
@@ -353,32 +352,6 @@ export const updatePermissions = async (
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
     body: JSON.stringify(permissionsDTO),
-  });
-};
-
-export const getAssignTeamUrl = (params: AssignTeamParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/player/team?${stringifiedParams}`
-    : `/api/v1/player/team`;
-};
-
-export const assignTeam = async (
-  params: AssignTeamParams,
-  options?: RequestInit,
-): Promise<PublicPlayerDto> => {
-  return orvalServerMutator<PublicPlayerDto>(getAssignTeamUrl(params), {
-    ...options,
-    method: "POST",
   });
 };
 

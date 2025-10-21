@@ -49,8 +49,9 @@ import { Button } from "@/components/ui/button";
 import { postUploadSubmission } from "@/api/post";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
-import { getTeam, getTeamsWithSubmission } from "@/api/get";
+import { getTeamsWithSubmission } from "@/api/get";
 import useSWR, {mutate} from "swr";
+import { getCurrentTeam } from "@/api/bytefight";
 
 interface SubmissionFormProps {
   session: any;
@@ -195,7 +196,7 @@ const competitionsData: Competition[] = [
 export default function CompetitionTable({session}: {session: any}) {
   const { data: team, error: teamError } = useSWR(
     '/api/v1/team/my-team',
-    () => getTeam()
+    getCurrentTeam
   );
 
   // Fetch number of teams (always called in the same order)

@@ -23,6 +23,6 @@
     },
     "noImplicitAny": false,
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/lib/actions.js", "src/app/competitions/[competition]/page.tsx"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/lib/actions.js", "src/app/competitions/[competition]/page.tsx", "src/api/orvalServerMutator.js"],
   "exclude": ["node_modules"]
 }

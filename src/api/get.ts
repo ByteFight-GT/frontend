@@ -59,34 +59,6 @@ export async function getPlayersByTeamId(teamId: number, jwt: string) {
   return players;
 }
 
-export async function getPublicTeamById(teamId: string) {
-  return await apiFetch(`/api/v1/team/public/team?teamId=${teamId}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    }
-  });
-}
-
-export async function getPublicGlickoHistory(teamId: string) {
-  return await apiFetch(`/api/v1/team/public/glicko-history?teamId=${teamId}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    }
-  }
-  );
-}
-
-export async function getMyGlickoHistory() {
-  return await apiFetch(`/api/v1/team/my-glicko-history`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  })
-}
-
 export async function getMyLogs(jwt: string) {
   const response = await fetch(`${WEBSERVER}/api/v1/game-match/my-logs`, {
     method: 'GET',

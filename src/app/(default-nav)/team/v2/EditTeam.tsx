@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import useSWR, { mutate } from "swr";
 
 import { editTeam, getCurrentTeam } from "@/api/bytefight";
-import { postSetTeamName, postSetTeamQuote } from "@/api/post";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
