@@ -6,11 +6,11 @@
  */
 
 export interface LeaderboardDTO {
-  teamId?: number;
+  teamUuid: string;
+  teamName: string;
+  quote: string;
+  createdAt: string;
   rank?: number;
   glicko?: number;
-  teamName?: string;
-  createdAt?: string;
   members?: string[];
-  quote?: string;
 }

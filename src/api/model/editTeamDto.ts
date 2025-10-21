@@ -8,4 +8,5 @@
 export interface EditTeamDto {
   name?: string;
   quote?: string;
+  displayMembers?: boolean;
 }

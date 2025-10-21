@@ -18,7 +18,6 @@ import type {
   GameMatchResult,
   GetGameMatchLogFromMatchIdParams,
   GetGameMatchLogsByGameIdParams,
-  GetLeaderboard1Params,
   GetPlayerByIdParams,
   GetPlayersByTeamIdParams,
   GlickoHistoryDTO,
@@ -30,6 +29,7 @@ import type {
   PagedModelLeaderboardDTO,
   PagedModelPublicTeamDto,
   PaginateGameMatchesParams,
+  PaginateLeaderboardParams,
   PermissionsDTO,
   PublicPlayerDto,
   PublicTeamDto,
@@ -740,20 +740,22 @@ export const getPermissions = async (
   });
 };
 
-export const getGetLeaderboardUrl = () => {
+export const getGetLeaderboardAllUrl = () => {
   return `/api/v1/public/leaderboard/all`;
 };
 
-export const getLeaderboard = async (
+export const getLeaderboardAll = async (
   options?: RequestInit,
 ): Promise<LeaderboardDTO[]> => {
-  return orvalServerMutator<LeaderboardDTO[]>(getGetLeaderboardUrl(), {
+  return orvalServerMutator<LeaderboardDTO[]>(getGetLeaderboardAllUrl(), {
     ...options,
     method: "GET",
   });
 };
 
-export const getGetLeaderboard1Url = (params?: GetLeaderboard1Params) => {
+export const getPaginateLeaderboardUrl = (
+  params?: PaginateLeaderboardParams,
+) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -769,12 +771,12 @@ export const getGetLeaderboard1Url = (params?: GetLeaderboard1Params) => {
     : `/api/v1/public/leaderboard/all/paginated`;
 };
 
-export const getLeaderboard1 = async (
-  params?: GetLeaderboard1Params,
+export const paginateLeaderboard = async (
+  params?: PaginateLeaderboardParams,
   options?: RequestInit,
 ): Promise<PagedModelLeaderboardDTO> => {
   return orvalServerMutator<PagedModelLeaderboardDTO>(
-    getGetLeaderboard1Url(params),
+    getPaginateLeaderboardUrl(params),
     {
       ...options,
       method: "GET",

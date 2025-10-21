@@ -41,6 +41,7 @@ export * from "./pagedModelGameMatchDTO";
 export * from "./pagedModelLeaderboardDTO";
 export * from "./pagedModelPublicTeamDto";
 export * from "./paginateGameMatchesParams";
+export * from "./paginateLeaderboardParams";
 export * from "./permissionsDTO";
 export * from "./problemDetail";
 export * from "./problemDetailProperties";

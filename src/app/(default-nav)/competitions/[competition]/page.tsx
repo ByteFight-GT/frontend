@@ -2,10 +2,11 @@
 
 import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../components";
-import { getSession, getTeam } from "@/api/get";
+import { getSession } from "@/api/get";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { DocsButton, InfoAccordion, InstallButton, YouTubeGallery } from "./components";
+import { getCurrentTeam } from "@/api/bytefight";
 
 
 
@@ -21,18 +22,18 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
   let team;
 
   if (session) {
-    team = await getTeam();
+    team = await getCurrentTeam();
   }
 
   let status = "No Team";
   let hasSubmission = false;
 
   if (session) {
-    const team = await getTeam();
+    const team = await getCurrentTeam();
     console.log(team);
     if (team.currentSubmissionDTO) {
       hasSubmission = true
-      status = team.currentSubmissionDTO.validity;
+      status = team.currentSubmissionDTO.validity!;
     } else {
       status = "No Submission";
     }
