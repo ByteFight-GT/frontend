@@ -1,8 +1,5 @@
-'use server';
-
 import { ApiError } from '@/app/types/api-error';
 import { ProblemDetail } from '@/app/types/problem-detail';
-import { createClient } from '@/utils/server';
 
 const BASE = process.env.NEXT_PUBLIC_WEBSERVER_URL ?? '';
 
@@ -11,13 +8,47 @@ function abs(u: string) {
   return `${BASE}${u}`;
 }
 
+const isBrowser = () =>
+  typeof window !== 'undefined' && typeof document !== 'undefined';
+
+async function resolveToken(): Promise<string | null> {
+  try {
+    if (isBrowser()) {
+      const { createClient } = await import('@/utils/client');
+      const supabase = createClient();
+      const { data } = await supabase.auth.getSession();
+      return data.session?.access_token ?? null;
+    } else {
+      const [{ cookies }, { createServerClient }] = await Promise.all([
+        import('next/headers'),
+        import('@supabase/ssr'),
+      ]);
+
+      const cookieStore = await cookies();
+      const supabase = createServerClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        {
+          cookies: {
+            getAll: () => cookieStore.getAll(),
+            setAll: () => { },
+          },
+        }
+      );
+
+      const { data } = await supabase.auth.getSession();
+      return data.session?.access_token ?? null;
+    }
+  } catch {
+  }
+  return null;
+}
+
 export async function orvalServerMutator<T>(
   url: string,
   init: RequestInit = {},
 ): Promise<T> {
-  const supabase = await createClient();
-  const { data: { session } } = await supabase.auth.getSession();
-  const token = session?.access_token;
+  const token = await resolveToken();
 
   const headers = new Headers(init.headers);
   const raw = (init as any).body;
@@ -41,9 +72,11 @@ export async function orvalServerMutator<T>(
 
   const res = await fetch(abs(url), { ...init, headers, body, cache: 'no-store' });
 
+  console.log(res)
+
   if (!res.ok) {
     let problem: ProblemDetail | undefined;
-    try { problem = await res.json(); } catch {}
+    try { problem = await res.json(); } catch { }
     throw new ApiError(res.status, problem);
   }
 

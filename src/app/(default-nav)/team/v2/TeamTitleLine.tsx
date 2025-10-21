@@ -25,7 +25,7 @@ export const TeamTitleLine = () => {
 				</h1>
 				<h2 className='team-info-elo'>
 					<TextSkeleton show={!teamStore.team?.glicko} width="4em">
-						[{teamStore.team?.glicko.toFixed(0)}]
+						[{teamStore.team?.glicko?.toFixed(0)}]
 					</TextSkeleton>
 				</h2>
 				{/* TODO - get actual placement on leaderboard */}

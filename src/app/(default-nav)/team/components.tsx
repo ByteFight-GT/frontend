@@ -92,7 +92,7 @@ export function ScrimmageButton({ teamId }: ScrimmageButtonProps) {
 
   const isSelf = !teamId;
   if (!teamId) {
-    teamId = teamStore.team?.id;
+    teamId = teamStore.team?.id?.toString();
   }
 
   const handleCancel = () => {
@@ -127,7 +127,7 @@ export function ScrimmageButton({ teamId }: ScrimmageButtonProps) {
 
   return (
     <>
-      {teamStore.team && !teamStore.team.error &&
+      {teamStore.team && !teamStore.error &&
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={() => {

@@ -7,7 +7,7 @@ import { Session } from '@supabase/supabase-js';
 import { EditTeam } from './EditTeam';
 import { ScrimmageButton } from '../components';
 
-export const TeamInfoHeaderRight = ({session}: {session: Session}) => {
+export const TeamInfoHeaderRight = () => {
 	const teamStore = useTeamStore();
 
 	if (teamStore.error === 'No team') {
@@ -18,7 +18,7 @@ export const TeamInfoHeaderRight = ({session}: {session: Session}) => {
 		<div>
 			<div className='team-info-page-actions'>
 				<ScrimmageButton />
-				<EditTeam session={session}/>
+				<EditTeam />
 			</div>
 		</div>
 	);

@@ -12,15 +12,12 @@ import { TeamInfoHeaderRight } from './v2/TeamInfoHeaderRight';
 import { TeamTitleLine } from './v2/TeamTitleLine';
 import Footer from '@/components/footer';
 import { WDLView } from './v2/WDLView';
+import { getCurrentTeam } from '@/api/bytefight';
 
 export default async function TeamPage() {
-  const userSession = await getSession();
+  const session = await getSession();
 
-  const supabase = await createClient();
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session || !userSession.isAuthenticated) {
-    redirect('/login');
-  }
+  const myTeamId = await getCurrentTeam().then((team) => team.id).catch((e: any) => null);
 
   return (
     <>
@@ -29,21 +26,21 @@ export default async function TeamPage() {
         <TeamTitleLine />
         <div className='flex justify-between flex-wrap gap-8'>
           <TeamInfoHeaderLeft />
-          <TeamInfoHeaderRight session={session} />
+          <TeamInfoHeaderRight />
         </div>
 
         <br /><br />
 
         <div className='team-page-cards-layout'>
           <div className='row-span-2 col-span-1'>
-            <MatchHistory session={session} teamId={null} isPublic={false} />
+            <MatchHistory isMyTeam={true} teamId={myTeamId!} isPublic={false} />
           </div>
 
           <div className='row-span-1 col-span-1'>
             <WDLView />
           </div>
           <div className='row-span-1 col-span-1'>
-            <EloGraph session={session} isPublic={false}/>
+            <EloGraph teamId={myTeamId!} isMyTeam={true} isPublic={false}/>
           </div>
         </div>
 

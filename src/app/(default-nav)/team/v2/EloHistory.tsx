@@ -1,36 +1,24 @@
 'use client';
 
 import React from "react";
-import { getMyGlickoHistory, getPublicGlickoHistory } from "@/api/get";
 import { Line, LineChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label } from "recharts";
 import useSWR from "swr";
 import { TeamInfoProps } from "../types";
 import './EloHistory.css';
 
 import { TESTDATA_glickoHistory } from "../testdata";
+import { getGlickoHistory } from "@/api/bytefight";
 
-export function EloGraph({ session, teamId, isPublic }: TeamInfoProps) {
-
+export function EloGraph({ teamId, isPublic }: TeamInfoProps) {
 	const ratingHistoryURL = React.useMemo(() => (
 		isPublic && teamId?
 			'/api/v1/team/public/glicko-history?teamId=' + teamId :
 			'/api/v1/team/glicko-history'
 		), [isPublic, teamId]
 	);
-	const ratingHistorySWRFetcher = React.useCallback(() => (
-		isPublic && teamId? 
-			getPublicGlickoHistory(teamId) : 
-		session?
-			getMyGlickoHistory(session?.access_token) :
-		// else:
-			Promise.resolve(null)
-	), [isPublic, teamId, session]);
+	const ratingHistorySWRFetcher = React.useCallback(() => getGlickoHistory(teamId), [isPublic, teamId]);
 
-	//const { data: glickoHistory } = useSWR(ratingHistoryURL, ratingHistorySWRFetcher);
-	
-	const glickoHistory = TESTDATA_glickoHistory;
-	
-
+	const { data: glickoHistory } = useSWR(ratingHistoryURL, ratingHistorySWRFetcher);	
 	if (!glickoHistory) return <div>Loading...</div>;   
 
 	const formattedData = glickoHistory.map((entry, i) => ({
