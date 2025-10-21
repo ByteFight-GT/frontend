@@ -14,7 +14,7 @@ type YearEntry = {
     url: string;
   }[];
   descriptionHtml?: string; // use HTML when you want line breaks / formatting
-  docsRoute?: string | undefined; // route to push to with router.push(...)
+  docsRoute?: string; // route to push to with router.push(...)
   lecturesUrl?: string;
 };
 
@@ -86,7 +86,7 @@ export default function PastYears() {
                 <div className="flex items-center gap-3">
                   {entry.docsRoute && (
                     <button
-                      onClick={() => router.push(entry.docsRoute)}
+                      onClick={() => router.push(entry.docsRoute!)}
                       className="text-sm px-3 py-1 rounded-md border hover:bg-slate-50 transition"
                     >
                       Documentation
