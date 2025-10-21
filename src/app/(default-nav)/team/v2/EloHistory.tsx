@@ -1,7 +1,7 @@
 'use client';
 
 import React from "react";
-import { Line, LineChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label } from "recharts";
+import { Line, LineChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps } from "recharts";
 import useSWR from "swr";
 import { TeamInfoProps } from "../types";
 import './EloHistory.css';
@@ -37,7 +37,7 @@ export function EloGraph({ teamId, isPublic }: TeamInfoProps) {
 					</XAxis>
 					<YAxis />
 
-					<Tooltip animationDuration={0} animationEasing="linear" content={CustomTooltip} />
+					<Tooltip animationDuration={0} animationEasing="linear" content={<CustomTooltip />} />
 					
 					<Line 
 					animationDuration={0}
@@ -52,19 +52,19 @@ export function EloGraph({ teamId, isPublic }: TeamInfoProps) {
 	);
 }
 
-const CustomTooltip = ({ active, payload, label }) => {
-	if (active && payload && payload.length) {
-
-		return (
-			<div className="team-elo-chart-tooltip">
-				{payload.map((pld, i) => (
-					<div className="team-elo-chart-info-row" key={pld.name}>
-						<div>{pld.name}: {pld.value}</div>
-					</div>
-				))}
-			</div>
-		);
-	}
-	return null;
+const CustomTooltip: React.FC<TooltipProps<number, string>> = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="team-elo-chart-tooltip">
+        {payload.map((pld, i) => (
+          <div className="team-elo-chart-info-row" key={`${pld.name}-${i}`}>
+            <div>
+              {pld.name}: {pld.value}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return null;
 };
-
