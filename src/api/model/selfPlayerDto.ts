@@ -9,7 +9,7 @@ export interface SelfPlayerDto {
   uuid: string;
   name: string;
   email: string;
-  teamId?: number;
+  teamUuid?: string;
   hasTeam: boolean;
   badges: string[];
   creationDateTime: string;

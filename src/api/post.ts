@@ -69,13 +69,3 @@ export async function postLeaveTeam(jwt: string) {
   }
   return response;
 }
-
-export async function postScrimmage(
-  otherTeamId: number,
-  num: number,
-  map: string
-) {
-  return await apiFetch(`/api/v1/scrimmage/create?number=${num}&team2Id=${otherTeamId}&map=${map}`, {
-    method: 'POST',
-  });
-}

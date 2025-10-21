@@ -8,7 +8,7 @@
 export interface PublicPlayerDto {
   uuid?: string;
   name?: string;
-  teamId?: number;
+  teamUuid?: string;
   hasTeam?: boolean;
   badges?: string[];
   creationDateTime?: string;

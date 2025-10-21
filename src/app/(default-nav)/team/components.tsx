@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { postLeaveTeam, postScrimmage } from '@/api/post';
+import { postLeaveTeam } from '@/api/post';
 import { useRouter } from 'next/navigation';
 import { useTeamStore } from './teamStore';
 import {
@@ -29,6 +29,8 @@ import {
 } from "@/components/ui/select"
 import { toast } from 'sonner';
 import { SwordsIcon } from 'lucide-react';
+import { createScrimmageMatch } from '@/api/bytefight';
+import { ApiError } from 'next/dist/server/api-utils';
 
 export function ViewSubmission() {
   const competition = 'Snake'
@@ -37,26 +39,26 @@ export function ViewSubmission() {
       <Link href={`competitions/${competition}`}>
         View Submission
       </Link>
-  </Button>
+    </Button>
   )
 }
 
 interface LeaveTeamProps {
   jwt: string
 }
-export function LeaveTeam({jwt}: LeaveTeamProps) {
+export function LeaveTeam({ jwt }: LeaveTeamProps) {
   const router = useRouter();
   const [isLoading, setIsLoading] = React.useState(false);
   const clearTeam = useTeamStore(state => state.clearTeam);
-  
+
   const onLeaveTeam = async () => {
     setIsLoading(true);
     try {
       await postLeaveTeam(jwt);
-      
+
       // Update the team store before redirecting
       clearTeam();
-      
+
       // Navigate programmatically
       router.push('/');
     } catch (error) {
@@ -66,8 +68,8 @@ export function LeaveTeam({jwt}: LeaveTeamProps) {
   }
 
   return (
-    <Button 
-      variant={"destructive"} 
+    <Button
+      variant={"destructive"}
       onClick={onLeaveTeam}
       disabled={isLoading}
     >
@@ -77,22 +79,22 @@ export function LeaveTeam({jwt}: LeaveTeamProps) {
 }
 
 interface ScrimmageButtonProps {
-  teamId?: string
+  teamUuid?: string,
+  isSelf: boolean
 }
-export function ScrimmageButton({ teamId }: ScrimmageButtonProps) {
+export function ScrimmageButton({ teamUuid, isSelf }: ScrimmageButtonProps) {
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
   const [selectedMap, setSelectedMap] = React.useState<string | null>(null);
   const [numScrimmages, setNumScrimmages] = React.useState<number>(1)
-  
+
   const maps = ["pillars", "great_divide", "cage", "empty", "empty_large", "ssspline", "combustible_lemons", "arena", "ladder", "compasss", "recurve", "ssspiral", "diamonds", "attrition"];
 
   const teamStore = useTeamStore();
 
-  const isSelf = !teamId;
-  if (!teamId) {
-    teamId = teamStore.team?.uuid?.toString();
+  if (!teamUuid) {
+    teamUuid = teamStore.team?.uuid?.toString();
   }
 
   const handleCancel = () => {
@@ -107,20 +109,25 @@ export function ScrimmageButton({ teamId }: ScrimmageButtonProps) {
       return;
     }
 
-
     setIsUploading(true);
     setError(null);
 
-    const result = await postScrimmage(Number(teamId), numScrimmages, selectedMap);
-    console.log(result)
-
-    if (!result.title) {
-      setIsDialogOpen(false);
-      toast.success("Successfully submitted scrimmages");
-    } else {
-      setIsDialogOpen(false);
-      toast.error("Submissions failed: " + result.detail);
-    }
+    await toast.promise(() => createScrimmageMatch(
+      {
+        team2Uuid: teamUuid,
+        number: numScrimmages,
+        map: selectedMap
+      }
+    ), {
+      success: "Successfully submitted scrimmages",
+      error: (e) => {
+        if(e instanceof ApiError) {
+          return "Submissions failed: " + e.message;
+        } else {
+          return "Submissions failed";
+        }
+      }
+    });
 
     setIsUploading(false);
   };
@@ -134,14 +141,14 @@ export function ScrimmageButton({ teamId }: ScrimmageButtonProps) {
               setError(null);
               setIsDialogOpen(true);
             }}>
-              <SwordsIcon/>
-              {isSelf? "Self Scrimmage": "Scrimmage"}
+              <SwordsIcon />
+              {isSelf ? "Self Scrimmage" : "Scrimmage"}
             </Button>
-          </DialogTrigger>   
+          </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Scrimmage</DialogTitle>
-              <DialogDescription>Submit a scrimmage against {isSelf? "yourself": "an opponent"}</DialogDescription>
+              <DialogDescription>Submit a scrimmage against {isSelf ? "yourself" : "an opponent"}</DialogDescription>
             </DialogHeader>
             <Label>
               Map

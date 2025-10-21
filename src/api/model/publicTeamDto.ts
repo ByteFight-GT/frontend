@@ -8,14 +8,14 @@ import type { SubmissionDTO } from "./submissionDTO";
 
 export interface PublicTeamDto {
   uuid: string;
-  name?: string;
-  creationDateTime?: string;
-  glicko?: number;
-  matchesPlayed?: number;
-  numberWins?: number;
-  numberLosses?: number;
-  numberDraws?: number;
-  quote?: string;
-  numberOfPlayers?: number;
+  name: string;
+  creationDateTime: string;
+  glicko: number;
+  matchesPlayed: number;
+  numberWins: number;
+  numberLosses: number;
+  numberDraws: number;
+  quote: string;
+  numberOfPlayers: number;
   currentSubmissionDTO?: SubmissionDTO;
 }

@@ -8,5 +8,5 @@
 export type CreateScrimmageMatchParams = {
   number: number;
   map: string;
-  team2Id?: number;
+  team2Uuid?: string;
 };
