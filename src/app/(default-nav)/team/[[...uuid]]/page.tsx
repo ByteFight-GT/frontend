@@ -51,7 +51,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
           </div>
 
           <div className='row-span-1 col-span-1'>
-            <WDLView />
+            <WDLView team={team} />
           </div>
           <div className='row-span-1 col-span-1'>
             <EloGraph teamUuid={targetUuid} isMyTeam={isMyTeam} isPublic={!isMyTeam} />

@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { getPlayer, getTeam } from '@/api/get';
+import { getPlayer } from '@/api/get';
 import useSWR, { mutate } from 'swr'
 import Link from 'next/link';
 import {
@@ -15,18 +15,19 @@ import {
     DialogTitle,
     Dialog,
     DialogTrigger
-  } from "@/components/ui/dialog"
+} from "@/components/ui/dialog"
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { postSetPlayerName } from '@/api/post';
 import { toast } from 'sonner';
 import { PlayerDTO } from '@/api/dto/common';
+import { getCurrentTeam } from '@/api/bytefight';
 
 interface UserInfoCardProps {
     session: any
 }
 
-export function UserInfoCard({player}: {player: PlayerDTO}) {    
+export function UserInfoCard({ player }: { player: PlayerDTO }) {
     return (
         <Card>
             <CardHeader>
@@ -49,7 +50,7 @@ export function UserInfoCard({player}: {player: PlayerDTO}) {
                     <p className="text-sm text-muted-foreground">Member Since</p>
                     <p className="text-lg font-medium">{new Date(player.creationDateTime).toLocaleDateString()}</p>
                 </div>
-                <EditProfile currentName={player.name}/>
+                <EditProfile currentName={player.name} />
             </CardContent>
         </Card>
     )
@@ -59,25 +60,25 @@ interface EditProfileProps {
     currentName: string;
 }
 
-export function EditProfile({currentName}: EditProfileProps) {
-    const [isDialogOpen, setIsDialogOpen] = useState(false);    
+export function EditProfile({ currentName }: EditProfileProps) {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [name, setName] = useState<string>(currentName);
     const [isSaving, setIsSaving] = useState(false);
 
     const handleCancel = () => {
-        setName(currentName);        
+        setName(currentName);
         setIsDialogOpen(false);
     };
 
     const handleSave = async () => {
         if (!name) return;
 
-        setIsSaving(true);     
-    
+        setIsSaving(true);
+
         const result = await postSetPlayerName(name);
         setIsDialogOpen(false);
         setIsSaving(false);
-        if(!result?.success) {
+        if (!result?.success) {
             toast.error("Failed to set name", { description: result?.error });
             return { success: false };
         }
@@ -92,11 +93,11 @@ export function EditProfile({currentName}: EditProfileProps) {
     return (
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-                <Button onClick={() => {                    
+                <Button onClick={() => {
                     setName(currentName);
                     setIsDialogOpen(true);
                 }}>
-                Edit Profile
+                    Edit Profile
                 </Button>
             </DialogTrigger>
             <DialogContent>
@@ -118,14 +119,14 @@ export function EditProfile({currentName}: EditProfileProps) {
                     />
                 </div>
                 <DialogFooter>
-                <div className="flex flex-row gap-4 justify-end">
-                    <Button variant={"outline"} onClick={handleCancel}>
-                        Cancel
-                    </Button>
-                    <Button onClick={handleSave} disabled={isSaving || !name.trim()}>
-                        {isSaving ? "Saving..." : "Save"}
-                    </Button>
-                </div>
+                    <div className="flex flex-row gap-4 justify-end">
+                        <Button variant={"outline"} onClick={handleCancel}>
+                            Cancel
+                        </Button>
+                        <Button onClick={handleSave} disabled={isSaving || !name.trim()}>
+                            {isSaving ? "Saving..." : "Save"}
+                        </Button>
+                    </div>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -139,58 +140,66 @@ interface Team {
     quote: string
 }
 
-export function TeamInfoCard({session}: UserInfoCardProps) {
-    const { data: team, error } = useSWR('/api/v1/team/my-team', () => getTeam());
-    
-    if (error) return <div>Error fetching data</div>;
-    if (!team) return <div>Loading...</div>;
-    
+export function TeamInfoCard({ session }: UserInfoCardProps) {
+    const { data: team, error, isLoading } = useSWR('/api/v1/team/my-team', getCurrentTeam);
+
+    if (isLoading) return <div>Loading...</div>;
+
+    if (!team) {
+        return <Card>
+            <CardContent className="flex items-center justify-center h-full">
+                No team!
+            </CardContent>
+        </Card>
+    }
+
     let teamName = team.name;
     let creationDate = new Date(team.creationDateTime).toLocaleDateString();
     let glicko = team.glicko?.toFixed(2) || "No Rating";
     let quote = team.quote;
-    if (team.error) {
+
+    if (error) {
         teamName = "No Team";
         creationDate = "No Team";
         glicko = "No Team";
         quote = "No Team";
     }
-        
+
 
     return (
         <Card>
-        <CardHeader>
-            <CardTitle>Team Information</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-            <div>
-                <p className="text-sm text-muted-foreground">Team Name</p>
-                <p className="text-lg font-medium">{teamName}</p>
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Creation Date</p>
-                <p className="text-lg font-medium">{creationDate}</p>
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Glicko</p>
-                <p className="text-lg font-medium">{glicko}</p>
-            </div>
-            <div>
-                <p className="text-sm text-muted-foreground">Quote</p>
-                <p className="text-lg font-medium">{quote}</p>
-            </div>
-            <Button asChild>
-                { !team.error &&
-                <Link href="/team">
-                    View Team
-                </Link>}
-            </Button>
-        </CardContent>
-    </Card>
+            <CardHeader>
+                <CardTitle>Team Information</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div>
+                    <p className="text-sm text-muted-foreground">Team Name</p>
+                    <p className="text-lg font-medium">{teamName}</p>
+                </div>
+                <div>
+                    <p className="text-sm text-muted-foreground">Creation Date</p>
+                    <p className="text-lg font-medium">{creationDate}</p>
+                </div>
+                <div>
+                    <p className="text-sm text-muted-foreground">Glicko</p>
+                    <p className="text-lg font-medium">{glicko}</p>
+                </div>
+                <div>
+                    <p className="text-sm text-muted-foreground">Quote</p>
+                    <p className="text-lg font-medium">{quote}</p>
+                </div>
+                <Button asChild>
+                    {team &&
+                        <Link href="/team">
+                            View Team
+                        </Link>}
+                </Button>
+            </CardContent>
+        </Card>
     )
 }
 
-export function AchievementsCard({session}: UserInfoCardProps) {
+export function AchievementsCard({ session }: UserInfoCardProps) {
     const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer());
 
     if (error) return <div>Error loading user data</div>;
