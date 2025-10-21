@@ -6,8 +6,8 @@
  */
 
 export type PaginateGameMatchesParams = {
-  teamId: number;
+  teamUuid: string;
   page?: number;
   size?: number;
-  otherTeamId?: number;
+  otherTeamId?: string;
 };

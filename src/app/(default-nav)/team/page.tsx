@@ -23,7 +23,7 @@ export default async function TeamPage() {
     return notFound();
   }
 
-  const myTeamId = myTeam?.id;
+  const myTeamUuid = myTeam?.uuid;
 
   return (
     <>
@@ -39,14 +39,14 @@ export default async function TeamPage() {
 
         <div className='team-page-cards-layout'>
           <div className='row-span-2 col-span-1'>
-            <MatchHistory isMyTeam={true} teamId={myTeamId!} isPublic={false} />
+            <MatchHistory isMyTeam={true} teamUuid={myTeamUuid!} isPublic={false} />
           </div>
 
           <div className='row-span-1 col-span-1'>
             <WDLView />
           </div>
           <div className='row-span-1 col-span-1'>
-            <EloGraph teamId={myTeamId!} isMyTeam={true} isPublic={false}/>
+            <EloGraph teamUuid={myTeamUuid!} isMyTeam={true} isPublic={false}/>
           </div>
         </div>
 

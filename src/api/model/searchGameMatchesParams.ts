@@ -8,7 +8,7 @@ import type { SearchGameMatchesReason } from "./searchGameMatchesReason";
 
 export type SearchGameMatchesParams = {
   teamSearchParam?: string;
-  teamId?: number;
+  teamUuid?: string;
   reason?: SearchGameMatchesReason;
   map?: string;
   page?: number;

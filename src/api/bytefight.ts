@@ -588,15 +588,15 @@ export const getRemainingScrimmages = async (
   });
 };
 
-export const getGetTeamUrl = (id: number) => {
-  return `/api/v1/public/team/${id}`;
+export const getGetTeamUrl = (uuid: string) => {
+  return `/api/v1/public/team/${uuid}`;
 };
 
 export const getTeam = async (
-  id: number,
+  uuid: string,
   options?: RequestInit,
 ): Promise<PublicTeamDto> => {
-  return orvalServerMutator<PublicTeamDto>(getGetTeamUrl(id), {
+  return orvalServerMutator<PublicTeamDto>(getGetTeamUrl(uuid), {
     ...options,
     method: "GET",
   });
@@ -615,15 +615,15 @@ export const countTeamsWithSubmission = async (
   });
 };
 
-export const getGetGlickoHistoryUrl = (id: number) => {
-  return `/api/v1/public/team/glicko-history/${id}`;
+export const getGetGlickoHistoryUrl = (uuid: string) => {
+  return `/api/v1/public/team/glicko-history/${uuid}`;
 };
 
 export const getGlickoHistory = async (
-  id: number,
+  uuid: string,
   options?: RequestInit,
 ): Promise<GlickoHistoryDTO[]> => {
-  return orvalServerMutator<GlickoHistoryDTO[]>(getGetGlickoHistoryUrl(id), {
+  return orvalServerMutator<GlickoHistoryDTO[]>(getGetGlickoHistoryUrl(uuid), {
     ...options,
     method: "GET",
   });

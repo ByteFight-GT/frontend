@@ -20,7 +20,7 @@ import { ClockIcon, MoveUpRightIcon } from 'lucide-react';
 import { getCurrentTeam, paginateGameMatches, searchGameMatches } from '@/api/bytefight';
 import { GameMatchDTO } from '@/api/model';
 
-function getSearchedLogsPage(page: number, teamId: number, otherTeam: string, matchType: string, map: string) {
+function getSearchedLogsPage(page: number, teamUuid: string, otherTeam: string, matchType: string, map: string) {
 	const searchParams = new URLSearchParams();
 	if (otherTeam) {
 		searchParams.append('teamSearchParam', otherTeam);
@@ -36,12 +36,12 @@ function getSearchedLogsPage(page: number, teamId: number, otherTeam: string, ma
 	return searchGameMatches({
 		page: page,
 		size: 10,
-		teamId: teamId,
+		teamUuid: teamUuid,
 		teamSearchParam: searchParams.toString()
 	})
 }
 
-export function MatchHistory({ teamId, isPublic, isMyTeam }: TeamInfoProps) {
+export function MatchHistory({ teamUuid, isPublic, isMyTeam }: TeamInfoProps) {
 	const [index, setIndex] = React.useState(0);
 	const [totalPages, setTotalPages] = React.useState(0);
 	const [otherTeam, setOtherTeam] = React.useState('');
@@ -61,12 +61,12 @@ export function MatchHistory({ teamId, isPublic, isMyTeam }: TeamInfoProps) {
 		fetchKey,
 		() => {
 			if (isSearching && (otherTeam || matchType)) {
-				return getSearchedLogsPage(index, teamId, otherTeam, matchType, searchMap);
+				return getSearchedLogsPage(index, teamUuid, otherTeam, matchType, searchMap);
 			} else if (isMyTeam) {
 				return paginateGameMatches({
 					page: index,
 					size: 10,
-					teamId: teamId
+					teamUuid: teamUuid
 				});
 			}
 		}
@@ -115,7 +115,7 @@ export function MatchHistory({ teamId, isPublic, isMyTeam }: TeamInfoProps) {
 		if (isSearching) {
 			handleClearSearch();
 		}
-	}, [isSearching, teamId]);
+	}, [isSearching, teamUuid]);
 
 	if (matchError) return <div>Error loading data</div>;
 
@@ -176,8 +176,8 @@ export function MatchHistory({ teamId, isPublic, isMyTeam }: TeamInfoProps) {
 								key={match.id}
 								match={match}
 								isPublic={isPublic}
-								thisTeamId={teamId}
-								ourTeamId={teamStore.team ? teamStore.team.id : undefined} />
+								thisTeamUuid={teamUuid}
+								ourTeamUuid={teamStore.team ? teamStore.team.uuid : undefined} />
 						))
 					) : (
 						<tr className="text-center py-8 text-gray-500"><td>No matches found</td></tr>
@@ -192,15 +192,15 @@ export function MatchHistory({ teamId, isPublic, isMyTeam }: TeamInfoProps) {
 
 export interface MatchHistoryProps {
 	match: GameMatchDTO;
-	thisTeamId: number;
-	ourTeamId?: number;
+	thisTeamUuid: string;
+	ourTeamUuid?: string;
 	isPublic: boolean
 }
-export function MatchHistoryCard({ match, thisTeamId, isPublic, ourTeamId }: MatchHistoryProps) {
-	const playerOrder = match.teamOneId === thisTeamId ? 'GREEN' : 'BLUE';
+export function MatchHistoryCard({ match, thisTeamUuid, isPublic, ourTeamUuid }: MatchHistoryProps) {
+	const playerOrder = match.teamOneUuid === thisTeamUuid ? 'GREEN' : 'BLUE';
 
-	const opponentTeamName = match.teamOneId === thisTeamId ? match.teamTwoName : match.teamOneName;
-	const opponentTeamId = match.teamOneId === thisTeamId ? match.teamTwoId : match.teamOneId;
+	const opponentTeamName = match.teamOneUuid === thisTeamUuid ? match.teamTwoName : match.teamOneName;
+	const opponentTeamUuid = match.teamOneUuid === thisTeamUuid ? match.teamTwoUuid : match.teamOneUuid;
 	let ourResult;
 	switch (match.status) {
 		case 'DRAW':
@@ -210,10 +210,10 @@ export function MatchHistoryCard({ match, thisTeamId, isPublic, ourTeamId }: Mat
 			ourResult = 'loading';
 			break;
 		case 'TEAM_ONE_WIN':
-			ourResult = match.teamOneId === ourTeamId ? 'WON' : 'LOST';
+			ourResult = match.teamOneUuid === ourTeamUuid ? 'WON' : 'LOST';
 			break;
 		case 'TEAM_TWO_WIN':
-			ourResult = match.teamTwoId === ourTeamId ? 'WON' : 'LOST';
+			ourResult = match.teamTwoUuid === ourTeamUuid ? 'WON' : 'LOST';
 			break;
 		default:
 			ourResult = 'UNKNOWN';
@@ -222,7 +222,7 @@ export function MatchHistoryCard({ match, thisTeamId, isPublic, ourTeamId }: Mat
 	return (
 		<tr>
 			<td className="text-nowrap text-ellipsis overflow-hidden">
-				<LinkedTeamName teamName={opponentTeamName} teamId={opponentTeamId} myTeamId={ourTeamId} />
+				<LinkedTeamName teamName={opponentTeamName} teamUuid={opponentTeamUuid} myTeamUuid={ourTeamUuid} />
 			</td>
 
 			<td>

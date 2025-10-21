@@ -7,7 +7,7 @@
 import type { SubmissionDTO } from "./submissionDTO";
 
 export interface SelfTeamDto {
-  id: number;
+  uuid: string;
   name: string;
   glicko: number;
   matchesPlayed: number;

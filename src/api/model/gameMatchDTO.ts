@@ -11,8 +11,8 @@ export interface GameMatchDTO {
   id?: number;
   teamOneName: string;
   teamTwoName: string;
-  teamOneId: number;
-  teamTwoId: number;
+  teamOneUuid: string;
+  teamTwoUuid: string;
   submissionOneName?: string;
   submissionTwoName?: string;
   status?: GameMatchDTOStatus;

@@ -14,20 +14,20 @@ import { WDLView } from '../v2/WDLView';
 import { getCurrentTeam, getTeam } from '@/api/bytefight';
 
 interface PublicTeamPageProps {
-  params: Promise<{ id: number }>;
+  params: Promise<{ uuid: string }>;
 }
 
 export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
-  const teamId = (await params).id;
+  const teamUuid = (await params).uuid;
   
-  const myTeamId = await getCurrentTeam().then((team) => team.id).catch((e: any) => null);
-  const team = await getTeam(teamId).catch(() => null);
+  const myTeamUuid = await getCurrentTeam().then((team) => team.uuid).catch((e: any) => null);
+  const team = await getTeam(teamUuid).catch(() => null);
 
   if (!team) {
     return notFound();
   }
 
-  const isMyTeam = (myTeamId != null) && team.id == myTeamId;
+  const isMyTeam = (myTeamUuid != null) && team.uuid == myTeamUuid;
 
   return (
     <>
@@ -43,14 +43,14 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
 
         <div className='team-page-cards-layout'>
           <div className='row-span-2 col-span-1'>
-            <MatchHistory isMyTeam={true} teamId={teamId} isPublic={false} />
+            <MatchHistory isMyTeam={true} teamUuid={teamUuid} isPublic={false} />
           </div>
 
           <div className='row-span-1 col-span-1'>
             <WDLView />
           </div>
           <div className='row-span-1 col-span-1'>
-            <EloGraph teamId={teamId} isMyTeam={true} isPublic={false} />
+            <EloGraph teamUuid={teamUuid} isMyTeam={true} isPublic={false} />
           </div>
         </div>
 

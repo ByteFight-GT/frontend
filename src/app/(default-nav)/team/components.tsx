@@ -92,7 +92,7 @@ export function ScrimmageButton({ teamId }: ScrimmageButtonProps) {
 
   const isSelf = !teamId;
   if (!teamId) {
-    teamId = teamStore.team?.id?.toString();
+    teamId = teamStore.team?.uuid?.toString();
   }
 
   const handleCancel = () => {

@@ -6,7 +6,7 @@
  */
 
 export interface GlickoHistoryDTO {
-  teamId?: number;
+  teamUuid?: string;
   glicko?: number;
   saveDate?: string;
 }

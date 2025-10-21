@@ -9,14 +9,14 @@ import './EloHistory.css';
 import { TESTDATA_glickoHistory } from "../testdata";
 import { getGlickoHistory } from "@/api/bytefight";
 
-export function EloGraph({ teamId, isPublic }: TeamInfoProps) {
+export function EloGraph({ teamUuid, isPublic }: TeamInfoProps) {
 	const ratingHistoryURL = React.useMemo(() => (
-		isPublic && teamId?
-			'/api/v1/team/public/glicko-history?teamId=' + teamId :
+		isPublic && teamUuid?
+			'/api/v1/team/public/glicko-history?teamId=' + teamUuid :
 			'/api/v1/team/glicko-history'
-		), [isPublic, teamId]
+		), [isPublic, teamUuid]
 	);
-	const ratingHistorySWRFetcher = React.useCallback(() => getGlickoHistory(teamId), [isPublic, teamId]);
+	const ratingHistorySWRFetcher = React.useCallback(() => getGlickoHistory(teamUuid), [isPublic, teamUuid]);
 
 	const { data: glickoHistory } = useSWR(ratingHistoryURL, ratingHistorySWRFetcher);	
 	if (!glickoHistory) return <div>Loading...</div>;   
