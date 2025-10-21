@@ -37,8 +37,6 @@ export async function orvalServerMutator<T>(
 
   const res = await fetch(abs(url), { ...init, headers, body, cache: 'no-store' });
 
-  console.log(res)
-
   if (!res.ok) {
     let problem: ProblemDetail | undefined;
     try { problem = await res.json(); } catch { }

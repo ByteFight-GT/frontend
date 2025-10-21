@@ -3,7 +3,7 @@
 import { MatchHistory } from './v2/MatchHistory';
 import { getSession } from '@/api/get';
 import { createClient } from '@/utils/server';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { TeamInfoHeaderLeft } from './v2/TeamInfoHeaderLeft';
 import { EloGraph } from './v2/EloHistory';
 
@@ -17,13 +17,19 @@ import { getCurrentTeam } from '@/api/bytefight';
 export default async function TeamPage() {
   const session = await getSession();
 
-  const myTeamId = await getCurrentTeam().then((team) => team.id).catch((e: any) => null);
+  const myTeam = await getCurrentTeam().catch(e => null);
+
+  if(!myTeam) {
+    return notFound();
+  }
+
+  const myTeamId = myTeam?.id;
 
   return (
     <>
       <div className="team-info-page">
 
-        <TeamTitleLine />
+        <TeamTitleLine team={myTeam} />
         <div className='flex justify-between flex-wrap gap-8'>
           <TeamInfoHeaderLeft />
           <TeamInfoHeaderRight />
