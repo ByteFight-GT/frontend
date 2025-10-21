@@ -62,7 +62,7 @@ export function MatchHistory({ teamUuid, isPublic, isMyTeam }: TeamInfoProps) {
 		() => {
 			if (isSearching && (otherTeam || matchType)) {
 				return getSearchedLogsPage(index, teamUuid, otherTeam, matchType, searchMap);
-			} else if (isMyTeam) {
+			} else {
 				return paginateGameMatches({
 					page: index,
 					size: 10,
