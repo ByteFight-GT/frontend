@@ -6,5 +6,5 @@
  */
 
 export type SetCurrentSubmissionParams = {
-  submissionId: number;
+  submissionUuid: string;
 };

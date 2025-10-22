@@ -1,7 +1,7 @@
 import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../../components";
 import { SubmissionHistory } from "./components";
-import { getSession, getTeamSubmissions } from "@/api/get";
+import { getSession } from "@/api/get";
 import {
   Breadcrumb,
   BreadcrumbItem,

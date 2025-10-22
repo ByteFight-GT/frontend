@@ -7,11 +7,10 @@
 import type { SubmissionDTOValidity } from "./submissionDTOValidity";
 
 export interface SubmissionDTO {
-  id?: number;
-  teamId?: number;
-  validity?: SubmissionDTOValidity;
-  createdAt?: string;
-  name?: string;
-  storagePath?: string;
-  isAutoSet?: boolean;
+  uuid: string;
+  teamUuid: string;
+  validity: SubmissionDTOValidity;
+  createdAt: string;
+  name: string;
+  isAutoSet: boolean;
 }

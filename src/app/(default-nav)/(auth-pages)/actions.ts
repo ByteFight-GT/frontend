@@ -8,7 +8,6 @@ import { createClient } from '@/utils/server'
 import { encodedRedirect } from '@/utils/utils';
 import { isNameExist } from '@/api/get';
 import { cookies } from 'next/headers';
-import { postCreatePlayer } from '@/api/post';
 import apiFetch from '../../../api/apiFetch';
 import { ProblemDetail } from '@/app/types/problem-detail';
 import { ApiError } from '@/app/types/api-error';

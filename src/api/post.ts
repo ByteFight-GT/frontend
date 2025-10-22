@@ -5,33 +5,6 @@ import { ApiError } from "@/app/types/api-error";
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
-export async function postUploadSubmission(file: File, isAutoSet: boolean) {
-  const formData = new FormData();
-  formData.append('file', file);
-  formData.append('isAutoSet', isAutoSet.toString());
-
-  return await apiFetch(`/api/v1/submission`, {
-    method: 'POST',
-    body: formData,
-  });
-}
-
-export async function postSetCurrentSubmission(submissionId: number) {
-  return await apiFetch(`/api/v1/team/set-submission?submissionId=${submissionId.toString()}`, {
-    method: 'POST',
-  });
-}
-
-export async function postCreatePlayer(name: string) {
-  const params = new URLSearchParams({
-    name: name,
-  });
-
-  await apiFetch(`/api/v1/player/create?${params}`, {
-    method: 'POST',
-  })
-}
-
 export async function postSetPlayerName(name: string) {
   try {
     const data = await apiFetch(`/api/v1/player/name?name=${name}`, {

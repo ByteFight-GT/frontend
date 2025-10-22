@@ -10,8 +10,8 @@ import type { GameMatchJobReason } from "./gameMatchJobReason";
 
 export interface GameMatchJob {
   gameMatchId?: number;
-  Submission1Path?: string;
-  Submission2Path?: string;
+  submission1Uuid?: string;
+  submission2Uuid?: string;
   source1?: GameMatchJobSource1;
   source2?: GameMatchJobSource2;
   reason?: GameMatchJobReason;

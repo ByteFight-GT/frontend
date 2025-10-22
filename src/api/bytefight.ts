@@ -11,6 +11,8 @@ import type {
   CreateTeamParams,
   CreateTournamentParams,
   DeleteSubmissionParams,
+  DownloadLinkDto,
+  DownloadParams,
   EditTeamDto,
   GameMatchDTO,
   GameMatchJob,
@@ -20,6 +22,7 @@ import type {
   GetGameMatchLogsByGameIdParams,
   GetPlayerByIdParams,
   GetPlayersByTeamIdParams,
+  GetSubmissionDownloadUrlParams,
   GlickoHistoryDTO,
   JoinTeamParams,
   LeaderboardDTO,
@@ -47,8 +50,7 @@ import type {
   Tournament,
   UpdateName200,
   UpdateNameParams,
-  UploadSubmissionBody,
-  UploadSubmissionParams,
+  UploadSubmissionDto,
 } from "./model";
 
 import { orvalServerMutator } from "./orvalServerMutator";
@@ -211,31 +213,23 @@ export const editTeam = async (
   });
 };
 
-export const getUploadSubmissionUrl = (params?: UploadSubmissionParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/submission?${stringifiedParams}`
-    : `/api/v1/submission`;
+export const getUploadSubmissionUrl = () => {
+  return `/api/v1/submission`;
 };
 
 export const uploadSubmission = async (
-  uploadSubmissionBody: UploadSubmissionBody,
-  params?: UploadSubmissionParams,
+  uploadSubmissionDto: UploadSubmissionDto,
   options?: RequestInit,
 ): Promise<SubmissionDTO> => {
   const formData = new FormData();
-  formData.append(`file`, uploadSubmissionBody.file);
+  if (uploadSubmissionDto.file !== undefined) {
+    formData.append(`file`, uploadSubmissionDto.file);
+  }
+  if (uploadSubmissionDto.isAutoSet !== undefined) {
+    formData.append(`isAutoSet`, uploadSubmissionDto.isAutoSet.toString());
+  }
 
-  return orvalServerMutator<SubmissionDTO>(getUploadSubmissionUrl(params), {
+  return orvalServerMutator<SubmissionDTO>(getUploadSubmissionUrl(), {
     ...options,
     method: "POST",
     body: formData,
@@ -266,6 +260,37 @@ export const deleteSubmission = async (
     ...options,
     method: "DELETE",
   });
+};
+
+export const getGetSubmissionDownloadUrlUrl = (
+  params: GetSubmissionDownloadUrlParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/submission/get-download-url?${stringifiedParams}`
+    : `/api/v1/submission/get-download-url`;
+};
+
+export const getSubmissionDownloadUrl = async (
+  params: GetSubmissionDownloadUrlParams,
+  options?: RequestInit,
+): Promise<DownloadLinkDto> => {
+  return orvalServerMutator<DownloadLinkDto>(
+    getGetSubmissionDownloadUrlUrl(params),
+    {
+      ...options,
+      method: "POST",
+    },
+  );
 };
 
 export const getCreateScrimmageMatchUrl = (
@@ -535,6 +560,33 @@ export const register = async (
   });
 };
 
+export const getDownloadUrl = (uuid: string, params: DownloadParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/files/${uuid}?${stringifiedParams}`
+    : `/files/${uuid}`;
+};
+
+export const download = async (
+  uuid: string,
+  params: DownloadParams,
+  options?: RequestInit,
+): Promise<Blob> => {
+  return orvalServerMutator<Blob>(getDownloadUrl(uuid, params), {
+    ...options,
+    method: "GET",
+  });
+};
+
 /**
  * @summary Get current user's team
  */
@@ -559,17 +611,6 @@ export const getTeamSubmissions = async (
   options?: RequestInit,
 ): Promise<SubmissionDTO[]> => {
   return orvalServerMutator<SubmissionDTO[]>(getGetTeamSubmissionsUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
-export const getVerifyStorageUrl = () => {
-  return `/api/v1/storage/verify`;
-};
-
-export const verifyStorage = async (options?: RequestInit): Promise<string> => {
-  return orvalServerMutator<string>(getVerifyStorageUrl(), {
     ...options,
     method: "GET",
   });

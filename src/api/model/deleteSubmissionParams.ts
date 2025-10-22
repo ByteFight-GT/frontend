@@ -6,5 +6,5 @@
  */
 
 export type DeleteSubmissionParams = {
-  submissionId: number;
+  submissionUuid: string;
 };

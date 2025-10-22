@@ -114,15 +114,6 @@ export async function getSearchedLogsPage(page: number, teamId: string, otherTea
 }
 
 
-export async function getTeamSubmissions() {
-  return await apiFetch(`/api/v1/submission/team`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    }
-  });
-}
-
 export async function getTeamsWithSubmission() {
   const response = await fetch(`${WEBSERVER}/api/v1/team/public/teams-with-submission`, {
     method: 'GET',

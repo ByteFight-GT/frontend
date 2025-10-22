@@ -21,16 +21,14 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
 
   let team;
 
-  if (session) {
-    team = await getCurrentTeam();
+  if (session.isAuthenticated) {
+    team = await getCurrentTeam().catch((e) => null);
   }
 
   let status = "No Team";
   let hasSubmission = false;
 
-  if (session) {
-    const team = await getCurrentTeam();
-    console.log(team);
+  if (team) {
     if (team.currentSubmissionDTO) {
       hasSubmission = true
       status = team.currentSubmissionDTO.validity!;
