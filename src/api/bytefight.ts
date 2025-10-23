@@ -262,37 +262,6 @@ export const deleteSubmission = async (
   });
 };
 
-export const getGetSubmissionDownloadUrlUrl = (
-  params: GetSubmissionDownloadUrlParams,
-) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/submission/get-download-url?${stringifiedParams}`
-    : `/api/v1/submission/get-download-url`;
-};
-
-export const getSubmissionDownloadUrl = async (
-  params: GetSubmissionDownloadUrlParams,
-  options?: RequestInit,
-): Promise<DownloadLinkDto> => {
-  return orvalServerMutator<DownloadLinkDto>(
-    getGetSubmissionDownloadUrlUrl(params),
-    {
-      ...options,
-      method: "POST",
-    },
-  );
-};
-
 export const getCreateScrimmageMatchUrl = (
   params: CreateScrimmageMatchParams,
 ) => {
@@ -614,6 +583,37 @@ export const getTeamSubmissions = async (
     ...options,
     method: "GET",
   });
+};
+
+export const getGetSubmissionDownloadUrlUrl = (
+  params: GetSubmissionDownloadUrlParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/submission/get-download-url?${stringifiedParams}`
+    : `/api/v1/submission/get-download-url`;
+};
+
+export const getSubmissionDownloadUrl = async (
+  params: GetSubmissionDownloadUrlParams,
+  options?: RequestInit,
+): Promise<DownloadLinkDto> => {
+  return orvalServerMutator<DownloadLinkDto>(
+    getGetSubmissionDownloadUrlUrl(params),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
 };
 
 export const getGetRemainingScrimmagesUrl = () => {
