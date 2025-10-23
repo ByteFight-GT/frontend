@@ -57,13 +57,15 @@ export function EditTeam() {
 		setError(null);
 
 		try {
-			editTeam({ name, quote });
+			await editTeam({ name, quote });
 			toast.success("Team updated successfully");
 			setIsDialogOpen(false);
 		} catch (e) {
 			if (e instanceof ApiError) {
-				toast.error(e.message);
+				toast.error(e.problem?.detail || e.message);
 			}
+		} finally {
+			setIsSaving(false);
 		}
 	};
 

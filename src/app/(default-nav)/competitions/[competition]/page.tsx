@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { DocsButton, InfoAccordion, InstallButton, YouTubeGallery } from "./components";
 import { getCurrentTeam } from "@/api/bytefight";
+import { SelfTeamDto } from "@/api/model";
 
 
 
@@ -19,7 +20,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
 
   const session = await getSession();
 
-  let team;
+  let team: SelfTeamDto | null = null;
 
   if (session.isAuthenticated) {
     team = await getCurrentTeam().catch((e) => null);
