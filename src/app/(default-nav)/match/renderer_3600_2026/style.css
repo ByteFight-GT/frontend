@@ -1,0 +1,16 @@
+body {
+	background-color: #161616;
+}
+
+.canvas-container {
+	position: relative;
+}
+canvas {
+	position: absolute;
+	top: 0;
+	left: 0;
+	border: 1px solid #fff1;
+	border-radius: 2px;
+	image-rendering: pixelated;
+	transform: scale(4) translateX(37.5%) translateY(37.5%);
+}
