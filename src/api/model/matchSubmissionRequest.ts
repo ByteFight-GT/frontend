@@ -7,10 +7,10 @@
 import type { MatchSubmissionRequestReason } from "./matchSubmissionRequestReason";
 
 export interface MatchSubmissionRequest {
-  team1Id?: number;
-  team2Id?: number;
-  submission1Id?: number;
-  submission2Id?: number;
+  team1Uuid?: string;
+  team2Uuid?: string;
+  submission1Uuid?: string;
+  submission2Uuid?: string;
   reason?: MatchSubmissionRequestReason;
   map?: string;
 }

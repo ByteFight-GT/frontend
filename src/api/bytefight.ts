@@ -5,6 +5,7 @@
  * OpenAPI spec version: v0
  */
 import type {
+  AdminListGameMatchesParams,
   ChallongeMatchDTO,
   CheckUsernameAvailability200,
   CreateScrimmageMatchParams,
@@ -27,6 +28,7 @@ import type {
   JoinTeamParams,
   LeaderboardDTO,
   MatchMakingEvent,
+  MatchMakingStatusDto,
   MatchSubmissionRequest,
   PagedModelGameMatchDTO,
   PagedModelLeaderboardDTO,
@@ -513,6 +515,17 @@ export const handleMatchResults = async (
   });
 };
 
+export const getCreateBackupUrl = () => {
+  return `/api/v1/database-backup/backup`;
+};
+
+export const createBackup = async (options?: RequestInit): Promise<string> => {
+  return orvalServerMutator<string>(getCreateBackupUrl(), {
+    ...options,
+    method: "POST",
+  });
+};
+
 export const getRegisterUrl = () => {
   return `/api/v1/auth/signup`;
 };
@@ -779,6 +792,22 @@ export const getPermissions = async (
     ...options,
     method: "GET",
   });
+};
+
+export const getGetMatchMakingStatusUrl = () => {
+  return `/api/v1/public/matches/status`;
+};
+
+export const getMatchMakingStatus = async (
+  options?: RequestInit,
+): Promise<MatchMakingStatusDto> => {
+  return orvalServerMutator<MatchMakingStatusDto>(
+    getGetMatchMakingStatusUrl(),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
 };
 
 export const getGetLeaderboardAllUrl = () => {
@@ -1097,4 +1126,44 @@ export const getCurrentUser = async (
     ...options,
     method: "GET",
   });
+};
+
+export const getAdminListGameMatchesUrl = (
+  params: AdminListGameMatchesParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["status", "reason"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? "null" : v.toString());
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/game-match?${stringifiedParams}`
+    : `/api/v1/admin/game-match`;
+};
+
+export const adminListGameMatches = async (
+  params: AdminListGameMatchesParams,
+  options?: RequestInit,
+): Promise<PagedModelGameMatchDTO> => {
+  return orvalServerMutator<PagedModelGameMatchDTO>(
+    getAdminListGameMatchesUrl(params),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
 };
