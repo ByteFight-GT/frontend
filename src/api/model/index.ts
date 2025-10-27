@@ -78,3 +78,4 @@ export * from "./updateNameParams";
 export * from "./uploadSubmissionBody";
 export * from "./uploadSubmissionDto";
 export * from "./uploadSubmissionParams";
+export * from "./ping200";

@@ -36,6 +36,7 @@ import type {
   PaginateGameMatchesParams,
   PaginateLeaderboardParams,
   PermissionsDTO,
+  Ping200,
   PublicPlayerDto,
   PublicTeamDto,
   RegisterUserDto,
@@ -1052,6 +1053,17 @@ export const getCurrentPlayer = async (
   options?: RequestInit,
 ): Promise<SelfPlayerDto> => {
   return orvalServerMutator<SelfPlayerDto>(getGetCurrentPlayerUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getPingUrl = () => {
+  return `/api/v1/ping`;
+};
+
+export const ping = async (options?: RequestInit): Promise<Ping200> => {
+  return orvalServerMutator<Ping200>(getPingUrl(), {
     ...options,
     method: "GET",
   });
