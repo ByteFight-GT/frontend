@@ -7,7 +7,7 @@
 import type { GameMatchResultStatus } from "./gameMatchResultStatus";
 
 export interface GameMatchResult {
-  matchId?: number;
+  matchUuid?: string;
   status?: GameMatchResultStatus;
   matchLog?: string;
 }

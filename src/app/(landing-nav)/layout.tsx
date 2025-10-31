@@ -3,6 +3,7 @@ import "../globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
+import { ConnectionBanner } from "@/components/connection-banner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
