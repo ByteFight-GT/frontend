@@ -3,7 +3,7 @@
 import React from "react";
 import { PencilIcon } from "lucide-react";
 import { toast } from "sonner";
-import useSWR, { mutate } from "swr";
+import useSWR from "swr";
 
 import { editTeam, getCurrentTeam } from "@/api/bytefight";
 import { Button } from "@/components/ui/button";

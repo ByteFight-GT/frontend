@@ -6,7 +6,6 @@ import useSWR from "swr";
 import { TeamInfoProps } from "../types";
 import './EloHistory.css';
 
-import { TESTDATA_glickoHistory } from "../testdata";
 import { getGlickoHistory } from "@/api/bytefight";
 
 export function EloGraph({ teamUuid, isPublic }: TeamInfoProps) {
@@ -16,7 +15,7 @@ export function EloGraph({ teamUuid, isPublic }: TeamInfoProps) {
 			'/api/v1/team/glicko-history'
 		), [isPublic, teamUuid]
 	);
-	const ratingHistorySWRFetcher = React.useCallback(() => getGlickoHistory(teamUuid), [isPublic, teamUuid]);
+	const ratingHistorySWRFetcher = React.useCallback(() => getGlickoHistory(teamUuid), [teamUuid]);
 
 	const { data: glickoHistory } = useSWR(ratingHistoryURL, ratingHistorySWRFetcher);	
 	if (!glickoHistory) return <div>Loading...</div>;   
@@ -52,6 +51,9 @@ export function EloGraph({ teamUuid, isPublic }: TeamInfoProps) {
 	);
 }
 
+/**
+ * Thing that shows up when you hover over the elo graph
+ */
 const CustomTooltip: React.FC<TooltipProps<number, string>> = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
@@ -59,7 +61,9 @@ const CustomTooltip: React.FC<TooltipProps<number, string>> = ({ active, payload
         {payload.map((pld, i) => (
           <div className="team-elo-chart-info-row" key={`${pld.name}-${i}`}>
             <div>
-              {pld.name}: {pld.value}
+							<span className="text-muted-foreground text-sm">{label} Matches Ago</span>
+							<br />
+              {pld.name}: {pld.value?.toFixed(0)}
             </div>
           </div>
         ))}

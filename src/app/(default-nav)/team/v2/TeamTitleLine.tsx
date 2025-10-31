@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { TextSkeleton } from '@/components/skeleton';
-import { useTeamStore } from '../teamStore';
 import './TeamInfoHeader.css';
 import { MessageCircleMoreIcon } from 'lucide-react';
 import { PublicTeamDto } from '@/api/model';

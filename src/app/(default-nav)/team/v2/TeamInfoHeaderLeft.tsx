@@ -3,7 +3,6 @@
 import React from 'react';
 import { formatDateTime, formatPlural } from '../../util/util';
 import { TextSkeleton } from '@/components/skeleton';
-import { useTeamStore } from '../teamStore';
 
 import './TeamInfoHeader.css';
 import { PublicTeamDto, SelfTeamDto } from '@/api/model';

@@ -2,7 +2,6 @@
 
 import React from "react";
 import './WDLView.css';
-import { useTeamStore } from "../teamStore";
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
 
 export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {

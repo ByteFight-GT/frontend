@@ -6,7 +6,7 @@ import useSWR from 'swr';
 import './MatchHistory.css';
 
 import { useTeamStore } from '../teamStore';
-import { MatchData, TeamInfoProps } from '../types';
+import { TeamInfoProps } from '../types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -14,10 +14,9 @@ import { Button } from '@/components/ui/button';
 import ArrowNav from '@/components/ui/arrow_nav';
 import LinkedTeamName from '@/components/linked-team-name';
 import { MATCH_TYPES } from '../types';
-import { TESTDATA_matchHistory } from '../testdata';
 import { statusColors, timeAgo } from '../../util/util';
 import { ClockIcon, MoveUpRightIcon } from 'lucide-react';
-import { getCurrentTeam, paginateGameMatches, searchGameMatches } from '@/api/bytefight';
+import { paginateGameMatches, searchGameMatches } from '@/api/bytefight';
 import { GameMatchDTO } from '@/api/model';
 
 function getSearchedLogsPage(page: number, teamUuid: string, otherTeam: string, matchType: string, map: string) {
@@ -41,7 +40,7 @@ function getSearchedLogsPage(page: number, teamUuid: string, otherTeam: string, 
 	})
 }
 
-export function MatchHistory({ teamUuid, isPublic, isMyTeam }: TeamInfoProps) {
+export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 	const [index, setIndex] = React.useState(0);
 	const [totalPages, setTotalPages] = React.useState(0);
 	const [otherTeam, setOtherTeam] = React.useState('');
