@@ -5,6 +5,7 @@ import Game from './Game';
 import Selector from './Selector';
 import Navigation from './Navigation';
 import { processData} from "../replay/process_replay"
+import { Game_2026_3600 } from '../renderer_3600_2026/Game';
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
@@ -138,10 +139,9 @@ const handleSpeedChange = (event) => {
           <p>Player Order is not specified</p>
         )
      }
-     <Game
-       currentMatchStateIndex={currentMatchStateIndex}
-       matchStates={matchStates}
-     />
+
+     <Game_2026_3600 />
+
       {validationMatch ? (
         <p className="text-red-500">This is a validation match. No gameplay data is available.</p>
       ) : (
