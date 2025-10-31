@@ -31,7 +31,7 @@ export function EloGraph({ teamUuid, isPublic }: TeamInfoProps) {
 			<ResponsiveContainer width="100%" height="100%">
 				<LineChart margin={{left: 0, right: 0, top: 20, bottom: 60}} data={formattedData}>
 
-					<XAxis reversed dataKey="i">
+					<XAxis dataKey="i">
 						<Label value="# Matches Ago" position="insideBottom" offset={-10} />
 					</XAxis>
 					<YAxis />
