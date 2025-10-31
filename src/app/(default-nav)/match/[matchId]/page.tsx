@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import Renderer from '../components/Renderer';
+import Renderer from '../renderer_2025/Renderer';
 import { useSearchParams, useParams } from 'next/navigation';
 
 
