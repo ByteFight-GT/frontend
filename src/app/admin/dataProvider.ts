@@ -43,7 +43,7 @@ export const springDataProvider: DataProvider = {
   async getList(resource, params) {
     const url = buildQuery(resource, params);
     const { json } = await httpClient(url);
-    return { data: json.content, total: json.totalElements };
+    return { data: json.content, total: json.page.totalElements };
   },
 
   getOne: async (resource, { id }) => {
