@@ -6,33 +6,29 @@ import { TextSkeleton } from '@/components/skeleton';
 import { useTeamStore } from '../teamStore';
 
 import './TeamInfoHeader.css';
+import { PublicTeamDto, SelfTeamDto } from '@/api/model';
 
-export const TeamInfoHeaderLeft = () => {
-	const teamStore = useTeamStore();
-	
-	if (teamStore.error) {
-		return null;
-	}
-
+export const TeamInfoHeaderLeft = ({team} : {team: PublicTeamDto | SelfTeamDto}) => {
 	return (
 		<div className='team-info-subheader'>
 
 			<div className='team-info-subheader'>
 				<div className='team-info-subheader-item'>
-					<TextSkeleton show={!teamStore.team} width="20em">
+					<TextSkeleton show={!team} width="20em">
 						<p>Team Created </p>
-						{teamStore.team && <p className='team-info-subheader-value'>{formatDateTime(teamStore.team.creationDateTime)}</p>}
+						{team && <p className='team-info-subheader-value'>{formatDateTime(team.creationDateTime)}</p>}
 					</TextSkeleton>
 				</div>
 				<div className='team-info-subheader-item'>
-					<TextSkeleton show={!teamStore.team} width="20em">
+					{("teamCode" in team) && <TextSkeleton show={!team} width="20em">
 						<p>Team Code: </p>
-						{teamStore.team && <p className='team-info-subheader-value'>{teamStore.team.teamCode}</p>}
-					</TextSkeleton>
+						{team && <p className='team-info-subheader-value'>{team.teamCode}</p>}
+					</TextSkeleton>}
+					
 				</div>
 				<div className='team-info-subheader-item'>
-					<TextSkeleton show={!teamStore.team} width="20em">
-						{teamStore.team && <p className='team-info-subheader-value'>{formatPlural(teamStore.team.numberOfPlayers, 'Member', 'Members')}</p>}
+					<TextSkeleton show={!team} width="20em">
+						{team && <p className='team-info-subheader-value'>{formatPlural(team.numberOfPlayers, 'Member', 'Members')}</p>}
 					</TextSkeleton>
 				</div>
 			</div>

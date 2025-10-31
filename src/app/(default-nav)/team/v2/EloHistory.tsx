@@ -1,36 +1,24 @@
 'use client';
 
 import React from "react";
-import { getMyGlickoHistory, getPublicGlickoHistory } from "@/api/get";
-import { Line, LineChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label } from "recharts";
+import { Line, LineChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps } from "recharts";
 import useSWR from "swr";
 import { TeamInfoProps } from "../types";
 import './EloHistory.css';
 
 import { TESTDATA_glickoHistory } from "../testdata";
+import { getGlickoHistory } from "@/api/bytefight";
 
-export function EloGraph({ session, teamId, isPublic }: TeamInfoProps) {
-
+export function EloGraph({ teamUuid, isPublic }: TeamInfoProps) {
 	const ratingHistoryURL = React.useMemo(() => (
-		isPublic && teamId?
-			'/api/v1/team/public/glicko-history?teamId=' + teamId :
+		isPublic && teamUuid?
+			'/api/v1/team/public/glicko-history?teamId=' + teamUuid :
 			'/api/v1/team/glicko-history'
-		), [isPublic, teamId]
+		), [isPublic, teamUuid]
 	);
-	const ratingHistorySWRFetcher = React.useCallback(() => (
-		isPublic && teamId? 
-			getPublicGlickoHistory(teamId) : 
-		session?
-			getMyGlickoHistory(session?.access_token) :
-		// else:
-			Promise.resolve(null)
-	), [isPublic, teamId, session]);
+	const ratingHistorySWRFetcher = React.useCallback(() => getGlickoHistory(teamUuid), [isPublic, teamUuid]);
 
-	//const { data: glickoHistory } = useSWR(ratingHistoryURL, ratingHistorySWRFetcher);
-	
-	const glickoHistory = TESTDATA_glickoHistory;
-	
-
+	const { data: glickoHistory } = useSWR(ratingHistoryURL, ratingHistorySWRFetcher);	
 	if (!glickoHistory) return <div>Loading...</div>;   
 
 	const formattedData = glickoHistory.map((entry, i) => ({
@@ -49,7 +37,7 @@ export function EloGraph({ session, teamId, isPublic }: TeamInfoProps) {
 					</XAxis>
 					<YAxis />
 
-					<Tooltip animationDuration={0} animationEasing="linear" content={CustomTooltip} />
+					<Tooltip animationDuration={0} animationEasing="linear" content={<CustomTooltip />} />
 					
 					<Line 
 					animationDuration={0}
@@ -64,19 +52,19 @@ export function EloGraph({ session, teamId, isPublic }: TeamInfoProps) {
 	);
 }
 
-const CustomTooltip = ({ active, payload, label }) => {
-	if (active && payload && payload.length) {
-
-		return (
-			<div className="team-elo-chart-tooltip">
-				{payload.map((pld, i) => (
-					<div className="team-elo-chart-info-row" key={pld.name}>
-						<div>{pld.name}: {pld.value}</div>
-					</div>
-				))}
-			</div>
-		);
-	}
-	return null;
+const CustomTooltip: React.FC<TooltipProps<number, string>> = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="team-elo-chart-tooltip">
+        {payload.map((pld, i) => (
+          <div className="team-elo-chart-info-row" key={`${pld.name}-${i}`}>
+            <div>
+              {pld.name}: {pld.value}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return null;
 };
-

@@ -2,17 +2,27 @@
 
 import { cookies } from "next/headers";
 import apiFetch from "./apiFetch";
+import { getCurrentUser } from "./bytefight";
+import { SelfUserDto } from "./model";
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
-export async function getSession() {
+export interface SessionInfo {
+  isAuthenticated: boolean;
+  user: SelfUserDto | null;
+};
+
+export async function getSession(): Promise<SessionInfo> {
   try {
-    const user = await apiFetch(`/api/v1/auth/me`, {
-      cache: 'no-store',
-    });
-    return { isAuthenticated: true, user };
+    return {
+      isAuthenticated: true,
+      user: await getCurrentUser()
+    } 
   } catch (e) {
-    return { isAuthenticated: false, user: null };
+    return {
+      isAuthenticated: false,
+      user: null
+    };
   }
 }
 
@@ -47,44 +57,6 @@ export async function getPlayersByTeamId(teamId: number, jwt: string) {
   });
   const players = await response.json();
   return players;
-}
-
-export async function getTeam() {
-  try {
-    return await apiFetch(`/api/v1/team/my-team`, {
-      method: 'GET'
-    });
-  } catch(e) {
-    return { error: 'Team not found!' };
-  }
-}
-
-export async function getPublicTeamById(teamId: string) {
-  return await apiFetch(`/api/v1/team/public/team?teamId=${teamId}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    }
-  });
-}
-
-export async function getPublicGlickoHistory(teamId: string) {
-  return await apiFetch(`/api/v1/team/public/glicko-history?teamId=${teamId}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    }
-  }
-  );
-}
-
-export async function getMyGlickoHistory() {
-  return await apiFetch(`/api/v1/team/my-glicko-history`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  })
 }
 
 export async function getMyLogs(jwt: string) {
@@ -141,15 +113,6 @@ export async function getSearchedLogsPage(page: number, teamId: string, otherTea
   });
 }
 
-
-export async function getTeamSubmissions() {
-  return await apiFetch(`/api/v1/submission/team`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    }
-  });
-}
 
 export async function getTeamsWithSubmission() {
   const response = await fetch(`${WEBSERVER}/api/v1/team/public/teams-with-submission`, {

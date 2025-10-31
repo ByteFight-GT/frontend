@@ -5,18 +5,18 @@ import Link from "next/link";
 
 interface LinkedTeamNameProps {
   teamName: string;
-  teamId: number;
-  myTeamId?: number;
+  teamUuid: string;
+  myTeamUuid?: string;
 }
-export default function LinkedTeamName({ teamName, teamId, myTeamId}: LinkedTeamNameProps) {
+export default function LinkedTeamName({ teamName, teamUuid, myTeamUuid}: LinkedTeamNameProps) {
   return (
     <div>
-      {myTeamId ?
-        <Link href={teamId == myTeamId ? "/team" : `/team/${teamId}` } className='hover:underline text-blue-500'>
+      {myTeamUuid ?
+        <Link href={teamUuid == myTeamUuid ? "/team" : `/team/${teamUuid}` } className='hover:underline text-blue-500'>
             {teamName}
         </Link>
         :
-        <Link href={`/team/${teamId}`} className='hover:underlin text-blue-500'>
+        <Link href={`/team/${teamUuid}`} className='hover:underlin text-blue-500'>
             {teamName}
         </Link>
       }

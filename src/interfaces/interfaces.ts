@@ -38,21 +38,6 @@ export interface Competition {
     totalPages: number;
   }
 
-  export interface Page<T> {
-    content: T;
-    page: Metadata;
-    };
-
-export interface Leaderboard {
-    teamId: string;
-    teamName: string;
-    rank: number;
-    glicko: number;
-    members: string[];
-    quote: string;
-    // Add other properties as needed
-}
-
 export enum MatchReason {
     VALIDATION = "VALIDATION",
     SCRIMMAGE = "SCRIMMAGE",

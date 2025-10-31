@@ -15,10 +15,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
-import {
-    Leaderboard, Page
-} from "@/interfaces/interfaces"
-import { fuzzySearchTeam, getLeaderboardPublicPage, getTeam } from "@/api/get";
+import { fuzzySearchTeam, getLeaderboardPublicPage } from "@/api/get";
 import ArrowNav from "@/components/ui/arrow_nav";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
@@ -28,6 +25,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from "@/components/ui/button";
 import { Icon, Swords } from "lucide-react";
 import { ScrimmageButton } from "../team/components";
+import { getCurrentTeam, paginateLeaderboard } from "@/api/bytefight";
+import { LeaderboardDTO } from "@/api/model";
 
 export default function WholeLeaderboard({session}: {session: any}) {
     const [teamName, setTeamName] = useState("");
@@ -105,26 +104,26 @@ export function LeaderboardTable({
 
     const { data: myTeam, error: teamError } = useSWR(
         session?.access_token ? '/api/v1/team/my-team' : null,
-        () => getTeam()
+        getCurrentTeam
     );
 
     const { data, error } = useSWR(
         `/api/v1/public/leaderboard/all/paginated?page=${index}&size=10`,
-        () => getLeaderboardPublicPage(index, 10)
+        () => paginateLeaderboard({page: index, size: 10})
     );
 
     if (error) return <div>Error loading leaderboard data</div>;
     if (!data) return <div>Loading...</div>;
 
     // Filter teams based on search term (client-side filtering)
-    let displayedTeams = data.content;
-    let totalPages = data.page.totalPages || 1;
+    let displayedTeams = data.content!;
+    let totalPages = data.page!.totalPages || 1;
     
     // If searching, filter the teams by name
     if (isSearching && teamName) {
         console.log("HHERE " + teamName)
         const searchTermLower = teamName.toLowerCase();
-        displayedTeams = data.content.filter((team: Leaderboard) => 
+        displayedTeams = data.content!.filter((team: LeaderboardDTO) => 
             team.teamName.toLowerCase().includes(searchTermLower)
         );
         
@@ -148,17 +147,17 @@ export function LeaderboardTable({
                     </TableHeader>
                     <TableBody>
                         {displayedTeams.length > 0 ? (
-                            displayedTeams.map((team: Leaderboard) => (
-                                <TableRow key={team.teamId}>
+                            displayedTeams.map((team: LeaderboardDTO) => (
+                                <TableRow key={team.teamUuid}>
                                     <TableCell className="font-medium">{team.rank}</TableCell>
                                     <TableCell>
                                         {myTeam ?
-                                            <LinkedTeamName teamName={team.teamName} teamId={team.teamId} myTeamId={myTeam.id}/>
+                                            <LinkedTeamName teamName={team.teamName} teamUuid={team.teamUuid} myTeamUuid={myTeam.uuid}/>
                                             :
-                                            <LinkedTeamName teamName={team.teamName} teamId={team.teamId}/>
+                                            <LinkedTeamName teamName={team.teamName} teamUuid={team.teamUuid}/>
                                         }
                                     </TableCell>
-                                    <TableCell>{team.members.join(", ")}</TableCell>
+                                    <TableCell>{team.members ? team.members.join(", ") : "???"}</TableCell>
                                     <TableCell>
                                         <TooltipProvider>
                                             <Tooltip>
@@ -175,10 +174,10 @@ export function LeaderboardTable({
                                         {team.glicko !== null && team.glicko !== undefined ? team.glicko.toFixed(2) : "N/A"}
                                     </TableCell>
                                     <TableCell>
-                                        {myTeam && (myTeam.id == team.teamId) ?
-                                            <ScrimmageButton leaderboard={true} session={session} teamId={null}/>
+                                        {myTeam && (myTeam.uuid == team.teamUuid) ?
+                                            <ScrimmageButton isSelf={true} teamUuid={team.teamUuid} />
                                             :
-                                            <ScrimmageButton leaderboard={true} session={session} teamId={team.teamId}/>
+                                            <ScrimmageButton isSelf={false} teamUuid={team.teamUuid}/>
                                         }
                                     </TableCell>
                                 </TableRow>

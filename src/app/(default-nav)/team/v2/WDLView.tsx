@@ -3,36 +3,34 @@
 import React from "react";
 import './WDLView.css';
 import { useTeamStore } from "../teamStore";
+import { PublicTeamDto, SelfTeamDto } from "@/api/model";
 
-export function WDLView() {
-
-	const teamStore = useTeamStore();
-
-	const winrate = teamStore.team && teamStore.team.matchesPlayed > 0? 
-		(teamStore.team.numberWins / teamStore.team.matchesPlayed) * 100 : 0;
-	const drawrate = teamStore.team && teamStore.team.matchesPlayed > 0? 
-		(teamStore.team.numberDraws / teamStore.team.matchesPlayed) * 100 : 0;
-	const lossrate = teamStore.team && teamStore.team.matchesPlayed > 0? 
-		(teamStore.team.numberLosses / teamStore.team.matchesPlayed) * 100 : 0;
+export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
+	const winrate = team && team.matchesPlayed > 0? 
+		(team.numberWins / team.matchesPlayed) * 100 : 0;
+	const drawrate = team && team.matchesPlayed > 0? 
+		(team.numberDraws / team.matchesPlayed) * 100 : 0;
+	const lossrate = team && team.matchesPlayed > 0? 
+		(team.numberLosses / team.matchesPlayed) * 100 : 0;
 
 	return (
 		<div className="team-wdl-container">
 			<h2 className="text-xl mb-2">Statistics</h2>
 
-			{teamStore.team && 
+			{team && 
 				<div className="wdl-stats-container">
 
 					<div className="mb-2">
 						<div className="text-4xl font-bold flex justify-between items-center gap-4">
 							<div className="wdl-line-labels-container">
-								<span className="wdl-label-text wins">{teamStore.team.numberWins}W</span>
+								<span className="wdl-label-text wins">{team.numberWins}W</span>
 								&nbsp;-&nbsp;
-								<span className="wdl-label-text draws">{teamStore.team.numberDraws}D</span>
+								<span className="wdl-label-text draws">{team.numberDraws}D</span>
 								&nbsp;-&nbsp;
-								<span className="wdl-label-text losses">{teamStore.team.numberLosses}L</span>
+								<span className="wdl-label-text losses">{team.numberLosses}L</span>
 							</div>
 							<span>
-								{teamStore.team.matchesPlayed}
+								{team.matchesPlayed}
 							</span>
 						</div>
 
@@ -52,7 +50,7 @@ export function WDLView() {
 					</div>
 					
 					<div className="wdl-line-container">
-						{teamStore.team.matchesPlayed > 0? (
+						{team.matchesPlayed > 0? (
 							<>
 								<div className="wdl-line-segment wins" style={{width: `${winrate}%`}} />
 								<div className="wdl-line-segment draws" style={{width: `${drawrate}%`}} />

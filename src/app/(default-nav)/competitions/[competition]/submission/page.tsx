@@ -1,7 +1,7 @@
 import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../../components";
 import { SubmissionHistory } from "./components";
-import { getSession, getTeam, getTeamSubmissions } from "@/api/get";
+import { getSession } from "@/api/get";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { redirect } from "next/navigation";
 import generateV4ReadSignedUrl from "@/lib/actions";
+import { getCurrentTeam } from "@/api/bytefight";
 
 interface SubmissionPageProps {
   params: Promise<{ competition: string }>;
@@ -26,7 +27,7 @@ export default async function SubmissionPage({params}: SubmissionPageProps) {
   let team:any = null;
 
   if (session) {
-    team = await getTeam();
+    team = await getCurrentTeam();
   } else {
     redirect('/')
   }

@@ -1,9 +1,9 @@
 import { Session } from '@supabase/supabase-js';
 
 export interface TeamInfoProps {
-  session?: Session | null
-  teamId?: string | null
+  teamUuid: string
   isPublic: boolean
+  isMyTeam: boolean
 }
 
 /**

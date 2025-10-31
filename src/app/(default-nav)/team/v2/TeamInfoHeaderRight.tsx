@@ -7,7 +7,7 @@ import { Session } from '@supabase/supabase-js';
 import { EditTeam } from './EditTeam';
 import { ScrimmageButton } from '../components';
 
-export const TeamInfoHeaderRight = ({session}: {session: Session}) => {
+export const TeamInfoHeaderRight = ({ isMyTeam, teamUuid } : { isMyTeam: boolean, teamUuid: string }) => {
 	const teamStore = useTeamStore();
 
 	if (teamStore.error === 'No team') {
@@ -17,9 +17,9 @@ export const TeamInfoHeaderRight = ({session}: {session: Session}) => {
 	return (
 		<div>
 			<div className='team-info-page-actions'>
-				<ScrimmageButton session={session} teamId={null}/>
-				<EditTeam session={session}/>
+				<ScrimmageButton isSelf={isMyTeam} teamUuid={teamUuid} />
+				{isMyTeam && <EditTeam />}
 			</div>
 		</div>
-	)
+	);
 };
