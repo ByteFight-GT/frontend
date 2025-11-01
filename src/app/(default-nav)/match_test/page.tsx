@@ -158,7 +158,7 @@ const SAMPLE_DATA = {
 export default function MatchPage() {
   return (
     <Renderer
-      sampleData={SAMPLE_DATA}
+      sampleData={SAMPLE_DATA as any}
       playerOrder="GREEN"
       matchStatus="Team 2 Wins"
       showSelector={false}
