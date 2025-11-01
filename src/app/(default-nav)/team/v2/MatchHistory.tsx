@@ -2,23 +2,23 @@
 
 import React from 'react';
 import useSWR from 'swr';
+import { ClockIcon, MoveUpRightIcon, XIcon } from 'lucide-react';
 
 import './MatchHistory.css';
-
-import { useTeamStore } from '../teamStore';
-import { TeamInfoProps } from '../types';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import ArrowNav from '@/components/ui/arrow_nav';
 import LinkedTeamName from '@/components/linked-team-name';
-import { MATCH_TYPES } from '../types';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { SquareLoader } from 'react-spinners';
+
+import { useTeamStore } from '../teamStore';
+import { TeamInfoProps, MATCH_TYPES } from '../types';
 import { statusColors, timeAgo } from '../../util/util';
-import { ClockIcon, MoveUpRightIcon } from 'lucide-react';
+import { TeamPageCard } from './Card';
+
 import { paginateGameMatches, searchGameMatches } from '@/api/bytefight';
 import { GameMatchDTO } from '@/api/model';
-import { TeamPageCard } from './Card';
 
 function getSearchedLogsPage(page: number, teamUuid: string, otherTeam: string, matchType: string, map: string) {
 	const searchParams = new URLSearchParams();
@@ -117,17 +117,14 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 		}
 	}, [isSearching, teamUuid]);
 
-	if (matchError) return <div>Error loading data</div>;
-
-	if (!matchData) return (
-		<Card className="md:col-span-2">
-			<CardHeader>
-				<CardTitle>Match History</CardTitle>
-			</CardHeader>
-			<CardContent>
-				<div>Loading...</div>
-			</CardContent>
-		</Card>
+	if (matchError) return (
+		<TeamPageCard title="Match History">
+			<div className='flex flex-col py-8'>
+				<XIcon className='text-4xl mx-auto mb-2 text-destructive' />
+				<p className='text-secondary-foreground text-center'>Failed to Load Matches!</p>
+				<p className='text-sm text-muted-foreground text-center'>Maybe refresh?</p>
+			</div>
+		</TeamPageCard>
 	);
 
 	return (
@@ -166,22 +163,29 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 				)}
 			</div>
 
-			<table className='match-history-content'>
-				<tbody>
-					{matchData.content && matchData.content.length > 0 ? (
-						matchData.content.map((match: GameMatchDTO) => (
-							<MatchHistoryCard
-								key={match.id}
-								match={match}
-								isPublic={isPublic}
-								thisTeamUuid={teamUuid}
-								ourTeamUuid={teamStore.team ? teamStore.team.uuid : undefined} />
-						))
-					) : (
-						<tr className="text-center py-8 text-gray-500"><td>No matches found</td></tr>
-					)}
-				</tbody>
-			</table>
+			{matchData?
+				<table className='match-history-content'>
+					<tbody>
+						{matchData.content && matchData.content.length > 0 ? (
+							matchData.content.map((match: GameMatchDTO) => (
+								<MatchHistoryCard
+									key={match.id}
+									match={match}
+									isPublic={isPublic}
+									thisTeamUuid={teamUuid}
+									ourTeamUuid={teamStore.team ? teamStore.team.uuid : undefined} />
+							))
+						) : (
+							<tr className="text-center py-8 text-gray-500"><td>No matches found</td></tr>
+						)}
+					</tbody>
+				</table>
+				:
+				<div className='flex flex-col gap-2 py-4'>
+					<SquareLoader className='mx-auto' color='hsl(var(--primary))' />
+					<p className='text-muted-foreground text-center'>Loading Matches</p>
+				</div>
+			}
 
 			<ArrowNav index={index} setIndex={setIndex} pages={totalPages} />
 		</TeamPageCard>
@@ -208,10 +212,10 @@ export function MatchHistoryCard({ match, thisTeamUuid, isPublic, ourTeamUuid }:
 			ourResult = 'loading';
 			break;
 		case 'TEAM_ONE_WIN':
-			ourResult = match.teamOneUuid === ourTeamUuid ? 'WON' : 'LOST';
+			ourResult = match.teamOneUuid === thisTeamUuid? 'WON' : 'LOST';
 			break;
 		case 'TEAM_TWO_WIN':
-			ourResult = match.teamTwoUuid === ourTeamUuid ? 'WON' : 'LOST';
+			ourResult = match.teamTwoUuid === thisTeamUuid? 'WON' : 'LOST';
 			break;
 		default:
 			ourResult = 'UNKNOWN';
@@ -220,7 +224,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isPublic, ourTeamUuid }:
 	return (
 		<tr>
 			<td className="text-nowrap text-ellipsis overflow-hidden">
-				<LinkedTeamName teamName={opponentTeamName} teamUuid={opponentTeamUuid} myTeamUuid={ourTeamUuid} />
+				<LinkedTeamName teamName={opponentTeamName} teamUuid={opponentTeamUuid} />
 			</td>
 
 			<td>
@@ -246,7 +250,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isPublic, ourTeamUuid }:
 				{match.status !== "WAITING" ?
 					timeAgo(new Date(match.processedAt))
 					:
-					<ClockIcon />
+					<ClockIcon className='mx-auto opacity-50' />
 				}
 			</td>
 

@@ -68,8 +68,8 @@ body {
     --muted-foreground: 24 5.4% 63.9%;
     --accent: 12 6.5% 15.1%;
     --accent-foreground: 60 9.1% 97.8%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 60 9.1% 97.8%;
+    --destructive: 0 60% 35%;
+    --destructive-foreground: 60 10% 98%;
     --border: 12 6.5% 20%;
     --muted-border: 12 6.5% 12%;
     --input: 12 6.5% 20%;
@@ -105,4 +105,11 @@ body {
   body {
     @apply bg-background text-foreground;
     }
+}
+
+/* makes all lucide icons have 1em size by default 
+(cuz i think otherwise it defaults to 24px always) */
+svg.lucide {
+  width: 1em;
+  height: 1em;
 }
