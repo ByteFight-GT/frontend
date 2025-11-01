@@ -48,9 +48,9 @@ body {
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
 
-    --win-color: 87, 38%, 53%;
+    --win-color: 87, 45%, 55%;
     --draw-color: 0 0% 50.2%;
-    --loss-color: 3, 65%, 60%;
+    --loss-color: 3, 50%, 55%;
   }
 
   .dark {

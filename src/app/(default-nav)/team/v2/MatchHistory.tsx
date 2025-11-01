@@ -186,22 +186,26 @@ export function MatchHistoryCard({ match, thisTeamUuid, isPublic }: MatchHistory
 
 	const opponentTeamName = match.teamOneUuid === thisTeamUuid ? match.teamTwoName : match.teamOneName;
 	const opponentTeamUuid = match.teamOneUuid === thisTeamUuid ? match.teamTwoUuid : match.teamOneUuid;
-	let ourResult;
+	let thisTeamResult;
 	switch (match.status) {
 		case 'DRAW':
-			ourResult = 'DRAW';
+			thisTeamResult = 'DRAW';
 			break;
 		case 'WAITING':
-			ourResult = 'loading';
+			thisTeamResult = 'WAITING';
 			break;
+
+		// using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
+		// ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
 		case 'TEAM_ONE_WIN':
-			ourResult = match.teamOneUuid === thisTeamUuid? 'WON' : 'LOST';
+			thisTeamResult = match.teamOneUuid == thisTeamUuid? 'WON' : 'LOST';
 			break;
 		case 'TEAM_TWO_WIN':
-			ourResult = match.teamTwoUuid === thisTeamUuid? 'WON' : 'LOST';
+			thisTeamResult = match.teamTwoUuid == thisTeamUuid? 'WON' : 'LOST';
 			break;
+			
 		default:
-			ourResult = 'UNKNOWN';
+			thisTeamResult = 'UNKNOWN';
 	}
 
 	return (
@@ -214,9 +218,9 @@ export function MatchHistoryCard({ match, thisTeamUuid, isPublic }: MatchHistory
 				<div
 					className="match-history-card-statustext"
 					style={{
-						'--color': statusColors.get(ourResult) || 'var(--muted-foreground)'
+						'--color': statusColors.get(thisTeamResult) || 'var(--muted-foreground)'
 					} as React.CSSProperties}>
-					{ourResult}
+					{thisTeamResult}
 				</div>
 			</td>
 
@@ -242,7 +246,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isPublic }: MatchHistory
 					{!isPublic && match.reason !== 'VALIDATION' && match.status !== "WAITING" &&
 						<Button variant="ghost" size="iconsm">
 							<a
-								href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${ourResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`}
+								href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${thisTeamResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`}
 								target="_blank"
 								rel="noopener noreferrer">
 								<MoveUpRightIcon color="hsl(var(--muted-foreground))" />
