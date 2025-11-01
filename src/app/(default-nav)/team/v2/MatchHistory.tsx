@@ -114,7 +114,6 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 
 				<div> {/* no div here = button shrinks. idfk lol */}
 					<Button 
-					type='submit' 
 					variant="default" 
 					size="iconsm"
 					onClick={() => {
