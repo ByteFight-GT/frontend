@@ -16,7 +16,7 @@ import { statusColors, timeAgo } from '../../util/util';
 import { TeamPageCard } from './Card';
 
 import useSWR from 'swr';
-import { paginateGameMatches, searchGameMatches } from '@/api/bytefight';
+import { searchGameMatches } from '@/api/bytefight';
 import { GameMatchDTO } from '@/api/model';
 
 const PAGE_SIZE = 20;
@@ -38,24 +38,21 @@ function getSearchedLogsPage(
 		searchParams.append('map', filterMap);
 	}
 	
-	console.log(`making request with filters team=${filterOtherTeam} type=${filterMatchType} map=${filterMap}`);
-	
-	// test
-	return paginateGameMatches({
-		page: page,
-		size: PAGE_SIZE,
-		teamUuid: teamUuid,
-	})
-	
 	return searchGameMatches({
 		page: page,
 		size: PAGE_SIZE,
 		teamUuid: teamUuid,
-		teamSearchParam: searchParams.toString()
+		teamSearchParam: filterOtherTeam || undefined,
+		reason: filterMatchType === 'ALL'? undefined : filterMatchType,
+		map: filterMap || undefined,
 	})
 }
 
 export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
+
+	const tableRef = React.useRef<HTMLTableElement>(null);
+	// to keep height of the left card consistent during loading/error states
+	const [tablePreviousHeight, setTablePreviousHeight] = React.useState<number>(0);
 
 	const [pageIndex, setPageIndex] = React.useState<number>(0);
 	const [totalPages, setTotalPages] = React.useState<number>(0);
@@ -65,8 +62,8 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 	const [filterMap, setFilterMap] = React.useState<Map_t | ''>('');
 	
 	const computeSwrKey = React.useCallback(() => {
-		return `matchHistory-${teamUuid}-${filterOtherTeam}-${filterMap}-${filterMatchType}`;
-	}, [teamUuid, filterOtherTeam, filterMap, filterMatchType]);
+		return `matchHistory-${teamUuid}-${filterOtherTeam}-${filterMap}-${filterMatchType}-p${pageIndex}`;
+	}, [teamUuid, filterOtherTeam, filterMap, filterMatchType, pageIndex]);
 
 	// update key whenever map/matchtype changes. we dont do this for filterOtherTeam since thats a text input
 	React.useEffect(() => setSwrKey(computeSwrKey()), [filterMatchType, filterMap, teamUuid, computeSwrKey]);
@@ -77,11 +74,14 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 		() => getSearchedLogsPage(pageIndex, teamUuid, filterOtherTeam, filterMatchType, filterMap)
 	);
 	React.useEffect(() => {
-		setTotalPages(matchData?.page?.totalPages ?? 0);
+		setTotalPages(prev => matchData?.page?.totalPages ?? prev);
+		if (tableRef.current) {
+			setTablePreviousHeight(tableRef.current.clientHeight);
+		}
 	}, [matchData]);
 
 	function handleClearFilters(): void {
-		if (!filterOtherTeam && !filterMatchType && !filterMap) {
+		if (!filterOtherTeam && (!filterMatchType || filterMatchType === 'ALL') && !filterMap) {
 			// alr cleared
 			return;
 		}
@@ -89,9 +89,6 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 		setFilterOtherTeam('');
 		setFilterMatchType('ALL');
 		setFilterMap('');
-		setPageIndex(0);
-		setTotalPages(0);
-		sessionStorage.setItem('matchDataPages', '0');
 	}
 
 	return (
@@ -103,7 +100,12 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 				onChange={(e) => setFilterOtherTeam(e.target.value)}
 				placeholder="Opponent..." />
 
-				<Select onValueChange={(value: Map_t) => setFilterMap(value)}>
+				<Select 
+				value={filterMap} 
+				onValueChange={(value: Map_t) => {
+					setPageIndex(0); // reset to first page on filter change
+					setFilterMap(value)
+				}}>
 					<SelectTrigger className="w-[180px]">
 						<SelectValue placeholder={filterMap || "Map"} />
 					</SelectTrigger>
@@ -116,7 +118,12 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 					</SelectContent>
 				</Select>
 
-				<Select onValueChange={(value: MatchType_t) => setFilterMatchType(value)}>
+				<Select 
+				value={filterMatchType} 
+				onValueChange={(value: MatchType_t) => {
+					setPageIndex(0); // reset to first page on filter change
+					setFilterMatchType(value)
+				}}>
 					<SelectTrigger className="w-[180px]">
 						<SelectValue placeholder={filterMatchType || "Type"} />
 					</SelectTrigger>
@@ -135,20 +142,18 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 			</div>
 
 			{isLoading? (
-				<div className='flex flex-col gap-2 py-4'>
+				<div className='flex flex-col justify-center gap-2 py-4' style={{height: tablePreviousHeight}}>
 					<SquareLoader className='mx-auto' color='hsl(var(--primary))' />
 					<p className='text-muted-foreground text-center'>Loading Matches</p>
 				</div>
 			) : error? (
-				<TeamPageCard title="Match History">
-					<div className='flex flex-col py-8'>
-						<XIcon className='text-4xl mx-auto mb-2 text-destructive' />
-						<p className='text-secondary-foreground text-center'>Failed to Load Matches!</p>
-						<p className='text-sm text-muted-foreground text-center'>Maybe refresh?</p>
-					</div>
-				</TeamPageCard>
+				<div className='flex flex-col justify-center py-8' style={{height: tablePreviousHeight}}>
+					<XIcon className='text-4xl mx-auto mb-2 text-destructive' />
+					<p className='text-secondary-foreground text-center'>Failed to Load Matches!</p>
+					<p className='text-sm text-muted-foreground text-center'>Maybe refresh?</p>
+				</div>
 			) : /* else */ (
-				<table className='match-history-content'>
+				<table ref={tableRef} className='match-history-content'>
 					<tbody>
 						{matchData?.content && matchData.content.length > 0? (
 							matchData.content.map((match: GameMatchDTO) => (
@@ -203,7 +208,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isPublic }: MatchHistory
 		case 'TEAM_TWO_WIN':
 			thisTeamResult = match.teamTwoUuid == thisTeamUuid? 'WON' : 'LOST';
 			break;
-			
+
 		default:
 			thisTeamResult = 'UNKNOWN';
 	}

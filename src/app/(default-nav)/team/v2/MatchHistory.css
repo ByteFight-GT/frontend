@@ -2,11 +2,11 @@
 	display: flex;
 	align-items: center;
 	gap: 1rem;
+	margin-bottom: 0.5rem;
 }
 
 .match-history-content {
 	width: 100%;
-	margin-top: 0.5rem;
 	border-collapse: collapse; 
 	border-spacing: 0;
 }
