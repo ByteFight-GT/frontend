@@ -12,7 +12,6 @@ import LinkedTeamName from '@/components/linked-team-name';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SquareLoader } from 'react-spinners';
 
-import { useTeamStore } from '../teamStore';
 import { TeamInfoProps, MATCH_TYPES } from '../types';
 import { statusColors, timeAgo } from '../../util/util';
 import { TeamPageCard } from './Card';
@@ -49,7 +48,6 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 	const [matchType, setMatchType] = React.useState('');
 	const [isSearching, setIsSearching] = React.useState(false);
 	const [searchKey, setSearchKey] = React.useState(0); // Add a key to control when searches happen
-	const teamStore = useTeamStore();
 
 	// Use a stable key that doesn't change with typing
 	const fetchKey = isSearching
@@ -172,8 +170,7 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 									key={match.id}
 									match={match}
 									isPublic={isPublic}
-									thisTeamUuid={teamUuid}
-									ourTeamUuid={teamStore.team ? teamStore.team.uuid : undefined} />
+									thisTeamUuid={teamUuid} />
 							))
 						) : (
 							<tr className="text-center py-8 text-gray-500"><td>No matches found</td></tr>
@@ -198,7 +195,7 @@ export interface MatchHistoryProps {
 	ourTeamUuid?: string;
 	isPublic: boolean
 }
-export function MatchHistoryCard({ match, thisTeamUuid, isPublic, ourTeamUuid }: MatchHistoryProps) {
+export function MatchHistoryCard({ match, thisTeamUuid, isPublic }: MatchHistoryProps) {
 	const playerOrder = match.teamOneUuid === thisTeamUuid ? 'GREEN' : 'BLUE';
 
 	const opponentTeamName = match.teamOneUuid === thisTeamUuid ? match.teamTwoName : match.teamOneName;
