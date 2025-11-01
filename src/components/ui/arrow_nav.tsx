@@ -6,18 +6,28 @@ interface ArrowNavProps {
   index: number;
   setIndex: (index: number) => void;
   pages: number;
+  disableLeft?: boolean;
+  disableRight?: boolean;
 }
 
-const ArrowNav: React.FC<ArrowNavProps> = ({ index, setIndex, pages }) => {
+const ArrowNav: React.FC<ArrowNavProps> = ({ index, setIndex, pages, disableLeft, disableRight }) => {
   return (
     <div className="flex flex-row justify-center items-center">
-      <Button variant="ghost" size="icon" onClick={() => setIndex(index - 1)} disabled={index <= 0}>
+      <Button 
+      variant="ghost" 
+      size="icon" 
+      disabled={disableLeft || (index <= 0)}
+      onClick={() => setIndex(index - 1)} >
         <ArrowLeftIcon />
       </Button>
       &nbsp;
       <p>{pages != 0? index + 1 : 0} of {pages}</p>
       &nbsp;
-      <Button variant="ghost" size="icon" onClick={() => setIndex(index + 1)} disabled={index >= pages - 1}>
+      <Button 
+      variant="ghost" 
+      size="icon" 
+      disabled={disableRight || (index >= pages - 1)}
+      onClick={() => setIndex(index + 1)}>
         <ArrowRightIcon />
       </Button>
     </div>

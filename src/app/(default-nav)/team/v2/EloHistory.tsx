@@ -1,12 +1,13 @@
 'use client';
 
 import React from "react";
-import { AreaChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps, Area } from "recharts";
+import { AreaChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps, Area, CartesianGrid } from "recharts";
 import useSWR from "swr";
 import { getGlickoHistory } from "@/api/bytefight";
 import { TeamInfoProps } from "../types";
 import './EloHistory.css';
 import { TeamPageCard } from "./Card";
+import { getAxisTickmarks, toNiceNumber } from "../../util/util";
 
 /** how much the rating chart y-axis extends outward past min/max rating (in elo) */
 const Y_AXIS_PADDING = 50; 
@@ -40,24 +41,51 @@ export function EloGraph({ teamUuid }: TeamInfoProps) {
 			[0, 1000] : 
 			[minRating - Y_AXIS_PADDING, maxRating + Y_AXIS_PADDING];
 	}, [glickoHistory]);
+	const yAxisTicks = React.useMemo(() => {
+		const ticksDist = toNiceNumber((yAxisRange[1] - yAxisRange[0]) / 8);
+		return getAxisTickmarks(yAxisRange[0], yAxisRange[1], ticksDist);
+	}, [yAxisRange]);
 
 	if (!glickoHistory) {
 		return <div>Loading...</div>;
 	}   
-
 	return (
 		<TeamPageCard title="Elo History" style={{height: '32rem'}}>
 			<ResponsiveContainer>
-				<AreaChart margin={{left: -10, top: 10, bottom: 20}} data={formattedData}>
+				<AreaChart margin={{left: -60, top: 10, bottom: 20}} data={formattedData}>
 
-					<XAxis dataKey="i">
+					<Area 
+					animationDuration={0}
+					type="linear" 
+					dataKey="glicko" 
+					fill="hsl(var(--primary))"
+					stroke="hsl(var(--primary))" 
+					fillOpacity={0.1}
+					strokeWidth={2}
+					dot={false} />
+
+
+					<XAxis domain={[0, glickoHistory.length - 1]} type="number" dataKey="i" ticks={
+						getAxisTickmarks(0, glickoHistory.length - 1, toNiceNumber((glickoHistory.length) / 10))
+					}>
 						<Label value="# of Matches Ago" position="insideBottom" offset={-10} />
 					</XAxis>
+
+					<CartesianGrid vertical={false} stroke="hsl(var(--muted-foreground))" strokeOpacity={0.15} />
 
 					<YAxis 
 					type="number" 
 					domain={yAxisRange}
-					tickFormatter={tick => tick.toFixed(0)} />
+					ticks={yAxisTicks}
+					tick={{
+						dx: 40,
+						dy: -10,
+						fontSize: 12,
+						fill: "hsl(var(--muted-foreground))",
+						style: {
+							textShadow: '0 0 3px hsl(var(--background))',
+						}
+					}} />
 
 					<Tooltip 
 					cursor={{
@@ -70,15 +98,6 @@ export function EloGraph({ teamUuid }: TeamInfoProps) {
 					animationEasing="linear" 
 					content={<CustomTooltip />} />
 
-					<Area 
-					animationDuration={0}
-					type="linear" 
-					dataKey="glicko" 
-					fill="hsl(var(--primary))"
-					stroke="hsl(var(--primary))" 
-					fillOpacity={0.1}
-					strokeWidth={2}
-					dot={false} />
 				</AreaChart>
 			</ResponsiveContainer>
 		</TeamPageCard>

@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import useSWR from 'swr';
 import { ClockIcon, MoveUpRightIcon, XIcon } from 'lucide-react';
 
 import './MatchHistory.css';
@@ -12,159 +11,146 @@ import LinkedTeamName from '@/components/linked-team-name';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SquareLoader } from 'react-spinners';
 
-import { TeamInfoProps, MATCH_TYPES } from '../types';
+import { TeamInfoProps, MATCH_TYPES, MAPS, MatchType_t, Map_t } from '../types';
 import { statusColors, timeAgo } from '../../util/util';
 import { TeamPageCard } from './Card';
 
+import useSWR from 'swr';
 import { paginateGameMatches, searchGameMatches } from '@/api/bytefight';
 import { GameMatchDTO } from '@/api/model';
 
-function getSearchedLogsPage(page: number, teamUuid: string, otherTeam: string, matchType: string, map: string) {
+const PAGE_SIZE = 20;
+function getSearchedLogsPage(
+	page: number, 
+	teamUuid: string, 
+	filterOtherTeam: string, 
+	filterMatchType: MatchType_t, 
+	filterMap: Map_t | ''
+) {
 	const searchParams = new URLSearchParams();
-	if (otherTeam) {
-		searchParams.append('teamSearchParam', otherTeam);
+	if (filterOtherTeam) {
+		searchParams.append('teamSearchParam', filterOtherTeam);
 	}
-	if (matchType && matchType !== 'ALL') {
-		searchParams.append('reason', matchType);
+	if (filterMatchType && filterMatchType !== 'ALL') {
+		searchParams.append('reason', filterMatchType);
 	}
-
-	if (map) {
-		searchParams.append('map', map);
+	if (filterMap) {
+		searchParams.append('map', filterMap);
 	}
-
+	
+	console.log(`making request with filters team=${filterOtherTeam} type=${filterMatchType} map=${filterMap}`);
+	
+	// test
+	return paginateGameMatches({
+		page: page,
+		size: PAGE_SIZE,
+		teamUuid: teamUuid,
+	})
+	
 	return searchGameMatches({
 		page: page,
-		size: 20,
+		size: PAGE_SIZE,
 		teamUuid: teamUuid,
 		teamSearchParam: searchParams.toString()
 	})
 }
 
 export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
-	const [index, setIndex] = React.useState(0);
-	const [totalPages, setTotalPages] = React.useState(0);
-	const [otherTeam, setOtherTeam] = React.useState('');
-	const [searchMap, setSearchMap] = React.useState('');
-	const [matchType, setMatchType] = React.useState('');
-	const [isSearching, setIsSearching] = React.useState(false);
-	const [searchKey, setSearchKey] = React.useState(0); // Add a key to control when searches happen
 
-	// Use a stable key that doesn't change with typing
-	const fetchKey = isSearching
-		? `search-${searchKey}-page-${index}`
-		: `regular-${isPublic ? 'public' : 'private'}-page-${index}`;
+	const [pageIndex, setPageIndex] = React.useState<number>(0);
+	const [totalPages, setTotalPages] = React.useState<number>(0);
 
+	const [filterOtherTeam, setFilterOtherTeam] = React.useState<string>('');
+	const [filterMatchType, setFilterMatchType] = React.useState<MatchType_t>('ALL');
+	const [filterMap, setFilterMap] = React.useState<Map_t | ''>('');
+	
+	const computeSwrKey = React.useCallback(() => {
+		return `matchHistory-${teamUuid}-${filterOtherTeam}-${filterMap}-${filterMatchType}`;
+	}, [teamUuid, filterOtherTeam, filterMap, filterMatchType]);
 
-	const { data: matchData, error: matchError } = useSWR(
-		fetchKey,
-		() => {
-			if (isSearching && (otherTeam || matchType)) {
-				return getSearchedLogsPage(index, teamUuid, otherTeam, matchType, searchMap);
-			} else {
-				return paginateGameMatches({
-					page: index,
-					size: 20,
-					teamUuid: teamUuid
-				});
-			}
-		}
+	// update key whenever map/matchtype changes. we dont do this for filterOtherTeam since thats a text input
+	React.useEffect(() => setSwrKey(computeSwrKey()), [filterMatchType, filterMap, teamUuid, computeSwrKey]);
+	
+	const [swrKey, setSwrKey] = React.useState<string>(computeSwrKey());
+	const {data: matchData, isLoading, error} = useSWR(
+		swrKey,
+		() => getSearchedLogsPage(pageIndex, teamUuid, filterOtherTeam, filterMatchType, filterMap)
 	);
-
-
-	// Handle search button click
-	const handleSearch = () => {
-		if (otherTeam || matchType) {
-			setIndex(0);
-			setTotalPages(0);
-			sessionStorage.setItem('matchDataPages', '0');
-			setIsSearching(true);
-			setSearchKey(prev => prev + 1); // Increment to trigger a new search
-		}
-	};
-
-	// Handle clearing search
-	const handleClearSearch = () => {
-		setOtherTeam('');
-		setMatchType('');
-		setSearchMap('');
-		setIsSearching(false);
-		setIndex(0);
-		setTotalPages(0);
-		sessionStorage.setItem('matchDataPages', '0');
-		setSearchKey(prev => prev + 1); // Increment to trigger a new fetch
-	};
-
-	// Handle Enter key in search field
-	const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-		if (e.key === 'Enter') {
-			handleSearch();
-		}
-	};
-
 	React.useEffect(() => {
-		if (matchData?.page?.totalPages && matchData.page.totalPages !== 0) {
-			setTotalPages(matchData.page.totalPages);
-			sessionStorage.setItem('matchDataPages', matchData.page.totalPages.toString());
-		}
+		setTotalPages(matchData?.page?.totalPages ?? 0);
 	}, [matchData]);
 
-	// Reset search when teamId changes
-	React.useEffect(() => {
-		if (isSearching) {
-			handleClearSearch();
+	function handleClearFilters(): void {
+		if (!filterOtherTeam && !filterMatchType && !filterMap) {
+			// alr cleared
+			return;
 		}
-	}, [isSearching, teamUuid]);
 
-	if (matchError) return (
-		<TeamPageCard title="Match History">
-			<div className='flex flex-col py-8'>
-				<XIcon className='text-4xl mx-auto mb-2 text-destructive' />
-				<p className='text-secondary-foreground text-center'>Failed to Load Matches!</p>
-				<p className='text-sm text-muted-foreground text-center'>Maybe refresh?</p>
-			</div>
-		</TeamPageCard>
-	);
+		setFilterOtherTeam('');
+		setFilterMatchType('ALL');
+		setFilterMap('');
+		setPageIndex(0);
+		setTotalPages(0);
+		sessionStorage.setItem('matchDataPages', '0');
+	}
 
 	return (
 		<TeamPageCard title="Match History">
 			<div className='match-history-filters'>
 				<Input
-					id="otherTeam"
-					value={otherTeam}
-					onChange={(e) => setOtherTeam(e.target.value)}
-					onKeyDown={handleKeyPress}
-					placeholder="Opponent..." />
+				id="otherTeam"
+				value={filterOtherTeam}
+				onChange={(e) => setFilterOtherTeam(e.target.value)}
+				placeholder="Opponent..." />
 
-				<Input
-					id="map"
-					value={searchMap}
-					onChange={(e) => setSearchMap(e.target.value)}
-					placeholder='Map...' />
-
-				<Select onValueChange={(value) => setMatchType(value)}>
+				<Select onValueChange={(value: Map_t) => setFilterMap(value)}>
 					<SelectTrigger className="w-[180px]">
-						<SelectValue placeholder={matchType || "Type"} />
+						<SelectValue placeholder={filterMap || "Map"} />
 					</SelectTrigger>
 					<SelectContent>
-						{Object.values(MATCH_TYPES).map((type) => (
-							<SelectItem key={type} value={type}>
-								{type}
+						{MAPS.map(m => (
+							<SelectItem key={m} value={m}>
+								{m}
 							</SelectItem>
 						))}
 					</SelectContent>
 				</Select>
-				<Button onClick={handleSearch}>Search</Button>
-				{isSearching && (
-					<Button variant="outline" onClick={handleClearSearch}>
-						Clear
-					</Button>
-				)}
+
+				<Select onValueChange={(value: MatchType_t) => setFilterMatchType(value)}>
+					<SelectTrigger className="w-[180px]">
+						<SelectValue placeholder={filterMatchType || "Type"} />
+					</SelectTrigger>
+					<SelectContent>
+						{Object.entries(MATCH_TYPES).map(([key, value]) => (
+							<SelectItem key={key} value={key}>
+								{value}
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+
+				<Button variant="outline" onClick={handleClearFilters}>
+					Clear
+				</Button>
 			</div>
 
-			{matchData?
+			{isLoading? (
+				<div className='flex flex-col gap-2 py-4'>
+					<SquareLoader className='mx-auto' color='hsl(var(--primary))' />
+					<p className='text-muted-foreground text-center'>Loading Matches</p>
+				</div>
+			) : error? (
+				<TeamPageCard title="Match History">
+					<div className='flex flex-col py-8'>
+						<XIcon className='text-4xl mx-auto mb-2 text-destructive' />
+						<p className='text-secondary-foreground text-center'>Failed to Load Matches!</p>
+						<p className='text-sm text-muted-foreground text-center'>Maybe refresh?</p>
+					</div>
+				</TeamPageCard>
+			) : /* else */ (
 				<table className='match-history-content'>
 					<tbody>
-						{matchData.content && matchData.content.length > 0 ? (
+						{matchData?.content && matchData.content.length > 0? (
 							matchData.content.map((match: GameMatchDTO) => (
 								<MatchHistoryCard
 									key={match.id}
@@ -176,15 +162,15 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 							<tr className="text-center py-8 text-gray-500"><td>No matches found</td></tr>
 						)}
 					</tbody>
-				</table>
-				:
-				<div className='flex flex-col gap-2 py-4'>
-					<SquareLoader className='mx-auto' color='hsl(var(--primary))' />
-					<p className='text-muted-foreground text-center'>Loading Matches</p>
-				</div>
-			}
+				</table>			
+			)}
 
-			<ArrowNav index={index} setIndex={setIndex} pages={totalPages} />
+			<ArrowNav 
+			disableLeft={isLoading}
+			disableRight={isLoading}
+			index={pageIndex} 
+			setIndex={setPageIndex} 
+			pages={totalPages} />
 		</TeamPageCard>
 	);
 }

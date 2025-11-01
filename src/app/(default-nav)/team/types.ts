@@ -1,5 +1,3 @@
-import { Session } from '@supabase/supabase-js';
-
 export interface TeamInfoProps {
   teamUuid: string
   isPublic: boolean
@@ -57,4 +55,13 @@ export const MATCH_TYPES = {
   'VALIDATION': "Validation",
   'SCRIMMAGE': "Scrimmage"
 } as const;
-export type MatchType = keyof typeof MATCH_TYPES;
+export type MatchType_t = keyof typeof MATCH_TYPES;
+
+export const MAPS = [
+  "TempMap1",
+  "TempMap2",
+  "TempMap3",
+  "TempMap4",
+  "TempMap5"
+] as const;
+export type Map_t = typeof MAPS[number];
