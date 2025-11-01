@@ -21,7 +21,7 @@ export function EloGraph({ teamUuid }: TeamInfoProps) {
 	const { data: glickoHistory } = useSWR(teamUuid, () => getGlickoHistory(teamUuid));
 
 	const formattedData = glickoHistory?.map((entry, i) => ({
-		i, ...entry,
+		i: glickoHistory.length - i, ...entry,
 	}));
 
 	const yAxisRange = React.useMemo(() => {
@@ -65,7 +65,12 @@ export function EloGraph({ teamUuid }: TeamInfoProps) {
 					dot={false} />
 
 
-					<XAxis domain={[0, glickoHistory.length - 1]} type="number" dataKey="i" ticks={
+					<XAxis 
+					dataKey="i" 
+					reversed={true}
+					type="number" 
+					domain={[0, glickoHistory.length - 1]} 
+					ticks={
 						getAxisTickmarks(0, glickoHistory.length - 1, toNiceNumber((glickoHistory.length) / 10))
 					}>
 						<Label value="# of Matches Ago" position="insideBottom" offset={-10} />
