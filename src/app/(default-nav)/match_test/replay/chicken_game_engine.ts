@@ -104,6 +104,7 @@ export class ChickenBoard {
   }
 
   get_enum_map(turn: number): number[][] {
+    turn = turn - 1;
     let enum_map: number[][] = new Array(this.height)
       .fill(null)
       .map(() => new Array(this.width).fill(0));
@@ -215,6 +216,23 @@ export class ChickenBoard {
   }
 
   get_current_state(turn: number): ChickenGameState {
+    if (turn == 0) {
+      return {
+        chickens: [this.spawn_a, this.spawn_b],
+        a_eggs_laid: 0,
+        b_eggs_laid: 0,
+        a_turds_left: this.b_turds_left[0] || 0,
+        b_turds_left: this.b_turds_left[0] || 0,
+        a_time_left: this.b_time_left[0] || 0,
+        b_time_left: this.start_time || 0,
+        a_moves_left: this.start_moves || 0,
+        b_moves_left: this.start_moves || 0,
+        left_behind: "plain",
+        turn: 0,
+        a_to_play: true,
+      };
+    }
+    turn = turn - 1;
     const stateIndex = Math.min(turn, this.turn_count);
 
     return {
