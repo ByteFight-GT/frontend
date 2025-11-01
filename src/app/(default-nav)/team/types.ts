@@ -58,10 +58,19 @@ export const MATCH_TYPES = {
 export type MatchType_t = keyof typeof MATCH_TYPES;
 
 export const MAPS = [
-  "TempMap1",
-  "TempMap2",
-  "TempMap3",
-  "TempMap4",
-  "TempMap5"
+  "pillars",
+  "great_divide",
+  "cage",
+  "empty",
+  "empty_large",
+  "ssspline",
+  "combustible_lemons",
+  "arena",
+  "ladder",
+  "compasss",
+  "recurve",
+  "ssspiral",
+  "diamonds",
+  "attrition"
 ] as const;
 export type Map_t = typeof MAPS[number];
