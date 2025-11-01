@@ -2,7 +2,7 @@ export const statusColors = new Map([
 	['WON', 'var(--win-color)'],
 	['LOST', 'var(--loss-color)'],
 	['DRAW', 'var(--draw-color)'],
-	['WAITING', 'var(--muted-foreground)'],
+	['WAITING', 'var(--primary)'],
 ]);
 
 export function formatDateTime(dateTimeString: string) {
