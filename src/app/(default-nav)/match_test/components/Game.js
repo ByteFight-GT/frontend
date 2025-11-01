@@ -13,17 +13,152 @@ const GridValues = {
   EGG_B: 7,
 };
 
-export default function Game({ currentMatchStateIndex, matchStates }) {
-  const canvasRef = useRef(null);
-  const cellSize = 50;
+// CS3600 Sprite constants
+const PX_PER_SPRITE = 24;
+const PX_PER_TILE = 20;
+const TILES_PER_SIDE = 8;
+const BOARD_BORDER_PX = 1;
+const BOARD_IMAGE_PX = 82;
+const SPRITE_RENDERING_SCALE = 3;
+const BOARD_RENDERING_SCALE = 6;
+const BOARD_FILE = "/board.png";
+const SPRITESHEET_FILE = "/spritesheet.png";
 
+const SPRITESHEET_INDEX = {
+  trapdoor_light: { x: 0, y: 0 },
+  trapdoor_dark: { x: 1, y: 0 },
+  egg_white: { x: 0, y: 1 },
+  egg_black: { x: 1, y: 1 },
+  turd_white: { x: 0, y: 2 },
+  turd_black: { x: 1, y: 2 },
+  chicken_oslo_white: { x: 2, y: 0 },
+  chicken_oslo_black: { x: 3, y: 0 },
+  chicken_derek_white: { x: 2, y: 1 },
+  chicken_derek_black: { x: 3, y: 1 },
+  chicken_gumbo_white: { x: 2, y: 2 },
+  chicken_gumbo_black: { x: 3, y: 2 },
+  chicken_jockey_white: { x: 2, y: 3 },
+  chicken_jockey_black: { x: 3, y: 3 },
+  chicken_nugget_white: { x: 2, y: 4 },
+  chicken_nugget_black: { x: 3, y: 4 },
+};
+
+function getLocOnSpritesheet(name) {
+  return SPRITESHEET_INDEX[name];
+}
+
+export default function Game({
+  currentMatchStateIndex,
+  matchStates,
+  playerASkin = "chicken_oslo",
+  playerBSkin = "chicken_oslo",
+}) {
+  const boardCanvasRef = useRef(null);
+  const spriteCanvasRef = useRef(null);
+  const [spritesheetLoaded, setSpritesheetLoaded] = useState(false);
+  const [boardImageLoaded, setBoardImageLoaded] = useState(false);
+  const spritesheetRef = useRef(null);
+  const boardImageRef = useRef(null);
+
+  const CANVAS_SIZE_PX = BOARD_IMAGE_PX * BOARD_RENDERING_SCALE;
+
+  // Load sprites and board
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
+    const spritesheet = new Image();
+    const boardImage = new Image();
 
-    const drawTile = (x, y, color) => {
-      ctx.fillStyle = color;
-      ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+    spritesheet.src = SPRITESHEET_FILE;
+    boardImage.src = BOARD_FILE;
+
+    spritesheet.onload = () => {
+      spritesheetRef.current = spritesheet;
+      setSpritesheetLoaded(true);
+    };
+
+    boardImage.onload = () => {
+      boardImageRef.current = boardImage;
+      setBoardImageLoaded(true);
+    };
+
+    spritesheet.onerror = () => console.error("Failed to load spritesheet");
+    boardImage.onerror = () => console.error("Failed to load board image");
+  }, []);
+
+  // Draw the game
+  useEffect(() => {
+    const boardCanvas = boardCanvasRef.current;
+    const spriteCanvas = spriteCanvasRef.current;
+
+    if (
+      !boardCanvas ||
+      !spriteCanvas ||
+      !spritesheetLoaded ||
+      !boardImageLoaded
+    ) {
+      return;
+    }
+
+    const boardCtx = boardCanvas.getContext("2d");
+    const spriteCtx = spriteCanvas.getContext("2d");
+
+    if (!boardCtx || !spriteCtx) {
+      return;
+    }
+
+    // Disable smoothing for pixel art
+    boardCtx.imageSmoothingEnabled = false;
+    spriteCtx.imageSmoothingEnabled = false;
+
+    // Set canvas size
+    boardCanvas.width = CANVAS_SIZE_PX;
+    boardCanvas.height = CANVAS_SIZE_PX;
+    spriteCanvas.width = CANVAS_SIZE_PX;
+    spriteCanvas.height = CANVAS_SIZE_PX;
+
+    // Clear sprite canvas
+    spriteCtx.clearRect(0, 0, CANVAS_SIZE_PX, CANVAS_SIZE_PX);
+
+    // Draw board background
+    boardCtx.drawImage(
+      boardImageRef.current,
+      0,
+      0,
+      boardImageRef.current.width,
+      boardImageRef.current.height,
+      0,
+      0,
+      CANVAS_SIZE_PX,
+      CANVAS_SIZE_PX
+    );
+
+    // Helper function to blit a sprite centered on a tile
+    const blitSpriteCenteredAt = (spriteName, tileX, tileY, dx = 0, dy = 0) => {
+      if (!spritesheetRef.current) return;
+
+      const { x, y } = getLocOnSpritesheet(spriteName);
+      const boardBorderOffset = BOARD_BORDER_PX * BOARD_RENDERING_SCALE;
+      const tlx =
+        boardBorderOffset +
+        tileX * PX_PER_TILE * SPRITE_RENDERING_SCALE -
+        (SPRITE_RENDERING_SCALE * (PX_PER_SPRITE - PX_PER_TILE)) / 2 +
+        dx;
+      const tly =
+        boardBorderOffset +
+        tileY * PX_PER_TILE * SPRITE_RENDERING_SCALE -
+        (SPRITE_RENDERING_SCALE * (PX_PER_SPRITE - PX_PER_TILE)) / 2 +
+        dy;
+
+      spriteCtx.drawImage(
+        spritesheetRef.current,
+        x * PX_PER_SPRITE,
+        y * PX_PER_SPRITE,
+        PX_PER_SPRITE,
+        PX_PER_SPRITE,
+        tlx,
+        tly,
+        PX_PER_SPRITE * SPRITE_RENDERING_SCALE,
+        PX_PER_SPRITE * SPRITE_RENDERING_SCALE
+      );
     };
 
     if (matchStates && matchStates[currentMatchStateIndex]) {
@@ -32,226 +167,76 @@ export default function Game({ currentMatchStateIndex, matchStates }) {
 
       const gridSizeWidth = 8;
       const gridSizeHeight = 8;
-      const width = gridSizeWidth * cellSize;
-      const height = gridSizeHeight * cellSize;
 
-      canvas.width = width;
-      canvas.height = height;
+      // Helper function to determine if a tile is light or dark
+      const isLightTile = (x, y) => (x + y) % 2 === 0;
 
-      const drawChicken = (x, y, color) => {
-        const centerX = x * cellSize + cellSize / 2;
-        const centerY = y * cellSize + cellSize / 2;
-        const radius = cellSize / 3;
+      // Draw game elements layer by layer
+      for (let y = 0; y < gridSizeHeight; y++) {
+        for (let x = 0; x < gridSizeWidth; x++) {
+          const cellValue = mapState[y][x];
+          const isLight = isLightTile(x, y);
 
-        // Draw chicken body
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Draw chicken head
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(
-          centerX + radius * 0.3,
-          centerY - radius * 0.3,
-          radius * 0.4,
-          0,
-          Math.PI * 2
-        );
-        ctx.fill();
-
-        // Draw beak
-        ctx.fillStyle = "orange";
-        ctx.beginPath();
-        ctx.moveTo(centerX + radius * 0.6, centerY - radius * 0.3);
-        ctx.lineTo(centerX + radius * 0.8, centerY - radius * 0.2);
-        ctx.lineTo(centerX + radius * 0.6, centerY - radius * 0.1);
-        ctx.closePath();
-        ctx.fill();
-
-        // Draw eyes
-        ctx.fillStyle = "black";
-        ctx.beginPath();
-        ctx.arc(
-          centerX + radius * 0.4,
-          centerY - radius * 0.4,
-          2,
-          0,
-          Math.PI * 2
-        );
-        ctx.fill();
-      };
-
-      const drawTrapdoor = (x, y) => {
-        const padding = 4;
-        const left = x * cellSize + padding;
-        const top = y * cellSize + padding;
-        const width = cellSize - 2 * padding;
-        const height = cellSize - 2 * padding;
-
-        ctx.fillStyle = "#8B4513"; // Brown color for trapdoor
-        ctx.fillRect(left, top, width, height);
-
-        // Draw trapdoor lines
-        ctx.strokeStyle = "#654321";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(left, top, width, height);
-
-        // Draw diagonal lines to show it's a trapdoor
-        ctx.beginPath();
-        ctx.moveTo(left, top);
-        ctx.lineTo(left + width, top + height);
-        ctx.moveTo(left + width, top);
-        ctx.lineTo(left, top + height);
-        ctx.stroke();
-      };
-
-      const drawEgg = (x, y, color) => {
-        const centerX = x * cellSize + cellSize / 2;
-        const centerY = y * cellSize + cellSize / 2;
-        const radius = cellSize / 4;
-
-        // Draw egg outline with player color tint
-        ctx.fillStyle = color === "green" ? "#C4E8C0" : "#B0C4E8"; // Light tint
-        ctx.beginPath();
-        ctx.ellipse(centerX, centerY, radius, radius * 1.2, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Draw egg inner with player color tint
-        ctx.fillStyle = color === "green" ? "#90EE90" : "#87CEEB"; // Medium tint
-        ctx.beginPath();
-        ctx.ellipse(
-          centerX,
-          centerY,
-          radius * 0.8,
-          radius * 1,
-          0,
-          0,
-          Math.PI * 2
-        );
-        ctx.fill();
-
-        // Draw highlights
-        ctx.fillStyle = "#FFF";
-        ctx.beginPath();
-        ctx.arc(
-          centerX - radius * 0.3,
-          centerY - radius * 0.3,
-          radius * 0.3,
-          0,
-          Math.PI * 2
-        );
-        ctx.fill();
-      };
-
-      const drawTurd = (x, y, color) => {
-        const centerX = x * cellSize + cellSize / 2;
-        const centerY = y * cellSize + cellSize / 2;
-        const size = cellSize / 3;
-
-        // Draw turd (brown blob) with slight color variation
-        const baseColor = color === "green" ? "#8B6F4D" : "#8B5F4D"; // Slightly different browns
-        ctx.fillStyle = baseColor;
-        ctx.beginPath();
-        ctx.ellipse(centerX, centerY, size * 1.2, size, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Draw turd shadow
-        ctx.fillStyle = "#654321"; // Dark brown
-        ctx.beginPath();
-        ctx.ellipse(
-          centerX,
-          centerY + size * 0.3,
-          size * 1.2,
-          size * 0.6,
-          0,
-          0,
-          Math.PI * 2
-        );
-        ctx.fill();
-
-        // Draw small circles for texture
-        ctx.fillStyle = "#A0522D";
-        for (let i = 0; i < 3; i++) {
-          const offsetX = (Math.random() - 0.5) * size;
-          const offsetY = (Math.random() - 0.5) * size;
-          ctx.beginPath();
-          ctx.arc(centerX + offsetX, centerY + offsetY, 3, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      };
-
-      const drawCell = (x, y) => {
-        if (x >= 0 && x < gridSizeWidth && y >= 0 && y < gridSizeHeight) {
-          switch (mapState[y][x]) {
+          switch (cellValue) {
             case GridValues.TRAPDOOR:
-              drawTrapdoor(x, y);
+              blitSpriteCenteredAt(
+                isLight ? "trapdoor_light" : "trapdoor_dark",
+                x,
+                y
+              );
               break;
             case GridValues.TURD_A:
-              drawTurd(x, y, "green");
+              blitSpriteCenteredAt("turd_white", x, y);
               break;
             case GridValues.TURD_B:
-              drawTurd(x, y, "blue");
+              blitSpriteCenteredAt("turd_black", x, y);
               break;
             case GridValues.EGG_A:
-              drawEgg(x, y, "green");
+              blitSpriteCenteredAt("egg_white", x, y);
               break;
             case GridValues.EGG_B:
-              drawEgg(x, y, "blue");
+              blitSpriteCenteredAt("egg_black", x, y);
               break;
             case GridValues.PLAYER_A:
-              drawChicken(x, y, "green");
+              blitSpriteCenteredAt(`${playerASkin}_white`, x, y, 0, -4);
               break;
             case GridValues.PLAYER_B:
-              drawChicken(x, y, "blue");
+              blitSpriteCenteredAt(`${playerBSkin}_black`, x, y, 0, -4);
               break;
-          }
-        }
-      };
-
-      // Draw checkered board pattern
-      for (let x = 0; x < gridSizeWidth; x++) {
-        for (let y = 0; y < gridSizeHeight; y++) {
-          if ((x + y) % 2 === 0) {
-            drawTile(x, y, "#f0d9b5"); // Light squares
-          } else {
-            drawTile(x, y, "#b58863"); // Dark squares
-          }
-        }
-      }
-
-      // Draw game elements
-      for (let x = 0; x < gridSizeWidth; x++) {
-        for (let y = 0; y < gridSizeHeight; y++) {
-          drawCell(x, y);
-        }
-      }
-    } else {
-      // Default 8x8 checkered board when no data
-      canvas.width = 8 * cellSize;
-      canvas.height = 8 * cellSize;
-
-      for (let x = 0; x < 8; x++) {
-        for (let y = 0; y < 8; y++) {
-          if ((x + y) % 2 === 0) {
-            drawTile(x, y, "#f0d9b5"); // Light squares
-          } else {
-            drawTile(x, y, "#b58863"); // Dark squares
           }
         }
       }
     }
-  }, [matchStates, currentMatchStateIndex]);
+  }, [
+    matchStates,
+    currentMatchStateIndex,
+    spritesheetLoaded,
+    boardImageLoaded,
+    CANVAS_SIZE_PX,
+    playerASkin,
+    playerBSkin,
+  ]);
 
   return (
     <div className="flex justify-center items-center bg-gray-100 min-w-screen">
-      <canvas
-        ref={canvasRef}
-        width={400}
-        height={400}
-        className="border border-gray-300 bg-white"
-      />
+      <div
+        style={{
+          width: CANVAS_SIZE_PX,
+          height: CANVAS_SIZE_PX,
+          position: "relative",
+        }}
+      >
+        <canvas
+          ref={boardCanvasRef}
+          className="absolute"
+          style={{ imageRendering: "pixelated" }}
+        />
+        <canvas
+          ref={spriteCanvasRef}
+          className="absolute"
+          style={{ imageRendering: "pixelated" }}
+        />
+      </div>
     </div>
   );
 }

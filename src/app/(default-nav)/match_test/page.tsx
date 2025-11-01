@@ -162,6 +162,8 @@ export default function MatchPage() {
       playerOrder="GREEN"
       matchStatus="Team 2 Wins"
       showSelector={false}
+      playerASkin="chicken_jockey"
+      playerBSkin="chicken_oslo"
     />
   );
 }

@@ -15,6 +15,8 @@ export default function Renderer({
   matchId: incomingMatchId = null,
   showSelector = true,
   sampleData = null,
+  playerASkin = "chicken_oslo",
+  playerBSkin = "chicken_oslo",
 }) {
   useEffect(() => {
     if (incomingMatchId) {
@@ -165,6 +167,8 @@ export default function Renderer({
         <Game
           currentMatchStateIndex={currentMatchStateIndex}
           matchStates={matchStates}
+          playerASkin={playerASkin}
+          playerBSkin={playerBSkin}
         />
         <PlayerStats
           currentMatchStateIndex={currentMatchStateIndex}
