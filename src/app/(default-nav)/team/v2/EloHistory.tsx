@@ -1,12 +1,15 @@
 'use client';
 
 import React from "react";
-import { Line, LineChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps } from "recharts";
+import { AreaChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps, Area } from "recharts";
 import useSWR from "swr";
+import { getGlickoHistory } from "@/api/bytefight";
 import { TeamInfoProps } from "../types";
 import './EloHistory.css';
+import { TeamPageCard } from "./Card";
 
-import { getGlickoHistory } from "@/api/bytefight";
+/** how much the rating chart y-axis extends outward past min/max rating (in elo) */
+const Y_AXIS_PADDING = 50; 
 
 export function EloGraph({ teamUuid, isPublic }: TeamInfoProps) {
 	const ratingHistoryURL = React.useMemo(() => (
@@ -18,36 +21,70 @@ export function EloGraph({ teamUuid, isPublic }: TeamInfoProps) {
 	const ratingHistorySWRFetcher = React.useCallback(() => getGlickoHistory(teamUuid), [teamUuid]);
 
 	const { data: glickoHistory } = useSWR(ratingHistoryURL, ratingHistorySWRFetcher);	
-	if (!glickoHistory) return <div>Loading...</div>;   
 
-	const formattedData = glickoHistory.map((entry, i) => ({
-		i,
-		...entry,
+	const formattedData = glickoHistory?.map((entry, i) => ({
+		i, ...entry,
 	}));
 
+	const yAxisRange = React.useMemo(() => {
+		if (!glickoHistory || glickoHistory.length === 0) {
+			return [0, 1000];
+		}
+		let minRating = glickoHistory[0].glicko;
+		let maxRating = glickoHistory[0].glicko;
+		glickoHistory.forEach(entry => {
+			if (entry.glicko !== undefined) {
+				if (minRating === undefined || entry.glicko < minRating) minRating = entry.glicko;
+				if (maxRating === undefined || entry.glicko > maxRating) maxRating = entry.glicko;
+			}
+		});
+
+		return minRating === undefined || maxRating === undefined?
+			[0, 1000] : 
+			[minRating - Y_AXIS_PADDING, maxRating + Y_AXIS_PADDING];
+	}, [glickoHistory]);
+
+	if (!glickoHistory) {
+		return <div>Loading...</div>;
+	}   
+
 	return (
-		<div className="team-elo-history-container">
-			<h2 className="text-xl mb-2">Rating History</h2>
+		<TeamPageCard title="Elo History" style={{height: '32rem', overflow: 'hidden', width: '100%'}}>
 			<ResponsiveContainer width="100%" height="100%">
-				<LineChart margin={{left: 0, right: 0, top: 20, bottom: 60}} data={formattedData}>
+				<AreaChart margin={{left: 0, right: 0, top: 20, bottom: 60}} data={formattedData}>
 
 					<XAxis dataKey="i">
 						<Label value="# Matches Ago" position="insideBottom" offset={-10} />
 					</XAxis>
-					<YAxis />
 
-					<Tooltip animationDuration={0} animationEasing="linear" content={<CustomTooltip />} />
-					
-					<Line 
+					<YAxis 
+					type="number" 
+					domain={yAxisRange}
+					tickFormatter={tick => tick.toFixed(0)} />
+
+					<Tooltip cursor={{
+						stroke: 'hsl(var(--primary))',
+						strokeWidth: 1,
+						opacity: 0.5,
+						strokeDasharray: '8 2',
+						pointerEvents: 'none',
+					}} 
+					animationDuration={0} 
+					animationEasing="linear" 
+					content={<CustomTooltip />} />
+
+					<Area 
 					animationDuration={0}
 					type="linear" 
 					dataKey="glicko" 
-					stroke="#3b82f6" 
+					fill="hsl(var(--primary))"
+					fillOpacity={0.1}
+					stroke="hsl(var(--primary))" 
 					strokeWidth={2}
 					dot={false} />
-				</LineChart>
+				</AreaChart>
 			</ResponsiveContainer>
-		</div>
+		</TeamPageCard>
 	);
 }
 
