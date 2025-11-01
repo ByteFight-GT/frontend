@@ -20,6 +20,7 @@ body {
 @layer base {
   :root {
     --background: 0 0% 100%;
+    --secondary-background: 225 10% 98%;
     --foreground: 20 14.3% 4.1%;
     --card: 0 0% 100%;
     --card-foreground: 20 14.3% 4.1%;
@@ -53,6 +54,7 @@ body {
 
   .dark {
     --background: 20 14.3% 4.1%;
+    --secondary-background: 20 8% 8.1%;
     --foreground: 60 9.1% 97.8%;
     --card: 20 14.3% 4.1%;
     --card-foreground: 60 9.1% 97.8%;
@@ -69,6 +71,7 @@ body {
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 60 9.1% 97.8%;
     --border: 12 6.5% 20%;
+    --muted-border: 12 6.5% 12%;
     --input: 12 6.5% 20%;
     --ring: 35.5 91.7% 32.9%;
     --chart-1: 220 70% 50%;

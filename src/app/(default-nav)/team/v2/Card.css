@@ -1,0 +1,11 @@
+.team-page-card {
+	background-color: hsl(var(--secondary-background));
+	border: 1px solid hsl(var(--muted-border));
+	border-radius: var(--radius);
+	padding: 0.8rem;
+	overflow: visible;
+}
+.team-page-card-header {
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+}

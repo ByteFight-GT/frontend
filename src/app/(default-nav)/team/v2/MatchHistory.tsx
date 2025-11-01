@@ -18,6 +18,7 @@ import { statusColors, timeAgo } from '../../util/util';
 import { ClockIcon, MoveUpRightIcon } from 'lucide-react';
 import { paginateGameMatches, searchGameMatches } from '@/api/bytefight';
 import { GameMatchDTO } from '@/api/model';
+import { TeamPageCard } from './Card';
 
 function getSearchedLogsPage(page: number, teamUuid: string, otherTeam: string, matchType: string, map: string) {
 	const searchParams = new URLSearchParams();
@@ -130,8 +131,7 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 	);
 
 	return (
-		<div className='match-history-container'>
-			<h2 className='text-xl mb-2'>Match History</h2>
+		<TeamPageCard title="Match History">
 
 			<div className='match-history-filters'>
 				<Input
@@ -185,7 +185,7 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 			</table>
 
 			<ArrowNav index={index} setIndex={setIndex} pages={totalPages} />
-		</div>
+		</TeamPageCard>
 	);
 }
 

@@ -3,6 +3,7 @@
 import React from "react";
 import './WDLView.css';
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
+import { TeamPageCard } from "./Card";
 
 export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 	const winrate = team && team.matchesPlayed > 0? 
@@ -13,8 +14,7 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 		(team.numberLosses / team.matchesPlayed) * 100 : 0;
 
 	return (
-		<div className="team-wdl-container">
-			<h2 className="text-xl mb-2">Statistics</h2>
+		<TeamPageCard title="Record">
 
 			{team && 
 				<div className="wdl-stats-container">
@@ -63,6 +63,6 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 					</div>
 				</div>
 			}
-		</div>
+		</TeamPageCard>
 	);
 }
