@@ -19,6 +19,7 @@ body {
 
 @layer base {
   :root {
+    --themecolor: 0 0 100%; /* white */
     --background: 0 0% 100%;
     --secondary-background: 225 10% 98%;
     --foreground: 20 14.3% 4.1%;
@@ -53,7 +54,8 @@ body {
   }
 
   .dark {
-    --background: 20 14.3% 4.1%;
+    --themecolor: 0, 0%, 0%; /* black */
+    --background: 20, 14.3%, 4.1%;
     --secondary-background: 20 8% 8.1%;
     --foreground: 60 9.1% 97.8%;
     --card: 20 14.3% 4.1%;
