@@ -35,7 +35,7 @@ function getSearchedLogsPage(page: number, teamUuid: string, otherTeam: string, 
 
 	return searchGameMatches({
 		page: page,
-		size: 10,
+		size: 20,
 		teamUuid: teamUuid,
 		teamSearchParam: searchParams.toString()
 	})
@@ -65,7 +65,7 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 			} else {
 				return paginateGameMatches({
 					page: index,
-					size: 10,
+					size: 20,
 					teamUuid: teamUuid
 				});
 			}
@@ -132,7 +132,6 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 
 	return (
 		<TeamPageCard title="Match History">
-
 			<div className='match-history-filters'>
 				<Input
 					id="otherTeam"
