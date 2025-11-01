@@ -9,6 +9,13 @@
 	border-collapse: collapse; 
 	border-spacing: 0;
 }
+.match-history-table tr {
+	cursor: pointer;
+	border-radius: var(--radius);
+}
+.match-history-table tr:hover {
+	background-color: hsl(var(--secondary-foreground) / 0.1);
+}
 .match-history-table td {
 	padding: 0.1rem 0;
 }

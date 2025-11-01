@@ -4,7 +4,6 @@ import React from "react";
 import { AreaChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps, Area, CartesianGrid } from "recharts";
 import useSWR from "swr";
 import { getGlickoHistory } from "@/api/bytefight";
-import { TeamInfoProps } from "../types";
 import './EloHistory.css';
 import { TeamPageCard } from "./Card";
 import { getAxisTickmarks, toNiceNumber } from "../../util/util";
@@ -15,7 +14,7 @@ const Y_AXIS_PADDING = 50;
 /** idk lmao, just setting this for if theres no matches ig. (doesnt rlly matter) */
 const DEFAULT_AXIS_RANGE = [0, 1000];
 
-export function EloGraph({ teamUuid }: TeamInfoProps) {
+export function EloGraph({ teamUuid }: { teamUuid: string }) {
 
 	// WTF??? passing in teamUuid works here, but doing any other string causes it to break.. ??????
 	const { data: glickoHistory } = useSWR(teamUuid, () => getGlickoHistory(teamUuid));

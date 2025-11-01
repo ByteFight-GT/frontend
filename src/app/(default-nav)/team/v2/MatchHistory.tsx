@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowRightIcon, BanIcon, CitrusIcon, ClockIcon, MoveUpRightIcon, XIcon } from 'lucide-react';
+import { ArrowRightIcon, BanIcon, CitrusIcon, ClockIcon, XIcon } from 'lucide-react';
 
 import './MatchHistory.css';
 import { Input } from '@/components/ui/input';
@@ -11,7 +11,7 @@ import LinkedTeamName from '@/components/linked-team-name';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SquareLoader } from 'react-spinners';
 
-import { TeamInfoProps, MATCH_TYPES, MAPS, MatchType_t, Map_t } from '../types';
+import { MATCH_TYPES, MAPS, MatchType_t, Map_t } from '../types';
 import { statusColors, timeAgo } from '../../util/util';
 import { TeamPageCard } from './Card';
 
@@ -48,7 +48,7 @@ function getSearchedLogsPage(
 	})
 }
 
-export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
+export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 
 	const tableContainerRef = React.useRef<HTMLDivElement>(null);
 	// to keep height of the left card consistent during loading/error states
@@ -191,7 +191,6 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 									<MatchHistoryCard
 									key={match.id}
 									match={match}
-									isPublic={isPublic}
 									thisTeamUuid={teamUuid} />
 								))}
 							</tbody>
@@ -221,11 +220,8 @@ export interface MatchHistoryProps {
 	match: GameMatchDTO;
 	thisTeamUuid: string;
 	ourTeamUuid?: string;
-	isPublic: boolean
 }
-export function MatchHistoryCard({ match, thisTeamUuid, isPublic }: MatchHistoryProps) {
-	const playerOrder = match.teamOneUuid === thisTeamUuid ? 'GREEN' : 'BLUE';
-
+export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {	
 	const opponentTeamName = match.teamOneUuid === thisTeamUuid ? match.teamTwoName : match.teamOneName;
 	const opponentTeamUuid = match.teamOneUuid === thisTeamUuid ? match.teamTwoUuid : match.teamOneUuid;
 	let thisTeamResult;
@@ -233,26 +229,31 @@ export function MatchHistoryCard({ match, thisTeamUuid, isPublic }: MatchHistory
 		case 'DRAW':
 			thisTeamResult = 'DRAW';
 			break;
-		case 'WAITING':
-			thisTeamResult = 'WAITING';
-			break;
-
-		// using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
-		// ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
-		case 'TEAM_ONE_WIN':
-			thisTeamResult = match.teamOneUuid == thisTeamUuid? 'WON' : 'LOST';
+			case 'WAITING':
+				thisTeamResult = 'WAITING';
+				break;
+				
+				// using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
+				// ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
+				case 'TEAM_ONE_WIN':
+					thisTeamResult = match.teamOneUuid == thisTeamUuid? 'WON' : 'LOST';
 			break;
 		case 'TEAM_TWO_WIN':
 			thisTeamResult = match.teamTwoUuid == thisTeamUuid? 'WON' : 'LOST';
 			break;
-
-		default:
+			
+			default:
 			thisTeamResult = 'UNKNOWN';
-	}
-
+		}
+		
+	const playerOrder = match.teamOneUuid === thisTeamUuid? 'GREEN' : 'BLUE';
+	const replayLink = `/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${thisTeamResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`;
+	
 	return (
-		<tr>
-			<td className="text-nowrap text-ellipsis overflow-hidden">
+		<tr onClick={() => {
+			window.open(replayLink, '_blank');
+		}}>
+			<td onClick={e => e.stopPropagation()} className="text-nowrap text-ellipsis overflow-hidden">
 				<LinkedTeamName teamName={opponentTeamName} teamUuid={opponentTeamUuid} />
 			</td>
 
@@ -281,21 +282,6 @@ export function MatchHistoryCard({ match, thisTeamUuid, isPublic }: MatchHistory
 					:
 					<ClockIcon className='mx-auto opacity-50' />
 				}
-			</td>
-
-			<td>
-				<div className='flex justify-end'>
-					{!isPublic && match.reason !== 'VALIDATION' && match.status !== "WAITING" &&
-						<Button variant="ghost" size="iconsm">
-							<a
-								href={`/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${thisTeamResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`}
-								target="_blank"
-								rel="noopener noreferrer">
-								<MoveUpRightIcon color="hsl(var(--muted-foreground))" />
-							</a>
-						</Button>
-					}
-				</div>
 			</td>
 		</tr>
 	);

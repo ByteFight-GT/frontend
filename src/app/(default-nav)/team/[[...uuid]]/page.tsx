@@ -2,7 +2,7 @@
 'use server';
 
 import { MatchHistory } from '../v2/MatchHistory';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { TeamInfoHeaderLeft } from '../v2/TeamInfoHeaderLeft';
 import { EloGraph } from '../v2/EloHistory';
 
@@ -18,7 +18,7 @@ interface PublicTeamPageProps {
 }
 
 export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
-  const myTeam = await getCurrentTeam().catch((e: any) => null);
+  const myTeam = await getCurrentTeam().catch((e) => console.error('Error fetching current team:', e)) || null;
   const myTeamUuid = myTeam?.uuid;
   const urlUuid = (await params).uuid;
   const isMyTeam = Boolean(!urlUuid || (myTeamUuid && urlUuid === myTeamUuid));
@@ -47,14 +47,14 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
 
         <div className='team-page-cards-layout'>
           <div className='row-span-2 col-span-1'>
-            <MatchHistory isMyTeam={isMyTeam} teamUuid={targetUuid} isPublic={!isMyTeam} />
+            <MatchHistory teamUuid={targetUuid} />
           </div>
 
           <div className='row-span-1 col-span-1'>
             <WDLView team={team} />
           </div>
           <div className='row-span-1 col-span-1'>
-            <EloGraph teamUuid={targetUuid} isMyTeam={isMyTeam} isPublic={!isMyTeam} />
+            <EloGraph teamUuid={targetUuid} />
           </div>
         </div>
 
