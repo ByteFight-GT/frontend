@@ -3,7 +3,7 @@
 import React from 'react';
 import './TeamInfoHeader.css';
 import { EditTeam } from './EditTeam';
-import { ScrimmageButton } from '../components';
+import { ScrimmageButton } from './ScrimmageButton';
 
 export const TeamInfoHeaderRight = ({ isMyTeam, teamUuid } : { isMyTeam: boolean, teamUuid: string }) => {
 
