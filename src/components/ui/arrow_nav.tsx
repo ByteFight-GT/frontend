@@ -15,7 +15,7 @@ const ArrowNav: React.FC<ArrowNavProps> = ({ index, setIndex, pages, disableLeft
     <div className="flex flex-row justify-center items-center">
       <Button 
       variant="ghost" 
-      size="icon" 
+      size="iconsm" 
       disabled={disableLeft || (index <= 0)}
       onClick={() => setIndex(index - 1)} >
         <ArrowLeftIcon />
@@ -25,7 +25,7 @@ const ArrowNav: React.FC<ArrowNavProps> = ({ index, setIndex, pages, disableLeft
       &nbsp;
       <Button 
       variant="ghost" 
-      size="icon" 
+      size="iconsm" 
       disabled={disableRight || (index >= pages - 1)}
       onClick={() => setIndex(index + 1)}>
         <ArrowRightIcon />
