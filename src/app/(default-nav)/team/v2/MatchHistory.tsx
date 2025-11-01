@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ClockIcon, MoveUpRightIcon, XIcon } from 'lucide-react';
+import { ArrowRightIcon, BanIcon, CitrusIcon, ClockIcon, MoveUpRightIcon, XIcon } from 'lucide-react';
 
 import './MatchHistory.css';
 import { Input } from '@/components/ui/input';
@@ -50,14 +50,19 @@ function getSearchedLogsPage(
 
 export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 
-	const tableRef = React.useRef<HTMLTableElement>(null);
+	const tableContainerRef = React.useRef<HTMLDivElement>(null);
 	// to keep height of the left card consistent during loading/error states
 	const [tablePreviousHeight, setTablePreviousHeight] = React.useState<number>(0);
 
 	const [pageIndex, setPageIndex] = React.useState<number>(0);
 	const [totalPages, setTotalPages] = React.useState<number>(0);
 
+	// first actually modifies the swr key, second is just to store input value.
+	// theres prob a better way to do this, but rn we just update filterOtherTeam only when
+	// the -> button is clicked, which actually triggers the refetch. this prevents spam reqs when typing
 	const [filterOtherTeam, setFilterOtherTeam] = React.useState<string>('');
+	const [_filterOtherTeamInputValue, _setFilterOtherTeamInputValue] = React.useState<string>('');
+
 	const [filterMatchType, setFilterMatchType] = React.useState<MatchType_t>('ALL');
 	const [filterMap, setFilterMap] = React.useState<Map_t | ''>('');
 	
@@ -65,18 +70,18 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 		return `matchHistory-${teamUuid}-${filterOtherTeam}-${filterMap}-${filterMatchType}-p${pageIndex}`;
 	}, [teamUuid, filterOtherTeam, filterMap, filterMatchType, pageIndex]);
 
-	// update key whenever map/matchtype changes. we dont do this for filterOtherTeam since thats a text input
-	React.useEffect(() => setSwrKey(computeSwrKey()), [filterMatchType, filterMap, teamUuid, computeSwrKey]);
 	
 	const [swrKey, setSwrKey] = React.useState<string>(computeSwrKey());
+	React.useEffect(() => setSwrKey(computeSwrKey()), [filterMatchType, filterMap, filterOtherTeam, teamUuid, computeSwrKey]);
+
 	const {data: matchData, isLoading, error} = useSWR(
 		swrKey,
 		() => getSearchedLogsPage(pageIndex, teamUuid, filterOtherTeam, filterMatchType, filterMap)
 	);
 	React.useEffect(() => {
 		setTotalPages(prev => matchData?.page?.totalPages ?? prev);
-		if (tableRef.current) {
-			setTablePreviousHeight(tableRef.current.clientHeight);
+		if (tableContainerRef.current) {
+			setTablePreviousHeight(tableContainerRef.current.clientHeight);
 		}
 	}, [matchData]);
 
@@ -87,6 +92,7 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 		}
 
 		setFilterOtherTeam('');
+		_setFilterOtherTeamInputValue('');
 		setFilterMatchType('ALL');
 		setFilterMap('');
 	}
@@ -96,9 +102,30 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 			<div className='match-history-filters'>
 				<Input
 				id="otherTeam"
-				value={filterOtherTeam}
-				onChange={(e) => setFilterOtherTeam(e.target.value)}
-				placeholder="Opponent..." />
+				placeholder="Opponent..."
+				value={_filterOtherTeamInputValue}
+				onChange={(e) => _setFilterOtherTeamInputValue(e.target.value)}
+				onKeyDown={(e) => {
+					if (e.key === 'Enter') {
+						setPageIndex(0); // reset to first page on filter change
+						setFilterOtherTeam(_filterOtherTeamInputValue);
+					}
+				}} />
+
+				<div> {/* no div here = button shrinks. idfk lol */}
+					<Button 
+					type='submit' 
+					variant="default" 
+					size="iconsm"
+					onClick={() => {
+						setPageIndex(0); // reset to first page on filter change
+						setFilterOtherTeam(_filterOtherTeamInputValue);
+					}}>
+						<ArrowRightIcon />
+					</Button>
+				</div>
+
+				<div className='vert-divider' />
 
 				<Select 
 				value={filterMap} 
@@ -107,7 +134,7 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 					setFilterMap(value)
 				}}>
 					<SelectTrigger className='max-w-32'>
-						<SelectValue placeholder={filterMap || "Map"} />
+						<SelectValue placeholder={filterMap || "Map..."} />
 					</SelectTrigger>
 					<SelectContent>
 						{MAPS.map(m => (
@@ -124,8 +151,8 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 					setPageIndex(0); // reset to first page on filter change
 					setFilterMatchType(value)
 				}}>
-					<SelectTrigger className='max-w-32'>
-						<SelectValue placeholder={filterMatchType || "Type"} />
+					<SelectTrigger className='max-w-24'>
+						<SelectValue placeholder={filterMatchType || "Type..."} />
 					</SelectTrigger>
 					<SelectContent>
 						{Object.entries(MATCH_TYPES).map(([key, value]) => (
@@ -138,39 +165,48 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 
 				<div> {/* no div here = button shrinks. idfk lol */}
 					<Button variant="outline" size="iconsm" onClick={handleClearFilters}>
-						<XIcon />
+						<BanIcon />
 					</Button>
 				</div>
 			</div>
 
+			<hr className='my-3' />
+
 			{isLoading? (
-				<div className='flex flex-col justify-center gap-2 py-4' style={{height: tablePreviousHeight}}>
-					<SquareLoader className='mx-auto' color='hsl(var(--primary))' />
-					<p className='text-muted-foreground text-center'>Loading Matches</p>
+				<div className='flex flex-col justify-center gap-2 py-4' style={{minHeight: tablePreviousHeight}}>
+					<SquareLoader loading={true} className='mx-auto' color='hsl(var(--primary))' />
+					<p className='text-muted-foreground text-center'>Loading Matches...</p>
 				</div>
 			) : error? (
-				<div className='flex flex-col justify-center py-8' style={{height: tablePreviousHeight}}>
-					<XIcon className='text-4xl mx-auto mb-2 text-destructive' />
+				<div className='flex flex-col justify-center py-8' style={{minHeight: tablePreviousHeight}}>
+					<XIcon className='text-4xl mx-auto text-destructive' />
 					<p className='text-secondary-foreground text-center'>Failed to Load Matches!</p>
 					<p className='text-sm text-muted-foreground text-center'>Maybe refresh?</p>
 				</div>
 			) : /* else */ (
-				<table ref={tableRef} className='match-history-content'>
-					<tbody>
-						{matchData?.content && matchData.content.length > 0? (
-							matchData.content.map((match: GameMatchDTO) => (
-								<MatchHistoryCard
+				<div ref={tableContainerRef}>
+					{matchData?.content && matchData.content.length > 0? (
+						<table className='match-history-table'>
+							<tbody>
+								{matchData.content.map((match: GameMatchDTO) => (
+									<MatchHistoryCard
 									key={match.id}
 									match={match}
 									isPublic={isPublic}
 									thisTeamUuid={teamUuid} />
-							))
-						) : (
-							<tr className="text-center py-8 text-gray-500"><td>No matches found</td></tr>
-						)}
-					</tbody>
-				</table>			
+								))}
+							</tbody>
+						</table>			
+					) : (
+						<div className='flex flex-col justify-center gap-2 py-4'>
+							<CitrusIcon className='text-4xl mx-auto text-primary' />
+							<p className='text-muted-foreground text-center'>No Matches Found!</p>
+						</div>
+					)}
+				</div>
 			)}
+
+			<hr className='my-3' />
 
 			<ArrowNav 
 			disableLeft={isLoading}
