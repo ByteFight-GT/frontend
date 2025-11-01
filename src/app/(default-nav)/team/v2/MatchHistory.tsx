@@ -106,7 +106,7 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 					setPageIndex(0); // reset to first page on filter change
 					setFilterMap(value)
 				}}>
-					<SelectTrigger className="w-[180px]">
+					<SelectTrigger className='max-w-32'>
 						<SelectValue placeholder={filterMap || "Map"} />
 					</SelectTrigger>
 					<SelectContent>
@@ -124,7 +124,7 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 					setPageIndex(0); // reset to first page on filter change
 					setFilterMatchType(value)
 				}}>
-					<SelectTrigger className="w-[180px]">
+					<SelectTrigger className='max-w-32'>
 						<SelectValue placeholder={filterMatchType || "Type"} />
 					</SelectTrigger>
 					<SelectContent>
@@ -136,9 +136,11 @@ export function MatchHistory({ teamUuid, isPublic }: TeamInfoProps) {
 					</SelectContent>
 				</Select>
 
-				<Button variant="outline" onClick={handleClearFilters}>
-					Clear
-				</Button>
+				<div> {/* no div here = button shrinks. idfk lol */}
+					<Button variant="outline" size="iconsm" onClick={handleClearFilters}>
+						<XIcon />
+					</Button>
+				</div>
 			</div>
 
 			{isLoading? (

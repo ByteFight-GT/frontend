@@ -1,7 +1,7 @@
 .match-history-filters {
 	display: flex;
 	align-items: center;
-	gap: 1rem;
+	gap: 0.5rem;
 	margin-bottom: 0.5rem;
 }
 
@@ -15,7 +15,7 @@
 }
 .match-history-card-statustext {
 	color: hsl(var(--color));
-	background-color: hsla(var(--color), 0.2);
+	background-color: hsla(var(--color) / 0.2);
 	padding: 0.1rem 0.2rem;
 	border-radius: var(--radius2);
 	font-weight: 700;

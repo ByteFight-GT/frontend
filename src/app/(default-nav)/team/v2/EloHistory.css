@@ -3,7 +3,7 @@
 	border: 1px solid hsl(var(--border));
 	border-radius: var(--radius);
 	padding: 0.25rem 0.5rem;
-	box-shadow: 0 4px 20px 8px hsla(var(--background), 0.4);
+	box-shadow: 0 4px 20px 8px hsl(var(--background) / 0.4);
 }
 .team-elo-chart-info-row {
 	display: flex;
