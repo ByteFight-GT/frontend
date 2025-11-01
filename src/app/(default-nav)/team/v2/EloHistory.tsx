@@ -49,9 +49,9 @@ export function EloGraph({ teamUuid, isPublic }: TeamInfoProps) {
 	}   
 
 	return (
-		<TeamPageCard title="Elo History" style={{height: '32rem', overflow: 'hidden', width: '100%'}}>
-			<ResponsiveContainer width="100%" height="100%">
-				<AreaChart margin={{left: 0, right: 0, top: 20, bottom: 60}} data={formattedData}>
+		<TeamPageCard title="Elo History" style={{height: '32rem'}}>
+			<ResponsiveContainer>
+				<AreaChart margin={{left: -10, top: 10, bottom: 20}} data={formattedData}>
 
 					<XAxis dataKey="i">
 						<Label value="# Matches Ago" position="insideBottom" offset={-10} />
