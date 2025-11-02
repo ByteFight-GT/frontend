@@ -1,5 +1,7 @@
 'use client'
 
+import React from "react";
+
 import {
   Table,
   TableBody,
@@ -10,7 +12,6 @@ import {
 } from "@/components/ui/table"
 import { Competition } from "@/interfaces/interfaces";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 
 interface CompetitionRowProps {
@@ -61,12 +62,12 @@ interface SubmissionFormProps {
 }
 
 export function SubmissionForm({ session, competition, team }: SubmissionFormProps) {
-  const [file, setFile] = useState<File | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-  const router = useRouter()
-  const [currentCheck, setCurrentCheck] = useState(true);
+  const [file, setFile] = React.useState<File | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+  const [isUploading, setIsUploading] = React.useState(false);
+  const router = useRouter();
+  const [currentCheck, setCurrentCheck] = React.useState(true);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0] || null;
@@ -99,7 +100,7 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
     }, {
       success: "Uploaded submission",
       error: (e) => {
-        console.error("Error uploading submission:", error);
+        console.error("Error uploading submission:", error, "/", e);
         return "Failed to upload submission. Please try again.";
       },
 
@@ -130,7 +131,9 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Submit a bot for {competition}</DialogTitle>
+              <DialogTitle>{
+                competition? `Submit a bot for ${competition}` : "Submit a bot"
+              }</DialogTitle>
               <DialogDescription>
                 Make a submission for {team.name}
               </DialogDescription>
@@ -201,7 +204,7 @@ const competitionsData: Competition[] = [
 ];
 
 
-export default function CompetitionTable({ session }: { session: any }) {
+export default function CompetitionTable() {
   const { data: team, error: teamError } = useSWR(
     '/api/v1/team/my-team',
     getCurrentTeam

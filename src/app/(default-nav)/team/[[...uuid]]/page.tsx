@@ -12,6 +12,8 @@ import { TeamTitleLine } from '../v2/TeamTitleLine';
 import Footer from '@/components/footer';
 import { WDLView } from '../v2/WDLView';
 import { getCurrentTeam, getTeam } from '@/api/bytefight';
+import { getSession } from '@/api/get';
+import { PublicTeamDto, SelfTeamDto } from '@/api/model';
 
 interface PublicTeamPageProps {
   params: Promise<{ uuid?: string }>;
@@ -27,11 +29,13 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
 
   if (!targetUuid) return notFound();
   
-  const team = isMyTeam ? (myTeam) : (await getTeam(targetUuid).catch(() => null));
+  const team: PublicTeamDto | SelfTeamDto | null = isMyTeam ? (myTeam) : (await getTeam(targetUuid).catch(() => null));
 
   if (!team) {
     return notFound();
   }
+
+  const session = await getSession();
 
   return (
     <>
@@ -40,7 +44,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
         <TeamTitleLine team={team} />
         <div className='flex justify-between flex-wrap lg:gap-8 gap-4'>
           <TeamInfoHeaderLeft team={team} />
-          <TeamInfoHeaderRight isMyTeam={isMyTeam} teamUuid={targetUuid} />
+          <TeamInfoHeaderRight session={session} isMyTeam={isMyTeam} team={team} teamUuid={targetUuid} />
         </div>
 
         <br />
