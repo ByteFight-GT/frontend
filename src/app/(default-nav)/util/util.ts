@@ -61,8 +61,8 @@ export function randomChoice<T>(arr: T[]): T | undefined {
 export function getAxisTickmarks(min: number, max: number, ticksAtMultiplesOf: number, includeEndpoints?: boolean): number[] {
 
 	// why would this happen. idk
-	if (max <= min) {
-		console.warn(`getAxisTickmarks called with max <= min (${max} <= ${min})`);
+	if (max < min) {
+		console.warn(`getAxisTickmarks called with max < min (${max} < ${min})`);
 		return [min];
 	}
 

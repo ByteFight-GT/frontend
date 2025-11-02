@@ -20,7 +20,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 	const { data: glickoHistory } = useSWR(teamUuid, () => getGlickoHistory(teamUuid));
 
 	const formattedData = glickoHistory?.map((entry, i) => ({
-		i: glickoHistory.length - i, ...entry,
+		i: glickoHistory.length - i - 1, ...entry,
 	}));
 
 	const yAxisRange = React.useMemo(() => {
@@ -124,7 +124,7 @@ const CustomTooltip: React.FC<TooltipProps<number, string>> = ({ active, payload
 							{Math.round(realPayload.glicko)}
 						</p>
 						<p className="text-muted-foreground text-sm">
-							{label} Matches Ago
+							{realPayload.i} {realPayload.i === 1? 'match' : 'matches'} ago
 						</p>
 						<p className="text-muted-foreground text-sm">
 							{new Date(realPayload.saveDate).toLocaleString()}
