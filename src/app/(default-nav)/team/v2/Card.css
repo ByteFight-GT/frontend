@@ -1,0 +1,15 @@
+.team-page-card {
+	display: flex;
+	flex-direction: column;
+	background-color: hsl(var(--secondary-background));
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius);
+	padding: 0.75rem;
+	overflow: visible;
+	box-sizing: border-box;
+	width: 100%;
+}
+.team-page-card-header {
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+}

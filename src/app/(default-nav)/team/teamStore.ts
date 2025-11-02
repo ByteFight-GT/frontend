@@ -1,9 +1,10 @@
 // teamStore.ts
+import { getCurrentTeam } from '@/api/bytefight';
+import { SelfTeamDto } from '@/api/model';
 import { create } from 'zustand';
-import { getTeam } from '@/api/get';
 
 interface TeamState {
-  team: any | null;
+  team: SelfTeamDto | null;
   hasTeam: boolean;
   isLoading: boolean;
   error: string | null;
@@ -16,36 +17,35 @@ export const useTeamStore = create<TeamState>((set) => ({
   hasTeam: false,
   isLoading: false,
   error: null,
-  
+
   fetchTeam: async () => {
     set({ isLoading: true, error: null });
     try {
-      const result = await getTeam();
-      console.log(result)
-      if (result.error) {
-        console.log("ERROR")
-        set({ 
-          team: null, 
-          hasTeam: false, 
-          error: result.error, 
-          isLoading: false 
-        });
-      } else {
+      try {
+        const result = await getCurrentTeam();
+
         set({ 
           team: result, 
           hasTeam: true, 
           error: null, 
           isLoading: false 
         });
+      } catch (e) {
+        set({
+          team: null,
+          hasTeam: false,
+          error: null,
+          isLoading: false
+        });
       }
     } catch (error) {
-      set({ 
+      set({
         error: error instanceof Error ? error.message : 'Unknown error',
         isLoading: false
       });
     }
   },
-  
+
   clearTeam: () => {
     set({ team: null, hasTeam: false });
   }

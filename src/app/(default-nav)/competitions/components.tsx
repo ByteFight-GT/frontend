@@ -1,5 +1,7 @@
 'use client'
 
+import React from "react";
+
 import {
   Table,
   TableBody,
@@ -10,7 +12,6 @@ import {
 } from "@/components/ui/table"
 import { Competition } from "@/interfaces/interfaces";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 
 interface CompetitionRowProps {
@@ -46,25 +47,27 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { postUploadSubmission } from "@/api/post";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
-import { getTeam, getTeamsWithSubmission } from "@/api/get";
-import useSWR, {mutate} from "swr";
+import { getTeamsWithSubmission } from "@/api/get";
+import useSWR, { mutate } from "swr";
+import { getCurrentTeam, uploadSubmission } from "@/api/bytefight";
+import { SelfTeamDto } from "@/api/model";
+import { toast } from "sonner";
 
 interface SubmissionFormProps {
   session: any;
   competition: string;
-  team: any;
+  team: SelfTeamDto | null;
 }
 
 export function SubmissionForm({ session, competition, team }: SubmissionFormProps) {
-  const [file, setFile] = useState<File | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-  const router = useRouter()
-  const [currentCheck, setCurrentCheck] = useState(true);
+  const [file, setFile] = React.useState<File | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+  const [isUploading, setIsUploading] = React.useState(false);
+  const router = useRouter();
+  const [currentCheck, setCurrentCheck] = React.useState(true);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0] || null;
@@ -85,30 +88,37 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
     if (!file) return;
 
     setIsUploading(true);
-    setError(null); 
+    setError(null);
 
-    try {
-      const result = await postUploadSubmission(file, currentCheck);      
+    toast.promise(async () => {
+      await uploadSubmission({
+        file,
+        isAutoSet: currentCheck
+      });
       setIsDialogOpen(false);
       router.push(`/competitions/${competition}/submission`);
-    } catch (error) {
-      setError("Failed to upload submission. Please try again.");
-      console.error("Error uploading submission:", error);
-    } finally {
-      setIsUploading(false);
-      mutate('/api/v1/submission/team');
-    }
+    }, {
+      success: "Uploaded submission",
+      error: (e) => {
+        console.error("Error uploading submission:", error, "/", e);
+        return "Failed to upload submission. Please try again.";
+      },
+
+    })
+
+    setIsUploading(false);
+    mutate('/api/v1/submission/team');
   };
 
   const handleCancel = () => {
     setFile(null);
-    setError(null); 
+    setError(null);
     setIsDialogOpen(false);
   };
 
   return (
     <>
-      {!team.error ?
+      {team ?
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={() => {
@@ -121,7 +131,9 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Submit a bot for {competition}</DialogTitle>
+              <DialogTitle>{
+                competition? `Submit a bot for ${competition}` : "Submit a bot"
+              }</DialogTitle>
               <DialogDescription>
                 Make a submission for {team.name}
               </DialogDescription>
@@ -146,7 +158,7 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
               )}
               {error && <div className="text-sm text-red-600">{error}</div>}
               <div className="flex items-center space-x-2 pt-2">
-                <Checkbox id="terms" checked={currentCheck} onCheckedChange={(checked) => setCurrentCheck(checked === true)}/>
+                <Checkbox id="terms" checked={currentCheck} onCheckedChange={(checked) => setCurrentCheck(checked === true)} />
                 <label
                   htmlFor="terms"
                   className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
@@ -169,11 +181,11 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
         <Button asChild>
           {session ?
             <Link href='/team-management'>
-                Join Team
+              Join Team
             </Link>
             :
             <Link href='/login'>
-                Login
+              Login
             </Link>
           }
         </Button>
@@ -192,19 +204,19 @@ const competitionsData: Competition[] = [
 ];
 
 
-export default function CompetitionTable({session}: {session: any}) {
+export default function CompetitionTable() {
   const { data: team, error: teamError } = useSWR(
     '/api/v1/team/my-team',
-    () => getTeam()
+    getCurrentTeam
   );
 
   // Fetch number of teams (always called in the same order)
   const { data: numberOfTeams, error: submissionError } = useSWR(
-      '/api/v1/team/public/teams-with-submission',
-      () => getTeamsWithSubmission()
+    '/api/v1/team/public/teams-with-submission',
+    () => getTeamsWithSubmission()
   );
   if (teamError || submissionError) return <div>Error loading data</div>;
-  if (!numberOfTeams && numberOfTeams!= 0) return <div>Loading...</div>;
+  if (!numberOfTeams && numberOfTeams != 0) return <div>Loading...</div>;
 
   const status = team?.currentSubmissionDTO?.validity || "No Submission";
 
@@ -220,9 +232,9 @@ export default function CompetitionTable({session}: {session: any}) {
     </TableHeader>
     <TableBody>
       {competitionsData.map((competition, index) => (
-        <CompetitionRow key={index} competition={competition} status={status} numSubmissions={numberOfTeams}/>
+        <CompetitionRow key={index} competition={competition} status={status} numSubmissions={numberOfTeams} />
       ))}
     </TableBody>
   </Table>
-    );
+  );
 }

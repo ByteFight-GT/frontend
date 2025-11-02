@@ -1,0 +1,18 @@
+.team-info-subheader-item {
+	font-size: 1em;
+	color: hsl(var(--muted-foreground));
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+.team-info-subheader-item.right {
+	justify-content: flex-end;
+}
+
+.team-info-page-actions {
+	display: flex;
+	align-items: flex-end;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 0.5rem;
+}

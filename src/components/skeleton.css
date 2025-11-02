@@ -1,0 +1,27 @@
+@keyframes skeleton-loading {
+	0% {
+		filter: brightness(0.9);
+	}
+	50% {
+		filter: brightness(1.1);
+	}
+	100% {
+		filter: brightness(0.9);
+	}
+}
+
+.skeleton {
+	background-color: hsl(var(--muted-foreground));
+	opacity: 0.2;
+	position: relative;
+	overflow: hidden;
+	animation: skeleton-loading 2s infinite;
+	
+	/* defaults */
+	border-radius: 0.25rem;
+	font-size: 1em;
+	user-select: none;
+	line-height: 1.5;
+	margin: 0.1em 0;
+	width: 100%;
+}

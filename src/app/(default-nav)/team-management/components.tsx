@@ -4,9 +4,10 @@ import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { postCreateTeam, postJoinTeam } from '@/api/post';
 import { useTeamStore } from '../team/teamStore';
 import { toast } from 'sonner';
+import { createTeam, joinTeam } from '@/api/bytefight';
+import { ApiError } from '@/app/types/api-error';
 
 export function CreateTeamCard() {
   const [teamName, setTeamName] = useState('');
@@ -16,21 +17,24 @@ export function CreateTeamCard() {
 
   const handleCreateTeam = async () => {
     setIsLoading(true);
-    toast.promise(async () => {
-      const response = await postCreateTeam(teamName);
-      setIsLoading(false);
-      if(!response?.success) {
-        throw new Error(response?.error);
-      } else {
-        await fetchTeam();
-        router.push('/');
-        return response.data;
-      }
+    await toast.promise(async () => {
+      await createTeam({
+        name: teamName
+      });
+      await fetchTeam();
+      router.push('/');
     }, {
       loading: "Creating team...",
       success: "Team created!",
-      error: (err) => err.message
-    })
+      error: (err) => {
+        if (err instanceof ApiError) {
+          return err.problem?.detail;
+        }
+
+        return "Network Error";
+      }
+    });
+    setIsLoading(false);
   };
 
   return (
@@ -68,16 +72,22 @@ export function StatsCard() {
     if (!teamCode.trim()) return;
 
     setIsLoading(true);
-    const data = await postJoinTeam(teamCode);
+    await toast.promise(async () => {
+      await joinTeam({ teamCode });
+      await fetchTeam();
+      router.push('/');
+    }, {
+      loading: "Joining team...",
+      success: "Team joined successfully!",
+      error: (err) => {
+        if (err instanceof ApiError) {
+          return err.problem?.detail;
+        }
 
-    if (data.error || data.detail) {
-      toast.error(data.detail || data.error || 'Failed to create team');
-      setIsLoading(false);
-      return { success: false };
-    }
-    await fetchTeam();
-    toast.success('Team joined successfully');
-    router.push('/');
+        return "Network Error";
+      }
+    });
+    setIsLoading(false);
   };
 
   return (

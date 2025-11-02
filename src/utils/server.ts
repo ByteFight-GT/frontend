@@ -1,8 +1,14 @@
-import { createServerClient } from '@supabase/ssr'
+import { CookieMethodsServer, CookieOptionsWithName, createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import dotenv from 'dotenv'
+import { SupabaseClientOptions } from '@supabase/supabase-js';
+
+dotenv.config({
+  override: true,
+})
 
 export async function createClient() {
-  const cookieStore = await cookies()
+  const cookieStore = await cookies();
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -24,6 +30,10 @@ export async function createClient() {
           }
         },
       },
+    } satisfies SupabaseClientOptions<"public"> & {
+      cookieOptions?: CookieOptionsWithName;
+      cookies: CookieMethodsServer;
+      cookieEncoding?: "raw" | "base64url";
     }
   )
 }
