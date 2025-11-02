@@ -184,7 +184,7 @@ export function LeaderboardTable({
 					</TableBody>
 				</Table>
 			</div>
-			{!isSearching && <ArrowNav index={index} setIndex={setIndex} pages={totalPages} />}
+			{!isSearching && <ArrowNav allowJump index={index} setIndex={setIndex} pages={totalPages} />}
 		</div>
 	);
 }
