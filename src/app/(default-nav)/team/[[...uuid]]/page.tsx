@@ -14,6 +14,7 @@ import { WDLView } from '../v2/WDLView';
 import { getCurrentTeam, getTeam } from '@/api/bytefight';
 import { getSession } from '@/api/get';
 import { PublicTeamDto, SelfTeamDto } from '@/api/model';
+import { AchievementsShowcase } from '../v2/AchievementsShowcase';
 
 interface PublicTeamPageProps {
   params: Promise<{ uuid?: string }>;
@@ -50,15 +51,18 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
         <br />
 
         <div className='team-page-cards-layout'>
-          <div className='row-span-2 col-span-1'>
+          <div className='lg:row-span-3 lg:row-start-1 row-start-3 lg:col-start-1 col-start-1'>
             <MatchHistory teamUuid={targetUuid} />
           </div>
 
-          <div className='row-span-1 col-span-1'>
+          <div className='lg:row-start-1 row-start-1 lg:col-start-2 col-start-1'>
             <WDLView team={team} />
           </div>
-          <div className='row-span-1 col-span-1'>
+          <div className='lg:row-start-3 row-start-2 lg:col-start-2 col-start-1'>
             <EloGraph teamUuid={targetUuid} />
+          </div>
+          <div className='lg:row-start-2 row-start-4 lg:col-start-2 col-start-1'>
+            <AchievementsShowcase team={team} />
           </div>
         </div>
 
