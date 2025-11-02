@@ -102,10 +102,10 @@ export default function Renderer({
         } catch (error) {
           console.error("Error processing sample data ", error);
         }
-      } else if (matchId) {
+      } else if (incomingMatchId) {
         try {
           const response = await fetch(
-            `${WEBSERVER}/api/v1/public/game-match-log/from-match-id?id=${matchId}`
+            `${WEBSERVER}/api/v1/public/game-match-log/from-match-id?id=${incomingMatchId}`
           );
           if (!response.ok) {
             throw new Error("Failed to fetch match data ", response.status);
