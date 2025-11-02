@@ -99,73 +99,74 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 
 	return (
 		<TeamPageCard title="Match History">
-			<div className='match-history-filters'>
-				<Input
-				id="otherTeam"
-				placeholder="Opponent..."
-				value={_filterOtherTeamInputValue}
-				onChange={(e) => _setFilterOtherTeamInputValue(e.target.value)}
-				onKeyDown={(e) => {
-					if (e.key === 'Enter') {
-						setPageIndex(0); // reset to first page on filter change
-						setFilterOtherTeam(_filterOtherTeamInputValue);
-					}
-				}} />
+			<div className='flex xl:flex-row flex-col items-center gap-2'>
+				<div className='xl:flex-1 xl:w-fit w-full flex-grow flex items-center gap-2'>
+					<Input
+					placeholder="Opponent..."
+					value={_filterOtherTeamInputValue}
+					onChange={(e) => _setFilterOtherTeamInputValue(e.target.value)}
+					onKeyDown={(e) => {
+						if (e.key === 'Enter') {
+							setPageIndex(0); // reset to first page on filter change
+							setFilterOtherTeam(_filterOtherTeamInputValue);
+						}
+					}} />
 
-				<div> {/* no div here = button shrinks. idfk lol */}
-					<Button 
-					variant="default" 
-					size="iconsm"
-					onClick={() => {
-						setPageIndex(0); // reset to first page on filter change
-						setFilterOtherTeam(_filterOtherTeamInputValue);
-					}}>
-						<ArrowRightIcon />
-					</Button>
+					<div> {/* no div here = button shrinks. idfk lol */}
+						<Button 
+						variant="default" 
+						size="iconsm"
+						onClick={() => {
+							setPageIndex(0); // reset to first page on filter change
+							setFilterOtherTeam(_filterOtherTeamInputValue);
+						}}>
+							<ArrowRightIcon />
+						</Button>
+					</div>
 				</div>
 
-				<div className='vert-divider' />
+				<div className='flex items-center gap-2 xl:w-fit w-full'>
+					<Select 
+					value={filterMap} 
+					onValueChange={(value: Map_t) => {
+						setPageIndex(0); // reset to first page on filter change
+						setFilterMap(value)
+					}}>
+						<SelectTrigger className='xl:w-36 overflow-x-hidden text-ellipsis text-nowrap'>
+							<SelectValue placeholder={filterMap || "Map..."} />
+						</SelectTrigger>
+						<SelectContent>
+							{MAPS.map(m => (
+								<SelectItem key={m} value={m}>
+									{m}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
 
-				<Select 
-				value={filterMap} 
-				onValueChange={(value: Map_t) => {
-					setPageIndex(0); // reset to first page on filter change
-					setFilterMap(value)
-				}}>
-					<SelectTrigger className='max-w-32'>
-						<SelectValue placeholder={filterMap || "Map..."} />
-					</SelectTrigger>
-					<SelectContent>
-						{MAPS.map(m => (
-							<SelectItem key={m} value={m}>
-								{m}
-							</SelectItem>
-						))}
-					</SelectContent>
-				</Select>
+					<Select 
+					value={filterMatchType} 
+					onValueChange={(value: MatchType_t) => {
+						setPageIndex(0); // reset to first page on filter change
+						setFilterMatchType(value)
+					}}>
+						<SelectTrigger className='xl:w-36 overflow-x-hidden text-ellipsis text-nowrap'>
+							<SelectValue placeholder={filterMatchType || "Type..."} />
+						</SelectTrigger>
+						<SelectContent>
+							{Object.entries(MATCH_TYPES).map(([key, value]) => (
+								<SelectItem key={key} value={key}>
+									{value}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
 
-				<Select 
-				value={filterMatchType} 
-				onValueChange={(value: MatchType_t) => {
-					setPageIndex(0); // reset to first page on filter change
-					setFilterMatchType(value)
-				}}>
-					<SelectTrigger className='max-w-24'>
-						<SelectValue placeholder={filterMatchType || "Type..."} />
-					</SelectTrigger>
-					<SelectContent>
-						{Object.entries(MATCH_TYPES).map(([key, value]) => (
-							<SelectItem key={key} value={key}>
-								{value}
-							</SelectItem>
-						))}
-					</SelectContent>
-				</Select>
-
-				<div> {/* no div here = button shrinks. idfk lol */}
-					<Button variant="outline" size="iconsm" onClick={handleClearFilters}>
-						<BanIcon />
-					</Button>
+					<div> {/* no div here = button shrinks. idfk lol */}
+						<Button variant="outline" size="iconsm" onClick={handleClearFilters}>
+							<BanIcon />
+						</Button>
+					</div>
 				</div>
 			</div>
 
@@ -183,7 +184,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 					<p className='text-sm text-muted-foreground text-center'>Maybe refresh?</p>
 				</div>
 			) : /* else */ (
-				<div ref={tableContainerRef}>
+				<div ref={tableContainerRef} className='w-full overflow-x-auto'>
 					{matchData?.content && matchData.content.length > 0? (
 						<table className='match-history-table'>
 							<tbody>
@@ -229,22 +230,22 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
 		case 'DRAW':
 			thisTeamResult = 'DRAW';
 			break;
-			case 'WAITING':
-				thisTeamResult = 'WAITING';
-				break;
+		case 'WAITING':
+			thisTeamResult = 'WAITING';
+			break;
 				
-				// using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
-				// ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
-				case 'TEAM_ONE_WIN':
-					thisTeamResult = match.teamOneUuid == thisTeamUuid? 'WON' : 'LOST';
+		// using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
+		// ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
+		case 'TEAM_ONE_WIN':
+			thisTeamResult = match.teamOneUuid == thisTeamUuid? 'WON' : 'LOST';
 			break;
 		case 'TEAM_TWO_WIN':
 			thisTeamResult = match.teamTwoUuid == thisTeamUuid? 'WON' : 'LOST';
 			break;
 			
-			default:
+		default:
 			thisTeamResult = 'UNKNOWN';
-		}
+	}
 		
 	const playerOrder = match.teamOneUuid === thisTeamUuid? 'GREEN' : 'BLUE';
 	const replayLink = `/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${thisTeamResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`;

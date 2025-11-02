@@ -49,7 +49,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 		return <div>Loading...</div>;
 	}   
 	return (
-		<TeamPageCard title="Elo History" style={{height: '32rem'}}>
+		<TeamPageCard title="Elo History" className="lg:h-[32rem] h-96">
 			<ResponsiveContainer>
 				<AreaChart margin={{left: -60, top: 10, bottom: 20}} data={formattedData}>
 

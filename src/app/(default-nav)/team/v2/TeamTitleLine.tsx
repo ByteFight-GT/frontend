@@ -7,7 +7,7 @@ import { PublicTeamDto } from '@/api/model';
 
 export const TeamTitleLine = ({ team } : {team: PublicTeamDto}) => {
 	return (
-		<div className='mb-4'>
+		<div className='lg:mb-4 mb-2'>
 			<div className='flex lg:flex-row flex-col lg:items-center items-start'>
 				<h1 className='lg:text-5xl text-4xl font-extrabold'>
 					{team.name}

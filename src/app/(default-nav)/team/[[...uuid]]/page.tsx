@@ -38,7 +38,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
       <div className="team-info-page">
 
         <TeamTitleLine team={team} />
-        <div className='flex justify-between flex-wrap gap-8'>
+        <div className='flex justify-between flex-wrap lg:gap-8 gap-4'>
           <TeamInfoHeaderLeft team={team} />
           <TeamInfoHeaderRight isMyTeam={isMyTeam} teamUuid={targetUuid} />
         </div>
