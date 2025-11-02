@@ -20,7 +20,7 @@ import useSWR from "swr";
 import LinkedTeamName from "@/components/linked-team-name";
 import { Input } from '@/components/ui/input';
 import { Button } from "@/components/ui/button";
-import { ScrimmageButton } from "../team/components";
+import { ScrimmageButton } from "../team/v2/ScrimmageButton";
 import { getCurrentTeam, paginateLeaderboard } from "@/api/bytefight";
 import { LeaderboardDTO } from "@/api/model";
 
