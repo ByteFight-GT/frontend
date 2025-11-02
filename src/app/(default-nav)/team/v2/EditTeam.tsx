@@ -69,7 +69,7 @@ export function EditTeam() {
 		}
 	};
 
-	if (isLoading) return <div>Loading team...</div>;
+	if (isLoading) return null;
 	if (teamError) return <div>Failed to load team.</div>;
 	if (!team) return <div>No team found.</div>;
 
