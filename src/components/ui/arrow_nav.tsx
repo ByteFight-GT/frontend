@@ -45,7 +45,7 @@ const ArrowNav: React.FC<ArrowNavProps> = (props) => {
           <Input
           type="number"
           className='w-min'
-          min={0}
+          min={1}
           max={props.pages}
           value={currPageNum}
           onChange={e => setCurrPageNum(Number(e.target.value))}
