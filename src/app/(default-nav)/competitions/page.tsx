@@ -1,15 +1,6 @@
 import CompetitionTable from "./components";
-import { createClient } from "@/utils/server";
-
-
 
 export default async function CompetitionsPage() {
-
-  const supabase = await createClient();
-  
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
 
   return (
     <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
@@ -23,7 +14,7 @@ export default async function CompetitionsPage() {
           Explore past, current and future events and competitions.
         </p>
       </div>
-        <CompetitionTable session={session}/>
+        <CompetitionTable />
     </div>
   )
 }

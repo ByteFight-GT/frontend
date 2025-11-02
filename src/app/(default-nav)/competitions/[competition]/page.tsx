@@ -1,6 +1,5 @@
 'use server'
 
-import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../components";
 import { getSession } from "@/api/get";
 import Link from "next/link";
@@ -23,7 +22,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
   let team: SelfTeamDto | null = null;
 
   if (session.isAuthenticated) {
-    team = await getCurrentTeam().catch((e) => null);
+    team = await getCurrentTeam().catch(() => null);
   }
 
   let status = "No Team";

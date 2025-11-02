@@ -208,6 +208,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 			<hr className='my-3' />
 
 			<ArrowNav 
+			allowJump
 			disableLeft={isLoading}
 			disableRight={isLoading}
 			index={pageIndex} 

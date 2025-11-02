@@ -1,17 +1,8 @@
-import { createClient } from "@/utils/server";
 import { SubmissionForm } from "../../components";
 import { SubmissionHistory } from "./components";
 import { getSession } from "@/api/get";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+
 import { redirect } from "next/navigation";
-import generateV4ReadSignedUrl from "@/lib/actions";
 import { getCurrentTeam } from "@/api/bytefight";
 
 interface SubmissionPageProps {
