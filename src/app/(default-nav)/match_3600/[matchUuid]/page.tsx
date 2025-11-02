@@ -12,7 +12,7 @@ export default function MatchPage() {
   const teamTwo = searchParams.get('teamTwo');
   const playerOrder = searchParams.get('playerOrder');
   const matchStatus = searchParams.get('matchStatus');
-  const matchId = params.matchId;
+  const matchUuid = params.matchUuid;
 
-  return <Renderer matchId={matchId as any} playerOrder={playerOrder} matchStatus={matchStatus} showSelector={false} />;
+  return <Renderer matchUuid={matchUuid as any} playerOrder={playerOrder} matchStatus={matchStatus} showSelector={false} />;
 }

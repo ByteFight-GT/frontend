@@ -190,7 +190,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 							<tbody>
 								{matchData.content.map((match: GameMatchDTO) => (
 									<MatchHistoryCard
-									key={match.id}
+									key={match.uuid}
 									match={match}
 									thisTeamUuid={teamUuid} />
 								))}
@@ -250,7 +250,7 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
 	}
 		
 	const playerOrder = match.teamOneUuid === thisTeamUuid? 'GREEN' : 'BLUE';
-	const replayLink = `/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${thisTeamResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`;
+	const replayLink = `/match_3600/${match.uuid}?playerOrder=${playerOrder}&matchStatus=${thisTeamResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`;
 	
 	return (
 		<tr onClick={() => {

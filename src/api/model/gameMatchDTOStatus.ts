@@ -11,6 +11,7 @@ export type GameMatchDTOStatus =
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const GameMatchDTOStatus = {
   WAITING: "WAITING",
+  RESCHEDULING: "RESCHEDULING",
   IN_PROGRESS: "IN_PROGRESS",
   FAILED: "FAILED",
   MANUALLY_FAILED: "MANUALLY_FAILED",

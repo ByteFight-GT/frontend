@@ -7,9 +7,8 @@
 import type { GameMatchDTO } from "./gameMatchDTO";
 
 export interface GameMatchLogDTO {
-  id?: number;
-  gameMatchDTO?: GameMatchDTO;
-  matchLog?: string;
+  gameMatchDTO: GameMatchDTO;
+  matchLog: string;
   team1GlickoChange?: number;
   team2GlickoChange?: number;
 }

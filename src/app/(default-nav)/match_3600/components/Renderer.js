@@ -6,23 +6,24 @@ import Selector from "./Selector";
 import Navigation from "./Navigation";
 import PlayerStats from "./PlayerStats";
 import { processData } from "../replay/process_replay";
+import { getGameMatchLogsByGameMatchUuid } from "@/api/bytefight";
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 export default function Renderer({
   playerOrder: queryPlayerOrder,
   matchStatus: queryMatchStatus,
-  matchId: incomingMatchId = null,
+  matchUuid: incomingMatchUuid = null,
   showSelector = true,
   sampleData = null,
   playerASkin = "chicken_oslo",
   playerBSkin = "chicken_oslo",
 }) {
   useEffect(() => {
-    if (incomingMatchId) {
-      setMatchId(incomingMatchId);
+    if (incomingMatchUuid) {
+      setMatchUuid(incomingMatchUuid);
     }
-  }, [incomingMatchId]);
+  }, [incomingMatchUuid]);
 
   useEffect(() => {
     if (playerOrder) {
@@ -43,7 +44,7 @@ export default function Renderer({
   const [isPlaying, setIsPlaying] = useState(false);
   const [playSpeed, setPlaySpeed] = useState(200);
   const [matchStates, setMatchStates] = useState(null);
-  const [matchId, setMatchId] = useState(incomingMatchId);
+  const [matchUuid, setMatchUuid] = useState(incomingMatchUuid);
   const [winReason, setWinReason] = useState(null);
 
   const handleBack = () => {
@@ -102,15 +103,9 @@ export default function Renderer({
         } catch (error) {
           console.error("Error processing sample data ", error);
         }
-      } else if (incomingMatchId) {
+      } else if (incomingMatchUuid) {
         try {
-          const response = await fetch(
-            `${WEBSERVER}/api/v1/public/game-match-log/from-match-id?id=${incomingMatchId}`
-          );
-          if (!response.ok) {
-            throw new Error("Failed to fetch match data ", response.status);
-          }
-          const data = await response.json();
+          const data = await getGameMatchLogsByGameMatchUuid(incomingMatchUuid);
 
           if (data["matchLog"] == "Validation match, no game played") {
             setValidationMatch(true);
@@ -133,7 +128,7 @@ export default function Renderer({
     setIsPlaying(false);
     setCurrentMatchStateIndex(0);
     fetchData();
-  }, [matchId, sampleData]);
+  }, [matchUuid, sampleData]);
 
   useEffect(() => {
     let interval;
@@ -155,7 +150,7 @@ export default function Renderer({
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
-      {showSelector && <Selector setMatchId={setMatchId} />}
+      {showSelector && <Selector setMatchId={setMatchUuid} />}
       {playerOrder === "GREEN" ? (
         <p className="text-green-500">You are Team 1 (Green)</p>
       ) : playerOrder === "BLUE" ? (
