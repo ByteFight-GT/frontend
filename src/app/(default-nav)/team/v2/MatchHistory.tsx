@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { SquareLoader } from 'react-spinners';
 
 import { MATCH_TYPES, MAPS, MatchType_t, Map_t } from '../types';
-import { statusColors, timeAgo } from '../../util/util';
+import { statusColors, timeAgo } from '../../../util/util';
 import { TeamPageCard } from './Card';
 
 import useSWR from 'swr';

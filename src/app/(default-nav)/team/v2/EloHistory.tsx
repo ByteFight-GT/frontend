@@ -6,7 +6,7 @@ import useSWR from "swr";
 import { getGlickoHistory } from "@/api/bytefight";
 import './EloHistory.css';
 import { TeamPageCard } from "./Card";
-import { getAxisTickmarks, toNiceNumber } from "../../util/util";
+import { getAxisTickmarks, toNiceNumber } from "../../../util/util";
 import { SquareLoader } from "react-spinners";
 import { XIcon } from "lucide-react";
 

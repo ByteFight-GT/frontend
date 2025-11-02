@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { formatDateTime, formatPlural } from '../../util/util';
+import { formatDateTime, formatPlural } from '../../../util/util';
 
 import './TeamInfoHeader.css';
 import { PublicTeamDto, SelfTeamDto } from '@/api/model';

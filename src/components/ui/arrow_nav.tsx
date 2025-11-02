@@ -2,6 +2,7 @@ import React from 'react'
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from 'lucide-react';
 import { Button } from './button';
 import { Input } from './input';
+import { clamp } from '@/app/util/util';
 
 interface ArrowNavProps {
   index: number;
@@ -11,10 +12,6 @@ interface ArrowNavProps {
   disableInput?: boolean;
   disableLeft?: boolean;
   disableRight?: boolean;
-}
-
-function clamp(num: number, min: number, max: number): number {
-  return Math.min(Math.max(num, min), max);
 }
 
 const ArrowNav: React.FC<ArrowNavProps> = (props) => {

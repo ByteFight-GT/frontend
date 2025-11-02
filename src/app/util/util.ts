@@ -109,3 +109,7 @@ export function toNiceNumber(n: number): number {
 	}
 	return Math.pow(10, mag + 1);
 }
+
+export function clamp(num: number, min: number, max: number): number {
+  return Math.min(Math.max(num, min), max);
+}
