@@ -108,6 +108,10 @@ body {
     }
 }
 
+body, html {
+  overscroll-behavior: none;
+}
+
 /* makes all lucide icons have 1em size by default 
 (cuz i think otherwise it defaults to 24px always) */
 svg.lucide {

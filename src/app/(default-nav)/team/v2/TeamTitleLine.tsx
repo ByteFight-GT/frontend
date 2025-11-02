@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { TextSkeleton } from '@/components/skeleton';
 import './TeamInfoHeader.css';
 import { MessageCircleMoreIcon } from 'lucide-react';
 import { PublicTeamDto } from '@/api/model';
@@ -9,28 +8,30 @@ import { PublicTeamDto } from '@/api/model';
 export const TeamTitleLine = ({ team } : {team: PublicTeamDto}) => {
 	return (
 		<div className='mb-4'>
-			<div className='team-title-line'>
-				<h1 className='team-info-team-name'>
-					<TextSkeleton show={!team} width="8em">
-						{team.name}
-					</TextSkeleton>
+			<div className='flex lg:flex-row flex-col lg:items-center items-start'>
+				<h1 className='lg:text-5xl text-4xl font-extrabold'>
+					{team.name}
+					&nbsp;
 				</h1>
-				<h2 className='team-info-elo'>
-					<TextSkeleton show={!team} width="4em">
-						[{team.glicko?.toFixed(0)}]
-					</TextSkeleton>
-				</h2>
-				{/* TODO - get actual placement on leaderboard */}
-				<h2 className='team-info-rank'>
-					#35 
-				</h2>
+
+				<div>
+					<h2 className='inline-block lg:text-5xl text-2xl text-primary font-extrabold'>
+						[{team.glicko.toFixed(0)}]&nbsp;
+					</h2>
+					{/* TODO - get actual placement on leaderboard */}
+					<h2 className='inline-block lg:text-5xl text-2xl text-muted-foreground font-extrabold'>
+						#35 
+					</h2>
+				</div>
+
 			</div>
 
 			<div className='team-info-subheader-item'>
-				<MessageCircleMoreIcon />
-				<TextSkeleton show={!team} width="20em">
-					{team && <p className="team-info-quote">&quot;{team.quote}&quot;</p>}
-				</TextSkeleton>
+				<p className="lg:text-2xl text-md my-2 italic">
+					<MessageCircleMoreIcon className='inline' />
+					&nbsp;
+					<span>&quot;{team.quote}&quot;</span>
+				</p>
 			</div>
 		</div>
 	)

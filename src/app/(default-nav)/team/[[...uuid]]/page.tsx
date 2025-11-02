@@ -43,7 +43,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
           <TeamInfoHeaderRight isMyTeam={isMyTeam} teamUuid={targetUuid} />
         </div>
 
-        <br /><br />
+        <br />
 
         <div className='team-page-cards-layout'>
           <div className='row-span-2 col-span-1'>

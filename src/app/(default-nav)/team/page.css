@@ -14,9 +14,20 @@ h2 {
 	margin-bottom: 4rem;
 }
 
-.team-page-cards-layout {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	grid-template-rows: auto 1fr;
-	gap: 0.75rem;
+@media screen and (max-width: 1024px) {
+	.team-page-cards-layout {
+		display: flex;
+
+		/* scuffed ik, but it just so happens that this makes the order of cards better lol. change if we add more */
+		flex-direction: column-reverse;
+		gap: 0.75rem;
+	}
+}
+@media screen and (min-width: 1025px) {
+	.team-page-cards-layout {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: auto 1fr;
+		gap: 0.75rem;
+	}
 }

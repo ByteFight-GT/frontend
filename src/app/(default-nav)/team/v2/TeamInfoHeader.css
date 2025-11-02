@@ -1,33 +1,5 @@
-.team-title-line {
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	width: 100%;
-	gap: 1rem;
-}
-
-.team-info-team-name {
-	font-size: 3rem;
-	font-weight: 800;
-}
-.team-info-elo {
-	font-size: 3rem;
-	font-weight: 700;
-	color: hsl(var(--primary));
-}
-.team-info-rank {
-	font-size: 3rem;
-	font-weight: 700;
-	color: hsl(var(--muted-foreground));
-}
-
-.team-info-subheader {
-	flex-grow: 1;
-}
-.team-info-subheader.right {
-	text-align: right;
-}
 .team-info-subheader-item {
+	font-size: 1em;
 	color: hsl(var(--muted-foreground));
 	display: flex;
 	align-items: center;
@@ -35,14 +7,6 @@
 }
 .team-info-subheader-item.right {
 	justify-content: flex-end;
-}
-.team-info-subheader-value {
-	font-weight: 700;
-}
-
-.team-info-quote {
-	font-size: 1.4rem;
-	font-style: italic;
 }
 
 .team-info-page-actions {
