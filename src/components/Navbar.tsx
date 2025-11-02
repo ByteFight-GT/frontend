@@ -4,50 +4,53 @@ import Link from "next/link";
 import { IconBrandDiscordFilled, IconBrandInstagram } from "@tabler/icons-react";
 import MobileMenu from '@/components/mobile-menu';
 import ProfileDropdown from "./profile-dropdown";
-import { createClient } from '@/utils/server';
 import { getSession } from "@/api/get";
 
 const navItems = [
-    { label: 'Home', href: '/' },
-    { label: 'Compete', href: '/competitions/Snake' },
-    { label: 'Leaderboard', href: '/leaderboard' },
-    { label: 'Request Form', href: 'https://forms.gle/JTSxyVFMk5QNK1FS6' },
+	{ label: 'Home', href: '/' },
+	{ label: 'Compete', href: '/competitions/Snake' },
+	{ label: 'Leaderboard', href: '/leaderboard' },
+	{ label: 'Request Form', href: 'https://forms.gle/JTSxyVFMk5QNK1FS6' },
 ];
 
 export default async function Navbar() {
-    const userSession = await getSession();
-    
-    return (
-        <header className="bg-zinc-900 border-zinc-800 border-2 shadow-2xl z-50 max-h-16 sm:max-h-20 flex items-center rounded-xl m-6 mb-12 lg:mb-16 xl:mb-20 pr-2 pl-4 w-[90%] mx-auto">
-            <nav className="flex items-center justify-between w-full">
+	const userSession = await getSession();
+	
+	return (
+		<div className="pb-[var(--navbar-bottomMargin)] pt-[var(--navbar-topMargin)]">
+			<header className="
+			bg-background border border-gold shadow-2xl z-50 flex items-center rounded-xl
+			px-2 py-2 w-[95%] mx-auto">
+				<nav className="flex items-center justify-between w-full">
 
-                <a className="hover:text-zinc-50 text-xl font-bold transition duration-300 text-amber-400 hover:cursor-pointer px-2 py-4" href="/">ByteFight</a>
+					<Link className="hover:text-foreground text-lg lg:text-xl font-bold transition duration-300 text-primary hover:cursor-pointer px-2" href="/">ByteFight</Link>
 
-                <ul className="lg:flex gap-x-4 text-zinc-50 items-center justify-center hidden">
-                    {navItems.map(({ label, href }, index) => (
-                        <Link
-                            key={index}
-                            href={href}
-                            className="text-sm uppercase font-medium tracking-wider transition duration-300 hover:text-amber-400 p-5"
-                        >
-                            {label}
-                        </Link>
-                    ))}
-                </ul>
+					<ul className="lg:flex gap-x-4 text-foreground items-center justify-center hidden">
+						{navItems.map(({ label, href }, index) => (
+							<Link
+								key={index}
+								href={href}
+								className="text-sm uppercase font-medium tracking-wider transition duration-300 hover:text-primary px-4"
+							>
+								{label}
+							</Link>
+						))}
+					</ul>
 
-                <div className="items-center gap-4 text-zinc-400 lg:flex hidden">
-                    <a href="https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr" target="_blank" rel="noopener noreferrer">
-                        <IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-amber-400 transition" />
-                    </a>
+					<div className="items-center gap-4 text-zinc-400 lg:flex hidden">
+						<Link href="https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr" target="_blank" rel="noopener noreferrer">
+							<IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-primary transition" />
+						</Link>
 
-                    <a href="https://discord.gg/uakrHEcAaN" target="_blank" rel="noopener noreferrer">
-                        <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-amber-400 transition" />
-                    </a>
-                    <ProfileDropdown session={userSession} />
-                </div>
+						<Link href="https://discord.gg/uakrHEcAaN" target="_blank" rel="noopener noreferrer">
+							<IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
+						</Link>
+						<ProfileDropdown session={userSession} />
+					</div>
 
-                <MobileMenu session={userSession} />
-            </nav>
-        </header>
-    );
+					<MobileMenu session={userSession} />
+				</nav>
+			</header>
+		</div>
+	);
 }

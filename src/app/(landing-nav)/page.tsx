@@ -1,15 +1,19 @@
 import AnimatedLogo from '@/components/animated-logo';
-import Navbar from '@/components/Navbar';
-import HeroSection from '@/components/hero-section';
+import HeroSection from '@/app/(landing-nav)/hero-section';
 import LandingPageInfo from '@/components/landing-page-info';
 import Footer from '@/components/footer';
 
+import './landing.css';
+import Navbar from '@/components/Navbar';
+
 export default async function Home() {
   return (
-    <main className="w-full h-fit overflow-x-hidden bg-black">
-      <div className="relative w-full pb-16 lg:pb-0 lg:min-h-[calc(100vh)] h-fit flex bg-black overflow-visible items-center flex-col">
-        <AnimatedLogo />
+    <main className="landing-page-main">
+      <div className='sticky top-0 left-0 z-50'>
         <Navbar />
+      </div>
+      <div className="landing-page-hero">
+        <AnimatedLogo />
         <HeroSection />
       </div>
       <LandingPageInfo />

@@ -1,21 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
-@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
-
-.font-cursive {
-    font-family: 'Libre Caslon Text', serif;
-    font-style: italic;
-}
-
 body {
-    font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
 }
-
 
 @layer base {
   :root {
@@ -28,6 +20,7 @@ body {
     --popover: 0 0% 100%;
     --popover-foreground: 20 14% 4%;
     --primary: 48 96% 55%;
+    --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
     --secondary: 60 4.8% 96%;
     --secondary-foreground: 24 9.8% 10%;
@@ -38,6 +31,7 @@ body {
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 60 9% 95%;
     --border: 20 5.9% 90%;
+    --gold: 35 60% 30%;
     --input: 20 5.9% 90%;
     --ring: 20 14% 4%;
     --radius: 0.5rem;
@@ -51,6 +45,10 @@ body {
     --win-color: 87 45% 55%;
     --draw-color: 0 0% 45%;
     --loss-color: 3 50% 55%;
+
+    --font-mono: 'Sometype Mono', 'Cascadia Mono', Consolas, monospace;
+    --navbar-bottomMargin: min(12vh, 6rem); /* spacing underneath navbar */
+    --navbar-topMargin: min(2vh, 1rem); /* dist from top of viewport */
   }
 
   .dark {
@@ -63,6 +61,7 @@ body {
     --popover: 20 14% 4%;
     --popover-foreground: 60 9% 95%;
     --primary: 48 96% 55%;
+    --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
     --secondary: 12 6.5% 15%;
     --secondary-foreground: 60 9% 95%;
@@ -73,6 +72,7 @@ body {
     --destructive: 0 60% 35%;
     --destructive-foreground: 60 10% 95%;
     --border: 12 6.5% 18%;
+    --gold: 35 60% 20%;
     --input: 12 6.5% 18%;
     --ring: 35.5 92% 33%;
     --chart-1: 220 70% 50%;
@@ -83,10 +83,17 @@ body {
   }
 }
 
+.font-cursive {
+  font-family: 'Libre Caslon Text', serif;
+  font-style: italic;
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border
   }
   body {
     @apply bg-background text-foreground;
@@ -102,10 +109,10 @@ body {
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
 }
 
 body, html {
@@ -127,4 +134,8 @@ hr {
   height: 1em;
   width: 0;
   border-left: 1px solid hsl(var(--border));
+}
+
+.border-gold {
+  border-color: hsl(var(--gold));
 }

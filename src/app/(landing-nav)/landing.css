@@ -1,0 +1,35 @@
+.landing-page-main {
+	width: 100%;
+	--gradient-1: 35 70% 15%;
+	--gradient-2: 20 25% 10%;
+	background-color: hsl(var(--background));
+	background-image: radial-gradient(
+		circle at 30% 0%, 
+		hsl(var(--gradient-1)), 
+		hsl(var(--gradient-2)) 12%,
+		hsl(var(--background)) 50%
+	);
+}
+
+.landing-page-hero {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	position: relative;
+	width: 100%;
+}
+
+.hero-phrase {
+	display: block;
+	font-weight: 400;
+	font-family: var(--font-mono);
+	padding: 0.1em 0.2em;
+	background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary2)));
+	text-shadow: -.03em -.03em white;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+	white-space: nowrap;
+	text-overflow: clip;
+	overflow: visible;
+}
