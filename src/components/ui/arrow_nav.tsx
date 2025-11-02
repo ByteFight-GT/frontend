@@ -8,26 +8,42 @@ interface ArrowNavProps {
   setIndex: (index: number) => void;
   allowJump?: boolean; // whether to show an input box to jump to a specific page
   pages: number;
+  disableInput?: boolean;
   disableLeft?: boolean;
   disableRight?: boolean;
 }
 
+function clamp(num: number, min: number, max: number): number {
+  return Math.min(Math.max(num, min), max);
+}
+
 const ArrowNav: React.FC<ArrowNavProps> = (props) => {
 
-  const [currPageNum, setCurrPageNum] = React.useState<number>(0);
+  const [lastSubmissionInvalid, setLastSubmissionInvalid] = React.useState<boolean>(false);
+
+  // this controls the text value in the input
+  const [inputtedPageNum, setInputtedPageNum] = React.useState<string>('0');
   React.useEffect(() => {
-    setCurrPageNum(props.pages != 0? props.index + 1 : 0);
+    setInputtedPageNum(props.pages != 0? (props.index + 1).toString() : '0');
   }, [props.index, props.pages]);
 
-  const submitPageNum = () => {
-    if (Number.isNaN(currPageNum)) {
+  const submitTypedPageNum = () => {
+    if (Number.isNaN(Number(inputtedPageNum))) {
+      setLastSubmissionInvalid(true);
       return;
     }
 
     // clamp
-    const clampedPageNum = Math.min(Math.max(1, currPageNum), props.pages);
-    setCurrPageNum(clampedPageNum);
+    const clampedPageNum = clamp(Number(inputtedPageNum), 1, props.pages);
+    setInputtedPageNum(clampedPageNum.toString());
     props.setIndex(clampedPageNum - 1);
+    setLastSubmissionInvalid(false);
+  }
+  const submitArrowPress = (newIndex: number) => {
+    // these are 0-indexed
+    const clampedPageNum = clamp(newIndex, 0, props.pages - 1);
+    props.setIndex(clampedPageNum);
+    setLastSubmissionInvalid(false); // input val will change, so its valid now
   }
 
   return (
@@ -36,35 +52,34 @@ const ArrowNav: React.FC<ArrowNavProps> = (props) => {
       variant="ghost" 
       size="iconsm" 
       disabled={props.disableLeft || (props.index <= 0)}
-      onClick={() => props.setIndex(props.index - 1)} >
+      onClick={() => submitArrowPress(props.index - 1)}>
         <ArrowLeftIcon />
       </Button>
       &nbsp;
       {props.allowJump && props.pages > 0? (
         <>
           <Input
-          type="number"
-          className='w-min'
-          min={1}
-          max={props.pages}
-          value={currPageNum}
-          onChange={e => setCurrPageNum(Number(e.target.value))}
+          className={`max-w-12 text-center px-2 ${lastSubmissionInvalid? 'bg-destructive' : 'bg-background'}`}
+          type="text"
+          disabled={props.pages === 0 || props.disableInput}
+          value={inputtedPageNum}
+          onChange={e => setInputtedPageNum(e.target.value)}
           onKeyDown={e => {
             if (e.key === 'Enter') {
-              submitPageNum();
+              submitTypedPageNum();
             }
           }}
-          onBlur={submitPageNum} />
+          onBlur={submitTypedPageNum} />
           &nbsp;
           <Button
           variant='outline'
           size="iconsm"
-          onClick={submitPageNum}>
+          onClick={submitTypedPageNum}>
             <CheckIcon />
           </Button>
         </>
       ) : (
-        <p>{currPageNum}</p>
+        <p>{inputtedPageNum}</p>
       )}
       &nbsp;of {props.pages}
       &nbsp;
@@ -72,7 +87,7 @@ const ArrowNav: React.FC<ArrowNavProps> = (props) => {
       variant="ghost" 
       size="iconsm" 
       disabled={props.disableRight || (props.index >= props.pages - 1)}
-      onClick={() => props.setIndex(props.index + 1)}>
+      onClick={() => submitArrowPress(props.index + 1)}>
         <ArrowRightIcon />
       </Button>
     </div>

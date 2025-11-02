@@ -211,6 +211,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 			allowJump
 			disableLeft={isLoading}
 			disableRight={isLoading}
+			disableInput={isLoading}
 			index={pageIndex} 
 			setIndex={setPageIndex} 
 			pages={totalPages} />
