@@ -4,10 +4,10 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { GameMatchDTO } from "./gameMatchDTO";
+import type { GameMatchDto } from "./gameMatchDto";
 import type { PageMetadata } from "./pageMetadata";
 
-export interface PagedModelGameMatchDTO {
-  content?: GameMatchDTO[];
+export interface PagedModelGameMatchDto {
+  content?: GameMatchDto[];
   page?: PageMetadata;
 }

@@ -5,6 +5,8 @@
  * OpenAPI spec version: v0
  */
 
-export type UploadSubmissionParams = {
-  isAutoSet?: boolean;
-};
+export interface TeamSettingsDto {
+  name: string;
+  quote?: string;
+  displayMembers?: boolean;
+}

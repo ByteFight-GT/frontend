@@ -5,12 +5,13 @@
  * OpenAPI spec version: v0
  */
 
-export type GameMatchDTOStatus =
-  (typeof GameMatchDTOStatus)[keyof typeof GameMatchDTOStatus];
+export type GameMatchDtoStatus =
+  (typeof GameMatchDtoStatus)[keyof typeof GameMatchDtoStatus];
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
-export const GameMatchDTOStatus = {
+export const GameMatchDtoStatus = {
   WAITING: "WAITING",
+  RESCHEDULING: "RESCHEDULING",
   IN_PROGRESS: "IN_PROGRESS",
   FAILED: "FAILED",
   MANUALLY_FAILED: "MANUALLY_FAILED",

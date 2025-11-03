@@ -22,7 +22,10 @@ const StudentCount = () => {
 
 export default function StudentList() {
     return (
-        <List>
+        <List
+            pagination={false}
+            perPage={10000}
+        >
             <StudentCount />
             <Datagrid>
                 <FunctionField
@@ -38,8 +41,8 @@ export default function StudentList() {
                     render={(r) => `${r.teamUuid.slice(0, 8)}…`}
                 />
                 <TextField label="Team Name" source="teamName" />
-                <NumberField label="Team Glicko" source="teamGlicko" />
                 <NumberField label="Team Ranking" source="teamRanking" />
+                <NumberField label="Team Glicko" source="teamGlicko" />
             </Datagrid>
         </List>
     )
