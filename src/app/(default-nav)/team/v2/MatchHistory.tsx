@@ -17,7 +17,7 @@ import { TeamPageCard } from './Card';
 
 import useSWR from 'swr';
 import { searchGameMatches } from '@/api/bytefight';
-import { GameMatchDto, GameMatchDTO } from '@/api/model';
+import { GameMatchDto } from '@/api/model';
 
 const PAGE_SIZE = 20;
 function getSearchedLogsPage(
