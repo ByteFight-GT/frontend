@@ -17,7 +17,7 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased flex h-screen overflow-hidden flex-col">
+      <body className="antialiased flex min-h-screen overflow-x-hidden overflow-y-auto flex-col">
         
         <ThemeProvider
           attribute="class"
@@ -25,7 +25,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main className="flex-1 h-full overflow-y-auto overflow-x-hidden">
+          <main className="relative">
             {children}
           </main>
           <Toaster />

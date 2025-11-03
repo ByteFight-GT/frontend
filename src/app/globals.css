@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); */
 /* @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap'); */
 @import url('https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap');
 
@@ -44,7 +44,7 @@
     --draw-color: 0 0% 45%;
     --loss-color: 3 50% 55%;
 
-    --font-normal: 'Geist', 'Inter', system-ui, sans-serif;
+    --font-normal: 'Geist', system-ui, sans-serif;
     --font-mono: 'Sometype Mono', 'Cascadia Mono', Consolas, monospace;
     --navbar-bottomMargin: min(12vh, 6rem); /* spacing underneath navbar */
     --navbar-topMargin: min(2vh, 1rem); /* dist from top of viewport */
