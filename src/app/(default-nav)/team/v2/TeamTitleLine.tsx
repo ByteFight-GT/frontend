@@ -20,7 +20,7 @@ export const TeamTitleLine = ({ team } : {team: PublicTeamDto}) => {
 					</h2>
 					{/* TODO - get actual placement on leaderboard */}
 					<h2 className='inline-block lg:text-5xl text-2xl text-muted-foreground font-extrabold'>
-						#35 
+						#{team.rank}
 					</h2>
 				</div>
 
