@@ -5,8 +5,9 @@
  * OpenAPI spec version: v0
  */
 
-export interface EditTeamDto {
-  name?: string;
+export interface AdminCreateTeamDto {
+  name: string;
   quote?: string;
+  submissionUuid?: string;
   displayMembers?: boolean;
 }

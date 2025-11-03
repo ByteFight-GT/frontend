@@ -4,12 +4,11 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { GameMatchDTO } from "./gameMatchDTO";
+import type { GameMatchDto } from "./gameMatchDto";
 
 export interface GameMatchLogDTO {
-  id?: number;
-  gameMatchDTO?: GameMatchDTO;
-  matchLog?: string;
+  gameMatchDTO: GameMatchDto;
+  matchLog: string;
   team1GlickoChange?: number;
   team2GlickoChange?: number;
 }
