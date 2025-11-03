@@ -1,4 +1,4 @@
-import { GameMatchDTO } from '@/api/model';
+import { GameMatchDto } from '@/api/model';
 import Chip from '@mui/material/Chip';
 import { Datagrid, DateField, FunctionField, List, Pagination, SelectArrayInput, TextField } from 'react-admin';
 
@@ -23,7 +23,7 @@ export default function MatchList() {
                 <TextField source="id" />
                 <FunctionField
                     label="Status"
-                    render={(record: GameMatchDTO) => (
+                    render={(record: GameMatchDto) => (
                         <Chip
                             label={record.status}
                             size="small"
