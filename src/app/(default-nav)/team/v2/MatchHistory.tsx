@@ -17,7 +17,7 @@ import { TeamPageCard } from './Card';
 
 import useSWR from 'swr';
 import { searchGameMatches } from '@/api/bytefight';
-import { GameMatchDTO } from '@/api/model';
+import { GameMatchDto, GameMatchDTO } from '@/api/model';
 
 const PAGE_SIZE = 20;
 function getSearchedLogsPage(
@@ -188,9 +188,9 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 					{matchData?.content && matchData.content.length > 0? (
 						<table className='match-history-table'>
 							<tbody>
-								{matchData.content.map((match: GameMatchDTO) => (
+								{matchData.content.map((match: GameMatchDto) => (
 									<MatchHistoryCard
-									key={match.id}
+									key={match.uuid}
 									match={match}
 									thisTeamUuid={teamUuid} />
 								))}
@@ -220,7 +220,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 }
 
 export interface MatchHistoryProps {
-	match: GameMatchDTO;
+	match: GameMatchDto;
 	thisTeamUuid: string;
 	ourTeamUuid?: string;
 }
@@ -250,7 +250,7 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
 	}
 		
 	const playerOrder = match.teamOneUuid === thisTeamUuid? 'GREEN' : 'BLUE';
-	const replayLink = `/match/${match.id}?playerOrder=${playerOrder}&matchStatus=${thisTeamResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`;
+	const replayLink = `/match/${match.uuid}?playerOrder=${playerOrder}&matchStatus=${thisTeamResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`;
 	
 	return (
 		<tr onClick={() => {

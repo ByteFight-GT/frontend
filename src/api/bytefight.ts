@@ -5,6 +5,7 @@
  * OpenAPI spec version: v0
  */
 import type {
+  AdminCreateTeamDto,
   AdminListGameMatchesParams,
   ChallongeMatchDTO,
   CheckUsernameAvailability200,
@@ -14,13 +15,11 @@ import type {
   DeleteSubmissionParams,
   DownloadLinkDto,
   DownloadParams,
-  EditTeamDto,
-  GameMatchDTO,
+  GameMatchDto,
   GameMatchJob,
   GameMatchLogDTO,
   GameMatchResult,
   GetGameMatchLogFromMatchIdParams,
-  GetGameMatchLogsByGameIdParams,
   GetPlayerByIdParams,
   GetPlayersByTeamIdParams,
   GetSubmissionDownloadUrlParams,
@@ -30,9 +29,11 @@ import type {
   MatchMakingEvent,
   MatchMakingStatusDto,
   MatchSubmissionRequest,
-  PagedModelGameMatchDTO,
+  PagedModelAdminGameMatchDto,
+  PagedModelGameMatchDto,
   PagedModelLeaderboardDTO,
   PagedModelPublicTeamDto,
+  PagedModelStudentDto,
   PaginateGameMatchesParams,
   PaginateLeaderboardParams,
   PermissionsDTO,
@@ -50,6 +51,7 @@ import type {
   StatsDTO,
   StatsParams,
   SubmissionDTO,
+  TeamSettingsDto,
   Tournament,
   UpdateName200,
   UpdateNameParams,
@@ -132,20 +134,6 @@ export const createTournament = async (
   });
 };
 
-export const getAddPlayersUrl = (tournamentId: number) => {
-  return `/api/v1/tournament/add-eligible-players/${tournamentId}`;
-};
-
-export const addPlayers = async (
-  tournamentId: number,
-  options?: RequestInit,
-): Promise<PublicTeamDto[]> => {
-  return orvalServerMutator<PublicTeamDto[]>(getAddPlayersUrl(tournamentId), {
-    ...options,
-    method: "POST",
-  });
-};
-
 export const getSetCurrentSubmissionUrl = (
   params: SetCurrentSubmissionParams,
 ) => {
@@ -205,14 +193,14 @@ export const getEditTeamUrl = () => {
 };
 
 export const editTeam = async (
-  editTeamDto: EditTeamDto,
+  teamSettingsDto: TeamSettingsDto,
   options?: RequestInit,
 ): Promise<void> => {
   return orvalServerMutator<void>(getEditTeamUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(editTeamDto),
+    body: JSON.stringify(teamSettingsDto),
   });
 };
 
@@ -304,19 +292,6 @@ export const rescheduleStaleMatches = async (
   options?: RequestInit,
 ): Promise<void> => {
   return orvalServerMutator<void>(getRescheduleStaleMatchesUrl(), {
-    ...options,
-    method: "POST",
-  });
-};
-
-export const getRescheduleStaleAndFailedMatchesUrl = () => {
-  return `/api/v1/rescheduler/stale-and-failed`;
-};
-
-export const rescheduleStaleAndFailedMatches = async (
-  options?: RequestInit,
-): Promise<void> => {
-  return orvalServerMutator<void>(getRescheduleStaleAndFailedMatchesUrl(), {
     ...options,
     method: "POST",
   });
@@ -433,29 +408,13 @@ export const getSubmitMatchUrl = () => {
 export const submitMatch = async (
   matchSubmissionRequest: MatchSubmissionRequest,
   options?: RequestInit,
-): Promise<GameMatchDTO> => {
-  return orvalServerMutator<GameMatchDTO>(getSubmitMatchUrl(), {
+): Promise<GameMatchDto> => {
+  return orvalServerMutator<GameMatchDto>(getSubmitMatchUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
     body: JSON.stringify(matchSubmissionRequest),
   });
-};
-
-export const getRescheduleAllQueuedMatchesUrl = () => {
-  return `/api/v1/game-match/reschedule/all`;
-};
-
-export const rescheduleAllQueuedMatches = async (
-  options?: RequestInit,
-): Promise<GameMatchJob[]> => {
-  return orvalServerMutator<GameMatchJob[]>(
-    getRescheduleAllQueuedMatchesUrl(),
-    {
-      ...options,
-      method: "POST",
-    },
-  );
 };
 
 export const getRemoveAllQueuedMatchesUrl = () => {
@@ -516,17 +475,6 @@ export const handleMatchResults = async (
   });
 };
 
-export const getCreateBackupUrl = () => {
-  return `/api/v1/database-backup/backup`;
-};
-
-export const createBackup = async (options?: RequestInit): Promise<string> => {
-  return orvalServerMutator<string>(getCreateBackupUrl(), {
-    ...options,
-    method: "POST",
-  });
-};
-
 export const getRegisterUrl = () => {
   return `/api/v1/auth/signup`;
 };
@@ -540,6 +488,33 @@ export const register = async (
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
     body: JSON.stringify(registerUserDto),
+  });
+};
+
+export const getAdminCreateTeamUrl = () => {
+  return `/api/v1/admin/team`;
+};
+
+export const adminCreateTeam = async (
+  adminCreateTeamDto: AdminCreateTeamDto,
+  options?: RequestInit,
+): Promise<SelfTeamDto> => {
+  return orvalServerMutator<SelfTeamDto>(getAdminCreateTeamUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(adminCreateTeamDto),
+  });
+};
+
+export const getCreateBackupUrl = () => {
+  return `/api/v1/admin/backup/database`;
+};
+
+export const createBackup = async (options?: RequestInit): Promise<string> => {
+  return orvalServerMutator<string>(getCreateBackupUrl(), {
+    ...options,
+    method: "POST",
   });
 };
 
@@ -679,19 +654,6 @@ export const getGlickoHistory = async (
   options?: RequestInit,
 ): Promise<GlickoHistoryDTO[]> => {
   return orvalServerMutator<GlickoHistoryDTO[]>(getGetGlickoHistoryUrl(uuid), {
-    ...options,
-    method: "GET",
-  });
-};
-
-export const getGetTeamsUrl = () => {
-  return `/api/v1/public/team/all`;
-};
-
-export const getTeams = async (
-  options?: RequestInit,
-): Promise<PublicTeamDto[]> => {
-  return orvalServerMutator<PublicTeamDto[]>(getGetTeamsUrl(), {
     ...options,
     method: "GET",
   });
@@ -874,8 +836,8 @@ export const getSearchGameMatchesUrl = (params?: SearchGameMatchesParams) => {
 export const searchGameMatches = async (
   params?: SearchGameMatchesParams,
   options?: RequestInit,
-): Promise<PagedModelGameMatchDTO> => {
-  return orvalServerMutator<PagedModelGameMatchDTO>(
+): Promise<PagedModelGameMatchDto> => {
+  return orvalServerMutator<PagedModelGameMatchDto>(
     getSearchGameMatchesUrl(params),
     {
       ...options,
@@ -905,9 +867,26 @@ export const getPaginateGameMatchesUrl = (
 export const paginateGameMatches = async (
   params: PaginateGameMatchesParams,
   options?: RequestInit,
-): Promise<PagedModelGameMatchDTO> => {
-  return orvalServerMutator<PagedModelGameMatchDTO>(
+): Promise<PagedModelGameMatchDto> => {
+  return orvalServerMutator<PagedModelGameMatchDto>(
     getPaginateGameMatchesUrl(params),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export const getGetGameMatchLogsByGameMatchUuidUrl = (uuid: string) => {
+  return `/api/v1/public/game-match-log/${uuid}`;
+};
+
+export const getGameMatchLogsByGameMatchUuid = async (
+  uuid: string,
+  options?: RequestInit,
+): Promise<GameMatchLogDTO> => {
+  return orvalServerMutator<GameMatchLogDTO>(
+    getGetGameMatchLogsByGameMatchUuidUrl(uuid),
     {
       ...options,
       method: "GET",
@@ -926,37 +905,6 @@ export const getGameMatchIds = async (
     ...options,
     method: "GET",
   });
-};
-
-export const getGetGameMatchLogsByGameIdUrl = (
-  params: GetGameMatchLogsByGameIdParams,
-) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/public/game-match-log/id?${stringifiedParams}`
-    : `/api/v1/public/game-match-log/id`;
-};
-
-export const getGameMatchLogsByGameId = async (
-  params: GetGameMatchLogsByGameIdParams,
-  options?: RequestInit,
-): Promise<GameMatchLogDTO> => {
-  return orvalServerMutator<GameMatchLogDTO>(
-    getGetGameMatchLogsByGameIdUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
 };
 
 export const getGetGameMatchLogFromMatchIdUrl = (
@@ -1140,6 +1088,22 @@ export const getCurrentUser = async (
   });
 };
 
+export const getAdminListAllStudentsUrl = () => {
+  return `/api/v1/admin/student`;
+};
+
+export const adminListAllStudents = async (
+  options?: RequestInit,
+): Promise<PagedModelStudentDto> => {
+  return orvalServerMutator<PagedModelStudentDto>(
+    getAdminListAllStudentsUrl(),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
 export const getAdminListGameMatchesUrl = (
   params: AdminListGameMatchesParams,
 ) => {
@@ -1170,8 +1134,8 @@ export const getAdminListGameMatchesUrl = (
 export const adminListGameMatches = async (
   params: AdminListGameMatchesParams,
   options?: RequestInit,
-): Promise<PagedModelGameMatchDTO> => {
-  return orvalServerMutator<PagedModelGameMatchDTO>(
+): Promise<PagedModelAdminGameMatchDto> => {
+  return orvalServerMutator<PagedModelAdminGameMatchDto>(
     getAdminListGameMatchesUrl(params),
     {
       ...options,
