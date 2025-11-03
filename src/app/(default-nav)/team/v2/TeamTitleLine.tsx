@@ -9,17 +9,17 @@ export const TeamTitleLine = ({ team } : {team: PublicTeamDto}) => {
 	return (
 		<div className='lg:mb-4 mb-2'>
 			<div className='flex lg:flex-row flex-col lg:items-center items-start'>
-				<h1 className='lg:text-5xl text-4xl font-extrabold'>
+				<h1 className='lg:text-5xl text-4xl font-bold'>
 					{team.name}
 					&nbsp;
 				</h1>
 
 				<div>
-					<h2 className='inline-block lg:text-5xl text-2xl text-primary font-extrabold'>
+					<h2 className='inline-block lg:text-5xl text-2xl text-primary font-bold'>
 						[{team.glicko.toFixed(0)}]&nbsp;
 					</h2>
 					{/* TODO - get actual placement on leaderboard */}
-					<h2 className='inline-block lg:text-5xl text-2xl text-muted-foreground font-extrabold'>
+					<h2 className='inline-block lg:text-5xl text-2xl text-muted-foreground font-bold'>
 						#{team.rank}
 					</h2>
 				</div>

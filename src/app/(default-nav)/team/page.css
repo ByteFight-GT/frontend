@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap');
-
 h2 {
 	font-weight: 700;
 }
 
 .team-info-page {
-	font-family: 'Sometype Mono', 'Cascadia Mono', Consolas, monospace;
+	font-family: var(--font-mono);
 	font-weight: 500;
 
 	min-height: 100vh;

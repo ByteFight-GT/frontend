@@ -1,13 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-body {
-  font-family: 'Inter', Arial, Helvetica, sans-serif;
-}
 
 @layer base {
   :root {
@@ -46,6 +44,7 @@ body {
     --draw-color: 0 0% 45%;
     --loss-color: 3 50% 55%;
 
+    --font-normal: 'Geist', 'Inter', system-ui, sans-serif;
     --font-mono: 'Sometype Mono', 'Cascadia Mono', Consolas, monospace;
     --navbar-bottomMargin: min(12vh, 6rem); /* spacing underneath navbar */
     --navbar-topMargin: min(2vh, 1rem); /* dist from top of viewport */
@@ -72,7 +71,8 @@ body {
     --destructive: 0 60% 35%;
     --destructive-foreground: 60 10% 95%;
     --border: 12 6.5% 18%;
-    --gold: 35 60% 20%;
+    --gold: 35 65% 30%;
+    --gold-dark: 355 25% 25%;
     --input: 12 6.5% 18%;
     --ring: 35.5 92% 33%;
     --chart-1: 220 70% 50%;
@@ -83,10 +83,17 @@ body {
   }
 }
 
+body {
+  font-family: var(--font-normal);
+}
+
+/*
 .font-cursive {
   font-family: 'Libre Caslon Text', serif;
   font-style: italic;
 }
+*/
+
 .font-mono {
   font-family: var(--font-mono);
 }
@@ -138,4 +145,24 @@ hr {
 
 .border-gold {
   border-color: hsl(var(--gold));
+}
+
+.border-gold-gradient {
+  position: relative;
+  border-color: transparent; /* actual border is done with the ::after pseudo-element */
+}
+.border-gold-gradient::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(182deg, hsl(var(--gold-dark)/0.4) 15%, hsl(var(--gold-dark)) 60%, hsl(var(--gold)));
+  mask: linear-gradient(#fff 0 0) content-box,  linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+          mask-composite: exclude;
+  z-index: -1;
 }

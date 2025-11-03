@@ -66,7 +66,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
       {/* </Breadcrumb> */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-row justify-between">
-          <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl text-yellow-400">
+          <h1 className="scroll-m-20 text-4xl font-bold tracking-tight lg:text-5xl text-yellow-400">
             {competition}
           </h1> 
           <div className="flex flex-row gap-4">

@@ -13,14 +13,20 @@ const navItems = [
 	{ label: 'Request Form', href: 'https://forms.gle/JTSxyVFMk5QNK1FS6' },
 ];
 
-export default async function Navbar() {
+/** sitewide top navbar. specify onLandingPage for stronger colors/styling that look better on the front page. */
+export default async function Navbar({onLandingPage}: {onLandingPage?: boolean}) {
 	const userSession = await getSession();
 	
 	return (
 		<div className="pb-[var(--navbar-bottomMargin)] pt-[var(--navbar-topMargin)]">
-			<header className="
-			bg-background border border-gold shadow-2xl z-50 flex items-center rounded-xl
-			px-2 py-2 w-[95%] mx-auto">
+			<header className={`
+			border shadow-2xl z-50 flex items-center rounded-xl
+			px-2 py-2 w-[95%] mx-auto
+			${onLandingPage ? 
+				'bg-background/90 backdrop-blur-md border-gold-gradient' : 
+				'bg-zinc-900'
+			}
+			`}>
 				<nav className="flex items-center justify-between w-full">
 
 					<Link className="hover:text-foreground text-lg lg:text-xl font-bold transition duration-300 text-primary hover:cursor-pointer px-2" href="/">ByteFight</Link>

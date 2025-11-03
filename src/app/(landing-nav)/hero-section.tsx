@@ -22,7 +22,7 @@ const heroTextVariants = {
 	exit: { opacity: 0, y: 5 },
 };
 
-const HERO_PHRASE_SWITCH_INTERVAL = 4000; // 4 seconds
+const HERO_PHRASE_SWITCH_INTERVAL = 3500; // in ms
 const heroTextPhrases = [
   "algo knowledge",
   "AI skills",
