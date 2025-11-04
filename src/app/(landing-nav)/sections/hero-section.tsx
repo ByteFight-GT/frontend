@@ -55,7 +55,6 @@ export default function Hero() {
 			{/* main hero text */}
 			<h1 className="
 			text-3xl sm:text-4xl md:text-6xl xl:text-7xl
-			gap-4 sm:gap-8 md:gap-10 xl:gap-10
 			flex flex-col text-foreground text-center ">
 				<motion.span 
 				variants={fadeUpVariants} 
@@ -71,7 +70,7 @@ export default function Hero() {
 					animate="center"
 					exit="exit"
 					transition={{ duration: 0.1, ease: "easeOut" }}
-					className="hero-phrase text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
+					className="hero-phrase py-4 sm:py-8 md:py-10 xl:py-10 text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
 						{heroTextPhrases[index]}
 					</motion.span>
 				</AnimatePresence>

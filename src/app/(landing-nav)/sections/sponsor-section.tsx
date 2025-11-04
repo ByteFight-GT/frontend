@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
-import sponsors from './sponsors.json';
+import sponsors from '../sponsors.json';
 
 const SPONSOR_LOGOS_DIR = '/sponsors/' // this should be in the public/ folder
 export const SponsorSection = () => {

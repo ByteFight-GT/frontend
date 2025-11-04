@@ -8,7 +8,7 @@ import InfoBlock from '@/components/info-block';
 import { useEffect } from "react";
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import { SponsorSection } from '@/app/(landing-nav)/sponsor-section';
+import { SponsorSection } from '@/app/(landing-nav)/sections/sponsor-section';
 
 const code = `from game import *
 from collections.abc import Callable
@@ -33,8 +33,8 @@ export default function LandingPageInfo() {
 	}, []);
 
 	return (
-		<div className="px-6 text-center xl:text-left mt-12 lg:mt-16 xl:mt-20">
-			<div className="w-full pb-16 lg:pb-0 flex overflow-hidden items-center flex-col gap-2 lg:gap-6">
+		<div className="px-6 text-center xl:text-left mt-12 lg:mt-16 xl:mt-20 w-full pb-16 lg:pb-0 flex overflow-hidden items-center flex-col gap-2 lg:gap-6">
+			<div className="">
 				
 				<SponsorSection />
 

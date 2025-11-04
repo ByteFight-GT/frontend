@@ -1,5 +1,5 @@
 import AnimatedLogo from '@/components/animated-logo';
-import HeroSection from '@/app/(landing-nav)/hero-section';
+import HeroSection from '@/app/(landing-nav)/sections/hero-section';
 import LandingPageInfo from '@/components/landing-page-info';
 import Footer from '@/components/footer';
 
