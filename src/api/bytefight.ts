@@ -6,7 +6,6 @@
  */
 import type {
   AdminCreateTeamDto,
-  AdminCreateTeamDto,
   AdminListGameMatchesParams,
   ChallongeMatchDTO,
   CheckUsernameAvailability200,
@@ -16,7 +15,7 @@ import type {
   DeleteSubmissionParams,
   DownloadLinkDto,
   DownloadParams,
-  GameMatchDTO,
+  GameMatchDto,
   GameMatchJob,
   GameMatchLogDTO,
   GameMatchResult,
@@ -35,7 +34,6 @@ import type {
   PagedModelLeaderboardDTO,
   PagedModelPublicTeamDto,
   PagedModelStudentDto,
-  PagedModelStudentDto,
   PaginateGameMatchesParams,
   PaginateLeaderboardParams,
   PermissionsDTO,
@@ -53,7 +51,6 @@ import type {
   StatsDTO,
   StatsParams,
   SubmissionDTO,
-  TeamSettingsDto,
   TeamSettingsDto,
   Tournament,
   UpdateName200,
@@ -197,14 +194,12 @@ export const getEditTeamUrl = () => {
 
 export const editTeam = async (
   teamSettingsDto: TeamSettingsDto,
-  teamSettingsDto: TeamSettingsDto,
   options?: RequestInit,
 ): Promise<void> => {
   return orvalServerMutator<void>(getEditTeamUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(teamSettingsDto),
     body: JSON.stringify(teamSettingsDto),
   });
 };
@@ -493,33 +488,6 @@ export const register = async (
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
     body: JSON.stringify(registerUserDto),
-  });
-};
-
-export const getAdminCreateTeamUrl = () => {
-  return `/api/v1/admin/team`;
-};
-
-export const adminCreateTeam = async (
-  adminCreateTeamDto: AdminCreateTeamDto,
-  options?: RequestInit,
-): Promise<SelfTeamDto> => {
-  return orvalServerMutator<SelfTeamDto>(getAdminCreateTeamUrl(), {
-    ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(adminCreateTeamDto),
-  });
-};
-
-export const getCreateBackupUrl = () => {
-  return `/api/v1/admin/backup/database`;
-};
-
-export const createBackup = async (options?: RequestInit): Promise<string> => {
-  return orvalServerMutator<string>(getCreateBackupUrl(), {
-    ...options,
-    method: "POST",
   });
 };
 
@@ -911,23 +879,11 @@ export const paginateGameMatches = async (
 
 export const getGetGameMatchLogsByGameMatchUuidUrl = (uuid: string) => {
   return `/api/v1/public/game-match-log/${uuid}`;
-export const getGetGameMatchLogsByGameMatchUuidUrl = (uuid: string) => {
-  return `/api/v1/public/game-match-log/${uuid}`;
 };
 
 export const getGameMatchLogsByGameMatchUuid = async (
   uuid: string,
-export const getGameMatchLogsByGameMatchUuid = async (
-  uuid: string,
   options?: RequestInit,
-): Promise<GameMatchLogDTO> => {
-  return orvalServerMutator<GameMatchLogDTO>(
-    getGetGameMatchLogsByGameMatchUuidUrl(uuid),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
 ): Promise<GameMatchLogDTO> => {
   return orvalServerMutator<GameMatchLogDTO>(
     getGetGameMatchLogsByGameMatchUuidUrl(uuid),
@@ -940,18 +896,10 @@ export const getGameMatchLogsByGameMatchUuid = async (
 
 export const getGetGameMatchIdsUrl = () => {
   return `/api/v1/public/game-match-log/ids`;
-export const getGetGameMatchIdsUrl = () => {
-  return `/api/v1/public/game-match-log/ids`;
 };
 
 export const getGameMatchIds = async (
-export const getGameMatchIds = async (
   options?: RequestInit,
-): Promise<number[]> => {
-  return orvalServerMutator<number[]>(getGetGameMatchIdsUrl(), {
-    ...options,
-    method: "GET",
-  });
 ): Promise<number[]> => {
   return orvalServerMutator<number[]>(getGetGameMatchIdsUrl(), {
     ...options,
@@ -1138,22 +1086,6 @@ export const getCurrentUser = async (
     ...options,
     method: "GET",
   });
-};
-
-export const getAdminListAllStudentsUrl = () => {
-  return `/api/v1/admin/student`;
-};
-
-export const adminListAllStudents = async (
-  options?: RequestInit,
-): Promise<PagedModelStudentDto> => {
-  return orvalServerMutator<PagedModelStudentDto>(
-    getAdminListAllStudentsUrl(),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
 };
 
 export const getAdminListAllStudentsUrl = () => {
