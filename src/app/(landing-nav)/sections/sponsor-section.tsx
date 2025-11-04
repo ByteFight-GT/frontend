@@ -22,7 +22,7 @@ export const SponsorSection = () => {
 						key={sponsor.name}
 						alt={sponsor.name} 
 						src={`${SPONSOR_LOGOS_DIR}${sponsor.logo}`}
-						className="cursor-pointer bright-on-hover rounded-xl" />
+						className="cursor-pointer w-auto h-auto bright-on-hover rounded-xl" />
 					</Link>
 				))}
 			</div>
