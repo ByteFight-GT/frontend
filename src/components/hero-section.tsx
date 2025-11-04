@@ -26,7 +26,7 @@ export default function Hero() {
             {/* Heading */}
             <h1 className="font-sans text-5xl sm:text-6xl md:text-7xl xl:text-[5.75rem] text-zinc-50 z-10 leading-normal text-center flex flex-col gap-4 xl:mt-2">
                 <motion.span variants={fadeUpVariants} className="block">
-                    Level up your
+                    Testing
                 </motion.span>
                 <motion.span
                     className="block font-cursive text-[3.1rem] sm:text-7xl md:text-8xl xl:text-[7.75rem]"
