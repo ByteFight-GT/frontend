@@ -33,7 +33,7 @@ const heroTextPhrases = [
 	["coding","mastery",],
 	["strategic","mind",],
 	["game","sense",],
-	["programmer","aura",],
+	["programming","aura",],
 ];
 
 export default function Hero() {
