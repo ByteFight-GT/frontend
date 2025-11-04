@@ -64,9 +64,9 @@
     --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
     --secondary: 12 6.5% 15%;
-    --secondary-foreground: 60 9% 95%;
+    --secondary-foreground: 60 9% 90%;
     --muted: 12 6.5% 15%;
-    --muted-foreground: 24 5.4% 64%;
+    --muted-foreground: 320 5% 50%;
     --accent: 12 6.5% 15%;
     --accent-foreground: 60 9% 95%;
     --destructive: 0 60% 35%;
@@ -168,9 +168,23 @@ hr {
   height: 100%;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(182deg, hsl(var(--gold-dark)/0.4) 15%, hsl(var(--gold-dark)) 60%, hsl(var(--gold)));
+  background-image: linear-gradient(
+    182deg, 
+    hsl(var(--gold-dark)/0.4) 0%, 
+    hsl(var(--gold-dark)) 30%, 
+    hsl(var(--gold)) 40%,
+    hsl(var(--gold-dark)/0.4) 50%,
+    hsl(var(--gold-dark)/0.4) 80%, 
+    hsl(var(--gold)) 100%
+  );
+  background-position: 50% 100%;
+  background-size: 100% 400%;
   mask: linear-gradient(#fff 0 0) content-box,  linear-gradient(#fff 0 0);
   -webkit-mask-composite: destination-out;
           mask-composite: exclude;
   z-index: -1;
+  transition: background-position 0.3s ease-in-out;
+}
+.border-gold-gradient.gold-gradient-anim:hover::after {
+  background-position: 50% 0%;
 }

@@ -1,6 +1,6 @@
 import AnimatedLogo from '@/components/animated-logo';
 import HeroSection from '@/app/(landing-nav)/sections/hero-section';
-import LandingPageInfo from '@/components/landing-page-info';
+import LandingPageInfo from '@/app/(landing-nav)/landing-page-info';
 import Footer from '@/components/footer';
 
 import './landing.css';
