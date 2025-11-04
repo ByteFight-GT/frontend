@@ -54,7 +54,7 @@ export const CodeBlock = ({
     : highlightLines;
 
   return (
-    <div className="relative w-full border border-gold-gradient rounded-lg bg-background p-4 font-mono text-sm">
+    <div className="relative w-full border border-gold-gradient landing-card-shadow rounded-lg bg-background p-4 font-mono text-sm">
       <div className="flex flex-col gap-2">
         {tabsExist && (
           <div className="flex  overflow-x-auto">
