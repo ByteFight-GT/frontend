@@ -4,12 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
-import sponsors from '../sponsors.json';
+import sponsors from '../content/sponsors.json';
 
 const SPONSOR_LOGOS_DIR = '/sponsors/' // this should be in the public/ folder
 export const SponsorSection = () => {
 	return (
-		<section title="Sponsors" className="w-full">
+		<section title="Sponsors" className="w-full z-10">
 			<h2 className="font-semibold text-2xl md:text-3xl text-center text-foreground mb-2 sm:mb-6">Sponsors</h2>
 			<br />
 			
@@ -18,11 +18,11 @@ export const SponsorSection = () => {
 					<Link href={sponsor.link} target="_blank" rel="noopener noreferrer" key={sponsor.name}>
 						<Image
 						width={300}
-						height={200}
+						height={300}
 						key={sponsor.name}
 						alt={sponsor.name} 
 						src={`${SPONSOR_LOGOS_DIR}${sponsor.logo}`}
-						className="cursor-pointer hover:brightness-105 transition duration-100" />
+						className="cursor-pointer bright-on-hover rounded-xl" />
 					</Link>
 				))}
 			</div>

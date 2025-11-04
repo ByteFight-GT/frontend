@@ -10,5 +10,11 @@
 		"link": "https://gtsf.gatech.edu/",
 		"logo": "logo-gtsf.jpg",
 		"tier": 2
+	},
+	{
+		"name": "AI @ GT",
+		"link": "https://www.aigatech.org/",
+		"logo": "logo-aigt.png",
+		"tier": 2
 	}
 ]

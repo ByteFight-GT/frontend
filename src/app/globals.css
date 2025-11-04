@@ -22,7 +22,7 @@
     --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
     --secondary: 60 4.8% 96%;
-    --secondary-foreground: 24 9.8% 10%;
+    --secondary-foreground: 24 9.8% 20%;
     --muted: 60 4.8% 96%;
     --muted-foreground: 25 5% 45%;
     --accent: 60 4.8% 96%;
@@ -64,7 +64,7 @@
     --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
     --secondary: 12 6.5% 15%;
-    --secondary-foreground: 60 9% 90%;
+    --secondary-foreground: 60 9% 80%;
     --muted: 12 6.5% 15%;
     --muted-foreground: 320 5% 50%;
     --accent: 12 6.5% 15%;
@@ -137,6 +137,7 @@ svg.lucide {
 
 hr {
   border-color: hsl(var(--border));
+  width: 100%;
 }
 
 .vert-divider {
@@ -187,4 +188,11 @@ hr {
 }
 .border-gold-gradient.gold-gradient-anim:hover::after {
   background-position: 50% 0%;
+}
+
+.bright-on-hover {
+  transition: filter 0.2s ease-in-out;
+}
+.bright-on-hover:hover {
+  filter: brightness(1.1) contrast(1.1);
 }

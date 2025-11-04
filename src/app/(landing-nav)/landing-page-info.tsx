@@ -1,30 +1,16 @@
 'use client';
 
-import { CodeBlock } from '@/components/ui/code-block';
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect } from "react";
 import AOS from 'aos';
+
 import 'aos/dist/aos.css';
+
 import { SponsorSection } from '@/app/(landing-nav)/sections/sponsor-section';
 import { InfoBlockSection } from '@/app/(landing-nav)/sections/infoblock-section';
-
-const code = `from game import *
-from collections.abc import Callable
-import random
-class PlayerController:
-	# for the controller to read
-	def init(self, time_left: Callable):
-		return
-
-	def bid(self, board:player_board.PlayerBoard, time_left: Callable):
-		return 0
-
-	def play(self, board:player_board.PlayerBoard, time_left: Callable):
-		valid_moves = board.get_valid_moves()
-		return random.choice(valid_moves)
-	  `;
+import { CodeBlockSection } from "./sections/codeblock-section";
+import { PlayOtherBotsSection } from "./sections/other-bots-section";
+import { PrizesSection } from "./sections/prizes-section";
+import { HostsSection } from "./sections/hosts-section";
 
 export default function LandingPageInfo() {
 
@@ -33,81 +19,33 @@ export default function LandingPageInfo() {
 	}, []);
 
 	return (
-		<div className="px-6 text-center xl:text-left mt-12 lg:mt-16 xl:mt-20 w-full pb-16 lg:pb-0 flex overflow-hidden items-center flex-col gap-2 lg:gap-6">
+		<div className="flex flex-col items-center gap-12 lg:gap-24 px-6 lg:px-12 text-center xl:text-left mt-12 lg:mt-16 xl:mt-20 w-full pb-16 lg:pb-0 overflow-hidden">
 			<SponsorSection />
+
+			<hr />
 
 			<InfoBlockSection />
 
-			<span className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-center mt-16 md:mt-20 lg:mt-24 text-zinc-400">2025 CHALLENGE</span>
-			<h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-primary font-bold text-center mt-2">Snake Game</h2>
+			{/*
+				<span className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-center mt-16 md:mt-20 lg:mt-24 text-zinc-400">PAST CHALLENGE:</span>
+				<h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-primary font-bold text-center mt-2">Snake Game</h2>
+			*/}
 
-			<div className="w-screen border-t-2 border-zinc-900 pt-8 flex flex-col xl:flex-row m-4 gap-12 max-w-[1248px] flex-wrap justify-center items-center xl:items-start xl:justify-between mt-12 md:mt-16 lg:mt-20">
-				<h2 className="text-4xl sm:text-5xl md:text-6xl text-foreground max-w-xs sm:max-w-lg leading-tight font-light">Build A <span className="text-primary font-normal">Snake Bot</span> with Two Functions</h2>
-				<div className="max-w-sm sm:max-w-xl md:max-w-2xl">
-					<CodeBlock
-						language="python"
-						filename="PlayerController.py"
-						highlightLines={[9, 12]}
-						code={code}
-					/>
-				</div>
-			</div>
+			<hr />
 
-			<div className="border-t-2 border-zinc-900 pt-8 w-full flex flex-col xl:flex-row m-4 gap-12 max-w-[1248px] flex-wrap justify-center items-center xl:items-start xl:justify-between mt-16 md:mt-20 lg:mt-24">
-				<h2 className="text-4xl sm:text-5xl md:text-6xl text-foreground max-w-xl leading-tight font-light">Play Against Other Bots in <span className="text-primary font-normal">Hourly Matches</span></h2>
+			<CodeBlockSection />
 
-				<div data-aos="fade-left" data-aos-easing="ease-sine" data-aos-anchor-placement="center-bottom" data-aos-once="true" className="w-fit flex gap-6">
-					<video height={460} width={460} autoPlay muted loop preload="none">
-						<source src="/snakeexample.mp4" type="video/mp4" />
-						Your browser does not support the video tag.
-					</video>
-				</div>
-			</div>
+			<hr />
 
-			<div className="border-t-2 border-zinc-900 pt-8 w-full flex m-4 gap-12 max-w-[1248px] flex-wrap justify-center xl:justify-between mt-16 md:mt-20 xl:mt-24">
-				<h2 className="text-4xl sm:text-5xl md:text-6xl text-foreground max-w-[31rem] leading-tight font-light">Compete For <span className="text-primary font-normal">$1000</span> in Prizes</h2>
-				<div data-aos="fade-left" data-aos-easing="ease-sine" data-aos-anchor-placement="center-bottom" data-aos-once="true" className="max-w-[39rem] w-full text-foreground">
-					<Accordion type="single" collapsible defaultValue="first-place">
-						<AccordionItem value="first-place">
-							<AccordionTrigger>1st Place (~$750 value)</AccordionTrigger>
-							<AccordionContent>
-								<p>Two KeyChron Q1 Max (barebones)</p>
-								<p>Up to $150 toward keycaps and switches</p>
-								<p>Commemorative Plaque</p>
-							</AccordionContent>
-						</AccordionItem>
-						<AccordionItem value="second-place">
-							<AccordionTrigger>2nd Place (~$250 value)</AccordionTrigger>
-							<AccordionContent>
-								<p>2 Bridge75 Keyboards (prebuilt)</p>
-								<p>Commemorative Plaque</p>
-							</AccordionContent>
-						</AccordionItem>
-						<AccordionItem value="third-place">
-							<AccordionTrigger>3rd Place</AccordionTrigger>
-							<AccordionContent>
-								<p>Commemorative Plaque</p>
-							</AccordionContent>
-						</AccordionItem>
-						<AccordionItem value="fourth-to-eighth">
-							<AccordionTrigger>4th - 8th Place</AccordionTrigger>
-							<AccordionContent>
-								<p>Signed awards from the College of Computing</p>
-							</AccordionContent>
-						</AccordionItem>
-					</Accordion>
-				</div>
-			</div>
+			<PlayOtherBotsSection />
 
-			<h2 className="text-2xl sm:text-3xl md:text-4xl text-foreground text-center mt-12 md:mt-20 mb-12">Hosted By</h2>
-			<div className="flex flex-row justify-center space-x-16">
-				<Link href="/">
-					<Image src="/logo.png" width={264} height={204} alt="bytefight" className="hover:cursor-pointer hover:scale-105 transition duration-300 hover:-rotate-6" />
-				</Link>
-				<Link href="https://www.instagram.com/aigatech/">
-					<Image src="/aigt.png" width={240} height={240} alt="aigt" className="hover:cursor-pointer hover:scale-105 transition duration-300 hover:rotate-6" />
-				</Link>
-			</div>
+			<hr />
+
+			<PrizesSection />
+
+			<hr />
+
+			<HostsSection />
 		</div>
 	);
 }
