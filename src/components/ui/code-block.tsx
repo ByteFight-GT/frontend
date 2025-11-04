@@ -1,8 +1,8 @@
 "use client";
+import { CheckIcon, CopyIcon } from "lucide-react";
 import React from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { atomDark } from "react-syntax-highlighter/dist/cjs/styles/prism";
-import { IconCheck, IconCopy } from "@tabler/icons-react";
+import { okaidia } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 type CodeBlockProps = {
   language: string;
@@ -74,25 +74,26 @@ export const CodeBlock = ({
           </div>
         )}
         {!tabsExist && filename && (
-          <div className="flex justify-between items-center py-2">
+          <div className="flex justify-between items-center pb-2">
             <div className="text-xs text-zinc-400">{filename}</div>
             <button
               onClick={copyToClipboard}
               className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 transition-colors font-sans"
             >
-              {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
+              {copied ? <CheckIcon /> : <CopyIcon size={14} />}
             </button>
           </div>
         )}
       </div>
       <SyntaxHighlighter
         language={activeLanguage}
-        style={atomDark}
+        style={okaidia}
         customStyle={{
           margin: 0,
           padding: 0,
           background: "transparent",
-          fontSize: "0.875rem", // text-sm equivalent
+          fontFamily: "var(--font-mono)",
+          fontSize: "0.8rem", // text-sm equivalent
         }}
         wrapLines={true}
         showLineNumbers={true}

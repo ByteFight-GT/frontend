@@ -2,7 +2,7 @@
 	width: 100%;
 	--gradient-1: 35 70% 12%;
 	--gradient-2: 15 25% 9%;
-	--gradient-3: 270 10% 7%;
+	--gradient-3: 270 8% 7%;
 	background-color: hsl(var(--background));
 	background-image: radial-gradient(
 		circle at 30% 0%, 
@@ -32,4 +32,8 @@
 	white-space: nowrap;
 	text-overflow: clip;
 	overflow: visible;
+}
+
+.landing-navbar-shadow {
+	box-shadow: 0 -10px 50px 10px hsl(var(--themecolor)/0.9);
 }
