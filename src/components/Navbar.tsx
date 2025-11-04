@@ -20,10 +20,10 @@ export default async function Navbar({onLandingPage}: {onLandingPage?: boolean})
 	return (
 		<div className="mb-[var(--navbar-bottomMargin)] pt-[var(--navbar-topMargin)]">
 			<header className={`
-			border shadow-2xl z-50 flex items-center rounded-xl px-2 py-2 w-[95%] mx-auto
+			border z-50 flex items-center rounded-xl px-2 py-2 w-[95%] lg:w-[90%] mx-auto
 			${onLandingPage ? 
-				'bg-background/90 backdrop-blur-md border-gold-gradient' : 
-				'bg-zinc-900'
+				'bg-background/90 backdrop-blur-md border-gold-gradient landing-navbar-shadow' : 
+				'bg-zinc-900 shadow-2xl'
 			}
 			`}>
 				<nav className="flex items-center justify-between w-full">
