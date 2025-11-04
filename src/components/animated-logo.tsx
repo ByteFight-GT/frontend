@@ -8,19 +8,19 @@ export default function AnimatedLogo() {
 			<motion.svg
 				initial={{
 					x: "-25%",
-					y: "-20%",
-					rotate: -4,
+					y: "-10%",
+					rotate: 0,
 					opacity: 0,
 				}}
 				animate={{
 					x: '0',
 					y: '0',
 					rotate: -12,
-					opacity: 0.15,
+					opacity: 0.1,
 				}}
 				transition={{
-					duration: 1.5,
-					ease: "easeOut",
+					duration: 1.2,
+					ease: "easeInOut",
 				}}
 				className="text-foreground0"
 				viewBox="0 0 600 481.13"
