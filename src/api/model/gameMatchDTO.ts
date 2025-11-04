@@ -8,7 +8,7 @@ import type { GameMatchDTOStatus } from "./gameMatchDTOStatus";
 import type { GameMatchDTOReason } from "./gameMatchDTOReason";
 
 export interface GameMatchDTO {
-  id?: number;
+  uuid?: string;
   teamOneName: string;
   teamTwoName: string;
   teamOneUuid: string;
