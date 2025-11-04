@@ -18,7 +18,7 @@ export default async function Navbar({onLandingPage}: {onLandingPage?: boolean})
 	const userSession = await getSession();
 	
 	return (
-		<div className="mb-[var(--navbar-bottomMargin)] mt-[var(--navbar-topMargin)]">
+		<div className="mb-[var(--navbar-bottomMargin)] pt-[var(--navbar-topMargin)]">
 			<header className={`
 			border shadow-2xl z-50 flex items-center rounded-xl px-2 py-2 w-[95%] mx-auto
 			${onLandingPage ? 
