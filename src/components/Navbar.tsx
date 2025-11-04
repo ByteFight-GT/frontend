@@ -20,7 +20,7 @@ export default async function Navbar({onLandingPage}: {onLandingPage?: boolean})
 	return (
 		<div className="mb-[var(--navbar-bottomMargin)] pt-[var(--navbar-topMargin)]">
 			<header className={`
-			border z-50 flex items-center rounded-xl px-2 py-2 w-[95%] lg:w-[90%] mx-auto
+			border z-50 flex items-center rounded-xl text-xl px-4 lg:px-2 py-4 lg:py-2 w-[95%] lg:w-[90%] mx-auto
 			${onLandingPage ? 
 				'bg-background/90 backdrop-blur-md border-gold-gradient landing-navbar-shadow' : 
 				'bg-zinc-900 shadow-2xl'
@@ -28,7 +28,7 @@ export default async function Navbar({onLandingPage}: {onLandingPage?: boolean})
 			`}>
 				<nav className="flex items-center justify-between w-full">
 
-					<Link className="hover:text-foreground text-lg lg:text-xl font-bold transition duration-300 text-primary hover:cursor-pointer px-2" href="/">ByteFight</Link>
+					<Link className="hover:text-foreground font-bold transition duration-300 text-primary hover:cursor-pointer lg:px-4" href="/">ByteFight</Link>
 
 					<ul className="lg:flex gap-x-4 text-foreground items-center justify-center hidden">
 						{navItems.map(({ label, href }, index) => (
