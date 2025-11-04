@@ -6,25 +6,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Button } from './ui/button'
-import { User } from 'lucide-react'
 import Link from 'next/link'
 import { signout } from '@/app/(default-nav)/(auth-pages)/actions';
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useTeamStore } from '@/app/(default-nav)/team/teamStore'
 import { IconUserFilled } from "@tabler/icons-react";
 import { toast } from 'sonner'
-import { getCurrentUser } from '@/api/bytefight'
+import { SessionInfo } from '@/api/get';
 
-interface Player {
-  name: string,
-  email: string,
-  creationDateTime: string,
-  badges: string[]
-  hasTeam: boolean
-}
-
-export default function ProfileDropdown({ session }: any) {
+export default function ProfileDropdown({ session }: { session: SessionInfo }) {
   const { hasTeam } = useTeamStore();
   const fetchTeam = useTeamStore((state) => state.fetchTeam);
 
@@ -32,7 +22,7 @@ export default function ProfileDropdown({ session }: any) {
     if (session.isAuthenticated) {
       fetchTeam();
     }
-  }, [fetchTeam]);
+  }, [fetchTeam, session.isAuthenticated]);
 
   return (
     <DropdownMenu>
@@ -67,7 +57,7 @@ export default function ProfileDropdown({ session }: any) {
               </Link>
             )}
             {
-              session.user.admin && <Link href="/admin">
+              session.user?.admin && <Link href="/admin">
                 <DropdownMenuItem>Admin</DropdownMenuItem>
               </Link>
             }
