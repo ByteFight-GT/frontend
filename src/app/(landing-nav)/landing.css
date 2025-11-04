@@ -1,7 +1,7 @@
 .landing-page-main {
 	width: 100%;
 	--gradient-1: 35 70% 12%;
-	--gradient-2: 15 25% 9%;
+	--gradient-2: 5 10% 3%;
 	--gradient-3: 270 8% 7%;
 	background-color: hsl(var(--background));
 	background-image: radial-gradient(
@@ -23,11 +23,6 @@
 	display: block;
 	font-weight: 500;
 	font-family: var(--font-mono);
-	background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary2)));
-	text-shadow: -.03em -.03em white;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
-	color: transparent;
 	white-space: nowrap;
 	text-overflow: clip;
 	overflow: visible;

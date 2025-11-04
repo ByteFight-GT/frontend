@@ -46,6 +46,7 @@
     --loss-color: 3 50% 55%;
 
     --font-normal: 'Plus Jakarta Sans', system-ui, sans-serif;
+    /* --font-cursive: 'Libre Caslon Text', serif; */
     --font-mono: 'Sometype Mono', 'Cascadia Mono', Consolas, monospace;
     --navbar-bottomMargin: min(12vh, 6rem); /* spacing underneath navbar */
     --navbar-topMargin: min(2vh, 1rem); /* dist from top of viewport */
@@ -91,7 +92,7 @@ body {
 
 /*
 .font-cursive {
-  font-family: 'Libre Caslon Text', serif;
+  font-family: var(--font-cursive);
   font-style: italic;
 }
 */

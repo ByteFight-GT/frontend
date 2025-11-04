@@ -23,15 +23,17 @@ const heroTextVariants = {
 };
 
 const HERO_PHRASE_SWITCH_INTERVAL = 3000; // in ms
+
+// split like this cuz roopjeet thinks the whitespace in the monospaced font is too big
 const heroTextPhrases = [
-  "algo knowledge",
-  "AI skills",
-	"problem solving",
-	"game theory",
-	"coding mastery",
-	"strategic mind",
-  "game sense",
-	"programmer aura",
+	["algo","knowledge",],
+	["AI","skills",],
+	["problem","solving",],
+	["game","theory",],
+	["coding","mastery",],
+	["strategic","mind",],
+	["game","sense",],
+	["programmer","aura",],
 ];
 
 export default function Hero() {
@@ -64,14 +66,19 @@ export default function Hero() {
 
 				<AnimatePresence mode="wait">
 					<motion.span
-					key={heroTextPhrases[index]}
+					key={heroTextPhrases[index][0]+heroTextPhrases[index][1]}
 					variants={heroTextVariants}
 					initial="enter"
 					animate="center"
 					exit="exit"
 					transition={{ duration: 0.1, ease: "easeOut" }}
 					className="hero-phrase py-4 sm:py-8 md:py-10 xl:py-10 text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
-						{heroTextPhrases[index]}
+						<span className='mr-8'>
+							{heroTextPhrases[index][0]}	
+						</span>
+						<span>
+							{heroTextPhrases[index][1]}
+						</span>
 					</motion.span>
 				</AnimatePresence>
 
