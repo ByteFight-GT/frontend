@@ -9,7 +9,7 @@ import Navbar from '@/components/Navbar';
 export default async function Home() {
   return (
     <main className="landing-page-main">
-      <div className='sticky top-0 left-0 w-full z-50'>
+      <div className='sticky top-0 left-0 z-50'>
         <Navbar onLandingPage />
       </div>
       <div className="landing-page-hero">

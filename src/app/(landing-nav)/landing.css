@@ -23,7 +23,6 @@
 	display: block;
 	font-weight: 500;
 	font-family: var(--font-mono);
-	padding: 0.1em 0.2em;
 	background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary2)));
 	text-shadow: -.03em -.03em white;
 	background-clip: text;

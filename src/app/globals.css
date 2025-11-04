@@ -73,6 +73,7 @@
     --destructive-foreground: 60 10% 95%;
     --border: 12 6.5% 18%;
     --gold: 35 65% 30%;
+    --gold-light: 36 40% 72%;
     --gold-dark: 355 25% 25%;
     --input: 12 6.5% 18%;
     --ring: 35.5 92% 33%;
@@ -146,6 +147,12 @@ hr {
 
 .border-gold {
   border-color: hsl(var(--gold));
+}
+.border-gold-light {
+  border-color: hsl(var(--gold-light));
+}
+.border-gold-dark {
+  border-color: hsl(var(--gold-dark));
 }
 
 .border-gold-gradient {

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { AnimatePresence, motion } from "framer-motion";
-import { IconCalendarWeekFilled } from "@tabler/icons-react";
+import { CalendarDaysIcon } from 'lucide-react';
 
 const fadeUpContainer = {
 	hidden: { opacity: 1 },
@@ -22,7 +22,7 @@ const heroTextVariants = {
 	exit: { opacity: 0, y: 5 },
 };
 
-const HERO_PHRASE_SWITCH_INTERVAL = 3500; // in ms
+const HERO_PHRASE_SWITCH_INTERVAL = 3000; // in ms
 const heroTextPhrases = [
   "algo knowledge",
   "AI skills",
@@ -47,15 +47,16 @@ export default function Hero() {
 
 	return (
 		<motion.div
-			className="flex flex-col justify-center items-center gap-4"
-			variants={fadeUpContainer}
-			initial="hidden"
-			animate="visible"
-		>
-			{/* Heading */}
+		className="flex flex-col justify-center items-center gap-4 my-12 lg:mt-0"
+		variants={fadeUpContainer}
+		initial="hidden"
+		animate="visible">
+
+			{/* main hero text */}
 			<h1 className="
 			text-3xl sm:text-4xl md:text-6xl xl:text-7xl
-			text-foreground z-10 leading-normal text-center flex flex-col gap-1 md:gap-2 lg:gap-4 xl:mt-2">
+			gap-4 sm:gap-8 md:gap-10 xl:gap-10
+			flex flex-col text-foreground text-center ">
 				<motion.span 
 				variants={fadeUpVariants} 
 				className="block">
@@ -82,19 +83,17 @@ export default function Hero() {
 				</motion.span>
 			</h1>
 
-			{/* Date */}
+			{/* dates */}
 			<motion.p
-				className="text-xl sm:text-2xl text-zinc-400 flex items-center mt-6"
-				variants={fadeUpVariants}
-			>
-				<IconCalendarWeekFilled className="mr-2" size={36} /> 2026 Coming Soon!
+			className="text-xl sm:text-2xl text-zinc-400 flex items-center mt-12"
+			variants={fadeUpVariants}>
+				<CalendarDaysIcon />&ensp;2026 Coming Soon!
 			</motion.p>
 
-			{/* Buttons */}
+			{/* action buttons */}
 			<motion.div
-				className="flex gap-4 mt-12 flex-col sm:flex-row items-center sm:items-start justify-items-stretch"
-				variants={fadeUpVariants}
-			>
+			className="flex gap-4 flex-wrap items-center justify-center mt-8"
+			variants={fadeUpVariants}>
 				<Button text="Register" variant="primary" href="/signup" />
 				<Button text="More Info" variant="secondary" href="/competitions/Snake" />
 			</motion.div>
@@ -111,11 +110,11 @@ interface ButtonProps {
 function Button({ text, variant = "primary", href }: ButtonProps) {
 	// Dynamic styling based on variant
 	const baseClasses =
-		"min-w-48 border border-border w-fit group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-md px-16 text-lg font-semibold duration-200 cursor-pointer";
+		"min-w-48 border  w-fit group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-md px-16 text-lg font-semibold duration-200 cursor-pointer";
 	const variantClasses =
 		variant === "primary"
-			? "bg-primary text-primary-foreground"
-			: "bg-background text-secondary-foreground";
+			? "bg-primary border-border text-primary-foreground"
+			: "bg-background border-gold-dark text-secondary-foreground";
 
 	return (
 		<a className={`${baseClasses} ${variantClasses}`} href={href}>
