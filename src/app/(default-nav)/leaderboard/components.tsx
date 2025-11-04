@@ -163,7 +163,10 @@ export function LeaderboardTable({
 										</TooltipProvider>
 									</TableCell>
 									<TableCell>
-										{team.glicko !== null && team.glicko !== undefined ? team.glicko.toFixed(2) : "N/A"}
+										{team.glicko !== null && team.glicko !== undefined && team.glicko !== -1? 
+											team.glicko.toFixed(2) :
+											"Unrated"
+										}
 									</TableCell>
 									<TableCell>
 										{myTeam && (myTeam.uuid == team.teamUuid) ?
