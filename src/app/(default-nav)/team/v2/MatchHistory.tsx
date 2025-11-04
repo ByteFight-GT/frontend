@@ -17,7 +17,7 @@ import { TeamPageCard } from './Card';
 
 import useSWR from 'swr';
 import { searchGameMatches } from '@/api/bytefight';
-import { GameMatchDTO } from '@/api/model';
+import { GameMatchDto } from '@/api/model';
 
 const PAGE_SIZE = 20;
 function getSearchedLogsPage(
@@ -188,7 +188,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 					{matchData?.content && matchData.content.length > 0? (
 						<table className='match-history-table'>
 							<tbody>
-								{matchData.content.map((match: GameMatchDTO) => (
+								{matchData.content.map((match: GameMatchDto) => (
 									<MatchHistoryCard
 									key={match.uuid}
 									match={match}
@@ -220,7 +220,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 }
 
 export interface MatchHistoryProps {
-	match: GameMatchDTO;
+	match: GameMatchDto;
 	thisTeamUuid: string;
 	ourTeamUuid?: string;
 }

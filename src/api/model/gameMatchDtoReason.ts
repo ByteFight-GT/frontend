@@ -5,11 +5,11 @@
  * OpenAPI spec version: v0
  */
 
-export type GameMatchDTOReason =
-  (typeof GameMatchDTOReason)[keyof typeof GameMatchDTOReason];
+export type GameMatchDtoReason =
+  (typeof GameMatchDtoReason)[keyof typeof GameMatchDtoReason];
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
-export const GameMatchDTOReason = {
+export const GameMatchDtoReason = {
   VALIDATION: "VALIDATION",
   SCRIMMAGE: "SCRIMMAGE",
   LADDER: "LADDER",

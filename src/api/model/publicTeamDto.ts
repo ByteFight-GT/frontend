@@ -17,5 +17,6 @@ export interface PublicTeamDto {
   numberDraws: number;
   quote: string;
   numberOfPlayers: number;
+  rank: number;
   currentSubmissionDTO?: SubmissionDTO;
 }

@@ -16,6 +16,7 @@ export interface SelfTeamDto {
   numberDraws: number;
   quote: string;
   numberOfPlayers: number;
+  rank: number;
   currentSubmissionDTO?: SubmissionDTO;
   teamCode?: string;
   creationDateTime: string;
