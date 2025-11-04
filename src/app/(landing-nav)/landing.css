@@ -1,13 +1,14 @@
 .landing-page-main {
 	width: 100%;
 	--gradient-1: 35 70% 12%;
-	--gradient-2: 20 25% 8%;
+	--gradient-2: 15 25% 9%;
+	--gradient-3: 270 10% 7%;
 	background-color: hsl(var(--background));
 	background-image: radial-gradient(
 		circle at 30% 0%, 
 		hsl(var(--gradient-1)), 
 		hsl(var(--gradient-2)) 12%,
-		hsl(var(--background)) 50%
+		hsl(var(--gradient-3)) 50%
 	);
 }
 
