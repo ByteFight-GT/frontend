@@ -12,7 +12,7 @@ export const HostsSection = () => {
 					<Image src="/logo.png" width={264} height={204} alt="bytefight" className="cursor-pointer bright-on-hover rounded-xl" />
 				</Link>
 				<Link href="https://www.instagram.com/aigatech/">
-					<Image src="/aigt.png" width={240} height={240} alt="aigt" className="cursor-pointer bright-on-hover rounded-xl" />
+					<Image src="/sponsors/logo-aigt.png" width={240} height={240} alt="aigt" className="cursor-pointer bright-on-hover rounded-xl" />
 				</Link>
 			</div>
 		</section>
