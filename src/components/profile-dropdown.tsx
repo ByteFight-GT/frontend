@@ -62,10 +62,10 @@ export default function ProfileDropdown({ session }: { session: SessionInfo }) {
               </Link>
             }
             <DropdownMenuItem onClick={async () => {
-              toast.info("Signed out");
+              toast.info("Logged out");
               await signout();
-            }} className="cursor-pointer text-red-600">
-              Sign out
+            }} className="cursor-pointer text-destructive-foreground">
+              Log out
             </DropdownMenuItem>
           </>
         )}

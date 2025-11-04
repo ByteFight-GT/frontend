@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { SessionInfo } from "@/api/get";
 import { MenuIcon, XIcon } from "lucide-react";
+import { signout } from "@/app/(default-nav)/(auth-pages)/actions";
+import { toast } from "sonner";
 
 
 const loggedOutMobileNav = [
@@ -61,6 +63,18 @@ export default function MobileMenu({ session }: MobileMenuProps) {
 							</Link>
 						</li>
 					))}
+					{session.isAuthenticated && (
+						<li onClick={async () => {
+							await signout();
+							toast.info("Signed out");
+						}}>
+							<Link
+								href="/logout"
+								className="text-xl uppercase tracking-wider hover:text-primary transition duration-300 text-destructive-foreground">
+								Log out
+							</Link>
+						</li>
+					)}
 				</ul>
 				<button className="absolute text-2xl top-4 right-4 text-zinc-300 hover:text-primary transition-colors hover:cursor-pointer" onClick={() => { setMenuOpen(false) }}>
 					<XIcon />
