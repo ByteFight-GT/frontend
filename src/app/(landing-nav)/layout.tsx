@@ -3,7 +3,6 @@ import "../globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
-import { ConnectionBanner } from "@/components/connection-banner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
@@ -18,14 +17,15 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased flex min-h-screen flex-col">
+      <body className="antialiased flex min-h-screen overflow-x-hidden overflow-y-auto flex-col">
+        
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <main className="flex-1">
+          <main className="relative">
             {children}
           </main>
           <Toaster />

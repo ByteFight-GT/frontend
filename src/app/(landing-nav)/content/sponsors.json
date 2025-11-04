@@ -1,0 +1,20 @@
+[
+	{
+		"name": "Millennium",
+		"link": "https://www.mlp.com/",
+		"logo": "logo-mlp.png",
+		"tier": 2
+	},
+	{
+		"name": "Georgia Tech Student Foundation",
+		"link": "https://gtsf.gatech.edu/",
+		"logo": "logo-gtsf.jpg",
+		"tier": 2
+	},
+	{
+		"name": "AI @ GT",
+		"link": "https://www.aigatech.org/",
+		"logo": "logo-aigt.png",
+		"tier": 2
+	}
+]

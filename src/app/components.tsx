@@ -26,7 +26,7 @@ export function Hero({session}:SessionProps) {
          <div className="container mx-auto h-full flex items-center">
            <div className="flex flex-col md:flex-row items-center w-full">
              <div className="flex flex-col space-y-4 text-center md:text-left md:w-1/2">
-               <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">
+               <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
                  Welcome to <span className="text-yellow-400">ByteFight</span>
                </h1>
                <p className="max-w-[700px] text-muted-foreground md:text-xl">

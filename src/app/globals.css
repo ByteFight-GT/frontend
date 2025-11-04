@@ -1,21 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap'); */
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); */
+/* @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-
-@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
-
-.font-cursive {
-    font-family: 'Libre Caslon Text', serif;
-    font-style: italic;
-}
-
-body {
-    font-family: 'Inter', Arial, Helvetica, sans-serif;
-}
-
 
 @layer base {
   :root {
@@ -28,9 +19,10 @@ body {
     --popover: 0 0% 100%;
     --popover-foreground: 20 14% 4%;
     --primary: 48 96% 55%;
+    --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
     --secondary: 60 4.8% 96%;
-    --secondary-foreground: 24 9.8% 10%;
+    --secondary-foreground: 24 9.8% 20%;
     --muted: 60 4.8% 96%;
     --muted-foreground: 25 5% 45%;
     --accent: 60 4.8% 96%;
@@ -38,6 +30,7 @@ body {
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 60 9% 95%;
     --border: 20 5.9% 90%;
+    --gold: 35 60% 30%;
     --input: 20 5.9% 90%;
     --ring: 20 14% 4%;
     --radius: 0.5rem;
@@ -51,6 +44,12 @@ body {
     --win-color: 87 45% 55%;
     --draw-color: 0 0% 45%;
     --loss-color: 3 50% 55%;
+
+    --font-normal: 'Plus Jakarta Sans', system-ui, sans-serif;
+    /* --font-cursive: 'Libre Caslon Text', serif; */
+    --font-mono: 'Sometype Mono', 'Cascadia Mono', Consolas, monospace;
+    --navbar-bottomMargin: min(12vh, 6rem); /* spacing underneath navbar */
+    --navbar-topMargin: min(2vh, 1rem); /* dist from top of viewport */
   }
 
   .dark {
@@ -63,16 +62,20 @@ body {
     --popover: 20 14% 4%;
     --popover-foreground: 60 9% 95%;
     --primary: 48 96% 55%;
+    --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
     --secondary: 12 6.5% 15%;
-    --secondary-foreground: 60 9% 95%;
+    --secondary-foreground: 60 9% 80%;
     --muted: 12 6.5% 15%;
-    --muted-foreground: 24 5.4% 64%;
+    --muted-foreground: 320 5% 50%;
     --accent: 12 6.5% 15%;
     --accent-foreground: 60 9% 95%;
     --destructive: 0 60% 35%;
     --destructive-foreground: 60 10% 95%;
     --border: 12 6.5% 18%;
+    --gold: 35 65% 30%;
+    --gold-light: 36 40% 72%;
+    --gold-dark: 355 25% 30%;
     --input: 12 6.5% 18%;
     --ring: 35.5 92% 33%;
     --chart-1: 220 70% 50%;
@@ -83,10 +86,24 @@ body {
   }
 }
 
+body {
+  font-family: var(--font-normal);
+}
+
+/*
+.font-cursive {
+  font-family: var(--font-cursive);
+  font-style: italic;
+}
+*/
+
+.font-mono {
+  font-family: var(--font-mono);
+}
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border
   }
   body {
     @apply bg-background text-foreground;
@@ -102,10 +119,10 @@ body {
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
 }
 
 body, html {
@@ -121,10 +138,62 @@ svg.lucide {
 
 hr {
   border-color: hsl(var(--border));
+  width: 100%;
 }
 
 .vert-divider {
   height: 1em;
   width: 0;
   border-left: 1px solid hsl(var(--border));
+}
+
+.border-gold {
+  border-color: hsl(var(--gold));
+}
+.border-gold-light {
+  border-color: hsl(var(--gold-light));
+}
+.border-gold-dark {
+  border-color: hsl(var(--gold-dark));
+}
+
+.border-gold-gradient {
+  position: relative;
+  border-color: transparent; /* actual border is done with the ::after pseudo-element */
+}
+.border-gold-gradient::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  padding: 1.2px;
+  background-image: linear-gradient(
+    182deg, 
+    hsl(var(--gold-dark)/0.4) 0%, 
+    hsl(var(--gold-dark)) 30%, 
+    hsl(var(--gold)) 40%,
+    hsl(var(--gold-dark)/0.4) 50%,
+    hsl(var(--gold-dark)/0.4) 80%, 
+    hsl(var(--gold)) 100%
+  );
+  background-position: 50% 100%;
+  background-size: 100% 400%;
+  mask: linear-gradient(#fff 0 0) content-box,  linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+          mask-composite: exclude;
+  pointer-events: none;
+  transition: background-position 0.3s ease-in-out;
+}
+.border-gold-gradient.gold-gradient-anim:hover::after {
+  background-position: 50% 0%;
+}
+
+.bright-on-hover {
+  transition: filter 0.2s ease-in-out;
+}
+.bright-on-hover:hover {
+  filter: brightness(1.1) contrast(1.1);
 }
