@@ -6,8 +6,7 @@
 	background-color: hsl(var(--background));
 	background-image: radial-gradient(
 		circle at 30% 0%, 
-		hsl(var(--gradient-1)), 
-		hsl(var(--gradient-2)) 12%,
+		hsl(var(--gradient-2)/0.5) 12%,
 		hsl(var(--gradient-3)) 50%
 	);
 }

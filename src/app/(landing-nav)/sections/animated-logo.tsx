@@ -16,7 +16,7 @@ export default function AnimatedLogo() {
 					x: '0',
 					y: '0',
 					rotate: -12,
-					opacity: 0.05,
+					opacity: 0.04,
 				}}
 				transition={{
 					duration: 1.2,
