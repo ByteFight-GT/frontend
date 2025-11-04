@@ -183,7 +183,7 @@ hr {
   mask: linear-gradient(#fff 0 0) content-box,  linear-gradient(#fff 0 0);
   -webkit-mask-composite: destination-out;
           mask-composite: exclude;
-  z-index: -1;
+  pointer-events: none;
   transition: background-position 0.3s ease-in-out;
 }
 .border-gold-gradient.gold-gradient-anim:hover::after {

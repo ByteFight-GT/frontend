@@ -23,7 +23,7 @@ export const CodeBlockSection = () => {
 	return (
 		<section title="Example Bot" className="w-full flex flex-col xl:flex-row gap-8 max-w-[1248px] justify-center items-center xl:items-start xl:justify-between">
 			<h2 className="!leading-tight text-4xl sm:text-5xl md:text-6xl text-foreground">
-				Build your bot with just <span className="text-primary font-semibold">Two Functions</span> 
+				Build Your First Bot with just <span className="text-primary font-semibold">Two Functions</span>
 			</h2>
 			<div className="max-w-full sm:max-w-xl md:max-w-2xl">
 				<CodeBlock
