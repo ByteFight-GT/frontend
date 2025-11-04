@@ -22,8 +22,8 @@ export default function LoginFrame() {
     // Show success toast
     toast.success("Login Successful!");
 
-    // Redirect to home page
-    router.push("/");
+    // Redirect to profile page
+    router.push("/profile");
     return;
   };
 
