@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function AnimatedLogo() {
 	return (
-		<motion.div className="absolute w-[110vmin]">
+		<motion.div className="absolute w-[100vmin]">
 			<motion.svg
 				initial={{
 					x: "-25%",
@@ -13,7 +13,7 @@ export default function AnimatedLogo() {
 					opacity: 0,
 				}}
 				animate={{
-					x: '-10%',
+					x: '0',
 					y: '0',
 					rotate: -12,
 					opacity: 0.15,
@@ -22,7 +22,7 @@ export default function AnimatedLogo() {
 					duration: 1.5,
 					ease: "easeOut",
 				}}
-				className="text-zinc-500"
+				className="text-foreground0"
 				viewBox="0 0 600 481.13"
 				xmlns="http://www.w3.org/2000/svg"
 				fill="currentColor">

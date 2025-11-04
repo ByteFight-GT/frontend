@@ -37,7 +37,7 @@ export default function ProfileDropdown({ session }: any) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="text-zinc-50 cursor-pointer bg-zinc-800 hover:bg-zinc-700 transition rounded-md w-10 h-10 p-2 flex items-center justify-center">
+        <button className="text-foreground cursor-pointer bg-zinc-800 hover:bg-zinc-700 transition rounded-md w-10 h-10 p-2 flex items-center justify-center">
           <IconUserFilled className="w-5 h-5" />
           <span className="sr-only">User menu</span>
         </button>

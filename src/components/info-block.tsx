@@ -11,7 +11,7 @@ export default function InfoBlock({ title, desc, subheading }: InfoBlockProps) {
             style={{ boxShadow: "0px 0px 30px 15px rgba(0, 0, 0, 0.8)" }}
         >
             <span className="uppercase text-xl font-bold text-zinc-600 mb-2">{subheading}</span>
-            <span className="text-4xl font-bold text-zinc-50">{title}</span>
+            <span className="text-4xl font-bold text-foreground">{title}</span>
             <span className="text-xl mt-8 text-zinc-200 leading-relaxed">{desc}</span>
         </div>
     );

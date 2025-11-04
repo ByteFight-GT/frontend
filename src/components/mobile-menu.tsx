@@ -50,7 +50,7 @@ export default function MobileMenu({ session }: MobileMenuProps) {
 				<IconMenu2 />
 			</button>
 			<div className={`fixed top-0 bottom-0 z-[999] sm:hidden transition-all duration-500 w-full ${menuOpen ? 'left-0 opacity-100' : '-left-full opacity-0'}`}>
-				<ul className="w-full h-full flex flex-col gap-6 text-zinc-50 items-center bg-zinc-900 overflow-y-auto max-h-screen py-16">
+				<ul className="w-full h-full flex flex-col gap-6 text-foreground items-center bg-zinc-900 overflow-y-auto max-h-screen py-16">
 					{navItems.map(({ label, href }, index) => (
 						<li key={index} className="relative group">
 							<Link

@@ -8,6 +8,7 @@ import InfoBlock from '@/components/info-block';
 import { useEffect } from "react";
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import { SponsorSection } from '@/app/(landing-nav)/sponsor-section';
 
 const code = `from game import *
 from collections.abc import Callable
@@ -29,15 +30,13 @@ export default function LandingPageInfo() {
 
 	useEffect(() => {
 		AOS.init({ disable: 'mobile' });
-	  }, []);
+	}, []);
 
 	return (
-		<div className="px-6 text-center xl:text-left mt-4 md:mt-12 lg:mt-16 xl:mt-20">
-			<div className="w-full pb-16 lg:pb-0 lg:min-h-[calc(100vh)] h-fit flex overflow-hidden items-center flex-col">
-				<div className="w-full flex items-center justify-center gap-4 mt-4 sm:mt-8 flex-col sm:flex-row mb-4 z-10">
-					<p className="font-bold text-2xl md:text-3xl text-zinc-50 mb-2 sm:mb-6">Sponsored by</p>
-					<Image src="/google.png" alt="Google" width={300} height={100} className="hover:scale-105 transition duration-300 hover:rotate-6" />
-				</div>
+		<div className="px-6 text-center xl:text-left mt-12 lg:mt-16 xl:mt-20">
+			<div className="w-full pb-16 lg:pb-0 flex overflow-hidden items-center flex-col gap-2 lg:gap-6">
+				
+				<SponsorSection />
 
 				<div className="w-full flex m-4 gap-12 max-w-[1248px] flex-wrap justify-center mt-16">
 					<div data-aos="fade-right" data-aos-easing="ease-sine" data-aos-anchor-placement="center-bottom" data-aos-once="true" className="w-fit h-fit">
@@ -52,7 +51,7 @@ export default function LandingPageInfo() {
 				<h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-primary font-bold text-center mt-2">Snake Game</h2>
 
 				<div className="w-screen border-t-2 border-zinc-900 pt-8 flex flex-col xl:flex-row m-4 gap-12 max-w-[1248px] flex-wrap justify-center items-center xl:items-start xl:justify-between mt-12 md:mt-16 lg:mt-20">
-					<h2 className="text-4xl sm:text-5xl md:text-6xl text-zinc-50 max-w-xs sm:max-w-lg leading-tight font-light">Build A <span className="text-primary font-normal">Snake Bot</span> with Two Functions</h2>
+					<h2 className="text-4xl sm:text-5xl md:text-6xl text-foreground max-w-xs sm:max-w-lg leading-tight font-light">Build A <span className="text-primary font-normal">Snake Bot</span> with Two Functions</h2>
 					<div className="max-w-sm sm:max-w-xl md:max-w-2xl">
 						<CodeBlock
 							language="python"
@@ -64,7 +63,7 @@ export default function LandingPageInfo() {
 				</div>
 
 				<div className="border-t-2 border-zinc-900 pt-8 w-full flex flex-col xl:flex-row m-4 gap-12 max-w-[1248px] flex-wrap justify-center items-center xl:items-start xl:justify-between mt-16 md:mt-20 lg:mt-24">
-					<h2 className="text-4xl sm:text-5xl md:text-6xl text-zinc-50 max-w-xl leading-tight font-light">Play Against Other Bots in <span className="text-primary font-normal">Hourly Matches</span></h2>
+					<h2 className="text-4xl sm:text-5xl md:text-6xl text-foreground max-w-xl leading-tight font-light">Play Against Other Bots in <span className="text-primary font-normal">Hourly Matches</span></h2>
 
 					<div data-aos="fade-left" data-aos-easing="ease-sine" data-aos-anchor-placement="center-bottom" data-aos-once="true" className="w-fit flex gap-6">
 						<video height={460} width={460} autoPlay muted loop preload="none">
@@ -75,8 +74,8 @@ export default function LandingPageInfo() {
 				</div>
 
 				<div className="border-t-2 border-zinc-900 pt-8 w-full flex m-4 gap-12 max-w-[1248px] flex-wrap justify-center xl:justify-between mt-16 md:mt-20 xl:mt-24">
-					<h2 className="text-4xl sm:text-5xl md:text-6xl text-zinc-50 max-w-[31rem] leading-tight font-light">Compete For <span className="text-primary font-normal">$1000</span> in Prizes</h2>
-					<div data-aos="fade-left" data-aos-easing="ease-sine" data-aos-anchor-placement="center-bottom" data-aos-once="true" className="max-w-[39rem] w-full text-zinc-50">
+					<h2 className="text-4xl sm:text-5xl md:text-6xl text-foreground max-w-[31rem] leading-tight font-light">Compete For <span className="text-primary font-normal">$1000</span> in Prizes</h2>
+					<div data-aos="fade-left" data-aos-easing="ease-sine" data-aos-anchor-placement="center-bottom" data-aos-once="true" className="max-w-[39rem] w-full text-foreground">
 						<Accordion type="single" collapsible defaultValue="first-place">
 							<AccordionItem value="first-place">
 								<AccordionTrigger>1st Place (~$750 value)</AccordionTrigger>
@@ -109,7 +108,7 @@ export default function LandingPageInfo() {
 					</div>
 				</div>
 
-				<h2 className="text-2xl sm:text-3xl md:text-4xl text-zinc-50 text-center mt-12 md:mt-20 mb-12">Hosted By</h2>
+				<h2 className="text-2xl sm:text-3xl md:text-4xl text-foreground text-center mt-12 md:mt-20 mb-12">Hosted By</h2>
 				<div className="flex flex-row justify-center space-x-16">
 					<Link href="/">
 						<Image src="/logo.png" width={264} height={204} alt="bytefight" className="hover:cursor-pointer hover:scale-105 transition duration-300 hover:-rotate-6" />

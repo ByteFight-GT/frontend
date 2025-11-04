@@ -43,7 +43,7 @@ export default function Footer() {
                     </g>
                 </svg>
 
-                <a className="hover:text-zinc-50 text-2xl md:text-3xl font-bold transition duration-300 text-primary hover:cursor-pointer p-3 -ml-3 z-10" href="/">ByteFight</a>
+                <a className="hover:text-foreground text-2xl md:text-3xl font-bold transition duration-300 text-primary hover:cursor-pointer p-3 -ml-3 z-10" href="/">ByteFight</a>
                 <ul className="flex flex-col lg:flex-row gap-x-4 text-zinc-300 -ml-3 z-10 items-center">
                     {footerNavItems.map(({ label, href }, index) => (
                         <Link
@@ -56,7 +56,7 @@ export default function Footer() {
                     ))}
                 </ul>
 
-                <div className="items-center gap-4 text-zinc-500 flex -ml-1 mt-5 z-10 mb-0 lg:mb-2">
+                <div className="items-center gap-4 text-foreground0 flex -ml-1 mt-5 z-10 mb-0 lg:mb-2">
                     <a href="https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr" target="_blank" rel="noopener noreferrer">
                         <IconBrandInstagram className="w-6 h-6 md:w-8 md:h-8 cursor-pointer hover:text-primary transition" />
                     </a>
