@@ -149,7 +149,7 @@ export function LeaderboardTable({
 									<TableCell>
 										<LinkedTeamName teamName={team.teamName} teamUuid={team.teamUuid}/>
 									</TableCell>
-									<TableCell>{team.members ? team.members.join(", ") : "???"}</TableCell>
+									<TableCell>{team.members ? team.members.join(", ") : "Anonymous"}</TableCell>
 									<TableCell>
 										<TooltipProvider>
 											<Tooltip>
