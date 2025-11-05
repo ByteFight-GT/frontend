@@ -37,7 +37,7 @@ const pastYears: YearEntry[] = [
       <p>Welcome to Georgia Tech's inaugural ByteFight competition! In the distant future, the digital world is overrun with hyper-intelligent cyber-serpents. They hurtle across the neon landscape in a scramble for domination, constrained only by their programmed protocols: Consume. Grow. Survive.</p><br/>
       <p><strong>This is ByteFight 2025: Snake.</strong></p>
     `,
-    docsRoute: "/game-docs/index.html",
+    docsRoute: "/game-docs/Snake_2024/index.html",
     lecturesUrl:
       "https://www.youtube.com/watch?v=GpGqJbBeRnY&list=PLj12cZjIhD06kLfmWMmulYLezoRuz5fqr", // replace with the real lectures URL or route
   },

@@ -105,7 +105,7 @@ export function DocsButton() {
     const router = useRouter()
 
     const routeToDocs = () => {
-        router.push("/game-docs/index.html")
+        router.push("/game-docs/CS3600_Hillegass/index.html")
     }
 
     return (   
