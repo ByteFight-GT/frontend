@@ -1,12 +1,17 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+
 import './TeamInfoHeader.css';
+
 import { EditTeam } from './EditTeam';
 import { ScrimmageButton } from './ScrimmageButton';
-import { SessionInfo } from '@/api/get';
 import { SubmissionForm } from '../../competitions/components';
+import { Button } from '@/components/ui/button';
+
 import { PublicTeamDto, SelfTeamDto } from '@/api/model';
+import { SessionInfo } from '@/api/get';
 
 export const TeamInfoHeaderRight = (
 	{ session, isMyTeam, teamUuid, team } : 
@@ -19,6 +24,13 @@ export const TeamInfoHeaderRight = (
 				<ScrimmageButton isSelf={isMyTeam} teamUuid={teamUuid} />
 				{isMyTeam && <SubmissionForm session={session} competition={""} team={team as SelfTeamDto} />}
 				{isMyTeam && <EditTeam />}
+				{/* isMyTeam && team?.currentSubmissionDTO && (
+					<Button variant="outline">
+						<Link href={`${competition}/submission`}>
+							View Submission
+						</Link>
+					</Button>
+				) ADD WHEN WE GET A /competition-info ENDPOINT SO WE CAN GET ${competition} */}
 			</div>
 		</div>
 	);
