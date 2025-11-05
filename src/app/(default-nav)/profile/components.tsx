@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +28,12 @@ interface UserInfoCardProps {
 }
 
 export function UserInfoCard({ player }: { player: PlayerDTO }) {
+    const [displayName, setDisplayName] = useState<string>(player.name);
+
+    useEffect(() => {
+        setDisplayName(player.name);
+    }, [player.name]);
+
     return (
         <Card>
             <CardHeader>
@@ -40,7 +46,7 @@ export function UserInfoCard({ player }: { player: PlayerDTO }) {
                 </div>
                 <div>
                     <p className="text-sm text-muted-foreground">Name</p>
-                    <p className="text-lg font-medium">{player.name}</p>
+                    <p className="text-lg font-medium">{displayName}</p>
                 </div>
                 <div>
                     <p className="text-sm text-muted-foreground">Email</p>
@@ -50,7 +56,7 @@ export function UserInfoCard({ player }: { player: PlayerDTO }) {
                     <p className="text-sm text-muted-foreground">Member Since</p>
                     <p className="text-lg font-medium">{new Date(player.creationDateTime).toLocaleDateString()}</p>
                 </div>
-                <EditProfile currentName={player.name} />
+                <EditProfile currentName={displayName} onNameUpdate={setDisplayName}/>
             </CardContent>
         </Card>
     )
@@ -58,9 +64,10 @@ export function UserInfoCard({ player }: { player: PlayerDTO }) {
 
 interface EditProfileProps {
     currentName: string;
+    onNameUpdate?: (newName: string) => void;
 }
 
-export function EditProfile({ currentName }: EditProfileProps) {
+export function EditProfile({ currentName, onNameUpdate }: EditProfileProps) {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [name, setName] = useState<string>(currentName);
     const [isSaving, setIsSaving] = useState(false);
@@ -86,6 +93,9 @@ export function EditProfile({ currentName }: EditProfileProps) {
         toast.success('Name updated successfully');
         setIsDialogOpen(false);
         setIsSaving(false);
+        if (onNameUpdate) {
+            onNameUpdate(name);
+        }
         mutate('/api/v1/player/me');
         return { success: true, data: result?.data };
     }
