@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Renderer from "./components/Renderer";
+import Renderer from "../components/Renderer";
 
 // Sample data to use for testing
 const SAMPLE_DATA = {

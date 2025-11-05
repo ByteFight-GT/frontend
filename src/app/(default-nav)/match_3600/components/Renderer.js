@@ -18,6 +18,8 @@ export default function Renderer({
   sampleData = null,
   playerASkin = "chicken_oslo",
   playerBSkin = "chicken_oslo",
+  teamOne = undefined,
+  teamTwo = undefined,
 }) {
   useEffect(() => {
     if (incomingMatchUuid) {
@@ -96,8 +98,14 @@ export default function Renderer({
           const m = await processData(sampleData);
           setWinReason(
             m.win_reason
-              .replace("Player A", "Team 1 (Green)")
-              .replace("Player B", "Team 2 (Blue)")
+              .replace(
+                "Player A",
+                teamOne ? `${teamOne} (White)` : "Team 1 (White)"
+              )
+              .replace(
+                "Player B",
+                teamTwo ? `${teamTwo} (Black)` : "Team 2 (Black)"
+              )
           );
           setMatchStates(m.match_states);
         } catch (error) {
@@ -115,8 +123,14 @@ export default function Renderer({
             const m = await processData(matchLog);
             setWinReason(
               m.win_reason
-                .replace("Player A", "Team 1 (Green)")
-                .replace("Player B", "Team 2 (Blue)")
+                .replace(
+                  "Player A",
+                  teamOne ? `${teamOne} (White)` : "Team 1 (White)"
+                )
+                .replace(
+                  "Player B",
+                  teamTwo ? `${teamTwo} (Black)` : "Team 2 (Black)"
+                )
             );
             setMatchStates(m.match_states);
           }
@@ -152,9 +166,13 @@ export default function Renderer({
     <div className="flex flex-col items-center justify-center gap-4">
       {showSelector && <Selector setMatchId={setMatchUuid} />}
       {playerOrder === "GREEN" ? (
-        <p className="text-green-500">You are Team 1 (Green)</p>
+        <p className="text-green-500">
+          You are {teamOne ? `${teamOne} (White)` : "Team 1 (White)"}
+        </p>
       ) : playerOrder === "BLUE" ? (
-        <p className="text-blue-500">You are Team 2 (Blue)</p>
+        <p className="text-blue-500">
+          You are {teamTwo ? `${teamTwo} (Black)` : "Team 2 (Black)"}
+        </p>
       ) : (
         <p>Player Order is not specified</p>
       )}
@@ -168,6 +186,8 @@ export default function Renderer({
         <PlayerStats
           currentMatchStateIndex={currentMatchStateIndex}
           matchStates={matchStates}
+          teamOne={teamOne}
+          teamTwo={teamTwo}
         />
       </div>
       {validationMatch ? (

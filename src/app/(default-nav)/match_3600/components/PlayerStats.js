@@ -1,6 +1,11 @@
 import React, { useEffect } from "react";
 
-export default function PlayerStats({ currentMatchStateIndex, matchStates }) {
+export default function PlayerStats({
+  currentMatchStateIndex,
+  matchStates,
+  teamOne = undefined,
+  teamTwo = undefined,
+}) {
   const currentMatchState = matchStates
     ? matchStates[currentMatchStateIndex]
     : null;
@@ -32,7 +37,9 @@ export default function PlayerStats({ currentMatchStateIndex, matchStates }) {
       <h2 className="text-lg font-bold mb-4">Chicken Game Stats</h2>
       <div className="flex flex-col gap-2">
         <div className="border-b pb-2">
-          <strong className="text-green-600">Team 1 (Green):</strong>
+          <strong className="text-green-600">
+            {teamOne ? `${teamOne} (White)` : "Team 1 (White)"}:
+          </strong>
           <div className="ml-4">
             <div>Eggs Laid: {a_eggs_laid}</div>
             <div>Turds Left: {a_turds_left}</div>
@@ -41,7 +48,9 @@ export default function PlayerStats({ currentMatchStateIndex, matchStates }) {
           </div>
         </div>
         <div className="border-b pb-2">
-          <strong className="text-blue-600">Team 2 (Blue):</strong>
+          <strong className="text-blue-600">
+            {teamTwo ? `${teamTwo} (Black)` : "Team 2 (Black)"}:
+          </strong>
           <div className="ml-4">
             <div>Eggs Laid: {b_eggs_laid}</div>
             <div>Turds Left: {b_turds_left}</div>
@@ -51,7 +60,13 @@ export default function PlayerStats({ currentMatchStateIndex, matchStates }) {
         </div>
         <div>
           <strong>Turn:</strong>{" "}
-          {a_to_play ? "Team 1 (Green)" : "Team 2 (Blue)"}
+          {a_to_play
+            ? teamOne
+              ? `${teamOne} (White)`
+              : "Team 1 (White)"
+            : teamTwo
+              ? `${teamTwo} (Black)`
+              : "Team 2 (Black)"}
         </div>
         <div>
           <strong>Last Action:</strong> {left_behind}
