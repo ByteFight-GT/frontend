@@ -36,31 +36,27 @@ const loggedInMobileNav = [
 ];
 
 interface MobileMenuProps {
-	visible: boolean;
 	session: SessionInfo;
 }
 
-export default function MobileMenu({ session, visible }: MobileMenuProps) {
+export default function MobileMenu({ session }: MobileMenuProps) {
 
 	const [menuOpen, setMenuOpen] = useState(false);
 
 	function toggleMobileMenu() {
-		setMenuOpen(prev => !prev);
+		setMenuOpen(!menuOpen);
 	}
 
 	const navItems = session.isAuthenticated ? loggedInMobileNav : loggedOutMobileNav;
 
 	return (
 		<>
-			{visible && 
-				<button
-				onClick={toggleMobileMenu}
-				className="bg-transparent text-[1.2em] border-0 hover:text-primary transition duration-100 hover:cursor-pointer">
-					<MenuIcon />
-				</button>
-			}
-
-			<div className={`fixed top-0 bottom-0 z-[999] transition-all duration-500 w-full ${menuOpen && visible? 'left-0 opacity-100' : '-left-full opacity-0'}`}>
+			<button
+			onClick={toggleMobileMenu}
+			className="lg:hidden bg-transparent text-[1.1em] border-0 hover:text-primary transition duration-100 hover:cursor-pointer">
+				<MenuIcon />
+			</button>
+			<div className={`fixed top-0 bottom-0 z-[999] transition-all duration-500 w-full ${menuOpen ? 'left-0 opacity-100' : '-left-full opacity-0'}`}>
 				<ul className="w-full py-8 box-border h-screen flex flex-col gap-6 text-foreground items-center bg-zinc-900 overflow-y-auto">
 					{navItems.map(({ label, href }, index) => (
 						<li key={index} className="relative group">
