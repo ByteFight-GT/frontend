@@ -67,7 +67,7 @@ export default function SchedulePage() {
       type: "deadline",
     },
     {
-      date: "April 3rd",
+      date: "April 3",
       title: "Final Conference and Final Tournament",
       description: "Championship tournament and closing ceremony",
       type: "tournament",
