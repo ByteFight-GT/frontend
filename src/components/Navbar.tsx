@@ -19,23 +19,15 @@ const navItems = [
 ];
 
 /** sitewide top navbar. specify onLandingPage for stronger colors/styling that look better on the front page. */
-export default async function Navbar({
-  onLandingPage,
-}: {
-  onLandingPage?: boolean;
-}) {
+export default async function Navbar() {
   const userSession = await getSession();
 
   return (
     <div className="mb-[var(--navbar-bottomMargin)] pt-[var(--navbar-topMargin)]">
       <header
-        className={`
-			border z-50 flex items-center rounded-xl backdrop-blur-md border-gold-gradient text-xl px-4 lg:px-2 py-4 lg:py-2 w-[95%] lg:w-[90%] mx-auto
-			${
-        onLandingPage
-          ? "bg-background/90 landing-navbar-shadow"
-          : "bg-background shadow-2xl"
-      }
+      className={`
+        bg-background/90 landing-navbar-shadow
+        border z-50 flex items-center rounded-xl backdrop-blur-md border-gold-gradient text-xl px-4 lg:px-2 py-4 lg:py-2 w-[95%] lg:w-[90%] mx-auto
 			`}
       >
         <nav className="flex items-center justify-between w-full">
