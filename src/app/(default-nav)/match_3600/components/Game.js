@@ -14,15 +14,15 @@ const GridValues = {
 };
 
 // CS3600 Sprite constants
-const PX_PER_SPRITE = 24;
-const PX_PER_TILE = 20;
+const PX_PER_SPRITE = 72;
+const PX_PER_TILE = 60;
 const TILES_PER_SIDE = 8;
-const BOARD_BORDER_PX = 1;
-const BOARD_IMAGE_PX = 82;
-const SPRITE_RENDERING_SCALE = 3;
-const BOARD_RENDERING_SCALE = 6;
-const BOARD_FILE = "/board.png";
-const SPRITESHEET_FILE = "/spritesheet.png";
+const BOARD_BORDER_PX = 3;
+const BOARD_IMAGE_PX = 246;
+const SPRITE_RENDERING_SCALE = 1;
+const BOARD_RENDERING_SCALE = 2;
+const BOARD_FILE = "/board_scaled.png";
+const SPRITESHEET_FILE = "/spritesheet_scaled.png";
 
 const SPRITESHEET_INDEX = {
   trapdoor_light: { x: 0, y: 0 },
