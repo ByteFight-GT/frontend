@@ -10,7 +10,7 @@ export default async function Home() {
   return (
     <main className="landing-page-main">
       <div className='sticky top-0 left-0 z-50'>
-        <Navbar onLandingPage />
+        <Navbar />
       </div>
       <div className="landing-page-hero">
         <AnimatedLogo />
