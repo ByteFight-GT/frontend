@@ -817,6 +817,20 @@ export const paginateLeaderboard = async (
   );
 };
 
+export const getGetGameMatchByUuidUrl = (uuid: string) => {
+  return `/api/v1/public/game-match/${uuid}`;
+};
+
+export const getGameMatchByUuid = async (
+  uuid: string,
+  options?: RequestInit,
+): Promise<GameMatchDto> => {
+  return orvalServerMutator<GameMatchDto>(getGetGameMatchByUuidUrl(uuid), {
+    ...options,
+    method: "GET",
+  });
+};
+
 export const getSearchGameMatchesUrl = (params?: SearchGameMatchesParams) => {
   const normalizedParams = new URLSearchParams();
 
