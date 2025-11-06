@@ -26,7 +26,7 @@ export default function DevsPage() {
     {
       name: "Michael Sheng",
       role: "Frontend Lead",
-      image: "/Devs_images/Michael.jpeg",
+      image: "/Devs_images/Michael.jpg",
       linkedin: "https://www.linkedin.com/in/msh379/",
     },
     {
