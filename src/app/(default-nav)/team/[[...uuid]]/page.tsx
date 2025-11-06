@@ -21,10 +21,10 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
       console.error("Error fetching current team:", e)
     )) || null;
   const myTeamUuid = myTeam?.uuid;
-  const urlUuid = (await params).uuid;
+  const urlUuid = (await params).uuid!;
   const isMyTeam = Boolean(!urlUuid || (myTeamUuid && urlUuid === myTeamUuid));
 
-  const targetUuid = isMyTeam ? myTeamUuid : urlUuid;
+  const targetUuid = isMyTeam ? myTeamUuid : urlUuid[0];
 
   if (!targetUuid) return notFound();
 
