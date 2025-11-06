@@ -27,18 +27,18 @@ export default async function Navbar() {
       <header
       className={`
         bg-background/90 landing-navbar-shadow
-        border z-50 flex items-center rounded-xl backdrop-blur-md border-gold-gradient text-xl px-4 lg:px-2 py-4 lg:py-2 w-[95%] lg:w-[90%] mx-auto
+        border z-50 flex items-center rounded-xl backdrop-blur-md border-gold-gradient text-xl px-4 xl:px-2 py-4 xl:py-2 w-[95%] xl:w-[90%] mx-auto
 			`}
       >
         <nav className="flex items-center justify-between w-full">
           <Link
-            className="hover:text-foreground font-bold transition duration-300 text-primary hover:cursor-pointer lg:px-4"
+            className="hover:text-foreground font-bold transition duration-300 text-primary hover:cursor-pointer xl:px-4"
             href="/"
           >
             ByteFight
           </Link>
 
-          <ul className="lg:flex gap-x-4 text-foreground items-center justify-center hidden">
+          <ul className="xl:flex gap-x-4 text-foreground items-center justify-center hidden">
             {navItems.map(({ label, href }, index) => (
               <Link
                 key={index}
@@ -50,7 +50,7 @@ export default async function Navbar() {
             ))}
           </ul>
 
-          <div className="items-center gap-4 text-zinc-400 lg:flex hidden">
+          <div className="items-center gap-4 text-zinc-400 xl:flex hidden">
             <Link
               href="https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr"
               target="_blank"
