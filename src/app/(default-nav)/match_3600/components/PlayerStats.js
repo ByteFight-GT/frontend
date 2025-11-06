@@ -61,7 +61,7 @@ export default function PlayerStats({
   const teamTwoLabel = teamTwo ? `${teamTwo} (Black)` : "Team 2 (Black)";
 
   return (
-    <div className="player-stats w-full max-w-lg rounded-xl border border-gray-700 bg-neutral-900 text-gray-100 p-5">
+    <div className="player-stats w-full max-w-xl rounded-xl border border-gray-700 bg-neutral-900 text-gray-100 p-5">
       <h2 className="text-xl font-bold mb-1 flex items-center gap-2">
         Chicken Game
       </h2>

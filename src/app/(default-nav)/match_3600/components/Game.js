@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import './renderer.css';
 
 const GridValues = {
   EMPTY: 0,
@@ -14,15 +15,15 @@ const GridValues = {
 };
 
 // CS3600 Sprite constants
-const PX_PER_SPRITE = 72;
-const PX_PER_TILE = 60;
-const TILES_PER_SIDE = 8;
-const BOARD_BORDER_PX = 3;
-const BOARD_IMAGE_PX = 246;
-const SPRITE_RENDERING_SCALE = 1;
-const BOARD_RENDERING_SCALE = 2;
-const BOARD_FILE = "/board_scaled.png";
-const SPRITESHEET_FILE = "/spritesheet_scaled.png";
+export const PX_PER_TILE = 20;
+export const PX_PER_SPRITE = 24;
+export const TILES_PER_SIDE = 8;
+export const BOARD_BORDER_PX = 1;
+export const BOARD_IMAGE_PX = 82;
+export const SPRITE_RENDERING_SCALE = 3;
+export const BOARD_RENDERING_SCALE = 6;
+export const BOARD_FILE = "/game-assets/2025_3600/board.png";
+export const SPRITESHEET_FILE = "/game-assets/2025_3600/spritesheet.png";
 
 const SPRITESHEET_INDEX = {
   trapdoor_light: { x: 0, y: 0 },
@@ -105,10 +106,6 @@ export default function Game({
       return;
     }
 
-    // Disable smoothing for pixel art
-    boardCtx.imageSmoothingEnabled = false;
-    spriteCtx.imageSmoothingEnabled = false;
-
     // Set canvas size
     boardCanvas.width = CANVAS_SIZE_PX;
     boardCanvas.height = CANVAS_SIZE_PX;
@@ -119,6 +116,7 @@ export default function Game({
     spriteCtx.clearRect(0, 0, CANVAS_SIZE_PX, CANVAS_SIZE_PX);
 
     // Draw board background
+    boardCtx.imageSmoothingEnabled = false;
     boardCtx.drawImage(
       boardImageRef.current,
       0,
@@ -148,6 +146,7 @@ export default function Game({
         (SPRITE_RENDERING_SCALE * (PX_PER_SPRITE - PX_PER_TILE)) / 2 +
         dy;
 
+      spriteCtx.imageSmoothingEnabled = false;
       spriteCtx.drawImage(
         spritesheetRef.current,
         x * PX_PER_SPRITE,
@@ -218,7 +217,7 @@ export default function Game({
   ]);
 
   return (
-    <div className="flex justify-center items-center bg-gray-100 min-w-screen">
+    <div className="flex justify-center items-center min-w-screen">
       <div
         style={{
           width: CANVAS_SIZE_PX,
@@ -226,16 +225,8 @@ export default function Game({
           position: "relative",
         }}
       >
-        <canvas
-          ref={boardCanvasRef}
-          className="absolute"
-          style={{ imageRendering: "pixelated" }}
-        />
-        <canvas
-          ref={spriteCanvasRef}
-          className="absolute"
-          style={{ imageRendering: "pixelated" }}
-        />
+        <canvas ref={boardCanvasRef} className="game-canvas" />
+        <canvas ref={spriteCanvasRef} className="game-canvas" />
       </div>
     </div>
   );

@@ -1,0 +1,6 @@
+.game-canvas {
+	position: absolute;
+	border-radius: 8px;
+	image-rendering: pixelated;
+	background-color: transparent;
+}
