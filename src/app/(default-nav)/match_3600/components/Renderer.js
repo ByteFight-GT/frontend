@@ -9,10 +9,45 @@ import { processData } from "../replay/process_replay";
 import { getCurrentTeam, getGameMatchByUuid, getGameMatchLogsByGameMatchUuid } from "@/api/bytefight";
 
 function getResultString(gameMatch, gameMatchResult) {
+  // Win reason possible options: EGGS_LAID, BLOCKING_END, TIMEOUT, INVALID_TURN, CODE_CRASH, MEMORY_ERROR, FAILED_INIT
+  // give response to the user based on the win reason
   if(gameMatchResult.result === 0) {
-    return `${gameMatch.teamOneName} won because ${gameMatchResult.win_reason}!`;
+    if(gameMatchResult.win_reason === "EGGS_LAID") {
+      return `${gameMatch.teamOneName} won because they laid more eggs than ${gameMatch.teamTwoName}!`;
+    } else if(gameMatchResult.win_reason === "BLOCKING_END") {
+      return `${gameMatch.teamOneName} won because they blocked ${gameMatch.teamTwoName}!`;
+    } else if(gameMatchResult.win_reason === "TIMEOUT") {
+      return `${gameMatch.teamOneName} won because ${gameMatch.teamTwoName} timed out!`;
+    } else if(gameMatchResult.win_reason === "INVALID_TURN") {
+      return `${gameMatch.teamOneName} won because ${gameMatch.teamTwoName} made an invalid turn!`;
+    } else if(gameMatchResult.win_reason === "CODE_CRASH") {
+      return `${gameMatch.teamOneName} won because ${gameMatch.teamTwoName} crashed their code!`;
+    } else if(gameMatchResult.win_reason === "MEMORY_ERROR") {
+      return `${gameMatch.teamOneName} won because ${gameMatch.teamTwoName} caused a memory error!`;
+    } else if(gameMatchResult.win_reason === "FAILED_INIT") {
+      return `${gameMatch.teamOneName} won because ${gameMatch.teamTwoName} failed to initialize!`;
+    } else {
+      return "Error";
+    }
+    // return `${gameMatch.teamOneName} won because ${gameMatchResult.win_reason}!`;
   } else if(gameMatchResult.result === 1) {
-    return `${gameMatch.teamTwoName} won because ${gameMatchResult.win_reason}!`;
+    if(gameMatchResult.win_reason === "EGGS_LAID") {
+      return `${gameMatch.teamTwoName} won because they laid more eggs than ${gameMatch.teamOneName}!`;
+    } else if(gameMatchResult.win_reason === "BLOCKING_END") {
+      return `${gameMatch.teamTwoName} won because they blocked ${gameMatch.teamOneName}!`;
+    } else if(gameMatchResult.win_reason === "TIMEOUT") {
+      return `${gameMatch.teamTwoName} won because ${gameMatch.teamOneName} timed out!`;
+    } else if(gameMatchResult.win_reason === "INVALID_TURN") {
+      return `${gameMatch.teamTwoName} won because ${gameMatch.teamOneName} made an invalid turn!`;
+    } else if(gameMatchResult.win_reason === "CODE_CRASH") {
+      return `${gameMatch.teamTwoName} won because ${gameMatch.teamOneName} crashed their code!`;
+    } else if(gameMatchResult.win_reason === "MEMORY_ERROR") {
+      return `${gameMatch.teamTwoName} won because ${gameMatch.teamOneName} caused a memory error!`;
+    } else if(gameMatchResult.win_reason === "FAILED_INIT") {
+      return `${gameMatch.teamTwoName} won because ${gameMatch.teamOneName} failed to initialize!`;
+    } else {
+      return "Error";
+    }
   } else if(gameMatchResult.result === 2) {
     return `Tie!`
   } else {

@@ -124,18 +124,26 @@ export class ChickenBoard {
     // Determine current chicken positions based on turn
     let currentChickenA: number[] = this.spawn_a;
     let currentChickenB: number[] = this.spawn_b;
-
-    // Process moves up to current turn
-    // There has to be a better way to do this. to make this more efficient. rather than processing all moves, just get the chicken
-    for (let i = 0; i <= turn && i < this.chickens.length; i++) {
-      if (i % 2 === 0) {
-        // Even index = A's moves
-        currentChickenA = this.chickens[i];
+    if (turn >= 0) {
+      if (turn % 2 === 0) {
+        currentChickenA = this.chickens[turn];
+        currentChickenB = turn > 0 ? this.chickens[turn - 1] : this.spawn_b;
       } else {
-        // Odd index = B's moves
-        currentChickenB = this.chickens[i];
+        currentChickenA = turn > 0 ? this.chickens[turn - 1] : this.spawn_a;
+        currentChickenB = this.chickens[turn];
       }
     }
+    // Process moves up to current turn
+    // There has to be a better way to do this. to make this more efficient. rather than processing all moves, just get the chicken
+    // for (let i = 0; i <= turn && i < this.chickens.length; i++) {
+    //   if (i % 2 === 0) {
+    //     // Even index = A's moves
+    //     currentChickenA = this.chickens[i];
+    //   } else {
+    //     // Odd index = B's moves
+    //     currentChickenB = this.chickens[i];
+    //   }
+    // }
 
     // Mark turds from A first (background layer)
     for (let t = 0; t <= turn && t < this.turds_placed_a.length; t++) {
