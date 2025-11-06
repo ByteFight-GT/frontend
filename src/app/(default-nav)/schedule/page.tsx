@@ -11,13 +11,19 @@ export default function SchedulePage() {
       type: "registration",
     },
     {
-      date: "March 1",
+      date: "February, TBD",
+      title: "Info Session",
+      description: "Meet sponsors, drop off resumes, and get information about prizes, the games, and more!",
+      type: "ceremony",
+    },
+    {
+      date: "March 2",
       title: "Opening Ceremony",
       description: "Official start of the competition season",
       type: "ceremony",
     },
     {
-      date: "March 1-7",
+      date: "March 2-7",
       title: "Week 1",
       description: "First week of competitive matches",
       type: "week",
@@ -29,7 +35,7 @@ export default function SchedulePage() {
       type: "week",
     },
     {
-      date: "March 14",
+      date: "March 14, 8 PM",
       title: "Submissions Locked for Mid Season Tournament",
       description:
         "Final deadline for bot submissions before mid-season tournament",
@@ -48,19 +54,20 @@ export default function SchedulePage() {
       type: "week",
     },
     {
-      date: "March 23-29",
+      date: "March 23-28",
       title: "Week 4",
       description: "Fourth week of competitive matches",
       type: "week",
     },
     {
-      date: "April 4",
-      title: "Registration Locked for Final Tournament",
-      description: "Final deadline for tournament registration",
+      date: "March 28, 8 PM",
+      title: "Submissions Locked for Mid Season Tournament",
+      description:
+        "Final deadline for bot submissions before mid-season tournament",
       type: "deadline",
     },
     {
-      date: "April 5",
+      date: "March 30",
       title: "Final Conference and Final Tournament",
       description: "Championship tournament and closing ceremony",
       type: "tournament",
