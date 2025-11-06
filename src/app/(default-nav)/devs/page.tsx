@@ -31,7 +31,7 @@ export default function DevsPage() {
     },
     {
       name: "Tanishq Punj",
-      role: "Backend Developer",
+      role: "Backend Developer, Outreach",
       image: "/Devs_images/Tanishq.jpeg",
       linkedin: "https://www.linkedin.com/in/tanishq-punj-64b928244/",
     },
