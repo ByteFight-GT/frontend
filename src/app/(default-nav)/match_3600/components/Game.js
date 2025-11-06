@@ -11,6 +11,7 @@ const GridValues = {
   TURD_B: 5,
   EGG_A: 6,
   EGG_B: 7,
+  TRAPDOOR_HIGHLIGHTED: 8,
 };
 
 // CS3600 Sprite constants
@@ -22,7 +23,7 @@ const BOARD_IMAGE_PX = 246;
 const SPRITE_RENDERING_SCALE = 1;
 const BOARD_RENDERING_SCALE = 2;
 const BOARD_FILE = "/board_scaled.png";
-const SPRITESHEET_FILE = "/spritesheet_scaled.png";
+const SPRITESHEET_FILE = "/spritesheet_scaled_2.png";
 
 const SPRITESHEET_INDEX = {
   trapdoor_light: { x: 0, y: 0 },
@@ -31,6 +32,8 @@ const SPRITESHEET_INDEX = {
   egg_black: { x: 1, y: 1 },
   turd_white: { x: 0, y: 2 },
   turd_black: { x: 1, y: 2 },
+  trapdoor_highlight_light: { x: 0, y: 3 },
+  trapdoor_highlight_dark: { x: 0, y: 3 },
   chicken_oslo_white: { x: 2, y: 0 },
   chicken_oslo_black: { x: 3, y: 0 },
   chicken_derek_white: { x: 2, y: 1 },
@@ -181,6 +184,15 @@ export default function Game({
             case GridValues.TRAPDOOR:
               blitSpriteCenteredAt(
                 isLight ? "trapdoor_light" : "trapdoor_dark",
+                x,
+                y
+              );
+              break;
+            case GridValues.TRAPDOOR_HIGHLIGHTED:
+              blitSpriteCenteredAt(
+                isLight
+                  ? "trapdoor_highlight_light"
+                  : "trapdoor_highlight_dark",
                 x,
                 y
               );

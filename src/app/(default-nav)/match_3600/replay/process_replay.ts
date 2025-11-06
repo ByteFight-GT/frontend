@@ -47,6 +47,7 @@ interface ChickenGameData {
   a_moves_left: number[];
   b_moves_left: number[];
   left_behind: string[];
+  trapdoor_triggered?: number[];
   errlog_a: string;
   errlog_b: string;
   start_time: number;
