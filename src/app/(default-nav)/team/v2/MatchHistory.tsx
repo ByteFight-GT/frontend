@@ -315,8 +315,7 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
       thisTeamResult = "UNKNOWN";
   }
 
-  const playerOrder = match.teamOneUuid === thisTeamUuid ? "GREEN" : "BLUE";
-  const replayLink = `/match_3600/${match.uuid}?playerOrder=${playerOrder}&matchStatus=${thisTeamResult}&teamOne=${match.teamOneName}&teamTwo=${match.teamTwoName}`;
+  const replayLink = `/match_3600/${match.uuid}?&matchStatus=${thisTeamResult}`;
 
   return (
     <tr

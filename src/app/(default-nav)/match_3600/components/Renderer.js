@@ -6,20 +6,27 @@ import Selector from "./Selector";
 import Navigation from "./Navigation";
 import PlayerStats from "./PlayerStats";
 import { processData } from "../replay/process_replay";
-import { getGameMatchLogsByGameMatchUuid } from "@/api/bytefight";
+import { getCurrentTeam, getGameMatchByUuid, getGameMatchLogsByGameMatchUuid } from "@/api/bytefight";
 
-const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
+function getResultString(gameMatch, gameMatchResult) {
+  if(gameMatchResult.result === 0) {
+    return `${gameMatch.teamOneName} won because ${gameMatchResult.win_reason}!`;
+  } else if(gameMatchResult.result === 1) {
+    return `${gameMatch.teamTwoName} won because ${gameMatchResult.win_reason}!`;
+  } else if(gameMatchResult.result === 2) {
+    return `Tie!`
+  } else {
+    return "Error"
+  }
+}
 
 export default function Renderer({
-  playerOrder: queryPlayerOrder,
   matchStatus: queryMatchStatus,
   matchUuid: incomingMatchUuid = null,
   showSelector = true,
   sampleData = null,
   playerASkin = "chicken_oslo",
   playerBSkin = "chicken_oslo",
-  teamOne = undefined,
-  teamTwo = undefined,
 }) {
   useEffect(() => {
     if (incomingMatchUuid) {
@@ -28,26 +35,21 @@ export default function Renderer({
   }, [incomingMatchUuid]);
 
   useEffect(() => {
-    if (playerOrder) {
-      setPlayerOrder(playerOrder);
-    }
-  }, [queryPlayerOrder]);
-
-  useEffect(() => {
     if (queryMatchStatus) {
       setMatchStatus(queryMatchStatus);
     }
   }, [queryMatchStatus]);
 
   const [matchStatus, setMatchStatus] = useState(queryMatchStatus);
-  const [playerOrder, setPlayerOrder] = useState(queryPlayerOrder);
   const [currentMatchStateIndex, setCurrentMatchStateIndex] = useState(0);
   const [validationMatch, setValidationMatch] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playSpeed, setPlaySpeed] = useState(200);
   const [matchStates, setMatchStates] = useState(null);
   const [matchUuid, setMatchUuid] = useState(incomingMatchUuid);
-  const [winReason, setWinReason] = useState(null);
+  const [gameMatch, setGameMatch] = useState(null);
+  const [gameMatchResult, setGameMatchResult] = useState(null);
+  const [myTeam, setMyTeam] = useState(null);
 
   const handleBack = () => {
     setCurrentMatchStateIndex((prevIndex) => Math.max(prevIndex - 1, 0));
@@ -96,24 +98,20 @@ export default function Renderer({
         try {
           setValidationMatch(false);
           const m = await processData(sampleData);
-          setWinReason(
-            m.win_reason
-              .replace(
-                "Player A",
-                teamOne ? `${teamOne} (White)` : "Team 1 (White)"
-              )
-              .replace(
-                "Player B",
-                teamTwo ? `${teamTwo} (Black)` : "Team 2 (Black)"
-              )
-          );
           setMatchStates(m.match_states);
         } catch (error) {
           console.error("Error processing sample data ", error);
         }
       } else if (incomingMatchUuid) {
         try {
-          const data = await getGameMatchLogsByGameMatchUuid(incomingMatchUuid);
+          const [data, gameMatch, myTeam] = await Promise.all([
+            getGameMatchLogsByGameMatchUuid(incomingMatchUuid),
+            getGameMatchByUuid(incomingMatchUuid),
+            getCurrentTeam()
+          ]);
+
+          setMyTeam(myTeam);
+          setGameMatch(gameMatch);
 
           if (data["matchLog"] == "Validation match, no game played") {
             setValidationMatch(true);
@@ -121,17 +119,7 @@ export default function Renderer({
             setValidationMatch(false);
             const matchLog = await JSON.parse(data["matchLog"]);
             const m = await processData(matchLog);
-            setWinReason(
-              m.win_reason
-                .replace(
-                  "Player A",
-                  teamOne ? `${teamOne} (White)` : "Team 1 (White)"
-                )
-                .replace(
-                  "Player B",
-                  teamTwo ? `${teamTwo} (Black)` : "Team 2 (Black)"
-                )
-            );
+            setGameMatchResult(m);
             setMatchStates(m.match_states);
           }
         } catch (error) {
@@ -165,17 +153,6 @@ export default function Renderer({
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       {showSelector && <Selector setMatchId={setMatchUuid} />}
-      {playerOrder === "GREEN" ? (
-        <p className="text-green-500">
-          You are {teamOne ? `${teamOne} (White)` : "Team 1 (White)"}
-        </p>
-      ) : playerOrder === "BLUE" ? (
-        <p className="text-blue-500">
-          You are {teamTwo ? `${teamTwo} (Black)` : "Team 2 (Black)"}
-        </p>
-      ) : (
-        <p>Player Order is not specified</p>
-      )}
       <div className="flex flex-col lg:flex-row gap-4 items-center">
         <Game
           currentMatchStateIndex={currentMatchStateIndex}
@@ -186,8 +163,10 @@ export default function Renderer({
         <PlayerStats
           currentMatchStateIndex={currentMatchStateIndex}
           matchStates={matchStates}
-          teamOne={teamOne}
-          teamTwo={teamTwo}
+          teamOne={gameMatch?.teamOneName || "..."}
+          teamTwo={gameMatch?.teamTwoName || "..."}
+          result={gameMatchResult && gameMatchResult.result}
+          selfTeam={myTeam && ((myTeam.uuid == gameMatch.teamOneUuid) ? 0 : (myTeam.uuid == gameMatch.teamTwoUuid) ? 1 : null)}
         />
       </div>
       {validationMatch ? (
@@ -206,7 +185,7 @@ export default function Renderer({
         />
       )}
       <p>
-        Result: {matchStatus} because {winReason}
+        Result: {validationMatch ? "Validation Match" : (gameMatch && gameMatchResult && getResultString(gameMatch, gameMatchResult))}
       </p>
     </div>
   );

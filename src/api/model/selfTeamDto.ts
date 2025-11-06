@@ -4,6 +4,7 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
+import type { SelfTeamDtoType } from "./selfTeamDtoType";
 import type { SubmissionDTO } from "./submissionDTO";
 
 export interface SelfTeamDto {
@@ -17,6 +18,7 @@ export interface SelfTeamDto {
   quote: string;
   numberOfPlayers: number;
   rank: number;
+  type: SelfTeamDtoType;
   currentSubmissionDTO?: SubmissionDTO;
   teamCode?: string;
   creationDateTime: string;
