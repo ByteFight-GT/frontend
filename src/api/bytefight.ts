@@ -507,6 +507,19 @@ export const adminCreateTeam = async (
   });
 };
 
+export const getReschduleStaleMatchesUrl = () => {
+  return `/api/v1/admin/game-match/reschedule-stale`;
+};
+
+export const reschduleStaleMatches = async (
+  options?: RequestInit,
+): Promise<void> => {
+  return orvalServerMutator<void>(getReschduleStaleMatchesUrl(), {
+    ...options,
+    method: "POST",
+  });
+};
+
 export const getCreateBackupUrl = () => {
   return `/api/v1/admin/backup/database`;
 };

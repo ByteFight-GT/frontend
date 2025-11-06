@@ -12,5 +12,4 @@ export interface MatchSubmissionRequest {
   submission1Uuid?: string;
   submission2Uuid?: string;
   reason?: MatchSubmissionRequestReason;
-  map?: string;
 }

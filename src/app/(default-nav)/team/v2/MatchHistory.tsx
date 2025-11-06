@@ -159,7 +159,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
         </div>
 
         <div className="flex items-center gap-2 xl:w-fit w-full">
-          <Select
+          {/* <Select
             value={filterMap}
             onValueChange={(value: Map_t) => {
               setPageIndex(0); // reset to first page on filter change
@@ -176,7 +176,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
                 </SelectItem>
               ))}
             </SelectContent>
-          </Select>
+          </Select> */}
 
           <Select
             value={filterMatchType}
@@ -348,7 +348,6 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
       </td>
 
       <td className="match-history-card-info">{match.reason}</td>
-      <td className="match-history-card-info">{match.map}</td>
 
       <td
         title={

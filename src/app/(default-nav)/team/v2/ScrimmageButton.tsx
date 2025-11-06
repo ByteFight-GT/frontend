@@ -16,7 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 import {
-	Select,
+  Select,
   SelectContent,
   SelectGroup,
   SelectItem,
@@ -28,8 +28,8 @@ import { SwordsIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { createScrimmageMatch } from '@/api/bytefight';
 import { useTeamStore } from '../teamStore';
-import { ApiError } from 'next/dist/server/api-utils';
 import { MAPS } from '../types';
+import { ApiError } from '@/app/types/api-error';
 
 interface ScrimmageButtonProps {
   teamUuid?: string,
@@ -55,7 +55,7 @@ export function ScrimmageButton({ teamUuid, isSelf }: ScrimmageButtonProps) {
   };
 
   const handleSubmit = async () => {
-    if (!selectedMap || !teamStore.team) {
+    if (!teamStore.team) {
       setError("Please select a map and ensure you have a team.");
       return;
     }
@@ -63,22 +63,22 @@ export function ScrimmageButton({ teamUuid, isSelf }: ScrimmageButtonProps) {
     setIsUploading(true);
     setError(null);
 
-    await toast.promise(() => createScrimmageMatch(
-      {
+    await toast.promise(
+      createScrimmageMatch({
         team2Uuid: teamUuid,
-        number: numScrimmages,
-        map: selectedMap
+        number: numScrimmages
+      }),
+      {
+        success: () => {
+          setIsDialogOpen(false);
+          return "Successfully submitted scrimmages"
+        },
+        error: (e) =>
+          e instanceof ApiError
+            ? e.problem?.detail
+            : "Submissions failed",
       }
-    ), {
-      success: "Successfully submitted scrimmages",
-      error: (e) => {
-        if(e instanceof ApiError) {
-          return "Submissions failed: " + e.message;
-        } else {
-          return "Submissions failed";
-        }
-      }
-    });
+    );
 
     setIsUploading(false);
   };
@@ -101,7 +101,7 @@ export function ScrimmageButton({ teamUuid, isSelf }: ScrimmageButtonProps) {
               <DialogTitle>Scrimmage</DialogTitle>
               <DialogDescription>Submit a scrimmage against {isSelf ? "yourself" : "an opponent"}</DialogDescription>
             </DialogHeader>
-            <Label>
+            {/* <Label>
               Map
             </Label>
             <Select onValueChange={setSelectedMap}>
@@ -117,7 +117,7 @@ export function ScrimmageButton({ teamUuid, isSelf }: ScrimmageButtonProps) {
                   ))}
                 </SelectGroup>
               </SelectContent>
-            </Select>
+            </Select> */}
             <Label>
               Number of Scrimmages
             </Label>
