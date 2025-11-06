@@ -38,13 +38,13 @@ export default function SchedulePage() {
       date: "March 19, 8 PM",
       title: "Submissions Locked for Mid Season Tournament",
       description:
-        "Final deadline for bot submissions before mid-season tournament",
+        "Deadline for bot submissions before mid-season tournament",
       type: "deadline",
     },
     {
       date: "March 20",
       title: "Mid Season Tournament",
-      description: "Mid-season championship tournament",
+      description: "Mid-season tournament",
       type: "tournament",
     },
     {
@@ -63,7 +63,7 @@ export default function SchedulePage() {
       date: "April 2, 8 PM",
       title: "Submissions Locked for Final Tournament",
       description:
-        "Final deadline for bot submissions before mid-season tournament",
+        "Deadline for bot submissions before final tournament",
       type: "deadline",
     },
     {
