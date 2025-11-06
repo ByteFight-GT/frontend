@@ -90,6 +90,18 @@ export default function DevsPage() {
       image: "/Devs_images/PFeijooGarcia.jpeg",
       linkedin: "https://www.pfeijoo.com/",
     },
+    {
+      name: "Aaron Hillegass",
+      role: "Academic Collaborator",
+      image: "/Devs_images/hillegass.jpg",
+      linkedin: "https://www.linkedin.com/in/aaronhillegass/",
+    },
+    {
+      name: "Thad Starner",
+      role: "Academic Collaborator",
+      image: "/Devs_images/starner.jpg",
+      linkedin: "https://faculty.cc.gatech.edu/~thad/",
+    },
   ];
 
   return (
