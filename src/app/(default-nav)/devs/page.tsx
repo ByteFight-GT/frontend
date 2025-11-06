@@ -6,18 +6,6 @@ import Image from "next/image";
 export default function DevsPage() {
   const developers = [
     {
-      name: "Henry L.",
-      role: "Founder and Advisor",
-      image: "/Devs_images/Henry.jpeg",
-      linkedin: "https://www.linkedin.com/in/henry-l-890470198/",
-    },
-    {
-      name: "Tyler Kwok",
-      role: "Founder and Advisor",
-      image: "/Devs_images/Tyler.jpeg",
-      linkedin: "https://www.linkedin.com/in/tylerkwok/",
-    },
-    {
       name: "Roopjeet Singh",
       role: "President",
       image: "/Devs_images/Roopjeet.jpeg",
@@ -43,62 +31,64 @@ export default function DevsPage() {
     },
     {
       name: "Tanishq Punj",
-      role: "Backend Developer",
-      image: null,
+      role: "Backend Developer, Outreach",
+      image: "/Devs_images/Tanish.jpg",
       linkedin: "https://www.linkedin.com/in/tanishq-punj-64b928244/",
     },
     {
-      name: "Ryan Thompson",
-      role: "Data Scientist",
-      image: null,
-      linkedin: null,
-    },
-    {
-      name: "Lisa Anderson",
-      role: "Product Manager",
-      image: null,
-      linkedin: null,
-    },
-    {
-      name: "James Wilson",
-      role: "Security Engineer",
-      image: null,
-      linkedin: null,
-    },
-    // To add a custom image, set image: "/path/to/image.jpg" instead of null
-    // Example: { name: "John Doe", role: "Developer", image: "/custom-avatar.jpg", linkedin: "https://www.linkedin.com/in/john-doe" }
+      name: "Ioannis Mermigkas",
+      role: "Infrastructure Developer",
+      image: "/Devs_images/JohnM.jpg",
+      linkedin: "https://www.linkedin.com/in/john-mermigkas-61997117b/",
+    }
   ];
 
   const alumni = [
     {
-      name: "Sarah Chen",
-      role: "Former Frontend Developer",
-      image: null,
-      linkedin: "https://www.linkedin.com/in/sarah-chen",
+      name: "Henry Liao",
+      role: "Founder & Advisor (Engine & Client)",
+      image: "/Devs_images/Henry.jpeg",
+      linkedin: "https://www.linkedin.com/in/henry-l-890470198/",
     },
     {
-      name: "David Kim",
-      role: "Former Backend Lead",
-      image: null,
-      linkedin: "https://www.linkedin.com/in/david-kim",
+      name: "Tyler Kwok",
+      role: "Founder & Advisor (Infrastructure & Frontend)",
+      image: "/Devs_images/Tyler.jpeg",
+      linkedin: "https://www.linkedin.com/in/tylerkwok/",
     },
     {
-      name: "Emily Rodriguez",
-      role: "Former UI/UX Designer",
-      image: null,
-      linkedin: "https://www.linkedin.com/in/emily-rodriguez",
+      name: "Miguel Schlicht",
+      role: "Infrastructure & Frontend Developer",
+      image: "/Devs_images/MiguelS.jpg",
+      linkedin: "https://www.linkedin.com/in/miguel-schlicht/",
     },
     {
-      name: "Alex Martinez",
-      role: "Former DevOps Engineer",
-      image: null,
-      linkedin: "https://www.linkedin.com/in/alex-martinez",
+      name: "Revanth Reddy",
+      role: "Frontend Developer",
+      image: "/Devs_images/Revanth.jpg",
+      linkedin: "https://www.linkedin.com/in/revbr/",
     },
     {
-      name: "Jessica Lee",
-      role: "Former Product Manager",
-      image: null,
-      linkedin: "https://www.linkedin.com/in/jessica-lee",
+      name: "Alex Thummalapalli",
+      role: "Frontend Developer",
+      image: "/Devs_images/AlexT.jpg",
+      linkedin: "https://www.linkedin.com/in/alext101/",
+    },
+  ];
+
+
+  const advisors = [
+    {
+      name: "Abrahim Ladha",
+      role: "Main Advisor",
+      image: "/Devs_images/Ladha.jpg",
+      linkedin: "https://faculty.cc.gatech.edu/~ladha/",
+    },
+    {
+      name: "Pedro Guillermo Feijoo-Garcia",
+      role: "Research Mentor",
+      image: "/Devs_images/PFeijooGarcia.jpeg",
+      linkedin: "https://www.pfeijoo.com/",
     },
   ];
 
@@ -200,6 +190,57 @@ export default function DevsPage() {
               <div className="space-y-1">
                 <h3 className="font-bold text-lg">{alum.name}</h3>
                 <p className="text-muted-foreground text-sm">{alum.role}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+       <div className="flex flex-col gap-4 mt-12">
+        <div className="flex flex-row justify-between">
+          <h2 className="scroll-m-20 text-3xl font-bold tracking-tight lg:text-4xl">
+            Advisors
+          </h2>
+        </div>
+        <p className="leading-7">
+          Georgia Tech staff that have mentored and contributed to ByteFight.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        {advisors.map((advisor, index) => (
+          <Card
+            key={index}
+            className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer"
+            onClick={() => {
+              if (advisor.linkedin) {
+                window.open(advisor.linkedin, "_blank", "noopener,noreferrer");
+              }
+            }}
+          >
+            <CardContent className="flex flex-col items-center text-center space-y-4">
+              <div className="w-20 h-20 rounded-full overflow-hidden">
+                {advisor.image ? (
+                  <Image
+                    src={advisor.image}
+                    alt={advisor.name}
+                    width={80}
+                    height={80}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <Image
+                    src="/user_logo.png"
+                    alt={advisor.name}
+                    width={80}
+                    height={80}
+                    className="w-full h-full object-cover"
+                  />
+                )}
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-bold text-lg">{advisor.name}</h3>
+                <p className="text-muted-foreground text-sm">{advisor.role}</p>
               </div>
             </CardContent>
           </Card>
