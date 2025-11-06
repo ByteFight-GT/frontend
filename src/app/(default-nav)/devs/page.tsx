@@ -40,16 +40,16 @@ export default function DevsPage() {
       role: "Infrastructure Developer",
       image: "/Devs_images/JohnM.jpg",
       linkedin: "https://www.linkedin.com/in/john-mermigkas-61997117b/",
-    }
-  ];
-
-  const alumni = [
+    },
     {
       name: "Henry Liao",
       role: "Founder & Advisor (Engine & Client)",
       image: "/Devs_images/Henry.jpeg",
       linkedin: "https://www.linkedin.com/in/henry-l-890470198/",
-    },
+    }
+  ];
+
+  const alumni = [
     {
       name: "Tyler Kwok",
       role: "Founder & Advisor (Infrastructure & Frontend)",
@@ -85,7 +85,7 @@ export default function DevsPage() {
       linkedin: "https://faculty.cc.gatech.edu/~ladha/",
     },
     {
-      name: "Pedro Guillermo Feijoo-Garcia",
+      name: "Pedro Feijoo-Garcia",
       role: "Research Mentor",
       image: "/Devs_images/PFeijooGarcia.jpeg",
       linkedin: "https://www.pfeijoo.com/",
