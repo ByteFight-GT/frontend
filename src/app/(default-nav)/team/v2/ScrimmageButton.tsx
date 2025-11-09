@@ -33,9 +33,10 @@ import { ApiError } from '@/app/types/api-error';
 
 interface ScrimmageButtonProps {
   teamUuid?: string,
+  noButtonText?: boolean,
   isSelf: boolean
 }
-export function ScrimmageButton({ teamUuid, isSelf }: ScrimmageButtonProps) {
+export function ScrimmageButton({ teamUuid, noButtonText, isSelf }: ScrimmageButtonProps) {
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
@@ -88,12 +89,14 @@ export function ScrimmageButton({ teamUuid, isSelf }: ScrimmageButtonProps) {
       {teamStore.team && !teamStore.error &&
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button onClick={() => {
+            <Button 
+            size={noButtonText? "icon" : "default"}
+            onClick={() => {
               setError(null);
               setIsDialogOpen(true);
             }}>
               <SwordsIcon />
-              {isSelf ? "Self Scrimmage" : "Scrimmage"}
+              {!noButtonText && (isSelf? "Self Scrimmage" : "Scrimmage")}
             </Button>
           </DialogTrigger>
           <DialogContent>
