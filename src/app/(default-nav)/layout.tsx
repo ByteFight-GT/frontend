@@ -5,6 +5,7 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 import { ConnectionBanner } from "@/components/connection-banner";
+import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
@@ -32,6 +33,8 @@ export default async function RootLayout({
             {children}
           </main>
           <Toaster richColors />
+
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

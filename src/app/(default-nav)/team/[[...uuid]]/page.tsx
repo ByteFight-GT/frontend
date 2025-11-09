@@ -4,7 +4,6 @@ import { EloGraph } from "../v2/EloHistory";
 
 import "../page.css";
 import { TeamPageWrapper } from "../v2/TeamPageWrapper";
-import Footer from "@/components/footer";
 import { WDLView } from "../v2/WDLView";
 import { getCurrentTeam, getTeam } from "@/api/bytefight";
 import { getSession } from "@/api/get";
@@ -66,7 +65,6 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 }
