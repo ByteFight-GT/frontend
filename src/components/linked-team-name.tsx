@@ -11,7 +11,7 @@ export default function LinkedTeamName({ teamName, teamUuid }: LinkedTeamNamePro
   return (
     <Link 
     href={`/team/${teamUuid}`} 
-    className='hover:underline text-blue-500'>
+    className='hover:underline text-[hsl(var(--complementary))] font-semibold'>
       {teamName}
     </Link>
   );

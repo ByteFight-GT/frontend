@@ -64,6 +64,7 @@
     --primary: 48 96% 55%;
     --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
+    --complementary: 240 40% 60%;
     --secondary: 12 6.5% 15%;
     --secondary-foreground: 60 5% 80%;
     --muted: 12 6.5% 15%;
@@ -196,4 +197,10 @@ hr {
 }
 .bright-on-hover:hover {
   filter: brightness(1.1) contrast(1.1);
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
