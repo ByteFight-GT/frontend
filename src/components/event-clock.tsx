@@ -52,38 +52,38 @@ function EventClock() {
   if (isMobile) return null;
   if (fetchError) return <div className="text-red-400 text-sm">Error loading event data</div>;
   if (!status) return <div className="text-gray-400 text-sm">Loading...</div>;
-  if (!status.nextRunAt) return <div className="text-gray-400 text-sm">No event scheduled.</div>;
+  if (!status.nextRunAt) return <div className="text-muted-foreground text-sm">No event scheduled.</div>;
 
   return (
-    <div className="bg-black text-gray-100 rounded-lg px-5 py-4 border border-gray-800 w-full max-w-xs shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-      <h2 className="text-base font-semibold text-center mb-2 text-white tracking-wide">
+    <div className="flex flex-col gap-2 bg-black border-gold-gradient rounded p-4 w-full max-w-xs card-shadow">
+      <h2 className="text-base font-semibold text-secondary-foreground text-center tracking-wide">
         Next Matchmaking Event
       </h2>
 
-      <div className="flex justify-center space-x-4 text-center mb-1">
+      <div className="flex justify-center gap-x-4 text-center">
         {timeLeft.days > 0 && (
           <div>
-            <div className="text-xl font-bold text-yellow-400">{timeLeft.days}</div>
-            <div className="text-[10px] uppercase text-gray-500">Days</div>
+            <div className="text-xl font-bold text-primary">{timeLeft.days}</div>
+            <div className="text-xs uppercase text-muted-foreground">Days</div>
           </div>
         )}
         <div>
-          <div className="text-xl font-bold text-yellow-400">{timeLeft.hours}</div>
-          <div className="text-[10px] uppercase text-gray-500">Hours</div>
+          <div className="text-xl font-bold text-primary">{timeLeft.hours}</div>
+          <div className="text-xs uppercase text-muted-foreground">Hours</div>
         </div>
         <div>
-          <div className="text-xl font-bold text-yellow-400">{timeLeft.minutes}</div>
-          <div className="text-[10px] uppercase text-gray-500">Minutes</div>
+          <div className="text-xl font-bold text-primary">{timeLeft.minutes}</div>
+          <div className="text-xs uppercase text-muted-foreground">Minutes</div>
         </div>
         <div>
-          <div className="text-xl font-bold text-yellow-400">{timeLeft.seconds}</div>
-          <div className="text-[10px] uppercase text-gray-500">Seconds</div>
+          <div className="text-xl font-bold text-primary">{timeLeft.seconds}</div>
+          <div className="text-xs uppercase text-muted-foreground">Seconds</div>
         </div>
       </div>
 
-      <div className="text-xs text-gray-500 text-center mt-1">
+      <div className="text-xs text-muted-foreground text-center">
         Scheduled for{' '}
-        <span className="text-gray-300 font-medium">
+        <span className="text-secondary-foreground font-medium">
           {moment.utc(status.nextRunAt).local().format('ddd, MMM D, YYYY h:mm A')}
         </span>
       </div>
