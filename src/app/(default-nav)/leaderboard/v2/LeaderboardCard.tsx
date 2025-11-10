@@ -1,0 +1,69 @@
+'use client';
+
+import React from 'react';
+import { LeaderboardDTO } from '@/api/model';
+import { TableCell, TableRow } from '@/components/ui/table';
+import LinkedTeamName from '@/components/linked-team-name';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { ScrimmageButton } from '../../team/v2/ScrimmageButton';
+import { EloDisplay } from '@/components/elo-display';
+import { RankDisplay } from '@/components/rank-display';
+
+type LeaderboardCardProps = {
+	isMyTeam: boolean;
+	team: LeaderboardDTO;
+};
+
+export const LeaderboardCard = ({ team, isMyTeam }: LeaderboardCardProps) => {
+	return (
+		<TableRow key={team.teamUuid}>
+
+			<TableCell className='pl-0 text-xl'>
+				<RankDisplay rank={team.rank} />
+			</TableCell>
+
+			<TableCell className='w-fit text-xl font-mono'>
+				<EloDisplay value={team.glicko} />
+			</TableCell>
+
+			<TableCell className='max-w-lg ellipsis'>
+				<h2>
+					<LinkedTeamName teamName={team.teamName} teamUuid={team.teamUuid}/>
+				</h2>
+				{team.members?
+					<p className='text-xs text-secondary-foreground'>
+						{team.members.join(", ")}
+					</p>
+					:
+					<p className='text-xs italic text-muted-foreground'>
+						Members Hidden
+					</p>
+				}
+			</TableCell>
+
+			<TableCell className='max-w-xl'>
+				{team.quote?
+					<TooltipProvider>
+						<Tooltip>
+							<TooltipTrigger className='max-w-full cursor-default'>
+								<p className='text-left ellipsis text-secondary-foreground'>{team.quote}</p>
+							</TooltipTrigger>
+							<TooltipContent>
+								<p className='max-w-xl'>{team.quote}</p>
+							</TooltipContent>
+						</Tooltip>
+					</TooltipProvider>
+				:
+					<p className='text-left italic text-muted-foreground'>No team quote set</p>
+				}
+			</TableCell>
+
+			<TableCell className='pr-0'>
+				<div className='w-fit ml-auto'>
+					<ScrimmageButton variant="secondary" isSelf={isMyTeam} teamUuid={team.teamUuid} />
+				</div>
+			</TableCell>
+
+		</TableRow>
+	);
+};
