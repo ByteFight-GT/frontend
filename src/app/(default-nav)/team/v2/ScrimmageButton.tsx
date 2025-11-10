@@ -2,7 +2,7 @@
 
 import React from 'react'
 
-import { Button } from "@/components/ui/button";
+import { Button, ButtonProps } from "@/components/ui/button";
 import {
   DialogContent,
   DialogDescription,
@@ -34,9 +34,10 @@ import { ApiError } from '@/app/types/api-error';
 interface ScrimmageButtonProps {
   teamUuid?: string,
   noButtonText?: boolean,
+  variant?: ButtonProps["variant"],
   isSelf: boolean
 }
-export function ScrimmageButton({ teamUuid, noButtonText, isSelf }: ScrimmageButtonProps) {
+export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf }: ScrimmageButtonProps) {
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
@@ -90,6 +91,7 @@ export function ScrimmageButton({ teamUuid, noButtonText, isSelf }: ScrimmageBut
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button 
+            variant={variant}
             size={noButtonText? "icon" : "default"}
             onClick={() => {
               setError(null);
