@@ -1,6 +1,6 @@
 'use client'
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import {
   Table,
@@ -51,9 +51,10 @@ import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { getTeamsWithSubmission } from "@/api/get";
 import useSWR, { mutate } from "swr";
-import { getCurrentTeam, uploadSubmission } from "@/api/bytefight";
+import { getCurrentTeam, getPermissionField, uploadSubmission } from "@/api/bytefight";
 import { SelfTeamDto } from "@/api/model";
 import { toast } from "sonner";
+import { LockIcon } from "lucide-react";
 
 interface SubmissionFormProps {
   session: any;
@@ -68,6 +69,14 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
   const [isUploading, setIsUploading] = React.useState(false);
   const router = useRouter();
   const [currentCheck, setCurrentCheck] = React.useState(true);
+  const [allowNewSubmission, setAllowNewSubmission] = useState<boolean>(false);
+
+  useEffect(() => {
+    getPermissionField("allowNewSubmission").then((value) => {
+      setAllowNewSubmission(value.allowNewSubmission === true);
+    });
+  });
+  
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0] || null;
@@ -125,8 +134,8 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
               setError(null);
               setFile(null);
               setIsDialogOpen(true);
-            }}>
-              Submit Bot
+            }} disabled={!allowNewSubmission}>
+              {!allowNewSubmission && <LockIcon />} Submit Bot
             </Button>
           </DialogTrigger>
           <DialogContent>

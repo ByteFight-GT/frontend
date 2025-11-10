@@ -1,21 +1,32 @@
 "use client"
 
-import React from 'react'
+import React, { useState } from 'react'
 import Link from "next/link";
 import { login } from "../actions";
 import { SubmitButton } from "@/components/submit-button";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation";
+import VerifyOtpFrame, { EmailSentToSpamNoticeCard } from '../components';
 
 export default function LoginFrame() {
   const router = useRouter();
+
+  const [isVerifyOtp, setIsVerifyOtp] = useState<Boolean>(false);
+  const [verifyOtpEmail, setVerifyOtpEmail] = useState<string | null>();
 
   const handleLogin = async (formData: FormData) => {
     const result = await login(formData);
 
     if (!result.success) {
       // Show error toast
-      toast.error("Login Failed ", { description: result.error });
+
+      if(result.error_code === "email_not_confirmed") {
+        setVerifyOtpEmail(formData.get("email") as string);
+        setIsVerifyOtp(true);
+      } else {
+        toast.error("Login Failed ", { description: result.error?.message });
+      }
+
       return;
     }
 
@@ -26,6 +37,10 @@ export default function LoginFrame() {
     router.push("/profile");
     return;
   };
+
+  if(isVerifyOtp && verifyOtpEmail) {
+    return <VerifyOtpFrame email={verifyOtpEmail} />
+  }
 
   return (
     <div className="flex items-center justify-center p-4">
@@ -90,6 +105,7 @@ export default function LoginFrame() {
             Sign in
           </SubmitButton>
         </form>
+        <EmailSentToSpamNoticeCard />
       </div>
     </div>
   )

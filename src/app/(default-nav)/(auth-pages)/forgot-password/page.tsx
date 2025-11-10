@@ -1,44 +1,152 @@
+"use client";
 
+import { useState } from "react";
 import { SubmitButton } from "@/components/submit-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { forgotPasswordAction } from "../actions";
+import { createClient } from "@/utils/client";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { EmailSentToSpamNoticeCard } from "../components";
 
-export default async function ForgotPassword({
-  searchParams,
-}: {
-  searchParams: Promise<{ [key: string]: string | undefined }>
-}) {
+export default function ForgotPassword() {
+  const [step, setStep] = useState<"request" | "verify">("request");
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState<{ success?: string; error?: string }>({});
 
-  const message = await searchParams;
+  const router = useRouter();
+  const supabase = createClient();
+
+  async function handleRequest(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setMessage({});
+    const formData = new FormData(e.currentTarget);
+    const emailValue = formData.get("email") as string;
+    const { error } = await supabase.auth.resetPasswordForEmail(emailValue.trim());
+
+    console.log(error);
+    if (error) {
+      setMessage({ error: error.message });
+    } else {
+      setEmail(emailValue);
+      setMessage({ success: "Check your email for a 6-digit code." });
+      setStep("verify");
+    }
+  }
+
+  async function handleVerify(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setMessage({});
+    try {
+      const { error: verifyError } = await supabase.auth.verifyOtp({
+        email,
+        token: code,
+        type: "recovery",
+      });
+      if (verifyError) throw verifyError;
+
+      const { error: updateError } = await supabase.auth.updateUser({
+        password,
+      });
+      if (updateError) throw updateError;
+
+      toast.success("Password successfully updated. You have been logged into your account.");
+      router.push("/profile");
+    } catch (err: any) {
+      if (err.code == "otp_expired") {
+        setMessage({ error: err.message });
+      } else {
+        toast.error(err.message);
+        setStep("request");
+      }
+    }
+  }
 
   return (
-    <>
-      <form className="flex-1 flex flex-col w-full gap-2 text-foreground [&>input]:mb-6 min-w-64 max-w-64 mx-auto p-4">
-        <div>
-          <h1 className="text-2xl font-medium">Reset Password</h1>
-          <p className="text-sm text-secondary-foreground">
-            Already have an account?{" "}
-            <Link className="text-primary underline" href="/login">
-              Login
-            </Link>
-          </p>
-        </div>
-        <div className="flex flex-col gap-2 [&>input]:mb-3 mt-8">
+    <div className="flex flex-col w-full max-w-md mx-auto p-4 gap-4">
+      <div>
+        <h1 className="text-2xl font-medium">
+          {step === "request" ? "Reset Password" : "Enter Code"}
+        </h1>
+        <p className="text-sm text-secondary-foreground">
+          {step === "request"
+            ? "Enter your email and we'll send you a reset code."
+            : email
+            ? `We sent a 6-digit code to ${email}. Enter it below along with your new password.`
+            : "Check your email for the code and enter it below."}
+        </p>
+      </div>
+
+      {step === "request" && (
+        <form onSubmit={handleRequest} className="flex flex-col gap-2 mt-4">
           <Label htmlFor="email">Email</Label>
-          <Input name="email" placeholder="you@example.com" required />
-          <SubmitButton formAction={forgotPasswordAction}>
-            Reset Password
-          </SubmitButton>
-          {message.error && <div className="flex flex-col gap-2 w-full max-w-md text-sm">
-            <div className="text-foreground border-l-2 px-4">{message.error}</div>
-          </div>}
-          {message.success && <div className="flex flex-col gap-2 w-full max-w-md text-sm">
-            <div className="text-foreground border-l-2 px-4">{message.success}</div>
-          </div>}
-        </div>
-      </form>
-    </>
+          <Input
+            name="email"
+            placeholder="you@example.com"
+            type="email"
+            required
+          />
+          <SubmitButton>Send Reset Code</SubmitButton>
+
+          {message.error && (
+            <div className="text-sm border-l-2 border-red-400 px-3 text-red-500">
+              {message.error}
+            </div>
+          )}
+          {message.success && (
+            <div className="text-sm border-l-2 border-green-400 px-3 text-green-600">
+              {message.success}
+            </div>
+          )}
+        </form>
+      )}
+
+      {step === "verify" && (
+        <form onSubmit={handleVerify} className="flex flex-col gap-2 mt-4">
+          <Label htmlFor="code">Code</Label>
+          <Input
+            name="code"
+            placeholder="6-digit code"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            required
+          />
+          <Label htmlFor="password">New Password</Label>
+          <Input
+            name="password"
+            type="password"
+            placeholder="********"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <SubmitButton>Update Password</SubmitButton>
+
+          {message.error && (
+            <div className="text-sm border-l-2 border-red-400 px-3 text-red-500">
+              {message.error}
+            </div>
+          )}
+          {message.success && (
+            <div className="text-sm border-l-2 border-green-400 px-3 text-green-600">
+              {message.success}
+            </div>
+          )}
+        </form>
+      )}
+
+      <p className="text-sm text-secondary-foreground">
+        Already have an account?{" "}
+        <Link className="text-primary underline" href="/login">
+          Login
+        </Link>
+      </p>
+
+      <EmailSentToSpamNoticeCard />
+    </div>
   );
 }

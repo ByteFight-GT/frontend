@@ -6,6 +6,7 @@ import { signup } from "../actions"
 import { SubmitButton } from "@/components/submit-button";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
+import { EmailSentToSpamNoticeCard } from '../components';
 
 interface SignUpFrameProps {
   message: any
@@ -119,6 +120,7 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
             </div>
           )}
         </form>
+        <EmailSentToSpamNoticeCard />
       </div>
     </div>
   )

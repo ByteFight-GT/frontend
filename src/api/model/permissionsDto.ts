@@ -5,7 +5,7 @@
  * OpenAPI spec version: v0
  */
 
-export interface PermissionsDTO {
+export interface PermissionsDto {
   allowNewSubmission?: boolean;
   allowSetSubmission?: boolean;
   allowRegister?: boolean;
@@ -13,4 +13,5 @@ export interface PermissionsDTO {
   allowUpdateProfile?: boolean;
   allowCreateTeam?: boolean;
   allowJoinTeam?: boolean;
+  runScheduledMatchmaking?: boolean;
 }
