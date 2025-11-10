@@ -6,6 +6,8 @@ import useSWR from 'swr';
 import moment from 'moment-timezone';
 import { getMatchMakingStatus } from '@/api/bytefight';
 import { MatchMakingStatusDto } from '@/api/model';
+import { LoadingBlock } from './loading-block';
+import { ErrorBlock } from './error-block';
 
 interface CountdownTimeLeft {
   days: number;
@@ -50,43 +52,48 @@ function EventClock() {
   }, [status?.nextRunAt]);
 
   if (isMobile) return null;
-  if (fetchError) return <div className="text-red-400 text-sm">Error loading event data</div>;
-  if (!status) return <div className="text-gray-400 text-sm">Loading...</div>;
-  if (!status.nextRunAt) return <div className="text-muted-foreground text-sm">No event scheduled.</div>;
 
   return (
-    <div className="flex flex-col gap-2 bg-black border-gold-gradient rounded p-4 w-full max-w-xs card-shadow">
-      <h2 className="text-base font-semibold text-secondary-foreground text-center tracking-wide">
-        Next Matchmaking Event
-      </h2>
-
-      <div className="flex justify-center gap-x-4 text-center">
-        {timeLeft.days > 0 && (
-          <div>
-            <div className="text-xl font-bold text-primary">{timeLeft.days}</div>
-            <div className="text-xs uppercase text-muted-foreground">Days</div>
+    <div className="flex text-xs flex-col gap-2 bg-black border-gold-gradient rounded p-4 w-full max-w-xs card-shadow">
+      {fetchError?
+        <ErrorBlock /> :
+      !status?
+        <LoadingBlock /> :  
+      !status.nextRunAt?
+        <div className="text-muted-foreground text-sm">No event scheduled.</div> :
+      /* else */
+        <>
+          <h2 className="text-base font-semibold text-secondary-foreground text-center tracking-wide">
+            Next Matchmaking Event
+          </h2>
+          <div className="flex justify-center gap-x-4 text-center">
+            {timeLeft.days > 0 && (
+              <div>
+                <div className="text-xl font-bold text-primary">{timeLeft.days}</div>
+                <div className="uppercase text-muted-foreground">Days</div>
+              </div>
+            )}
+            <div>
+              <div className="text-xl font-bold text-primary">{timeLeft.hours}</div>
+              <div className="uppercase text-muted-foreground">Hours</div>
+            </div>
+            <div>
+              <div className="text-xl font-bold text-primary">{timeLeft.minutes}</div>
+              <div className="uppercase text-muted-foreground">Minutes</div>
+            </div>
+            <div>
+              <div className="text-xl font-bold text-primary">{timeLeft.seconds}</div>
+              <div className="uppercase text-muted-foreground">Seconds</div>
+            </div>
           </div>
-        )}
-        <div>
-          <div className="text-xl font-bold text-primary">{timeLeft.hours}</div>
-          <div className="text-xs uppercase text-muted-foreground">Hours</div>
-        </div>
-        <div>
-          <div className="text-xl font-bold text-primary">{timeLeft.minutes}</div>
-          <div className="text-xs uppercase text-muted-foreground">Minutes</div>
-        </div>
-        <div>
-          <div className="text-xl font-bold text-primary">{timeLeft.seconds}</div>
-          <div className="text-xs uppercase text-muted-foreground">Seconds</div>
-        </div>
-      </div>
-
-      <div className="text-xs text-muted-foreground text-center">
-        Scheduled for{' '}
-        <span className="text-secondary-foreground font-medium">
-          {moment.utc(status.nextRunAt).local().format('ddd, MMM D, YYYY h:mm A')}
-        </span>
-      </div>
+          <div className="text-muted-foreground text-center">
+            Scheduled for{' '}
+            <span className="text-secondary-foreground font-medium">
+              {moment.utc(status.nextRunAt).local().format('ddd, MMM D, YYYY h:mm A')}
+            </span>
+          </div>
+        </>
+      }
     </div>
   );
 }
