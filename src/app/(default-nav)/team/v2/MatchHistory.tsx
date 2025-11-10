@@ -6,7 +6,6 @@ import {
   BanIcon,
   CitrusIcon,
   ClockIcon,
-  XIcon,
 } from "lucide-react";
 
 import "./MatchHistory.css";
@@ -21,15 +20,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { SquareLoader } from "react-spinners";
 
-import { MATCH_TYPES, MAPS, MatchType_t, Map_t } from "../types";
+import { MATCH_TYPES, MatchType_t, Map_t } from "../types";
 import { statusColors, timeAgo } from "../../../util/util";
 import { TeamPageCard } from "./Card";
 
 import useSWR from "swr";
 import { searchGameMatches } from "@/api/bytefight";
 import { GameMatchDto } from "@/api/model";
+import { LoadingBlock } from "@/components/loading-block";
+import { ErrorBlock } from "@/components/error-block";
 
 const PAGE_SIZE = 20;
 function getSearchedLogsPage(
@@ -214,32 +214,13 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
       <hr className="my-3" />
 
       {isLoading ? (
-        <div
-          className="flex flex-col justify-center gap-2 py-4"
-          style={{ minHeight: tablePreviousHeight }}
-        >
-          <SquareLoader
-            loading={true}
-            className="mx-auto"
-            color="hsl(var(--primary))"
-          />
-          <p className="text-muted-foreground text-center">
-            Loading Matches...
-          </p>
-        </div>
+        <LoadingBlock 
+        text="Loading Matches..."
+        outerStyle={{ minHeight: tablePreviousHeight }} />
       ) : error ? (
-        <div
-          className="flex flex-col justify-center py-8"
-          style={{ minHeight: tablePreviousHeight }}
-        >
-          <XIcon className="text-4xl mx-auto text-destructive" />
-          <p className="text-secondary-foreground text-center">
-            Failed to Load Matches!
-          </p>
-          <p className="text-sm text-muted-foreground text-center">
-            Maybe refresh?
-          </p>
-        </div>
+        <ErrorBlock
+        text="Failed to Load Matches!"
+        outerStyle={{ minHeight: tablePreviousHeight }} />
       ) : (
         /* else */ <div
           ref={tableContainerRef}

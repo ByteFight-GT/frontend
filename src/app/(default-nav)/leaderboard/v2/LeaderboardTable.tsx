@@ -16,6 +16,8 @@ import { getLeaderboardPublicAll } from '@/api/get';
 import { LeaderboardCard } from './LeaderboardCard';
 import { useTeamStore } from '../../team/teamStore';
 import { StickyLeaderboardCard } from './StickyLeaderboardCard';
+import { LoadingBlock } from '@/components/loading-block';
+import { ErrorBlock } from '@/components/error-block';
 
 type LeaderboardTableProps = {
 	searchTeamName: string;
@@ -107,8 +109,8 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 		return () => document.removeEventListener("scroll", handleScroll);
   }, [error, renderedData, myRowElement]);
 
-	if (error) return <div>Error loading leaderboard data</div>;
-	if (!data) return <div>Loading...</div>;
+	if (error) return <ErrorBlock />;
+	if (!data) return <LoadingBlock />;
 
 	return (
 		<>
