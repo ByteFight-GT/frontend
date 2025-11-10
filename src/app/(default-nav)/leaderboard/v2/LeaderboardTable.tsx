@@ -17,36 +17,37 @@ import { LeaderboardCard } from './LeaderboardCard';
 import { useTeamStore } from '../../team/teamStore';
 import { StickyLeaderboardCard } from './StickyLeaderboardCard';
 
-export function LeaderboardTable({
-	teamName,
-	isSearching
-}: {
-	teamName: string;
-	isSearching: boolean;
-}) {
+type LeaderboardTableProps = {
+	searchTeamName: string;
+}
+
+export function LeaderboardTable(props: LeaderboardTableProps) {
 	const teamStore = useTeamStore();
 
 	const { data, error } = useSWR(
 		getGetLeaderboardAllUrl(), getLeaderboardPublicAll
 	);
+	
+	// filtering data client-side cuz why not lol
+	const renderedData = React.useMemo(() => {
+		if (!data) {
+			return [];
+		}
+		if (props.searchTeamName.trim() === "") {
+			return data;
+		}
+
+		return data.filter(team =>
+			team.teamName.toLowerCase().includes(props.searchTeamName.toLowerCase())
+		);
+	}, [data, props.searchTeamName]);
 
 	const myTeamIdx = React.useMemo(() => {
-		if (!data || !teamStore.team) {
+		if (!renderedData || !teamStore.team) {
 			return -1;
 		}
-		return 20; // TEST
-		return data.findIndex(team => team.teamUuid === teamStore.team?.uuid);
-	}, [data, teamStore.team]);
-	
-	// If searching, filter the teams by name
-	/*
-	if (isSearching && teamName) {
-		const searchTermLower = teamName.toLowerCase();
-		data = data.content!.filter((team: LeaderboardDTO) => 
-			team.teamName.toLowerCase().includes(searchTermLower)
-		);
-	}
-	*/
+		return renderedData.findIndex(team => team.teamUuid === teamStore.team?.uuid);
+	}, [renderedData, teamStore.team]);
 
 	// 1=bottom (our row is downward) | 2=top (our row is upward) | 3=none (our row is onscreen)
 	const [myRowLocation, setMyRowLocation] = React.useState<1 | 2 | 3>(3);
@@ -104,7 +105,7 @@ export function LeaderboardTable({
 		handleScroll();
 		document.addEventListener("scroll", handleScroll);
 		return () => document.removeEventListener("scroll", handleScroll);
-  }, [error, data, myRowElement]);
+  }, [error, renderedData, myRowElement]);
 
 	if (error) return <div>Error loading leaderboard data</div>;
 	if (!data) return <div>Loading...</div>;
@@ -122,8 +123,8 @@ export function LeaderboardTable({
 					</TableRow>
 				</TableHeader>
 				<TableBody>
-					{data && data.length > 0?
-						data.map((team, i) =>
+					{renderedData && renderedData.length > 0?
+						renderedData.map((team, i) =>
 							<LeaderboardCard 
 							key={team.teamUuid}
 							ref={i === myTeamIdx? setMyRowElement : null}
@@ -140,7 +141,7 @@ export function LeaderboardTable({
 				</TableBody>
 			</Table>
 			
-			{data && myTeamIdx !== -1 && stickyRowWidth && tableColumnWidths &&
+			{renderedData && myTeamIdx !== -1 && stickyRowWidth && tableColumnWidths &&
 				<div 
 				style={{width: stickyRowWidth}}
 				className={`
@@ -153,7 +154,7 @@ export function LeaderboardTable({
 				`}>
 					<StickyLeaderboardCard 
 					columnWidths={tableColumnWidths}
-					team={data[myTeamIdx]} 
+					team={renderedData[myTeamIdx]} 
 					isMyTeam={myTeamIdx !== -1} />
 				</div>
 			}

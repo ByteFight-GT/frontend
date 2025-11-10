@@ -1,36 +1,40 @@
 'use client';
 
+import React from "react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ArrowRightIcon, BanIcon } from "lucide-react";
 
-export function SearchFilter({ 
-	teamName, 
-	setTeamName, 
-	handleSearch, 
-	handleClearSearch, 
-	isSearching
-}: { 
-	teamName: string;
-	setTeamName: (value: string) => void;
-	handleSearch: () => void;
+type SearchFilterProps = {
+	handleSearch: (val: string) => void;
 	handleClearSearch: () => void;
-	isSearching: boolean;
-}) { 
+};
+
+export function SearchFilter(props: SearchFilterProps) { 
+	
+	const [inputValue, setInputValue] = React.useState("");
+	
 	return (
-		<div className="flex flex-row space-x-4">
+		<div className="flex flex-row gap-2">
 			<Input
 				type="text"
 				placeholder="Search for a team"
 				className="w-64"
-				value={teamName}
-				onChange={(e) => setTeamName(e.target.value)}
+				value={inputValue}
+				onChange={(e) => setInputValue(e.target.value)}
+				onKeyDown={(e) => {
+					if (e.key === "Enter") {
+						props.handleSearch(inputValue);
+					}
+				}}
 			/>
-			 <Button onClick={handleSearch}>Search</Button>
-			{isSearching && (
-				<Button variant="outline" onClick={handleClearSearch}>
-					Clear
-				</Button>
-			)}
+			<Button variant="default" size="iconsm" onClick={() => props.handleSearch(inputValue)}>
+				<ArrowRightIcon />
+			</Button>
+			<Button variant="outline" size="iconsm" onClick={props.handleClearSearch}>
+				<BanIcon />
+			</Button>
 		</div>
 	)
 }

@@ -5,33 +5,16 @@ import { SearchFilter } from './SearchFilter';
 import { LeaderboardTable } from './LeaderboardTable';
 
 export default function LeaderboardMain() {
-	const [teamName, setTeamName] = React.useState("");
-	const [isSearching, setIsSearching] = React.useState(false);
-	const [searchKey, setSearchKey] = React.useState("");
 
-	const handleSearch = () => {
-		if (teamName) {
-			setIsSearching(true);
-			setSearchKey(prev => prev + 1);
-		}
-	}
-
-	const handleClearSearch = () => {
-		setIsSearching(false);		
-		setSearchKey(prev => prev + 1)
-		setTeamName("");
-	}
+	const [searchTeamName, setSearchTeamName] = React.useState("");
 
 	return (
 		<div>
 			<SearchFilter
-			teamName={teamName}
-			setTeamName={setTeamName}
-			handleSearch={handleSearch}
-			handleClearSearch={handleClearSearch}
-			isSearching={isSearching} />
+			handleSearch={(val: string) => setSearchTeamName(val)}
+			handleClearSearch={() => setSearchTeamName("")} />
 			<br />
-			<LeaderboardTable teamName={teamName} isSearching={isSearching}/>
+			<LeaderboardTable searchTeamName={searchTeamName} />
 		</div>
 	)
 }
