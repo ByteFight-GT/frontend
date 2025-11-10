@@ -1,0 +1,50 @@
+@keyframes slideInFromBottom {
+	0% {
+		transform: translateY(100%);
+		opacity: 0;
+	}
+	100% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@keyframes slideInFromTop {
+	0% {
+		transform: translateY(-100%);
+		opacity: 0;
+	}
+	100% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+.my-lb-card {
+	background-color: hsl(var(--secondary-background));
+	outline: 1px solid hsl(var(--gold-dark));
+	outline-offset: -1px;
+}
+
+.sticky-lb-card {
+	background-color: hsl(var(--secondary-background));
+	border-radius: var(--radius);
+	border: 1px solid hsl(var(--gold-dark));
+	box-sizing: border-box;
+}
+
+.sticky-lb-card.sticky-bottom {
+	position: fixed;
+	z-index: 20;
+	bottom: 1em;
+	box-shadow: 0 2px 30px 20px hsl(var(--background) / 0.8);
+	animation: slideInFromBottom 0.2s ease forwards;
+}
+
+.sticky-lb-card.sticky-top {
+	position: fixed;
+	z-index: 20;
+  top: 1em;
+	box-shadow: 0 -2px 30px 20px hsl(var(--background) / 0.8);
+	animation: slideInFromTop 0.2s ease forwards;
+}
