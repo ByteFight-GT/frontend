@@ -1,0 +1,12 @@
+.rank-display {
+	color: hsl(var(--secondary-foreground));
+}
+.rank-display.r1 {
+	color: hsl(var(--rank1-color));
+}
+.rank-display.r2 {
+	color: hsl(var(--rank2-color));
+}
+.rank-display.r3 {
+	color: hsl(var(--rank3-color));
+}
