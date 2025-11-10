@@ -13,4 +13,5 @@ export interface PermissionsDto {
   allowUpdateProfile?: boolean;
   allowCreateTeam?: boolean;
   allowJoinTeam?: boolean;
+  runScheduledMatchmaking?: boolean;
 }

@@ -49,6 +49,7 @@ export default function PermissionsPage() {
                     <BooleanInput source="allowUpdateProfile" label="Allow Update Profile" />
                     <BooleanInput source="allowCreateTeam" label="Allow Create Team" />
                     <BooleanInput source="allowJoinTeam" label="Allow Join Team" />
+                    <BooleanInput source="runScheduledMatchmaking" label="Run Scheduled Matchmaking" />
                 </SimpleForm>
             </CardContent>
         </Card>
