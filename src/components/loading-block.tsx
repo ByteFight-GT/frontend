@@ -11,7 +11,7 @@ type LoadingBlockProps = {
 export const LoadingBlock = (props: LoadingBlockProps) => {
 	return (
 		<div 
-		className="flex flex-col justify-center gap-2 py-4 w-full h-full" 
+		className="flex flex-col justify-center gap-1 py-4 w-full h-full" 
 		style={props.outerStyle}>
 			<Image 
 			src="/loading-spinner.svg" 

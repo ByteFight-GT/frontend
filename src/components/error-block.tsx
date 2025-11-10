@@ -11,7 +11,7 @@ type ErrorBlockProps = {
 export const ErrorBlock = (props: ErrorBlockProps) => {
 	return (
 		<div
-    className="flex flex-col justify-center py-8"
+    className="flex flex-col justify-center gap-1 py-4"
     style={props.outerStyle}>
       <XIcon className="text-[4em] mx-auto text-destructive" />
       <p className="text-secondary-foreground text-center">
