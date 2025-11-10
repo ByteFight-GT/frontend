@@ -139,7 +139,7 @@ export default function Game({
           setFlashState((prev) => !prev);
           flashCount++;
 
-          if (flashCount >= 10) {
+          if (flashCount >= 5) {
             // Stop flashing after 1 second
             clearInterval(flashIntervalRef.current);
             flashIntervalRef.current = null;
