@@ -13,7 +13,8 @@ export default function SchedulePage() {
     {
       date: "February, TBD",
       title: "Info Session",
-      description: "Meet sponsors, drop off resumes, and get information about prizes, the games, and more!",
+      description:
+        "Meet sponsors, drop off resumes, and get information about prizes, the games, and more!",
       type: "ceremony",
     },
     {
@@ -37,8 +38,7 @@ export default function SchedulePage() {
     {
       date: "March 19, 8 PM",
       title: "Submissions Locked for Mid Season Tournament",
-      description:
-        "Deadline for bot submissions before mid-season tournament",
+      description: "Deadline for bot submissions before mid-season tournament",
       type: "deadline",
     },
     {
@@ -62,8 +62,7 @@ export default function SchedulePage() {
     {
       date: "April 2, 8 PM",
       title: "Submissions Locked for Final Tournament",
-      description:
-        "Deadline for bot submissions before final tournament",
+      description: "Deadline for bot submissions before final tournament",
       type: "deadline",
     },
     {
@@ -75,20 +74,8 @@ export default function SchedulePage() {
   ];
 
   const getEventColor = (type: string) => {
-    switch (type) {
-      case "registration":
-        return "border-blue-500 bg-blue-50 dark:bg-blue-950";
-      case "ceremony":
-        return "border-purple-500 bg-purple-50 dark:bg-purple-950";
-      case "week":
-        return "border-green-500 bg-green-50 dark:bg-green-950";
-      case "deadline":
-        return "border-orange-500 bg-orange-50 dark:bg-orange-950";
-      case "tournament":
-        return "border-red-500 bg-red-50 dark:bg-red-950";
-      default:
-        return "border-gray-500 bg-gray-50 dark:bg-gray-950";
-    }
+    // All events use the same yellow-gold theme to match the primary color
+    return "border-primary dark:bg-amber-950/30";
   };
 
   const getEventIcon = (type: string) => {
