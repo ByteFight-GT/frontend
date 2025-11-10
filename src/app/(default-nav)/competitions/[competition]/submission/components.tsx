@@ -27,6 +27,7 @@ import { DialogTrigger } from "@radix-ui/react-dialog";
 import { toast } from "sonner";
 import { deleteSubmission, getSubmissionDownloadUrl, getTeamSubmissions, setCurrentSubmission } from "@/api/bytefight";
 import { SelfTeamDto, SubmissionDTO } from "@/api/model";
+import { ApiError } from "@/app/types/api-error";
 
 
 
@@ -72,7 +73,11 @@ export function SubmissionHistory({ team }: SubmissionHistoryProps) {
         setIsDialogOpen(false);
         setError(null)
       } catch (error) {
-        setError("Current Submission Must be Validated!")
+        if(error instanceof ApiError && error.problem?.detail) {
+          setError(error.problem?.detail);
+        } else {
+          setError("An unknown error occurred.");
+        }
       } finally {
         setIsLoading(false);
       }
