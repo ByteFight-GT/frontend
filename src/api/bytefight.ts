@@ -20,6 +20,7 @@ import type {
   GameMatchLogDTO,
   GameMatchResult,
   GetGameMatchLogFromMatchIdParams,
+  GetPermissionField200,
   GetPlayerByIdParams,
   GetPlayersByTeamIdParams,
   GetSubmissionDownloadUrlParams,
@@ -763,6 +764,23 @@ export const checkUsernameAvailability = async (
 ): Promise<CheckUsernameAvailability200> => {
   return orvalServerMutator<CheckUsernameAvailability200>(
     getCheckUsernameAvailabilityUrl(username),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export const getGetPermissionFieldUrl = (field: string) => {
+  return `/api/v1/public/permissions/${field}`;
+};
+
+export const getPermissionField = async (
+  field: string,
+  options?: RequestInit,
+): Promise<GetPermissionField200> => {
+  return orvalServerMutator<GetPermissionField200>(
+    getGetPermissionFieldUrl(field),
     {
       ...options,
       method: "GET",

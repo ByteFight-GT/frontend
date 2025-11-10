@@ -84,3 +84,4 @@ export * from "./tournamentTournamentType";
 export * from "./updateName200";
 export * from "./updateNameParams";
 export * from "./uploadSubmissionDto";
+export * from "./getPermissionField200";

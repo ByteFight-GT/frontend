@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Download, Trash, Trash2 } from "lucide-react";
+import { Download, LockIcon, Trash, Trash2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -19,13 +19,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import generateV4ReadSignedUrl from "@/lib/actions";
 import useSWR, { mutate } from "swr";
 import { DialogTrigger } from "@radix-ui/react-dialog";
 import { toast } from "sonner";
-import { deleteSubmission, getSubmissionDownloadUrl, getTeamSubmissions, setCurrentSubmission } from "@/api/bytefight";
+import { deleteSubmission, getPermissionField, getSubmissionDownloadUrl, getTeamSubmissions, setCurrentSubmission } from "@/api/bytefight";
 import { SelfTeamDto, SubmissionDTO } from "@/api/model";
 import { ApiError } from "@/app/types/api-error";
 
@@ -43,10 +43,15 @@ export function SubmissionHistory({ team }: SubmissionHistoryProps) {
   const [newCurrent, setNewCurrent] = useState<string>()
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
+  const [allowSetSubmission, setAllowSetSubmission] = useState<boolean>(false);
 
   const { data: submissions, error: submissionsError } = useSWR('/api/v1/submission/team', getTeamSubmissions);
 
+  useEffect(() => {
+    getPermissionField("allowSetSubmission").then((value) => {
+      setAllowSetSubmission(value.allowSetSubmission === true);
+    });
+  }, []);
 
   if (submissionsError) return <div>Error loading submissions</div>;
   if (!submissions) return <div>Loading...</div>;
@@ -73,7 +78,7 @@ export function SubmissionHistory({ team }: SubmissionHistoryProps) {
         setIsDialogOpen(false);
         setError(null)
       } catch (error) {
-        if(error instanceof ApiError && error.problem?.detail) {
+        if (error instanceof ApiError && error.problem?.detail) {
           setError(error.problem?.detail);
         } else {
           setError("An unknown error occurred.");
@@ -127,7 +132,11 @@ export function SubmissionHistory({ team }: SubmissionHistoryProps) {
           {submissions.map((submission) => (
             <TableRow key={submission.uuid}>
               <TableCell className="pl-7">
-                <Checkbox checked={submission.uuid === current} onClick={() => { handleCheckboxClick(submission.uuid) }} />
+                {!allowSetSubmission ? (
+                  submission.uuid === current ? <LockIcon /> : null
+                ) : (
+                  <Checkbox checked={submission.uuid === current} onClick={() => { handleCheckboxClick(submission.uuid) }} />
+                )}
               </TableCell>
               <TableCell>{submission.validity}</TableCell>
               <TableCell>
@@ -173,7 +182,7 @@ export function DeleteDialog({ submission, currentUuid }: DeleteDialogProps) {
     if (currentUuid != submission.uuid) {
       setIsLoading(true);
       try {
-        await deleteSubmission({submissionUuid: submission.uuid });
+        await deleteSubmission({ submissionUuid: submission.uuid });
         setIsDialogOpen(false);
         mutate('/api/v1/submission/team')
         setError(null)
