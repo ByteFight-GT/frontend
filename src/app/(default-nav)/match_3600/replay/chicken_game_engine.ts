@@ -278,6 +278,7 @@ export class ChickenBoard {
   }
 
   get_current_state(turn: number): ChickenGameState {
+    // trapdoor activated should also be added here
     if (turn == 0) {
       return {
         chickens: [this.spawn_a, this.spawn_b],
@@ -292,6 +293,7 @@ export class ChickenBoard {
         left_behind: "plain",
         turn: 0,
         a_to_play: true,
+        trapdoor_activated: this.trapdoor_triggered && this.trapdoor_triggered[0] ? true : false,
       };
     }
     turn = turn - 1;
@@ -310,6 +312,7 @@ export class ChickenBoard {
       left_behind: this.left_behind[stateIndex] || "plain",
       turn: stateIndex,
       a_to_play: stateIndex % 2 === 0,
+      trapdoor_activated: this.trapdoor_triggered && this.trapdoor_triggered[stateIndex] ? true : false,
     };
   }
 }
@@ -327,6 +330,7 @@ export interface ChickenGameState {
   left_behind: string;
   turn: number;
   a_to_play: boolean;
+  trapdoor_activated: boolean;
 }
 
 export enum Result {
