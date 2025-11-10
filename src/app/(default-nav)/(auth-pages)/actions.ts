@@ -31,7 +31,8 @@ export async function login(formData: FormData) {
   if (error) {
     return {
       success: false,
-      error: error.message,
+      error: error,
+      error_code: error.code
     };
   }
 
@@ -67,6 +68,11 @@ export async function signup(formData: FormData): Promise<ActionResult> {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, password }),
+    });
+
+    await supabase.auth.resend({
+      type: "signup",
+      email: email
     });
 
     return {

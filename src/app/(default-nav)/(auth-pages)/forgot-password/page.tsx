@@ -9,6 +9,7 @@ import { forgotPasswordAction } from "../actions";
 import { createClient } from "@/utils/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { EmailSentToSpamNoticeCard } from "../components";
 
 export default function ForgotPassword() {
   const [step, setStep] = useState<"request" | "verify">("request");
@@ -67,7 +68,6 @@ export default function ForgotPassword() {
 
   return (
     <div className="flex flex-col w-full max-w-md mx-auto p-4 gap-4">
-      {/* Header / step description */}
       <div>
         <h1 className="text-2xl font-medium">
           {step === "request" ? "Reset Password" : "Enter Code"}
@@ -81,7 +81,6 @@ export default function ForgotPassword() {
         </p>
       </div>
 
-      {/* Step 1: request reset */}
       {step === "request" && (
         <form onSubmit={handleRequest} className="flex flex-col gap-2 mt-4">
           <Label htmlFor="email">Email</Label>
@@ -106,7 +105,6 @@ export default function ForgotPassword() {
         </form>
       )}
 
-      {/* Step 2: verify code + new password */}
       {step === "verify" && (
         <form onSubmit={handleVerify} className="flex flex-col gap-2 mt-4">
           <Label htmlFor="code">Code</Label>
@@ -141,13 +139,14 @@ export default function ForgotPassword() {
         </form>
       )}
 
-      {/* Footer / login link */}
       <p className="text-sm text-secondary-foreground">
         Already have an account?{" "}
         <Link className="text-primary underline" href="/login">
           Login
         </Link>
       </p>
+
+      <EmailSentToSpamNoticeCard />
     </div>
   );
 }
