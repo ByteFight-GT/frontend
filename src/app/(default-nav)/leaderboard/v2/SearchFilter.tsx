@@ -16,11 +16,11 @@ export function SearchFilter(props: SearchFilterProps) {
 	const [inputValue, setInputValue] = React.useState("");
 	
 	return (
-		<div className="flex flex-row gap-2">
+		<div className="flex flex-row items-center gap-2 lg:w-fit w-full">
 			<Input
 				type="text"
 				placeholder="Search for a team"
-				className="w-64"
+				className="flex-grow lg:min-w-64"
 				value={inputValue}
 				onChange={(e) => setInputValue(e.target.value)}
 				onKeyDown={(e) => {
@@ -29,10 +29,10 @@ export function SearchFilter(props: SearchFilterProps) {
 					}
 				}}
 			/>
-			<Button variant="default" size="iconsm" onClick={() => props.handleSearch(inputValue)}>
+			<Button className="flex-shrink-0" variant="default" size="iconsm" onClick={() => props.handleSearch(inputValue)}>
 				<ArrowRightIcon />
 			</Button>
-			<Button variant="outline" size="iconsm" onClick={props.handleClearSearch}>
+			<Button className="flex-shrink-0" variant="outline" size="iconsm" onClick={props.handleClearSearch}>
 				<BanIcon />
 			</Button>
 		</div>
