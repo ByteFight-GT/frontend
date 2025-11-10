@@ -1,6 +1,8 @@
 'use server';
 
-import WholeLeaderboard from './components';
+import './leaderboard.css';
+
+import LeaderboardMain from './v2/LeaderboardMain';
 import EventClock from '@/components/event-clock';
 
 export default async function LeaderboardPage() {	  
@@ -13,7 +15,7 @@ export default async function LeaderboardPage() {
 				<EventClock/>
 			</div>
 
-			<WholeLeaderboard />
+			<LeaderboardMain />
 		</div>
 	);
 }
