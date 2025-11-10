@@ -16,9 +16,9 @@ export const LoadingBlock = (props: LoadingBlockProps) => {
 			<Image 
 			src="/loading-spinner.svg" 
 			alt="Loading..." 
-			width={64} 
+			width={64}
 			height={64} 
-			className="mx-auto" 
+			className="mx-auto w-[4em]" 
 			style={props.loaderStyle} />
 			<p 
 			className="text-muted-foreground text-center" 

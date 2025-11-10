@@ -13,7 +13,7 @@ export const ErrorBlock = (props: ErrorBlockProps) => {
 		<div
     className="flex flex-col justify-center py-8"
     style={props.outerStyle}>
-      <XIcon className="text-6xl mx-auto text-destructive" />
+      <XIcon className="text-[4em] mx-auto text-destructive" />
       <p className="text-secondary-foreground text-center">
         {props.text ?? 'An error occurred!'}
       </p>
