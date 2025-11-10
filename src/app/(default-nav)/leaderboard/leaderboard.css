@@ -22,14 +22,14 @@
 
 .my-lb-card {
 	background-color: hsl(var(--secondary-background));
-	outline: 1px solid hsl(var(--gold-dark));
+	outline: 1px solid hsl(var(--gold));
 	outline-offset: -1px;
 }
 
 .sticky-lb-card {
 	background-color: hsl(var(--secondary-background));
 	border-radius: var(--radius);
-	border: 1px solid hsl(var(--gold-dark));
+	border: 1px solid hsl(var(--gold));
 	box-sizing: border-box;
 }
 
