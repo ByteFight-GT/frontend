@@ -69,7 +69,7 @@ export default function Game({
   const flashIntervalRef = useRef(null);
   const previousTrapdoorActivatedRef = useRef(false);
   const previousMatchStateIndexRef = useRef(null);
-  const flashStartTimeRef = useRef(null); // Track when the flash started
+  const flashStateIndexRef = useRef(null); // Track which state index the flash was started for
 
   const CANVAS_SIZE_PX = BOARD_IMAGE_PX * BOARD_RENDERING_SCALE;
 
@@ -97,8 +97,19 @@ export default function Game({
 
   // Handle trapdoor activation flashing
   useEffect(() => {
-    // Reset previous trapdoor state when moving to a new state (for detection only)
+    // If we're moving to a different state, always stop any ongoing flash and reset state
     if (previousMatchStateIndexRef.current !== currentMatchStateIndex) {
+      // Stop any ongoing flash when moving to a different state
+      if (flashIntervalRef.current) {
+        clearInterval(flashIntervalRef.current);
+        flashIntervalRef.current = null;
+      }
+      // Always reset flash state when moving to a new state
+      setIsFlashing(false);
+      setFlashingChicken(null);
+      setFlashState(false); // Reset to normal (not white)
+      flashStateIndexRef.current = null;
+      // Reset previous trapdoor state when moving to a new state
       previousTrapdoorActivatedRef.current = false;
       previousMatchStateIndexRef.current = currentMatchStateIndex;
     }
@@ -117,7 +128,7 @@ export default function Game({
         // If a_to_play is false, B is about to play, so A just played
         const chickenThatJustPlayed = gameState.a_to_play ? "A" : "B";
 
-        // Clear any existing interval (only if starting a new flash)
+        // Clear any existing interval
         if (flashIntervalRef.current) {
           clearInterval(flashIntervalRef.current);
           flashIntervalRef.current = null;
@@ -127,7 +138,7 @@ export default function Game({
         setIsFlashing(true);
         setFlashingChicken(chickenThatJustPlayed);
         setFlashState(true); // Start with white
-        flashStartTimeRef.current = Date.now(); // Track when flash started
+        flashStateIndexRef.current = currentMatchStateIndex; // Track which state this flash is for
 
         // Flash every 100ms for 1 second (10 flashes)
         let flashCount = 0;
@@ -140,34 +151,39 @@ export default function Game({
           setFlashState((prev) => !prev);
           flashCount++;
 
-          if (flashCount >= 5) {
+          if (flashCount >= 10) {
             // Stop flashing after 1 second
             clearInterval(flashIntervalRef.current);
             flashIntervalRef.current = null;
             setIsFlashing(false);
             setFlashingChicken(null);
             setFlashState(false); // Ensure we end in normal state
-            flashStartTimeRef.current = null;
+            flashStateIndexRef.current = null;
           }
         }, 100);
         flashIntervalRef.current = intervalId;
+      } else if (!trapdoorActivated && wasActivated) {
+        // If trapdoor is no longer activated, stop any ongoing flash
+        if (flashIntervalRef.current) {
+          clearInterval(flashIntervalRef.current);
+          flashIntervalRef.current = null;
+        }
+        setIsFlashing(false);
+        setFlashingChicken(null);
+        setFlashState(false);
+        flashStateIndexRef.current = null;
       }
 
-      // Update the previous state (only for detection, don't stop flash)
+      // Update the previous state
       previousTrapdoorActivatedRef.current = trapdoorActivated;
     }
-  }, [matchStates, currentMatchStateIndex]);
 
-  // Separate cleanup effect that only runs on unmount
-  useEffect(() => {
+    // Cleanup on unmount
     return () => {
-      // Only cleanup on actual unmount
-      if (flashIntervalRef.current) {
-        clearInterval(flashIntervalRef.current);
-        flashIntervalRef.current = null;
-      }
+      // Only cleanup if we're unmounting, not on every state change
+      // The cleanup is handled above when state index changes
     };
-  }, []); // Empty dependency array means this only runs on mount/unmount
+  }, [matchStates, currentMatchStateIndex]);
 
   // Draw the game
   useEffect(() => {
