@@ -36,7 +36,7 @@ import type {
   PagedModelStudentDto,
   PaginateGameMatchesParams,
   PaginateLeaderboardParams,
-  PermissionsDTO,
+  PermissionsDto,
   Ping200,
   PublicPlayerDto,
   PublicTeamDto,
@@ -59,6 +59,35 @@ import type {
 } from "./model";
 
 import { orvalServerMutator } from "./orvalServerMutator";
+
+export const getGetPermissionsUrl = () => {
+  return `/api/v1/admin/permissions/`;
+};
+
+export const getPermissions = async (
+  options?: RequestInit,
+): Promise<PermissionsDto> => {
+  return orvalServerMutator<PermissionsDto>(getGetPermissionsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getUpdatePermissionsUrl = () => {
+  return `/api/v1/admin/permissions/`;
+};
+
+export const updatePermissions = async (
+  permissionsDto: PermissionsDto,
+  options?: RequestInit,
+): Promise<PermissionsDto> => {
+  return orvalServerMutator<PermissionsDto>(getUpdatePermissionsUrl(), {
+    ...options,
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(permissionsDto),
+  });
+};
 
 export const getStartTournamentUrl = (tournamentId: number) => {
   return `/api/v1/tournament/start/${tournamentId}`;
@@ -308,22 +337,6 @@ export const rescheduleMatch = async (
   return orvalServerMutator<void>(getRescheduleMatchUrl(matchId), {
     ...options,
     method: "POST",
-  });
-};
-
-export const getUpdatePermissionsUrl = () => {
-  return `/api/v1/public/permissions/update`;
-};
-
-export const updatePermissions = async (
-  permissionsDTO: PermissionsDTO,
-  options?: RequestInit,
-): Promise<PermissionsDTO> => {
-  return orvalServerMutator<PermissionsDTO>(getUpdatePermissionsUrl(), {
-    ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(permissionsDTO),
   });
 };
 
@@ -755,19 +768,6 @@ export const checkUsernameAvailability = async (
       method: "GET",
     },
   );
-};
-
-export const getGetPermissionsUrl = () => {
-  return `/api/v1/public/permissions/public/get`;
-};
-
-export const getPermissions = async (
-  options?: RequestInit,
-): Promise<PermissionsDTO> => {
-  return orvalServerMutator<PermissionsDTO>(getGetPermissionsUrl(), {
-    ...options,
-    method: "GET",
-  });
 };
 
 export const getGetMatchMakingStatusUrl = () => {
