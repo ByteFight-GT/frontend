@@ -10,14 +10,16 @@ export const EloDisplay = ({ value, decimalPlaces = 0 }: EloDisplayProps) => {
 	const showUnrated = value === null || value === undefined || value === -1;
 
 	return !showUnrated? (
-		<p className='font-bold font-mono'>
-			<span className='text-muted-foreground'>[</span>
+		<p className='font-bold font-mono w-fit'>
+			<span className='text-secondary-foreground'>[</span>
 			<span className='text-primary'>{value.toFixed(decimalPlaces)}</span>
-			<span className='text-muted-foreground'>]</span>
+			<span className='text-secondary-foreground'>]</span>
 		</p>
 	)	: (
-		<p className='font-semibold text-muted-foreground italic'>
-			Unrated
+		<p className='align-middle font-bold text-[0.8em] font-mono w-fit'>
+			<span className='text-muted-foreground'>[</span>
+			<span className='text-muted-foreground'>Unrated</span>
+			<span className='text-muted-foreground'>]</span>
 		</p>
 	);
 };
