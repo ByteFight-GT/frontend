@@ -4,6 +4,8 @@ import React from 'react';
 import './TeamInfoHeader.css';
 import { MessageCircleMoreIcon } from 'lucide-react';
 import { PublicTeamDto } from '@/api/model';
+import { EloDisplay } from '@/components/elo-display';
+import { RankDisplay } from '@/components/rank-display';
 
 export const TeamTitleLine = ({ team } : {team: PublicTeamDto}) => {
 	return (
@@ -15,12 +17,11 @@ export const TeamTitleLine = ({ team } : {team: PublicTeamDto}) => {
 				</h1>
 
 				<div>
-					<h2 className='inline-block lg:text-5xl text-2xl text-primary font-bold'>
-						[{team.glicko.toFixed(0)}]&nbsp;
+					<h2 className='inline-block lg:text-5xl text-3xl mr-4'>
+						<EloDisplay value={team.glicko} />
 					</h2>
-					{/* TODO - get actual placement on leaderboard */}
-					<h2 className='inline-block lg:text-5xl text-2xl text-muted-foreground font-bold'>
-						#{team.rank}
+					<h2 className='inline-block lg:text-5xl text-3xl'>
+						<RankDisplay rank={team.rank} />
 					</h2>
 				</div>
 
