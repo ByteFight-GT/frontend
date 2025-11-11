@@ -42,7 +42,7 @@ export const LeaderboardMobile = (props: LeaderboardMobileProps) => {
 
 	// 1=bottom (our row is downward) | 2=top (our row is upward) | 3=none (our row is onscreen)
 	const [myRowLocation, setMyRowLocation] = React.useState<1 | 2 | 3>(3);
-	const [myRowElement, setMyRowElement] = React.useState<HTMLTableRowElement | null>(null);
+	const [myRowElement, setMyRowElement] = React.useState<HTMLDivElement | null>(null);
 
 
 	// logic for making curr team's row sticky
