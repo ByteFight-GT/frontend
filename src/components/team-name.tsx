@@ -17,7 +17,7 @@ export default function TeamName({
   teamUuid, 
   teamType, 
   asLink = true, 
-  showTeamTypeBadge 
+  showTeamTypeBadge = false
 }: TeamNameProps) {
   return (
     <span className='inline-flex items-center'>
