@@ -77,24 +77,21 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 			return;
 		};
 
-		setTableColumnWidths(
-			Array.from(myRowElement.querySelectorAll('td')).map(td => td.getBoundingClientRect().width)
-		);
-
 		const handleScroll = () => {
+
+			setTableColumnWidths(
+				Array.from(myRowElement.querySelectorAll('td')).map(td => td.getBoundingClientRect().width)
+			);
+
 			const myRowRect = myRowElement.getBoundingClientRect();
 
-			const rowTop = myRowRect.top;
-			const rowBottom = myRowRect.bottom;
-			const rowHeight = myRowRect.height;
-
 			// if we are scrolled above it (sticky-bottom)
-			if (rowTop > window.innerHeight - rowHeight) {
+			if (myRowRect.top > window.innerHeight - myRowRect.height) {
 				//console.log(`sticking to bottom (rowTop=${rowTop}, rowBottom=${rowBottom}, rowHeight=${rowHeight})`);
 				setMyRowLocation(1);
 
 			// if we are scrolled below it (sticky-top)
-			} else if (rowBottom < rowHeight) {
+			} else if (myRowRect.bottom < myRowRect.height) {
 				//console.log(`sticking to top (rowTop=${rowTop}, rowBottom=${rowBottom}, rowHeight=${rowHeight})`);
 				setMyRowLocation(2);
 
@@ -106,7 +103,9 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 		};
 		handleScroll();
 		document.addEventListener("scroll", handleScroll);
-		return () => document.removeEventListener("scroll", handleScroll);
+		return () => {
+			document.removeEventListener("scroll", handleScroll);
+		};
   }, [error, renderedData, myRowElement]);
 
 	if (error) return <ErrorBlock />;
