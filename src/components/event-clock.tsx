@@ -1,6 +1,5 @@
 'use client';
 
-import { useIsMobile } from '@/hooks/use-mobile';
 import React, { useEffect } from 'react';
 import useSWR from 'swr';
 import moment from 'moment-timezone';
@@ -19,7 +18,6 @@ interface CountdownTimeLeft {
 const INITIAL: CountdownTimeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 };
 
 function EventClock() {
-  const isMobile = useIsMobile();
 
   const { data: status, error: fetchError } = useSWR<MatchMakingStatusDto>(
     '/api/v1/public/matches/status',
@@ -51,10 +49,8 @@ function EventClock() {
     return () => clearInterval(timer);
   }, [status?.nextRunAt]);
 
-  if (isMobile) return null;
-
   return (
-    <div className="flex text-xs flex-col gap-2 bg-black border-gold-gradient rounded p-4 w-full max-w-xs card-shadow">
+    <div className="flex text-xs flex-col gap-2 bg-black border-gold-gradient rounded p-4 w-full lg:max-w-xs card-shadow">
       {fetchError?
         <ErrorBlock /> :
       !status?
