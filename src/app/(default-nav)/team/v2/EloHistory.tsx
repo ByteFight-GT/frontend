@@ -7,8 +7,8 @@ import { getGlickoHistory } from "@/api/bytefight";
 import './EloHistory.css';
 import { TeamPageCard } from "./Card";
 import { getAxisTickmarks, toNiceNumber } from "../../../util/util";
-import { SquareLoader } from "react-spinners";
-import { XIcon } from "lucide-react";
+import { LoadingBlock } from "@/components/loading-block";
+import { ErrorBlock } from "@/components/error-block";
 
 /** how much the rating chart y-axis extends outward past min/max rating (in elo) */
 const Y_AXIS_PADDING = 50; 
@@ -104,16 +104,9 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 					</AreaChart>
 				</ResponsiveContainer>
 			) : error? (
-				<div className='flex flex-col justify-center py-2 h-full'>
-					<XIcon className='text-4xl mx-auto text-destructive' />
-					<p className='text-secondary-foreground text-center'>Failed to Load Chart!</p>
-					<p className='text-sm text-muted-foreground text-center'>Maybe refresh?</p>
-				</div>
+				<ErrorBlock />
 			) : /* else */ (
-				<div className='flex flex-col justify-center gap-2 py-2 h-full'>
-					<SquareLoader loading={true} className='mx-auto' color='hsl(var(--primary))' />
-					<p className='text-muted-foreground text-center'>Loading Chart...</p>
-				</div>
+				<LoadingBlock />
 			)}
 		</TeamPageCard>
 	);
