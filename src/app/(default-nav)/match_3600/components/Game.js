@@ -13,7 +13,6 @@ const GridValues = {
   EGG_A: 6,
   EGG_B: 7,
   TRAPDOOR_HIGHLIGHTED: 8,
-  TRAPDOOR_HIGHLIGHTED: 8,
 };
 
 // CS3600 Sprite constants
@@ -113,9 +112,6 @@ export default function Game({
 
       // Only start flash animation when trapdoor_activated changes from false to true
       if (trapdoorActivated && !wasActivated) {
-        // Determine which chicken just played
-        // If a_to_play is true, A is about to play, so B just played
-        // If a_to_play is false, B is about to play, so A just played
         const chickenThatJustPlayed = gameState.a_to_play ? "A" : "B";
 
         // Clear any existing interval (only if starting a new flash)
@@ -130,7 +126,7 @@ export default function Game({
         setFlashState(true); // Start with white
         flashStartTimeRef.current = Date.now(); // Track when flash started
 
-        // Flash every 100ms for 1 second (10 flashes)
+        // Flash every 100ms for 1 second (5 flashes)
         let flashCount = 0;
         const intervalId = setInterval(() => {
           // Check if this interval is still valid (not cleared)
@@ -270,20 +266,6 @@ export default function Game({
       // Restore context state
       spriteCtx.restore();
 
-      // Apply white filter if needed (overlay white to make it appear brighter/whiter)
-      if (useWhiteFilter) {
-        spriteCtx.globalCompositeOperation = "screen";
-        spriteCtx.fillStyle = "white";
-        spriteCtx.fillRect(
-          tlx,
-          tly,
-          PX_PER_SPRITE * SPRITE_RENDERING_SCALE,
-          PX_PER_SPRITE * SPRITE_RENDERING_SCALE
-        );
-      }
-
-      // Restore context state
-      spriteCtx.restore();
     };
 
     if (matchStates && matchStates[currentMatchStateIndex]) {

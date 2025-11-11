@@ -117,7 +117,7 @@ export class ChickenBoard {
     }
 
     // we need to get the position of the chicken before the move
-    // This would be the position two turns  = this.spawn_a;
+    // This would be the position two turns ago  = this.spawn_a;
     let previousPos: number[];
     if (turn - 2 >= 0) {
       previousPos = this.chickens[turn - 2];
