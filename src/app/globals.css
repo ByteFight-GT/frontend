@@ -18,17 +18,25 @@
     --card-foreground: 20 14% 4%;
     --popover: 0 0% 100%;
     --popover-foreground: 20 14% 4%;
+
     --primary: 48 96% 55%;
     --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
+
+    --complementary: 240 40% 60%;
+
     --secondary: 60 4.8% 96%;
-    --secondary-foreground: 24 9.8% 20%;
+    --secondary-foreground: 24 10% 18%;
+    
     --muted: 60 4.8% 96%;
     --muted-foreground: 25 5% 45%;
+
     --accent: 60 4.8% 96%;
     --accent-foreground: 24 9.8% 10%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 60 9% 95%;
+
     --border: 20 5.9% 90%;
     --gold: 35 60% 30%;
     --input: 20 5.9% 90%;
@@ -44,6 +52,10 @@
     --win-color: 87 45% 55%;
     --draw-color: 0 0% 45%;
     --loss-color: 3 50% 55%;
+
+    --rank1-color: 48 96% 55%;
+    --rank2-color: 210 30% 80%;
+    --rank3-color: 32 60% 50%;
 
     --font-normal: 'Plus Jakarta Sans', system-ui, sans-serif;
     /* --font-cursive: 'Libre Caslon Text', serif; */
@@ -65,7 +77,7 @@
     --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
     --secondary: 12 6.5% 15%;
-    --secondary-foreground: 60 5% 80%;
+    --secondary-foreground: 60 5% 75%;
     --muted: 12 6.5% 15%;
     --muted-foreground: 320 2% 50%;
     --accent: 12 6.5% 15%;
@@ -196,4 +208,14 @@ hr {
 }
 .bright-on-hover:hover {
   filter: brightness(1.1) contrast(1.1);
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-shadow {
+  box-shadow: 0px 10px 30px 5px hsl(var(--themecolor)/0.5);
 }
