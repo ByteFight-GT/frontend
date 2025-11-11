@@ -62,6 +62,9 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 	React.useEffect(() => {
 		const handler = () => {
 			if (myRowElement) {
+				setTableColumnWidths(
+					Array.from(myRowElement.querySelectorAll('td')).map(td => td.getBoundingClientRect().width)
+				);
 				setStickyRowWidth(myRowElement.offsetWidth);
 			}
 		}
@@ -78,11 +81,6 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 		};
 
 		const handleScroll = () => {
-
-			setTableColumnWidths(
-				Array.from(myRowElement.querySelectorAll('td')).map(td => td.getBoundingClientRect().width)
-			);
-
 			const myRowRect = myRowElement.getBoundingClientRect();
 
 			// if we are scrolled above it (sticky-bottom)
