@@ -29,7 +29,11 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 				</div>
 				&ensp;
 				<h2 className='ellipsis text-xl'>
-					<TeamName teamName={team.teamName} teamUuid={team.teamUuid}/>
+					<TeamName 
+					showTeamTypeBadge={true}
+					teamName={team.teamName} 
+					teamUuid={team.teamUuid}
+					teamType={team.type} />
 				</h2>
 			</div>
 
