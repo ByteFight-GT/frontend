@@ -14,6 +14,7 @@ export class ChickenBoard {
   a_moves_left: number[];
   b_moves_left: number[];
   left_behind: string[];
+  trapdoor_triggered: number[];
   turn_count: number;
   result: number;
   reason: string;
@@ -40,6 +41,7 @@ export class ChickenBoard {
     this.a_moves_left = data.a_moves_left || [];
     this.b_moves_left = data.b_moves_left || [];
     this.left_behind = data.left_behind || [];
+    this.trapdoor_triggered = data.trapdoor_triggered || [];
     this.turn_count = data.turn_count || 0;
     this.result = data.result || 0;
     this.reason = data.reason || "";
@@ -103,11 +105,52 @@ export class ChickenBoard {
     }
   }
 
+  get_highlighted_trapdoor(turn: number): number[] | null {
+    // Check if a trapdoor was triggered at this turn
+    if (turn < 0 || turn >= this.trapdoor_triggered.length) {
+      return null;
+    }
+
+    const triggered = this.trapdoor_triggered[turn];
+    if (!triggered || triggered === 0) {
+      return null;
+    }
+
+    // we need to get the position of the chicken before the move
+    // This would be the position two turns  = this.spawn_a;
+    let previousPos: number[];
+    if (turn - 2 >= 0) {
+      previousPos = this.chickens[turn - 2];
+    } else {
+      previousPos = turn % 2 === 0 ? this.spawn_a : this.spawn_b;
+    }
+
+    // Find which trapdoor is reachable from the previous position (Manhattan distance <= 1)
+    for (let trapdoor of this.trapdoors) {
+      // player can only move up, down, left, right, not diagonally
+      if (
+        (previousPos[0] === trapdoor[0] &&
+          previousPos[1] + 1 === trapdoor[1]) ||
+        (previousPos[0] === trapdoor[0] &&
+          previousPos[1] - 1 === trapdoor[1]) ||
+        (previousPos[0] + 1 === trapdoor[0] &&
+          previousPos[1] === trapdoor[1]) ||
+        (previousPos[0] - 1 === trapdoor[0] && previousPos[1] === trapdoor[1])
+      ) {
+        return trapdoor;
+      }
+    }
+    return null;
+  }
+
   get_enum_map(turn: number): number[][] {
     turn = turn - 1;
     let enum_map: number[][] = new Array(this.height)
       .fill(null)
       .map(() => new Array(this.width).fill(0));
+
+    // Get the highlighted trapdoor if one exists
+    const highlightedTrapdoor = this.get_highlighted_trapdoor(turn);
 
     // Mark trapdoors
     for (let trapdoor of this.trapdoors) {
@@ -117,7 +160,18 @@ export class ChickenBoard {
         trapdoor[1] >= 0 &&
         trapdoor[1] < this.height
       ) {
-        enum_map[trapdoor[1]][trapdoor[0]] = 3; // TRAPDOOR
+        // Check if this is the highlighted trapdoor
+        const isHighlighted =
+          highlightedTrapdoor &&
+          highlightedTrapdoor[0] === trapdoor[0] &&
+          highlightedTrapdoor[1] === trapdoor[1];
+
+        if (isHighlighted) {
+          // Use special value for highlighted trapdoor (we'll handle rendering in Game.js)
+          enum_map[trapdoor[1]][trapdoor[0]] = 8; // TRAPDOOR_HIGHLIGHTED
+        } else {
+          enum_map[trapdoor[1]][trapdoor[0]] = 3; // TRAPDOOR
+        }
       }
     }
 
@@ -224,6 +278,7 @@ export class ChickenBoard {
   }
 
   get_current_state(turn: number): ChickenGameState {
+    // trapdoor activated should also be added here
     if (turn == 0) {
       return {
         chickens: [this.spawn_a, this.spawn_b],
@@ -238,6 +293,7 @@ export class ChickenBoard {
         left_behind: "plain",
         turn: 0,
         a_to_play: true,
+        trapdoor_activated: this.trapdoor_triggered && this.trapdoor_triggered[0] ? true : false,
       };
     }
     turn = turn - 1;
@@ -256,6 +312,7 @@ export class ChickenBoard {
       left_behind: this.left_behind[stateIndex] || "plain",
       turn: stateIndex,
       a_to_play: stateIndex % 2 === 0,
+      trapdoor_activated: this.trapdoor_triggered && this.trapdoor_triggered[stateIndex] ? true : false,
     };
   }
 }
@@ -273,6 +330,7 @@ export interface ChickenGameState {
   left_behind: string;
   turn: number;
   a_to_play: boolean;
+  trapdoor_activated: boolean;
 }
 
 export enum Result {
