@@ -12,7 +12,7 @@ import "./MatchHistory.css";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import ArrowNav from "@/components/ui/arrow_nav";
-import LinkedTeamName from "@/components/linked-team-name";
+import TeamName from "@/components/team-name";
 import {
   Select,
   SelectContent,
@@ -308,7 +308,7 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
         onClick={(e) => e.stopPropagation()}
         className="text-nowrap text-ellipsis overflow-hidden"
       >
-        <LinkedTeamName
+        <TeamName
           teamName={opponentTeamName}
           teamUuid={opponentTeamUuid}
         />

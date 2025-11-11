@@ -3,7 +3,7 @@
 import { LeaderboardDTO } from '@/api/model';
 import { ScrimmageButton } from '@/app/(default-nav)/team/v2/ScrimmageButton';
 import { EloDisplay } from '@/components/elo-display';
-import LinkedTeamName from '@/components/linked-team-name';
+import TeamName from '@/components/team-name';
 import { RankDisplay } from '@/components/rank-display';
 import { MessageCircleMoreIcon, UsersIcon } from 'lucide-react';
 import React from 'react';
@@ -29,7 +29,7 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 				</div>
 				&ensp;
 				<h2 className='ellipsis text-xl'>
-					<LinkedTeamName teamName={team.teamName} teamUuid={team.teamUuid}/>
+					<TeamName teamName={team.teamName} teamUuid={team.teamUuid}/>
 				</h2>
 			</div>
 

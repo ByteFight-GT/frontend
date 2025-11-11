@@ -4,7 +4,7 @@ import React from 'react';
 import '../leaderboard.css';
 import { LeaderboardDTO } from '@/api/model';
 import { TableCell, TableRow } from '@/components/ui/table';
-import LinkedTeamName from '@/components/linked-team-name';
+import TeamName from '@/components/team-name';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ScrimmageButton } from '../../team/v2/ScrimmageButton';
 import { EloDisplay } from '@/components/elo-display';
@@ -31,7 +31,7 @@ export const LeaderboardCard = React.forwardRef<HTMLTableRowElement, Leaderboard
 
 				<TableCell className='max-w-lg ellipsis'>
 					<h2>
-						<LinkedTeamName teamName={team.teamName} teamUuid={team.teamUuid}/>
+						<TeamName showTeamTypeBadge teamType={team.type} teamName={team.teamName} teamUuid={team.teamUuid}/>
 					</h2>
 					{team.members?
 						<p className='text-xs text-secondary-foreground'>
