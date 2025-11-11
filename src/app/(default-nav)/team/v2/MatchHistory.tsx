@@ -302,6 +302,11 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
       thisTeamResult = "WAITING";
       break;
 
+    case "FAILED":
+    case "MANUALLY_FAILED":
+      thisTeamResult = "FAILED";
+      break;
+
     // using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
     // ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
     case "TEAM_ONE_WIN":

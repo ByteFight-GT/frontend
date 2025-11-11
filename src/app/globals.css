@@ -44,6 +44,7 @@
     --win-color: 87 45% 55%;
     --draw-color: 0 0% 45%;
     --loss-color: 3 50% 55%;
+    --fail-color: 320 55% 60%;
 
     --font-normal: 'Plus Jakarta Sans', system-ui, sans-serif;
     /* --font-cursive: 'Libre Caslon Text', serif; */

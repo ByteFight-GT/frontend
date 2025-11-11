@@ -1,6 +1,7 @@
 export const statusColors = new Map([
 	['WON', 'var(--win-color)'],
 	['LOST', 'var(--loss-color)'],
+	['FAILED', 'var(--fail-color)'],
 	['DRAW', 'var(--draw-color)'],
 	['WAITING', 'var(--primary)'],
 ]);
