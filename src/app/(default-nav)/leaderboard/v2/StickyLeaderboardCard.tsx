@@ -40,7 +40,12 @@ export const StickyLeaderboardCard = ({ team, isMyTeam, columnWidths }: StickyLe
 
 			<div className='p-4 max-w-lg ellipsis'>
 				<h2>
-					<TeamName showTeamTypeBadge teamType={team.type} teamName={team.teamName} teamUuid={team.teamUuid}/>
+					<TeamName 
+					asLink={true}
+					showTeamTypeBadge={true} 
+					teamType={team.type} 
+					teamName={team.teamName} 
+					teamUuid={team.teamUuid} />
 				</h2>
 				{team.members?
 					<p className='text-xs text-secondary-foreground'>

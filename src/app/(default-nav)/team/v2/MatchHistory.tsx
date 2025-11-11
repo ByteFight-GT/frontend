@@ -309,11 +309,10 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
         className="text-nowrap text-ellipsis overflow-hidden"
       >
         <TeamName
-          asLink={true}
-          showTeamTypeBadge={false}
-          teamName={opponentTeamName}
-          teamUuid={opponentTeamUuid}
-        />
+        asLink={true}
+        showTeamTypeBadge={false}
+        teamName={opponentTeamName}
+        teamUuid={opponentTeamUuid} />
       </td>
 
       <td>

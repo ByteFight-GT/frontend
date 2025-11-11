@@ -20,7 +20,7 @@ export default function TeamName({
   showTeamTypeBadge 
 }: TeamNameProps) {
   return (
-    <span className='flex items-center'>
+    <span className='inline-flex items-center'>
       {asLink && teamUuid? (
         <Link 
         href={`/team/${teamUuid}`} 
