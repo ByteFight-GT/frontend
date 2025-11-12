@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox"; // ✅ import checkbox
 import { ApiError } from "@/app/types/api-error";
 
 const QUOTE_MAX_LENGTH = 100;
@@ -38,13 +39,14 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
   const [error, setError] = React.useState<string | null>(null);
   const [name, setName] = React.useState("");
   const [quote, setQuote] = React.useState("");
+  const [displayMembers, setDisplayMembers] = React.useState(true);
   const [isSaving, setIsSaving] = React.useState(false);
 
-  // when team data loads, sync form fields
   React.useEffect(() => {
     if (team) {
       setName(team.name ?? "");
       setQuote(team.quote ?? "");
+      setDisplayMembers(team.displayMembers ?? true);
     }
   }, [team]);
 
@@ -52,6 +54,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
     if (team) {
       setName(team.name ?? "");
       setQuote(team.quote ?? "");
+      setDisplayMembers(team.displayMembers ?? true);
     }
     setError(null);
     setIsDialogOpen(false);
@@ -63,19 +66,13 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
     setError(null);
 
     try {
-      await editTeam({ name, quote });
+      await editTeam({ name, quote, displayMembers });
       toast.success("Team updated successfully");
       setIsDialogOpen(false);
 
-      // Update parent components immediately
-      if (onNameUpdate) {
-        onNameUpdate(name);
-      }
-      if (onQuoteUpdate) {
-        onQuoteUpdate(quote);
-      }
+      onNameUpdate?.(name);
+      onQuoteUpdate?.(quote);
 
-      // Trigger SWR mutation to refresh cache
       mutate("/api/v1/team/my-team");
     } catch (e) {
       if (e instanceof ApiError) {
@@ -99,6 +96,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
             setError(null);
             setName(team.name ?? "");
             setQuote(team.quote ?? "");
+            setDisplayMembers(team.displayMembers ?? true);
             setIsDialogOpen(true);
           }}
         >
@@ -121,7 +119,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
             id="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Enter your name"
+            placeholder="Enter your team name"
           />
 
           <Label htmlFor="quote">Quote</Label>
@@ -131,11 +129,27 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
             onChange={(e) =>
               setQuote(e.target.value.slice(0, QUOTE_MAX_LENGTH))
             }
-            placeholder="Enter your quote"
+            placeholder="Enter your team quote"
           />
-
           <div className="flex justify-end text-sm text-gray-500">
             {quote.length}/{QUOTE_MAX_LENGTH} characters
+          </div>
+
+          <div className="flex items-center gap-2 mt-3">
+            <Checkbox
+              id="display-members"
+              checked={displayMembers}
+              onCheckedChange={(checked) =>
+                setDisplayMembers(checked === true)
+              }
+              disabled={isSaving}
+            />
+            <Label
+              htmlFor="display-members"
+              className="text-sm text-muted-foreground cursor-pointer select-none"
+            >
+              Display team members publicly
+            </Label>
           </div>
 
           {error && <p className="text-sm text-red-600">{error}</p>}

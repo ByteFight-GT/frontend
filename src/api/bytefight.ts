@@ -10,7 +10,6 @@ import type {
   ChallongeMatchDTO,
   CheckUsernameAvailability200,
   CreateScrimmageMatchParams,
-  CreateTeamParams,
   CreateTournamentParams,
   DeleteSubmissionParams,
   DownloadLinkDto,
@@ -192,29 +191,19 @@ export const setCurrentSubmission = async (
   });
 };
 
-export const getCreateTeamUrl = (params: CreateTeamParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/team/new?${stringifiedParams}`
-    : `/api/v1/team/new`;
+export const getCreateTeamUrl = () => {
+  return `/api/v1/team/new`;
 };
 
 export const createTeam = async (
-  params: CreateTeamParams,
+  teamSettingsDto: TeamSettingsDto,
   options?: RequestInit,
 ): Promise<SelfTeamDto> => {
-  return orvalServerMutator<SelfTeamDto>(getCreateTeamUrl(params), {
+  return orvalServerMutator<SelfTeamDto>(getCreateTeamUrl(), {
     ...options,
     method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(teamSettingsDto),
   });
 };
 

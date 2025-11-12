@@ -8,9 +8,12 @@ import { useTeamStore } from '../team/teamStore';
 import { toast } from 'sonner';
 import { createTeam, joinTeam } from '@/api/bytefight';
 import { ApiError } from '@/app/types/api-error';
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from '@/components/ui/label';
 
 export function CreateTeamCard() {
   const [teamName, setTeamName] = useState('');
+  const [showMembers, setShowMembers] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const fetchTeam = useTeamStore(state => state.fetchTeam);
@@ -19,7 +22,8 @@ export function CreateTeamCard() {
     setIsLoading(true);
     await toast.promise(async () => {
       await createTeam({
-        name: teamName
+        name: teamName,
+        displayMembers: showMembers
       });
       await fetchTeam();
       router.push('/');
@@ -30,7 +34,6 @@ export function CreateTeamCard() {
         if (err instanceof ApiError) {
           return err.problem?.detail;
         }
-
         return "Network Error";
       }
     });
@@ -38,9 +41,9 @@ export function CreateTeamCard() {
   };
 
   return (
-    <Card className='md:w-1/2'>
+    <Card className="md:w-1/2">
       <CardHeader>
-        <CardTitle>Create Team <span className="text-red"></span></CardTitle>
+        <CardTitle>Create Team</CardTitle>
       </CardHeader>
       <CardContent>
         <p>Team Name<span className="text-red-400">*</span></p>
@@ -50,10 +53,22 @@ export function CreateTeamCard() {
           onChange={(e) => setTeamName(e.target.value)}
           disabled={isLoading}
         />
+
+        <div className="flex items-center gap-2 mt-4">
+          <Checkbox
+            id="show-members"
+            checked={showMembers}
+            onCheckedChange={(checked) => setShowMembers(checked === true)}
+          />
+          <Label htmlFor="show-members" className="text-sm text-muted-foreground">
+            Display team members publicly (you can always change this later)
+          </Label>
+        </div>
+
         <Button
           onClick={handleCreateTeam}
           className="mt-5"
-          disabled={isLoading}
+          disabled={isLoading || !teamName.trim()}
         >
           {isLoading ? 'Creating...' : 'Create Team'}
         </Button>

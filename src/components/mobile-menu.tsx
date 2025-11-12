@@ -13,7 +13,7 @@ const loggedOutMobileNav = [
 	{ label: 'Compete', href: '/competitions/Snake' },
 	{ label: 'Leaderboard', href: '/leaderboard' },
 	{ label: "Schedule", href: "/schedule" },
-  	{ label: "Devs", href: "/devs" },
+	{ label: "Devs", href: "/devs" },
 	{ label: 'Request Form', href: 'https://forms.gle/JTSxyVFMk5QNK1FS6' },
 	{ label: 'Instagram', href: 'https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr' },
 	{ label: 'Discord', href: 'https://discord.gg/uakrHEcAaN' },
@@ -26,7 +26,7 @@ const loggedInMobileNav = [
 	{ label: 'Compete', href: '/competitions/Snake' },
 	{ label: 'Leaderboard', href: '/leaderboard' },
 	{ label: "Schedule", href: "/schedule" },
-  	{ label: "Devs", href: "/devs" },
+	{ label: "Devs", href: "/devs" },
 	{ label: 'Request Form', href: 'https://forms.gle/JTSxyVFMk5QNK1FS6' },
 	{ label: 'Instagram', href: 'https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr' },
 	{ label: 'Discord', href: 'https://discord.gg/uakrHEcAaN' },
@@ -52,17 +52,22 @@ export default function MobileMenu({ session }: MobileMenuProps) {
 	return (
 		<>
 			<button
-			onClick={toggleMobileMenu}
-			className="xl:hidden bg-transparent text-[1.1em] border-0 hover:text-primary transition duration-100 hover:cursor-pointer">
+				onClick={toggleMobileMenu}
+				className="xl:hidden bg-transparent text-[1.1em] border-0 hover:text-primary transition duration-100 hover:cursor-pointer">
 				<MenuIcon />
 			</button>
-			<div className={`fixed top-0 bottom-0 z-[999] transition-all duration-500 w-full ${menuOpen ? 'left-0 opacity-100' : '-left-full opacity-0'}`}>
+			<div
+				className={`fixed top-0 bottom-0 z-[999] transition-all duration-500 w-full
+    ${menuOpen
+						? 'left-0 opacity-100 pointer-events-auto'
+						: '-left-full opacity-0 pointer-events-none'}`}
+			>
 				<ul className="w-full py-8 box-border h-screen flex flex-col gap-6 text-foreground items-center bg-zinc-900 overflow-y-auto">
 					{navItems.map(({ label, href }, index) => (
 						<li key={index} className="relative group">
 							<Link
-							href={href}
-							className="text-xl uppercase tracking-wider hover:text-primary transition duration-300">
+								href={href}
+								className="text-xl uppercase tracking-wider hover:text-primary transition duration-300">
 								{label}
 							</Link>
 						</li>

@@ -10,12 +10,13 @@ import type { SubmissionDTO } from "./submissionDTO";
 export interface SelfTeamDto {
   uuid: string;
   name: string;
+  quote: string;
+  displayMembers: boolean;
   glicko: number;
   matchesPlayed: number;
   numberWins: number;
   numberLosses: number;
   numberDraws: number;
-  quote: string;
   numberOfPlayers: number;
   rank: number;
   type: SelfTeamDtoType;
