@@ -49,6 +49,7 @@ export default function PermissionsPage() {
                     <BooleanInput source="allowUpdateProfile" label="Allow Update Profile" />
                     <BooleanInput source="allowCreateTeam" label="Allow Create Team" />
                     <BooleanInput source="allowJoinTeam" label="Allow Join Team" />
+                    <BooleanInput source="allowLeaveTeam" label="Allow Leave Team" />
                     <BooleanInput source="runScheduledMatchmaking" label="Run Scheduled Matchmaking" />
                     <BooleanInput source="restrictTeamCreationToStudentEmails" label="Only allow whitelisted student emails to create teams" />
                 </SimpleForm>
