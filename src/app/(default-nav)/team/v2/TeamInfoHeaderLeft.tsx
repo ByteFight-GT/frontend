@@ -5,8 +5,17 @@ import { formatDateTime, formatPlural } from '../../../util/util';
 
 import './TeamInfoHeader.css';
 import { PublicTeamDto, SelfTeamDto } from '@/api/model';
+import { Trash2Icon } from 'lucide-react';
 
 export const TeamInfoHeaderLeft = ({ team }: { team: PublicTeamDto | SelfTeamDto }) => {
+	if (team.isDeleted) {
+		return (
+			<div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-gray-600 text-white text-md font-normal tracking-wide">
+				<Trash2Icon size={14} className="inline-block" />
+				<span>Team Deleted</span>
+			</div>
+		)
+	}
 	return (
 		<div className='flex-grow'>
 			{(team.type != 'TA_BOT') && <div className='team-info-subheader-item'>

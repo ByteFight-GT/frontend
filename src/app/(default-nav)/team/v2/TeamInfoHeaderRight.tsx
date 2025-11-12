@@ -32,7 +32,7 @@ export const TeamInfoHeaderRight = ({
   return (
     <div>
       <div className="team-info-page-actions">
-        <ScrimmageButton isSelf={isMyTeam} teamUuid={teamUuid} />
+        {!team?.isDeleted && <ScrimmageButton isSelf={isMyTeam} teamUuid={teamUuid} /> }
         {isMyTeam && (
           <ManageSubmissionButton session={session} competition="chicken" team={team as SelfTeamDto} />
         )}

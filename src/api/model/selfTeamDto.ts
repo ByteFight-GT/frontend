@@ -24,4 +24,5 @@ export interface SelfTeamDto {
   teamCode?: string;
   creationDateTime: string;
   lastModifiedDate: string;
+  isDeleted: boolean;
 }

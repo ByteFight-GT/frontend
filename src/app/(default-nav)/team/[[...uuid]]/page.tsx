@@ -9,6 +9,7 @@ import { getCurrentTeam, getTeam } from "@/api/bytefight";
 import { getSession } from "@/api/get";
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
 import { AchievementsShowcase } from "../v2/AchievementsShowcase";
+import { LeaveTeam } from "../v2/LeaveTeam";
 
 interface PublicTeamPageProps {
   params: Promise<{ uuid?: string }>;
@@ -17,7 +18,7 @@ interface PublicTeamPageProps {
 export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
   const myTeam =
     (await getCurrentTeam().catch((e) =>
-      console.error("Error fetching current team:", e)
+      null
     )) || null;
   const myTeamUuid = myTeam?.uuid;
   const urlUuid = (await params).uuid!;
@@ -64,6 +65,11 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
             <AchievementsShowcase team={team} />
           </div>
         </div>
+
+        {isMyTeam &&
+          <div className="mt-5 flex justify-end">
+            <LeaveTeam team={team as SelfTeamDto} />
+          </div>}
       </div>
     </>
   );

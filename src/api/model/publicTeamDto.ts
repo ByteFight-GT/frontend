@@ -18,7 +18,8 @@ export interface PublicTeamDto {
   numberDraws: number;
   quote: string;
   numberOfPlayers: number;
-  rank: number;
+  rank?: number;
   type: PublicTeamDtoType;
   currentSubmissionDTO?: SubmissionDTO;
+  isDeleted: boolean;
 }

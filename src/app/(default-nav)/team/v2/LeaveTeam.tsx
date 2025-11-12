@@ -1,44 +1,70 @@
-'use client'
+"use client";
 
-import React from 'react'
-
+import React from "react";
 import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useRouter } from "next/navigation";
+import { useTeamStore } from "../teamStore";
+import { leaveTeam } from "@/api/bytefight";
+import { SelfTeamDto } from "@/api/model";
 
-import { postLeaveTeam } from '@/api/post';
-import { useRouter } from 'next/navigation';
-import { useTeamStore } from '../teamStore';
-
-interface LeaveTeamProps {
-  jwt: string
-}
-export function LeaveTeam({ jwt }: LeaveTeamProps) {
+export function LeaveTeam({ team }: { team: SelfTeamDto }) {
   const router = useRouter();
   const [isLoading, setIsLoading] = React.useState(false);
-  const clearTeam = useTeamStore(state => state.clearTeam);
+  const clearTeam = useTeamStore((state) => state.clearTeam);
 
   const onLeaveTeam = async () => {
     setIsLoading(true);
     try {
-      await postLeaveTeam(jwt);
-
-      // Update the team store before redirecting
+      await leaveTeam();
       clearTeam();
-
-      // Navigate programmatically
-      router.push('/');
+      router.push("/team/" + team.uuid);
     } catch (error) {
       console.error("Error leaving team:", error);
+    } finally {
       setIsLoading(false);
     }
-  }
+  };
 
   return (
-    <Button
-      variant={"destructive"}
-      onClick={onLeaveTeam}
-      disabled={isLoading}
-    >
-      {isLoading ? 'Leaving...' : 'Leave Team'}
-    </Button>
-  )
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="destructive" disabled={isLoading}>
+          {isLoading ? "Leaving..." : "Leave Team"}
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Leave your team?</AlertDialogTitle>
+          <AlertDialogDescription>
+            Are you sure you want to leave your team "{team.name}"?
+            
+            {team.numberOfPlayers <= 1 &&
+              <span className="font-bold text-2xl mt-3"><br />You are the last player on this team. Once you leave, this team will be <span className="underline">PERMANENTLY DELETED</span>.</span>
+            }
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel disabled={isLoading}>Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            onClick={onLeaveTeam}
+            disabled={isLoading}
+            className="bg-destructive text-white hover:bg-destructive/90"
+          >
+            {isLoading ? "Leaving..." : "Yes, Leave Team"}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
 }
