@@ -27,8 +27,10 @@ const TEAM_TYPE_LABELS = {
 } as const;
 
 export const TeamTypeBadge = (props: TeamTypeBadgeProps) => {
-
 	const display = TEAM_TYPE_LABELS[props.teamType];
+	
+	if(!display) return null;
+	
 	if (!display.text) {
 		return null;
 	}
