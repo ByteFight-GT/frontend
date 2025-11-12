@@ -1,6 +1,9 @@
+import { adminRescheduleMatches } from '@/api/bytefight';
 import { GameMatchDto } from '@/api/model';
+import { Button } from '@mui/material';
 import Chip from '@mui/material/Chip';
-import { Datagrid, DateField, FunctionField, List, Pagination, SelectArrayInput, TextField } from 'react-admin';
+import { Datagrid, DateField, FunctionField, List, Pagination, SelectArrayInput, TextField, useListContext, useNotify, useRefresh, useUnselectAll } from 'react-admin';
+import { ApiError } from '../types/api-error';
 
 
 const MatchFilters = [
@@ -16,10 +19,40 @@ const MatchFilters = [
     />
 ];
 
+
+export const BulkRequeueButton = () => {
+    const { selectedIds, resource } = useListContext();
+    const notify = useNotify();
+    const refresh = useRefresh();
+    const unselectAll = useUnselectAll(resource);
+
+    const handleClick = async () => {
+        adminRescheduleMatches(selectedIds).then(() => {
+            notify(`Rescheduled ${selectedIds.length} matches`, { type: 'success' });
+            unselectAll();
+            refresh();
+        }).catch((e) => {
+            if(e instanceof ApiError) {
+                notify(e.problem?.detail, { type: "error" });
+            } else {
+                notify("Error rescheduling matches", { type: "error" });
+            }
+        });
+    };
+
+    return <Button onClick={handleClick}>Requeue Selected</Button>;
+};
+
+export const BulkActions = () => (
+    <>
+        <BulkRequeueButton />
+    </>
+);
+
 export default function MatchList() {
     return (
         <List perPage={25} pagination={<Pagination rowsPerPageOptions={[25, 50, 100, 200]}/>} sort={{ field: 'createdAt', order: 'DESC' }} filters={MatchFilters}>
-            <Datagrid>
+            <Datagrid bulkActionButtons={<BulkActions />}>
                 <TextField source="id" />
                 <FunctionField
                     label="Status"

@@ -510,6 +510,22 @@ export const adminCreateTeam = async (
   });
 };
 
+export const getAdminRescheduleMatchesUrl = () => {
+  return `/api/v1/admin/game-match/reschedule`;
+};
+
+export const adminRescheduleMatches = async (
+  adminRescheduleMatchesBody: number[],
+  options?: RequestInit,
+): Promise<void> => {
+  return orvalServerMutator<void>(getAdminRescheduleMatchesUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(adminRescheduleMatchesBody),
+  });
+};
+
 export const getReschduleStaleMatchesUrl = () => {
   return `/api/v1/admin/game-match/reschedule-stale`;
 };
