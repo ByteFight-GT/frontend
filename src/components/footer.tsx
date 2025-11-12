@@ -12,7 +12,7 @@ const footerNavItems = [
   { label: "Leaderboard", href: "/leaderboard" },
   { label: "Schedule", href: "/schedule" },
   { label: "Devs", href: "/devs" },
-  { label: "Request Form", href: "https://forms.gle/JTSxyVFMk5QNK1FS6" },
+  { label: "Request Form", href: "https://forms.gle/5twBt8aSgbg7UDSY8" },
   { label: "Sign Up", href: "/signup" },
   { label: "Sponsor", href: "mailto:" + email },
 ];
