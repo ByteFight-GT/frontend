@@ -31,7 +31,7 @@ export async function login(formData: FormData) {
   if (error) {
     return {
       success: false,
-      error: error,
+      error_message: error.message,
       error_code: error.code
     };
   }

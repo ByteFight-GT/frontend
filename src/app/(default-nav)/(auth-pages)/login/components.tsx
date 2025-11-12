@@ -24,7 +24,7 @@ export default function LoginFrame() {
         setVerifyOtpEmail(formData.get("email") as string);
         setIsVerifyOtp(true);
       } else {
-        toast.error("Login Failed ", { description: result.error?.message });
+        toast.error("Login Failed ", { description: result.error_message });
       }
 
       return;
