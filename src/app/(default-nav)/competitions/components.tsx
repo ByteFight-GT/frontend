@@ -49,7 +49,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
-import { getTeamsWithSubmission } from "@/api/get";
+import { getTeamsWithSubmission, SessionInfo } from "@/api/get";
 import useSWR, { mutate } from "swr";
 import { getCurrentTeam, getPermissionField, uploadSubmission } from "@/api/bytefight";
 import { SelfTeamDto } from "@/api/model";
@@ -57,9 +57,9 @@ import { toast } from "sonner";
 import { LockIcon } from "lucide-react";
 
 interface SubmissionFormProps {
-  session: any;
+  session: SessionInfo;
   competition: string;
-  team: SelfTeamDto | null;
+  team?: SelfTeamDto;
 }
 
 export function SubmissionForm({ session, competition, team }: SubmissionFormProps) {
@@ -188,7 +188,7 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
         </Dialog>
         :
         <Button asChild>
-          {session ?
+          {session.isAuthenticated ?
             <Link href='/team-management'>
               Join Team
             </Link>

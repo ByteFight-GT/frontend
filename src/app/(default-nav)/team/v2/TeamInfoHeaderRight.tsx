@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
 import { SessionInfo } from "@/api/get";
+import { ManageSubmissionButton } from "../../competitions/[competition]/components";
 
 export const TeamInfoHeaderRight = ({
   session,
@@ -33,11 +34,7 @@ export const TeamInfoHeaderRight = ({
       <div className="team-info-page-actions">
         <ScrimmageButton isSelf={isMyTeam} teamUuid={teamUuid} />
         {isMyTeam && (
-          <SubmissionForm
-            session={session}
-            competition={""}
-            team={team as SelfTeamDto}
-          />
+          <ManageSubmissionButton session={session} competition="chicken" team={team as SelfTeamDto} />
         )}
         {isMyTeam && (
           <EditTeam onNameUpdate={onNameUpdate} onQuoteUpdate={onQuoteUpdate} />

@@ -54,7 +54,7 @@ export default async function SubmissionPage({params}: SubmissionPageProps) {
           <SubmissionForm session={session} competition={competition} team={team} />
         </div>
         <p className="leading-7">
-          View and edit your submissions for {competition}.
+          View and edit your submissions.
         </p>
       </div>
       <SubmissionHistory team={team} />

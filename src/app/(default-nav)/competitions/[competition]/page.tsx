@@ -4,7 +4,7 @@ import { SubmissionForm } from "../components";
 import { getSession } from "@/api/get";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { DocsButton, InfoAccordion, InstallButton, YouTubeGallery } from "./components";
+import { DocsButton, InfoAccordion, InstallButton, ManageSubmissionButton, YouTubeGallery } from "./components";
 import { getCurrentTeam } from "@/api/bytefight";
 import { SelfTeamDto } from "@/api/model";
 
@@ -19,22 +19,10 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
 
   const session = await getSession();
 
-  let team: SelfTeamDto | null = null;
+  let team: SelfTeamDto | undefined = undefined;
 
   if (session.isAuthenticated) {
-    team = await getCurrentTeam().catch(() => null);
-  }
-
-  let status = "No Team";
-  let hasSubmission = false;
-
-  if (team) {
-    if (team.currentSubmissionDTO) {
-      hasSubmission = true
-      status = team.currentSubmissionDTO.validity!;
-    } else {
-      status = "No Submission";
-    }
+    team = await getCurrentTeam().catch(() => undefined);
   }
 
   const videos = [
@@ -70,16 +58,7 @@ export default async function CompetitionDetailsPage({params}: CompetitionPagePr
             {competition}
           </h1> 
           <div className="flex flex-row gap-4">
-            {team &&
-              hasSubmission ?
-                <Button asChild variant="outline">
-                  <Link href={`${competition}/submission`}>
-                    View Submission
-                  </Link>
-                </Button>
-              :
-                <SubmissionForm session={session} competition={competition} team={team} />
-            }
+            <ManageSubmissionButton team={team} session={session} competition="chicken" />
           </div>
           
         </div>
