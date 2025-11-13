@@ -2,26 +2,25 @@
 
 import React, { useState, useEffect } from "react";
 import { TeamTitleLine } from "./TeamTitleLine";
-import { TeamInfoHeaderLeft } from "./TeamInfoHeaderLeft";
-import { TeamInfoHeaderRight } from "./TeamInfoHeaderRight";
+import { TeamInfoHeader } from "./TeamInfoHeader";
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
 import { SessionInfo } from "@/api/get";
 import useSWR from "swr";
 import { getCurrentTeam } from "@/api/bytefight";
 
-interface TeamPageWrapperProps {
+interface TeamPageTopProps {
   team: PublicTeamDto | SelfTeamDto;
   session: SessionInfo;
   isMyTeam: boolean;
   teamUuid: string;
 }
 
-export function TeamPageWrapper({
+export function TeamPageTop({
   team,
   session,
   isMyTeam,
   teamUuid,
-}: TeamPageWrapperProps) {
+}: TeamPageTopProps) {
   const [teamName, setTeamName] = useState<string>(team.name);
   const [teamQuote, setTeamQuote] = useState<string>(team.quote);
 
@@ -51,7 +50,7 @@ export function TeamPageWrapper({
         setTeamQuote(updatedTeam.quote);
       }
     }
-  }, [updatedTeam, isMyTeam]);
+  }, [updatedTeam, isMyTeam, teamName, teamQuote]);
 
   // Create a team object with updated name and quote for TeamTitleLine
   const displayTeam = {
@@ -63,17 +62,13 @@ export function TeamPageWrapper({
   return (
     <>
       <TeamTitleLine team={displayTeam} />
-      <div className="flex justify-between flex-col lg:flex-row lg:gap-8 gap-4">
-        <TeamInfoHeaderLeft team={displayTeam} />
-        <TeamInfoHeaderRight
-          session={session}
-          isMyTeam={isMyTeam}
-          team={displayTeam}
-          teamUuid={teamUuid}
-          onNameUpdate={setTeamName}
-          onQuoteUpdate={setTeamQuote}
-        />
-      </div>
+      <TeamInfoHeader 
+      team={displayTeam} 
+      session={session}
+      isMyTeam={isMyTeam}
+      teamUuid={teamUuid} 
+      onNameUpdate={setTeamName}
+      onQuoteUpdate={setTeamQuote} />
     </>
   );
 }

@@ -29,7 +29,7 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 			</div>
 
 			{!team.isDeleted && <div className='team-info-subheader-item'>
-				<p className="lg:text-2xl text-base my-2 italic">
+				<p className="lg:text-2xl text-lg mt-2 italic">
 					<MessageCircleMoreIcon className='inline' />
 					&nbsp;
 					<span>&quot;{team.quote}&quot;</span>
@@ -37,9 +37,11 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 			</div>}
 
 			{(team.type == 'TA_BOT') && 
-				<div className='info-banner tTA flex gap-2 items-center'>
-					<InfoIcon className='text-foreground' />
-					<p className='text-foreground'>	
+				<div className='info-banner tTA flex gap-2 items-center mt-2'>
+					<div className='flex-shrink-0'>
+						<InfoIcon className='text-foreground' />
+					</div>
+					<p className='text-foreground flex-grow'>	
 						This is an official benchmark agent created by the instructional team.
 					</p>
 				</div>

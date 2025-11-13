@@ -38,7 +38,7 @@ export const TeamTypeBadge = (props: TeamTypeBadgeProps) => {
 	return (
 		<TooltipProvider>
 			<Tooltip>
-				<TooltipTrigger>
+				<TooltipTrigger className='flex items-center'>
 					<div className={`team-type-badge t-${props.teamType}`}>
 						{display.text}
 					</div>

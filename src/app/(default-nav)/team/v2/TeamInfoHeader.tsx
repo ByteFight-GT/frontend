@@ -1,0 +1,63 @@
+'use client';
+
+import React from 'react';
+import { formatDateTime, formatPlural } from '../../../util/util';
+
+import './TeamInfoHeader.css';
+import { PublicTeamDto, SelfTeamDto } from '@/api/model';
+import { Trash2Icon } from 'lucide-react';
+import { SessionInfo } from '@/api/get';
+import { EditTeam } from "./EditTeam";
+import { ScrimmageButton } from "./ScrimmageButton";
+import { ManageSubmissionButton } from "../../competitions/[competition]/components";
+import { LeaveTeam } from "./LeaveTeam";
+
+interface TeamInfoHeaderProps {
+	session: SessionInfo;
+	isMyTeam: boolean;
+	teamUuid: string;
+	team: PublicTeamDto | SelfTeamDto;
+	onNameUpdate?: (name: string) => void;
+	onQuoteUpdate?: (quote: string) => void;
+}
+
+export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
+	if (props.team.isDeleted) {
+		return (
+			<div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-gray-600 text-white text-md font-normal tracking-wide">
+				<Trash2Icon size={14} className="inline-block" />
+				<span>Team Deleted</span>
+			</div>
+		)
+	}
+	return (
+		<div className='flex-grow'>
+			{(props.team.type != 'TA_BOT') && <div className='team-info-subheader-item'>
+				<p>Team Created: </p>
+				<p className='font-bold'>{formatDateTime(props.team.creationDateTime)}</p>
+			</div>}
+
+			{("teamCode" in props.team) &&
+				<div className='team-info-subheader-item'>
+					<p>Team Code: </p>
+					<p className='font-bold'>{props.team.teamCode}</p>
+				</div>
+			}
+
+			{(props.team.type != 'TA_BOT') && <div className='team-info-subheader-item'>
+				<p className='font-bold'>{formatPlural(props.team.numberOfPlayers, 'Member', 'Members')}</p>
+			</div>}
+
+			<div className="flex flex-wrap flex-col md:flex-row gap-2 mt-4">
+        {!props.team?.isDeleted && <ScrimmageButton isSelf={props.isMyTeam} teamUuid={props.teamUuid} /> }
+        {props.isMyTeam &&
+          <>
+            <ManageSubmissionButton session={props.session} competition="chicken" team={props.team as SelfTeamDto} />
+            <EditTeam onNameUpdate={props.onNameUpdate} onQuoteUpdate={props.onQuoteUpdate} />
+            <LeaveTeam team={props.team as SelfTeamDto} />
+          </>
+        }
+      </div>
+		</div>
+	)
+};

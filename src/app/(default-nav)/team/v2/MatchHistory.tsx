@@ -128,8 +128,8 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
 
   return (
     <TeamPageCard title="Match History">
-      <div className="flex xl:flex-row flex-col items-center gap-2">
-        <div className="xl:flex-1 xl:w-fit w-full flex-grow flex items-center gap-2">
+      <div className="flex md:flex-row flex-col items-center gap-2">
+        <div className="md:flex-1 md:w-fit w-full flex-grow flex items-center gap-2">
           <Input
             placeholder="Opponent..."
             value={_filterOtherTeamInputValue}
@@ -158,7 +158,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 xl:w-fit w-full">
+        <div className="flex items-center gap-2 md:w-fit w-full">
           {/* <Select
             value={filterMap}
             onValueChange={(value: Map_t) => {
@@ -185,7 +185,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
               setFilterMatchType(value);
             }}
           >
-            <SelectTrigger className="xl:w-36 overflow-x-hidden text-ellipsis text-nowrap">
+            <SelectTrigger className="md:w-36 overflow-x-hidden text-ellipsis text-nowrap">
               <SelectValue placeholder={filterMatchType || "Type..."} />
             </SelectTrigger>
             <SelectContent>

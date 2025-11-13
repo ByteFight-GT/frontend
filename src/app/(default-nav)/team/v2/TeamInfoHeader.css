@@ -13,5 +13,5 @@
 	background-color: hsl(var(--ta-highlight-color) / 0.25);
 	border: 1px solid hsl(var(--ta-highlight-color));
 	border-radius: var(--radius);
-	padding: 0.4em 1em;
+	padding: 0.6em;
 }
