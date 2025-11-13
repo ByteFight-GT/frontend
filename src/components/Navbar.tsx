@@ -15,6 +15,7 @@ const navItems = [
   { label: "Leaderboard", href: "/leaderboard" },
   { label: "Schedule", href: "/schedule" },
   { label: "Devs", href: "/devs" },
+  { label: "Past Years", href: "/past_years" },
   { label: "Request Form", href: "https://forms.gle/5twBt8aSgbg7UDSY8" },
 ];
 
