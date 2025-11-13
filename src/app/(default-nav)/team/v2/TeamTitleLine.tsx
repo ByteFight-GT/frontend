@@ -2,12 +2,11 @@
 
 import React from 'react';
 import './TeamInfoHeader.css';
-import { MessageCircleMoreIcon, Trash2Icon } from 'lucide-react';
+import { MessageCircleMoreIcon } from 'lucide-react';
 import { PublicTeamDto } from '@/api/model';
 import { EloDisplay } from '@/components/elo-display';
 import { RankDisplay } from '@/components/rank-display';
 import TeamName from '@/components/team-name';
-import { TeamTypeBadge } from '@/components/team-type-badge';
 
 export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 	return (

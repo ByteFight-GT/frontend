@@ -56,7 +56,7 @@ function EventClock() {
       !status?
         <LoadingBlock /> :  
       !status.nextRunAt?
-        <div className="text-muted-foreground text-sm">No event scheduled.</div> :
+        <div className="text-muted-foreground text-center text-sm">No event scheduled.</div> :
       /* else */
         <>
           <h2 className="text-base font-semibold text-secondary-foreground text-center tracking-wide">
