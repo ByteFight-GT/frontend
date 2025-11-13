@@ -53,7 +53,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 					<AreaChart margin={{left: -60, top: 10, bottom: 20}} data={formattedData}>
 
 						<Area 
-						animationDuration={0}
+						animationDuration={500}
 						type="linear" 
 						dataKey="glicko" 
 						fill="hsl(var(--primary))"
