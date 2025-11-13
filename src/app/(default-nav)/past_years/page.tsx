@@ -54,7 +54,7 @@ export default function PastYears() {
       {/* Header Section */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-row justify-between items-end">
-          <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl bg-gradient-to-r from-primary via-yellow-400 to-primary bg-clip-text text-transparent">
+          <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
             Past Years
           </h1>
         </div>
