@@ -2,7 +2,7 @@
 
 import React from 'react';
 import './TeamInfoHeader.css';
-import { MessageCircleMoreIcon } from 'lucide-react';
+import { InfoIcon, MessageCircleMoreIcon } from 'lucide-react';
 import { PublicTeamDto } from '@/api/model';
 import { EloDisplay } from '@/components/elo-display';
 import { RankDisplay } from '@/components/rank-display';
@@ -12,29 +12,40 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 	return (
 		<div className='lg:mb-4 mb-2'>
 			<div className='flex lg:flex-row flex-col lg:items-center items-start'>
-				<h1 className='lg:text-5xl text-4xl font-bold'>
-					<TeamName showTeamTypeBadge={team.type == 'TA_BOT'} teamName={team.name} teamType={team.type} />
+				<h1 className='lg:text-5xl text-[2.5rem] font-bold'>
+					<TeamName showTeamTypeBadge={true} teamName={team.name} teamType={team.type} />
 					&nbsp;
 				</h1>
 
 				<div>
-					<h2 className='inline-block lg:text-5xl text-3xl mr-4'>
+					<h2 className='inline-block align-middle lg:text-5xl text-3xl mr-4'>
 						<EloDisplay value={team.glicko} />
 					</h2>
 					{team.rank &&
-						<h2 className='inline-block lg:text-5xl text-3xl'>
+						<h2 className='inline-block align-middle lg:text-5xl text-3xl'>
 							<RankDisplay rank={team.rank} />
 						</h2>}
 				</div>
 			</div>
 
 			{!team.isDeleted && <div className='team-info-subheader-item'>
-				<p className="lg:text-2xl text-md my-2 italic">
+				<p className="lg:text-2xl text-lg mt-2 italic">
 					<MessageCircleMoreIcon className='inline' />
 					&nbsp;
 					<span>&quot;{team.quote}&quot;</span>
 				</p>
 			</div>}
+
+			{(team.type == 'TA_BOT') && 
+				<div className='info-banner tTA flex gap-2 items-center mt-2'>
+					<div className='flex-shrink-0'>
+						<InfoIcon className='text-foreground' />
+					</div>
+					<p className='text-foreground flex-grow'>	
+						This is an official benchmark agent created by the instructional team.
+					</p>
+				</div>
+			}
 		</div>
 	)
 };

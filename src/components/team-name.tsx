@@ -19,6 +19,9 @@ export default function TeamName({
   asLink = true, 
   showTeamTypeBadge = false
 }: TeamNameProps) {
+
+  const badgeExists = teamType && teamType !== 'NORMAL';
+
   return (
     <span className='inline-flex items-center'>
       {asLink && teamUuid? (
@@ -32,7 +35,9 @@ export default function TeamName({
           {teamName}
         </span>
       )}
-      {showTeamTypeBadge && teamType && <>&ensp;<TeamTypeBadge teamType={teamType} /></>}
+      {showTeamTypeBadge && badgeExists && 
+        <>&ensp;<TeamTypeBadge teamType={teamType} /></>
+      }
     </span>
   );
 }
