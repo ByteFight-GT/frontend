@@ -28,7 +28,7 @@ export const TeamInfoHeaderRight = ({
 }) => {
   return (
     <div>
-      <div className="team-info-page-actions">
+      <div className="flex flex-col lg:items-end justify-end gap-2">
         {!team?.isDeleted && <ScrimmageButton isSelf={isMyTeam} teamUuid={teamUuid} /> }
         {isMyTeam &&
           <>

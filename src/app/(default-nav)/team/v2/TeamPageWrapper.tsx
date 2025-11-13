@@ -63,7 +63,7 @@ export function TeamPageWrapper({
   return (
     <>
       <TeamTitleLine team={displayTeam} />
-      <div className="flex justify-between flex-wrap lg:gap-8 gap-4">
+      <div className="flex justify-between flex-col lg:flex-row lg:gap-8 gap-4">
         <TeamInfoHeaderLeft team={displayTeam} />
         <TeamInfoHeaderRight
           session={session}
