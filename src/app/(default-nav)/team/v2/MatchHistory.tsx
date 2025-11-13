@@ -6,6 +6,7 @@ import {
   BanIcon,
   CitrusIcon,
   ClockIcon,
+  ExternalLink,
 } from "lucide-react";
 
 import "./MatchHistory.css";
@@ -214,12 +215,12 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
       <hr className="my-3" />
 
       {isLoading ? (
-        <LoadingBlock 
-        text="Loading Matches..."
+        <LoadingBlock
+          text="Loading Matches..."
         outerStyle={{ minHeight: tablePreviousHeight }} />
       ) : error ? (
         <ErrorBlock
-        text="Failed to Load Matches!"
+          text="Failed to Load Matches!"
         outerStyle={{ minHeight: tablePreviousHeight }} />
       ) : (
         /* else */ <div
@@ -314,9 +315,9 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
         className="text-nowrap text-ellipsis overflow-hidden"
       >
         <TeamName
-        asLink={true}
-        showTeamTypeBadge={false}
-        teamName={opponentTeamName}
+          asLink={true}
+          showTeamTypeBadge={false}
+          teamName={opponentTeamName}
         teamUuid={opponentTeamUuid} />
       </td>
 
@@ -349,6 +350,24 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
         ) : (
           <ClockIcon className="mx-auto opacity-50" />
         )}
+      </td>
+
+      <td
+        onClick={(e) => e.stopPropagation()}
+        className="match-history-card-info"
+      >
+        <Button
+          variant="ghost"
+          size="iconsm"
+          onClick={(e) => {
+            e.stopPropagation();
+            window.open(replayLink, "_blank");
+          }}
+          className="h-6 w-6 p-0 opacity-70 hover:opacity-100"
+          title="Open replay in new tab"
+        >
+          <ExternalLink />
+        </Button>
       </td>
     </tr>
   );
