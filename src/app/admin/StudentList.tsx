@@ -31,14 +31,14 @@ export default function StudentList() {
                 <FunctionField
                     label="UUID"
                     source="id"
-                    render={(r) => `${r.id.slice(0, 8)}…`}
+                    render={(r) => `${r.id && r.id.slice(0, 8)}…`}
                 />
                 <TextField label="Username" source="playerName" />
                 <TextField label="Email" source="email" />
                 <FunctionField
                     label="Team UUID"
                     source="teamUuid"
-                    render={(r) => `${r.teamUuid.slice(0, 8)}…`}
+                    render={(r) => `${r.teamUuid && r.teamUuid.slice(0, 8)}…`}
                 />
                 <TextField label="Team Name" source="teamName" />
                 <NumberField label="Team Ranking" source="teamRanking" />
