@@ -15,15 +15,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-
 import { SwordsIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { createScrimmageMatch } from '@/api/bytefight';
@@ -36,8 +27,9 @@ interface ScrimmageButtonProps {
   noButtonText?: boolean,
   variant?: ButtonProps["variant"],
   isSelf: boolean
+  className?: string
 }
-export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf }: ScrimmageButtonProps) {
+export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, className }: ScrimmageButtonProps) {
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
@@ -93,6 +85,7 @@ export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf }: Scr
             <Button 
             variant={variant}
             size={noButtonText? "icon" : "default"}
+            className={className}
             onClick={() => {
               setError(null);
               setIsDialogOpen(true);

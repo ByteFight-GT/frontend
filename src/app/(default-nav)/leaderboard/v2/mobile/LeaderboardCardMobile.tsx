@@ -18,7 +18,11 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 	return (
 		<div 
 		ref={ref} 
-		className={`flex flex-col px-2 pt-4 pb-6 border-t border-border ${isMyTeam? 'my-lb-card' : ''}`}>
+		className={`
+			flex flex-col px-2 py-4 border-t border-border 
+			${isMyTeam? 'my-lb-card' : ''}
+			${team.type == 'TA_BOT' ? 'ta-lb-card' : ''}
+		`}>
 			<div className='flex items-center'>
 				<div className='text-2xl'>
 					<RankDisplay rank={team.rank} />
@@ -66,9 +70,7 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 				}
 			</div>
 
-			<div className='w-full mt-2'>
-				<ScrimmageButton variant="secondary" isSelf={isMyTeam} teamUuid={team.teamUuid} />
-			</div>
+			<ScrimmageButton variant="secondary" isSelf={isMyTeam} teamUuid={team.teamUuid} className='w-full my-2' />
 		</div>
 	);
 });

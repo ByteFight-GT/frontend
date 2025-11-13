@@ -13,9 +13,8 @@
 }
 
 .team-type-badge.t-TA_BOT {
-	--color: 228 65% 60%;
 	color: hsl(var(--foreground));
-	background-color: hsl(var(--color));
+	background-color: hsl(var(--ta-highlight-color));
 }
 
 .team-type-badge.t-DEV {

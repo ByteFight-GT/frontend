@@ -19,7 +19,13 @@ export const LeaderboardCard = React.forwardRef<HTMLTableRowElement, Leaderboard
 	({ team, isMyTeam }, ref) => {
 
 		return (
-			<TableRow ref={ref} key={team.teamUuid} className={(isMyTeam ? 'my-lb-card' : '') + " " + (team.type == 'TA_BOT' ? 'bg-blue-950' : '')}>
+			<TableRow 
+			ref={ref} 
+			key={team.teamUuid} 
+			className={
+				(isMyTeam ? 'my-lb-card' : '') + 
+				" " + 
+				(team.type == 'TA_BOT' ? 'ta-lb-card' : '')}>
 
 				<TableCell className='text-xl'>
 					<RankDisplay rank={team.rank} />
