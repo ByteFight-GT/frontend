@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/select";
 
 import { MATCH_TYPES, MatchType_t, Map_t } from "../types";
-import { statusColors, timeAgo } from "../../../util/util";
+import { MATCH_STATUS_COLORS, timeAgo } from "../../../util/util";
 import { TeamPageCard } from "./Card";
 
 import useSWR from "swr";
@@ -274,7 +274,7 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
     match.teamOneUuid === thisTeamUuid ? match.teamTwoName : match.teamOneName;
   const opponentTeamUuid =
     match.teamOneUuid === thisTeamUuid ? match.teamTwoUuid : match.teamOneUuid;
-  let thisTeamResult;
+  let thisTeamResult: keyof typeof MATCH_STATUS_COLORS;
   switch (match.status) {
     case "DRAW":
       thisTeamResult = "DRAW";
@@ -286,6 +286,14 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
     case "FAILED":
     case "MANUALLY_FAILED":
       thisTeamResult = "FAILED";
+      break;
+
+    case "IN_PROGRESS":
+      thisTeamResult = "RUNNING";
+      break;
+
+    case "RESCHEDULING":
+      thisTeamResult = "RESCHEDULING";
       break;
 
     // using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
@@ -325,8 +333,7 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
           className="match-history-card-statustext"
           style={
             {
-              "--color":
-                statusColors.get(thisTeamResult) || "var(--muted-foreground)",
+              "--color": MATCH_STATUS_COLORS[thisTeamResult],
             } as React.CSSProperties
           }
         >
