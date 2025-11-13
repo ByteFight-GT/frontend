@@ -139,11 +139,12 @@ export default function Renderer({
         }
       } else if (incomingMatchUuid) {
         try {
-          const [data, gameMatch, myTeam] = await Promise.all([
+          const [data, gameMatch] = await Promise.all([
             getGameMatchLogsByGameMatchUuid(incomingMatchUuid),
-            getGameMatchByUuid(incomingMatchUuid),
-            getCurrentTeam()
+            getGameMatchByUuid(incomingMatchUuid)
           ]);
+
+          const myTeam = getCurrentTeam().catch(() => null);
 
           setMyTeam(myTeam);
           setGameMatch(gameMatch);

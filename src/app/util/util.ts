@@ -1,10 +1,13 @@
-export const statusColors = new Map([
-	['WON', 'var(--win-color)'],
-	['LOST', 'var(--loss-color)'],
-	['FAILED', 'var(--fail-color)'],
-	['DRAW', 'var(--draw-color)'],
-	['WAITING', 'var(--primary)'],
-]);
+export const MATCH_STATUS_COLORS = {
+	'WON': 'var(--win-color)',
+	'LOST': 'var(--loss-color)',
+	'FAILED': 'var(--fail-color)',
+	'DRAW': 'var(--draw-color)',
+	'WAITING': 'var(--primary)',
+	'RUNNING': 'var(--primary)',
+	'RESCHEDULING': 'var(--primary)',	
+	'UNKNOWN': 'var(--muted-foreground)',
+} as const;
 
 export function formatDateTime(dateTimeString: string) {
 	const options: Intl.DateTimeFormatOptions = {

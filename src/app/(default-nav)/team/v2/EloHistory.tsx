@@ -67,6 +67,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 						dataKey="i" 
 						reversed={true}
 						type="number" 
+						className="select-none"
 						domain={[0, glickoHistory.length - 1]} 
 						ticks={
 							getAxisTickmarks(0, glickoHistory.length - 1, toNiceNumber((glickoHistory.length) / 10))
@@ -78,6 +79,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 
 						<YAxis 
 						type="number" 
+						className="select-none"
 						domain={yAxisRange}
 						ticks={yAxisTicks}
 						tick={{
