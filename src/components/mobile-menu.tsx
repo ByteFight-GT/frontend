@@ -10,7 +10,7 @@ import { toast } from "sonner";
 
 const loggedOutMobileNav = [
 	{ label: 'Home', href: '/' },
-	{ label: 'Compete', href: '/competitions/Snake' },
+	// { label: 'Compete', href: '/competitions/Snake' },
 	{ label: 'Leaderboard', href: '/leaderboard' },
 	{ label: "Schedule", href: "/schedule" },
 	{ label: "Devs", href: "/devs" },
@@ -24,7 +24,7 @@ const loggedOutMobileNav = [
 
 const loggedInMobileNav = [
 	{ label: 'Home', href: '/' },
-	{ label: 'Compete', href: '/competitions/Snake' },
+	// { label: 'Compete', href: '/competitions/Snake' },
 	{ label: 'Leaderboard', href: '/leaderboard' },
 	{ label: "Schedule", href: "/schedule" },
 	{ label: "Devs", href: "/devs" },

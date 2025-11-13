@@ -8,7 +8,7 @@ const email = "tkwok7@gatech.edu";
 
 const footerNavItems = [
   { label: "Home", href: "/" },
-  { label: "Compete", href: "/competitions/Snake" },
+  // { label: "Compete", href: "/competitions/Snake" },
   { label: "Leaderboard", href: "/leaderboard" },
   { label: "Schedule", href: "/schedule" },
   { label: "Devs", href: "/devs" },
