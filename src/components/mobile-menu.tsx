@@ -67,6 +67,7 @@ export default function MobileMenu({ session }: MobileMenuProps) {
 						<li key={index} className="relative group">
 							<Link
 								href={href}
+								onClick={() => setMenuOpen(false)}
 								className="text-xl uppercase tracking-wider hover:text-primary transition duration-300">
 								{label}
 							</Link>
