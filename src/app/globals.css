@@ -110,6 +110,9 @@ body {
 }
 */
 
+.font-family-normal {
+  font-family: var(--font-normal);
+}
 .font-mono {
   font-family: var(--font-mono);
 }

@@ -44,7 +44,7 @@ export const TeamTypeBadge = (props: TeamTypeBadgeProps) => {
 					</div>
 				</TooltipTrigger>
 				<TooltipContent>
-					<p className='max-w-96 text-wrap'>{display.tooltip}</p>
+					<p className='font-family-normal font-normal max-w-96 text-wrap'>{display.tooltip}</p>
 				</TooltipContent>
 			</Tooltip>
 		</TooltipProvider>
