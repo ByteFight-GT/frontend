@@ -24,6 +24,7 @@ import type {
   GetPlayersByTeamIdParams,
   GetSubmissionDownloadUrlParams,
   GlickoHistoryDTO,
+  ImpersonateUserDto,
   JoinTeamParams,
   LeaderboardDTO,
   MatchMakingEvent,
@@ -51,6 +52,7 @@ import type {
   StatsDTO,
   StatsParams,
   SubmissionDTO,
+  SupabaseMagicLink,
   TeamSettingsDto,
   Tournament,
   UpdateName200,
@@ -547,6 +549,22 @@ export const createBackup = async (options?: RequestInit): Promise<string> => {
   return orvalServerMutator<string>(getCreateBackupUrl(), {
     ...options,
     method: "POST",
+  });
+};
+
+export const getAdminImpersonateUserUrl = () => {
+  return `/api/v1/admin/auth/impersonate`;
+};
+
+export const adminImpersonateUser = async (
+  impersonateUserDto: ImpersonateUserDto,
+  options?: RequestInit,
+): Promise<SupabaseMagicLink> => {
+  return orvalServerMutator<SupabaseMagicLink>(getAdminImpersonateUserUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(impersonateUserDto),
   });
 };
 
