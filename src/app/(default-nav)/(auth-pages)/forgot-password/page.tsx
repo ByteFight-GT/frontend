@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { SubmitButton } from "@/components/submit-button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import { forgotPasswordAction } from "../actions";
 import { createClient } from "@/utils/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { EmailSentToSpamNoticeCard } from "../components";
+import { GenericPage } from "@/components/generic-page";
 
 export default function ForgotPassword() {
   const [step, setStep] = useState<"request" | "verify">("request");
@@ -67,86 +66,104 @@ export default function ForgotPassword() {
   }
 
   return (
-    <div className="flex flex-col w-full max-w-md mx-auto p-4 gap-4">
-      <div>
-        <h1 className="text-2xl font-medium">
-          {step === "request" ? "Reset Password" : "Enter Code"}
+    <GenericPage>
+      <div className="w-96 max-w-full mx-auto">
+
+        <h1 className="text-2xl font-bold">
+          {step === "request" ? "Forgot Password" : "Enter Code"}
         </h1>
         <p className="text-sm text-secondary-foreground">
-          {step === "request"
-            ? "Enter your email and we'll send you a reset code."
-            : email
-            ? `We sent a 6-digit code to ${email}. Enter it below along with your new password.`
-            : "Check your email for the code and enter it below."}
+          {step === "request"? 
+            "Enter your email and we'll send you a reset code."
+          :email? 
+            `We sent a 6-digit code to ${email}. Enter it below along with your new password.`
+          :/*else */
+            "Check your email for the code and enter it below."
+          }
         </p>
-      </div>
 
-      {step === "request" && (
-        <form onSubmit={handleRequest} className="flex flex-col gap-2 mt-4">
-          <Label htmlFor="email">Email</Label>
-          <Input
+        <br />
+        <hr />
+        <br />
+
+        {step === "request" && (
+          <form onSubmit={handleRequest}>
+            <Input
+            required
+            label="Email"
             name="email"
             placeholder="you@example.com"
-            type="email"
+            type="email" />
+
+            <br />
+
+            <SubmitButton>Send Reset Code</SubmitButton>
+
+            {message.error && (
+              <div className="text-sm border-l-2 border-red-400 px-3 text-red-500">
+                {message.error}
+              </div>
+            )}
+            {message.success && (
+              <div className="text-sm border-l-2 border-green-400 px-3 text-green-600">
+                {message.success}
+              </div>
+            )}
+          </form>
+        )}
+
+        {step === "verify" && (
+          <form onSubmit={handleVerify}>
+            
+            <Input
             required
-          />
-          <SubmitButton>Send Reset Code</SubmitButton>
-
-          {message.error && (
-            <div className="text-sm border-l-2 border-red-400 px-3 text-red-500">
-              {message.error}
-            </div>
-          )}
-          {message.success && (
-            <div className="text-sm border-l-2 border-green-400 px-3 text-green-600">
-              {message.success}
-            </div>
-          )}
-        </form>
-      )}
-
-      {step === "verify" && (
-        <form onSubmit={handleVerify} className="flex flex-col gap-2 mt-4">
-          <Label htmlFor="code">Code</Label>
-          <Input
+            label="Code"
             name="code"
             placeholder="6-digit code"
             value={code}
-            onChange={(e) => setCode(e.target.value)}
+            onChange={(e) => setCode(e.target.value)} />
+
+            <br />
+
+            <Input
             required
-          />
-          <Label htmlFor="password">New Password</Label>
-          <Input
+            label="New Password"
             name="password"
             type="password"
             placeholder="********"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          <SubmitButton>Update Password</SubmitButton>
+            onChange={(e) => setPassword(e.target.value)} />
 
-          {message.error && (
-            <div className="text-sm border-l-2 border-red-400 px-3 text-red-500">
-              {message.error}
-            </div>
-          )}
-          {message.success && (
-            <div className="text-sm border-l-2 border-green-400 px-3 text-green-600">
-              {message.success}
-            </div>
-          )}
-        </form>
-      )}
+            <br />
+            <hr />
+            <br />
 
-      <p className="text-sm text-secondary-foreground">
-        Already have an account?{" "}
-        <Link className="text-primary underline" href="/login">
-          Login
-        </Link>
-      </p>
+            <SubmitButton>Update Password</SubmitButton>
 
-      <EmailSentToSpamNoticeCard />
-    </div>
+            {message.error && (
+              <div className="text-sm border-l-2 border-red-400 px-3 text-red-500">
+                {message.error}
+              </div>
+            )}
+            {message.success && (
+              <div className="text-sm border-l-2 border-green-400 px-3 text-green-600">
+                {message.success}
+              </div>
+            )}
+          </form>
+        )}
+
+        <p className="text-sm text-secondary-foreground mt-2">
+          Suddenly remember your password?&nbsp;
+          <Link className="text-primary underline" href="/login">
+            Log in
+          </Link>
+        </p>
+
+        <br />
+
+        <EmailSentToSpamNoticeCard />
+      </div>
+    </GenericPage>
   );
 }

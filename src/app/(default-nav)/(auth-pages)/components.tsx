@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 export function EmailSentToSpamNoticeCard() {
-    return <div className="mt-4 text-sm text-muted-foreground bg-muted/30 border border-muted rounded-md p-3">
+    return <div className="mt-4 text-sm text-muted-foreground bg-muted/30 border border-border rounded-md p-4">
         <strong className="text-foreground">Note: </strong>
         We're currently experiencing an issue where our emails may end up in your spam or promotions folder.
         If this happens, please mark them as "Not spam" to ensure you receive future messages.
