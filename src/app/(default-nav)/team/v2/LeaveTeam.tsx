@@ -52,7 +52,7 @@ export function LeaveTeam({ team }: { team: SelfTeamDto }) {
         <AlertDialogHeader>
           <AlertDialogTitle>Leave your team?</AlertDialogTitle>
           <AlertDialogDescription>
-            Are you sure you want to leave your team "{team.name}"?
+            Are you sure you want to leave your team <i>{team.name}</i>?
 
             {team.numberOfPlayers <= 1 &&
               <span className="font-bold text-2xl mt-3"><br />You are the last player on this team. Once you leave, this team will be <span className="underline">PERMANENTLY DELETED</span>.</span>
