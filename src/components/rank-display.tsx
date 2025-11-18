@@ -9,7 +9,7 @@ type RankDisplayProps = {
 
 export const RankDisplay = (props: RankDisplayProps) => {
 	return (
-		<div>
+		<div className='leading-tight'>
 			<span className={`font-mono font-bold text-muted-foreground text-[0.8em]`}>
 				#
 			</span>

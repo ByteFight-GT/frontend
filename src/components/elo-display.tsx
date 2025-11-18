@@ -16,7 +16,7 @@ export const EloDisplay = ({ value, decimalPlaces = 0 }: EloDisplayProps) => {
 			<span className='text-secondary-foreground'>]</span>
 		</p>
 	)	: (
-		<p className='align-middle font-bold text-[0.8em] font-mono w-fit'>
+		<p className='font-bold text-[0.8em] leading-tight font-mono w-fit'>
 			<span className='text-muted-foreground'>[</span>
 			<span className='text-muted-foreground'>Unrated</span>
 			<span className='text-muted-foreground'>]</span>
