@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useTeamStore } from '../team/teamStore';
@@ -41,20 +41,22 @@ export function CreateTeamCard() {
   };
 
   return (
-    <Card className="md:w-1/2">
+    <Card>
       <CardHeader>
-        <CardTitle>Create Team</CardTitle>
+        <h2>Create Team</h2>
       </CardHeader>
-      <CardContent>
-        <p>Team Name<span className="text-red-400">*</span></p>
-        <Input
+      <CardContent className='mt-4'>
+
+        <div>
+          <p className='text-sm text-muted-foreground mb-1'>Team Name</p>
+          <Input
           placeholder="Enter Team Name"
           value={teamName}
           onChange={(e) => setTeamName(e.target.value)}
-          disabled={isLoading}
-        />
+          disabled={isLoading} />
+        </div>
 
-        <div className="flex items-center gap-2 mt-4">
+        <div className="flex items-center gap-2 mt-2">
           <Checkbox
             id="show-members"
             checked={showMembers}
@@ -65,11 +67,8 @@ export function CreateTeamCard() {
           </Label>
         </div>
 
-        <Button
-          onClick={handleCreateTeam}
-          className="mt-5"
-          disabled={isLoading || !teamName.trim()}
-        >
+        <br />
+        <Button onClick={handleCreateTeam} disabled={isLoading || !teamName.trim()}>
           {isLoading ? 'Creating...' : 'Create Team'}
         </Button>
       </CardContent>
@@ -77,7 +76,7 @@ export function CreateTeamCard() {
   );
 }
 
-export function StatsCard() {
+export function JoinTeamCard() {
   const [teamCode, setTeamCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -106,23 +105,27 @@ export function StatsCard() {
   };
 
   return (
-    <Card className='md:w-1/2 md:ml-4 md:mt-0 mt-4'>
+    <Card>
       <CardHeader>
-        <CardTitle>Join Team</CardTitle>
+        <h2>Join Team</h2>
       </CardHeader>
-      <CardContent>
-        <p>Team Code<span className="text-red-400">*</span></p>
-        <Input
+      <CardContent className='mt-4'>
+
+        <div>
+          <p className='text-sm text-muted-foreground mb-1'>Team Code</p>
+          <Input
           placeholder="Enter Team Code"
           value={teamCode}
           onChange={(e) => setTeamCode(e.target.value)}
-          disabled={isLoading}
-        />
-        <Button
-          onClick={handleJoinTeam}
-          className="mt-5"
-          disabled={isLoading}
-        >
+          disabled={isLoading} />
+        </div>
+
+        <p className="mt-2 text-sm text-muted-foreground">
+          Ask a team member for the code found at the top of their team page.
+        </p>
+
+        <br />
+        <Button onClick={handleJoinTeam} disabled={isLoading || teamCode.trim().length !== 8}>
           {isLoading ? 'Joining...' : 'Join Team'}
         </Button>
       </CardContent>

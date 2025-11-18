@@ -1,33 +1,25 @@
+'use server';
 
-import { createClient } from '@/utils/server';
 import { redirect } from 'next/navigation';
-import { StatsCard, CreateTeamCard } from './components';
+import { JoinTeamCard, CreateTeamCard } from './components';
 import { getSession } from '@/api/get';
 
 export default async function TeamManagementPage() {
-    const userSession = await getSession();
+	const userSession = await getSession();
 
-    const supabase = await createClient();
+	if (!userSession.isAuthenticated) {
+		return redirect('/login');
+	}
+		
+	return (
+		<div className="w-[90vw] mx-auto">
+			<h1 className="text-3xl font-bold">Team Management</h1>
+			<br />
 
-    const {
-    data: { session },
-    } = await supabase.auth.getSession();
-
-    if (!userSession.isAuthenticated) {
-        return redirect('/login');
-    }
-        
-    return (
-        <div className="min-h-screen p-8">
-            <h1 className="text-3xl font-bold mb-6 w-screen">Team Mangement</h1>
-
-            <div className="flex flex-col md:flex-row">
-                {/* Team Info Card */}
-                <CreateTeamCard />
-                {/* Stats Card */}
-                <StatsCard />
-                {/* Team Members Card */}
-            </div>
-        </div>
-    );
+			<div className="grid gap-6 md:grid-cols-2">
+				<CreateTeamCard />
+				<JoinTeamCard />
+			</div>
+		</div>
+	);
 }
