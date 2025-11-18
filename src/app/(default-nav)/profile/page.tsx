@@ -5,6 +5,7 @@ import { getPlayer, getSession } from '@/api/get';
 import { UserInfoCard } from './components/ProfileInfoCard';
 import { TeamInfoCard } from './components/TeamInfoCard';
 import { BadgesCard } from './components/BadgesCard';
+import { GenericPage } from '@/components/generic-page';
 
 
 export default async function ProfilePage() {
@@ -17,16 +18,12 @@ export default async function ProfilePage() {
 	const mePlayer = await getPlayer();
 
 	return (
-		<div className="w-[90vw] mx-auto">
-			<h1 className="text-3xl font-bold">Profile</h1>
-			
-			<br />
-
+		<GenericPage title="Profile">
 			<div className="grid gap-6 md:grid-cols-2">
 				<UserInfoCard player={mePlayer} />
 				<TeamInfoCard />
 				<BadgesCard />
 			</div>
-		</div>
+		</GenericPage>
 	);
 }
