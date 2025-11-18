@@ -47,14 +47,12 @@ export function CreateTeamCard() {
       </CardHeader>
       <CardContent className='mt-4'>
 
-        <div>
-          <p className='text-sm text-muted-foreground mb-1'>Team Name</p>
-          <Input
-          placeholder="Enter Team Name"
-          value={teamName}
-          onChange={(e) => setTeamName(e.target.value)}
-          disabled={isLoading} />
-        </div>
+        <Input
+        label='Team Name'
+        placeholder="Enter Team Name"
+        value={teamName}
+        onChange={(e) => setTeamName(e.target.value)}
+        disabled={isLoading} />
 
         <div className="flex items-center gap-2 mt-2">
           <Checkbox
@@ -111,14 +109,12 @@ export function JoinTeamCard() {
       </CardHeader>
       <CardContent className='mt-4'>
 
-        <div>
-          <p className='text-sm text-muted-foreground mb-1'>Team Code</p>
-          <Input
-          placeholder="Enter Team Code"
-          value={teamCode}
-          onChange={(e) => setTeamCode(e.target.value)}
-          disabled={isLoading} />
-        </div>
+        <Input
+        label='Team Code'
+        placeholder="Enter Team Code"
+        value={teamCode}
+        onChange={(e) => setTeamCode(e.target.value)}
+        disabled={isLoading} />
 
         <p className="mt-2 text-sm text-muted-foreground">
           Ask a team member for the code found at the top of their team page.
