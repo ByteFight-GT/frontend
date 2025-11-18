@@ -12,9 +12,8 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 	return (
 		<div className='lg:mb-4 mb-2'>
 			<div className='flex lg:flex-row flex-col lg:items-center items-start'>
-				<h1 className='lg:text-5xl text-[2.5rem] font-bold'>
+				<h1 className='lg:text-5xl lg:mr-4 text-[2.5rem] font-bold'>
 					<TeamName showTeamTypeBadge={true} teamName={team.name} teamType={team.type} />
-					&nbsp;
 				</h1>
 
 				<div>
@@ -37,7 +36,7 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 			</div>}
 
 			{(team.type == 'TA_BOT') && 
-				<div className='info-banner tTA flex gap-2 items-center mt-2'>
+				<div className='info-banner tTA flex gap-2 items-center mt-4'>
 					<div className='flex-shrink-0'>
 						<InfoIcon className='text-foreground' />
 					</div>
