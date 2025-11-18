@@ -28,7 +28,7 @@ import { TeamPageCard } from "./Card";
 
 import useSWR from "swr";
 import { searchGameMatches } from "@/api/bytefight";
-import { GameMatchDto } from "@/api/model";
+import { GameMatchDto, GameMatchDtoReason } from "@/api/model";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
 
@@ -299,11 +299,11 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
 
     // using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
     // ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
-    case "TEAM_ONE_WIN":
-      thisTeamResult = match.teamOneUuid == thisTeamUuid ? "WON" : "LOST";
+     case "TEAM_ONE_WIN":
+      thisTeamResult = (match.reason == GameMatchDtoReason.VALIDATION) || (match.teamOneUuid == thisTeamUuid ) ? "WON" : "LOST";
       break;
     case "TEAM_TWO_WIN":
-      thisTeamResult = match.teamTwoUuid == thisTeamUuid ? "WON" : "LOST";
+      thisTeamResult = (match.reason != GameMatchDtoReason.VALIDATION) && (match.teamTwoUuid == thisTeamUuid) ? "WON" : "LOST";
       break;
 
     default:
