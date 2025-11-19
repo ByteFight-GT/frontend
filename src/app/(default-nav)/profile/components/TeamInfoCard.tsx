@@ -30,12 +30,12 @@ export function TeamInfoCard() {
 					isLoading?
 						<LoadingBlock text="Loading team..." /> :
 					/* else: */ 
-						<div className="flex flex-col justify-center gap-2 py-4 w-full h-full">
+						<div className="flex flex-col justify-center gap-2 py-4 h-full">
 							<CitrusIcon className="text-4xl mx-auto text-primary" />
 							<p className="text-sm text-muted-foreground text-center">
 								Not part of a team.
 							</p>
-							<Button>
+							<Button className="w-fit mx-auto">
 								<Link href="/team-management">
 									Find or Create one!
 								</Link>
