@@ -5,7 +5,7 @@ import { LeaderboardDTO } from '@/api/model';
 import TeamName from '@/components/team-name';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ScrimmageButton } from '../../team/v2/ScrimmageButton';
-import { EloDisplay } from '@/components/elo-display';
+import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
 import { RankDisplay } from '@/components/rank-display';
 
 type StickyLeaderboardCardProps = {
@@ -31,7 +31,7 @@ export const StickyLeaderboardCard = ({ team, isMyTeam, columnWidths }: StickyLe
 		className='grid items-center text-sm'>
 
 			<div className='p-4 text-xl'>
-				<RankDisplay rank={team.rank} />
+				<RankDisplay rank={team.glicko === GLICKO_UNRATED? null : team.rank} />
 			</div>
 
 			<div className='p-4 w-fit text-xl font-mono'>

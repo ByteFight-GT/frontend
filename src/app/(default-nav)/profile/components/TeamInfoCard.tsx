@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 import { getCurrentTeam } from "@/api/bytefight";
 
-import { EloDisplay } from "@/components/elo-display";
+import { EloDisplay, GLICKO_UNRATED } from "@/components/elo-display";
 import { ErrorBlock } from "@/components/error-block";
 import { LoadingBlock } from "@/components/loading-block";
 import { RankDisplay } from "@/components/rank-display";
@@ -69,7 +69,7 @@ export function TeamInfoCard() {
 		
 						<div className='flex gap-2 flex-wrap items-center'>
 							<EloDisplay value={team.glicko} />
-							{team.rank && <RankDisplay rank={team.rank} />}
+							<RankDisplay rank={team.glicko === GLICKO_UNRATED? null : team.rank} />
 						</div>
 					</div>
 				</div>

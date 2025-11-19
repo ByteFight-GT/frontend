@@ -4,7 +4,7 @@ import React from 'react';
 import './TeamInfoHeader.css';
 import { InfoIcon, MessageCircleMoreIcon } from 'lucide-react';
 import { PublicTeamDto } from '@/api/model';
-import { EloDisplay } from '@/components/elo-display';
+import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
 import { RankDisplay } from '@/components/rank-display';
 import TeamName from '@/components/team-name';
 
@@ -20,10 +20,9 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 					<h2 className='inline-block align-middle lg:text-5xl text-3xl mr-4'>
 						<EloDisplay value={team.glicko} />
 					</h2>
-					{team.rank &&
-						<h2 className='inline-block align-middle lg:text-5xl text-3xl'>
-							<RankDisplay rank={team.rank} />
-						</h2>}
+					<h2 className='inline-block align-middle lg:text-5xl text-3xl'>
+						<RankDisplay rank={((!team.rank) || team.glicko === GLICKO_UNRATED)? null : team.rank} />
+					</h2>
 				</div>
 			</div>
 

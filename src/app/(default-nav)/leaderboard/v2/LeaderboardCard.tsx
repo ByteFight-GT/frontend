@@ -7,7 +7,7 @@ import { TableCell, TableRow } from '@/components/ui/table';
 import TeamName from '@/components/team-name';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ScrimmageButton } from '../../team/v2/ScrimmageButton';
-import { EloDisplay } from '@/components/elo-display';
+import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
 import { RankDisplay } from '@/components/rank-display';
 
 type LeaderboardCardProps = {
@@ -28,7 +28,7 @@ export const LeaderboardCard = React.forwardRef<HTMLTableRowElement, Leaderboard
 				(team.type == 'TA_BOT' ? 'ta-lb-card' : '')}>
 
 				<TableCell className='text-xl'>
-					<RankDisplay rank={team.rank} />
+					<RankDisplay rank={team.glicko === GLICKO_UNRATED? null : team.rank} />
 				</TableCell>
 
 				<TableCell className='w-fit text-xl font-mono'>

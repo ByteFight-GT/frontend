@@ -2,7 +2,7 @@
 
 import { LeaderboardDTO } from '@/api/model';
 import { ScrimmageButton } from '@/app/(default-nav)/team/v2/ScrimmageButton';
-import { EloDisplay } from '@/components/elo-display';
+import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
 import TeamName from '@/components/team-name';
 import { RankDisplay } from '@/components/rank-display';
 import { MessageCircleMoreIcon, UsersIcon } from 'lucide-react';
@@ -25,7 +25,7 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 		`}>
 			<div className='flex items-center'>
 				<div className='text-2xl'>
-					<RankDisplay rank={team.rank} />
+					<RankDisplay rank={team.glicko === GLICKO_UNRATED? null : team.rank} />
 				</div>
 				&ensp;
 				<div className='font-mono text-2xl'>

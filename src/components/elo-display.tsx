@@ -1,5 +1,7 @@
 import React from 'react';
 
+export const GLICKO_UNRATED = -1;
+
 type EloDisplayProps = {
 	value: number | null; // -1 or null = unrated
 	decimalPlaces?: number;
