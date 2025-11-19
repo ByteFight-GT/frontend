@@ -22,13 +22,19 @@ export function BadgesCard() {
 				:!player?
 					<LoadingBlock text="Loading profile badges..." />
 				:/* else: */
-					<div className="flex flex-wrap gap-2">
-						{player.badges.map((badge: string) => (
-							<Badge key={badge} variant="secondary">
-								{badge}
-							</Badge>
-						))}
-					</div>
+					player.badges && player.badges.length > 0? (
+						<div className="flex flex-wrap gap-2">
+							{player.badges.map((badge: string) => (
+								<Badge key={badge} variant="secondary">
+									{badge}
+								</Badge>
+							))}
+						</div>
+					) : (
+						<p className="text-sm text-center text-muted-foreground">
+							No badges earned yet.
+						</p>
+					)
 				}
 			</CardContent>
 		</Card>

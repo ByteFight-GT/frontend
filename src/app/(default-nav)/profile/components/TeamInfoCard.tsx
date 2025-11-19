@@ -26,7 +26,7 @@ export function TeamInfoCard() {
 				</CardHeader>
 				<CardContent className="h-full">
 					{error?
-						<ErrorBlock text="Failed to load team information." /> :
+						<ErrorBlock text="Failed to load team information!" /> :
 					isLoading?
 						<LoadingBlock text="Loading team..." /> :
 					/* else: */ 
