@@ -21,9 +21,26 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 	// WTF??? passing in teamUuid works here, but doing any other string causes it to break.. ??????
 	const { data: glickoHistory, error } = useSWR(teamUuid, () => getGlickoHistory(teamUuid));
 
-	const formattedData = glickoHistory?.map((entry, i) => ({
-		i: glickoHistory.length - i - 1, ...entry,
-	}));
+	const formattedData = glickoHistory?.map((entry, i) => {
+		
+		// computing previous change.
+		// SOMEONE PLEASE MAKE THE FIELDS OF GLICKOHISTORY NON-OPTIONAL!!!!!!!!
+		const prev = glickoHistory[i - 1];
+		let chg = 0;
+		if (entry.glicko !== undefined) {
+			if (i === 0) {
+				chg = entry.glicko - 1500;
+			} else if (prev?.glicko !== undefined) {
+				chg = entry.glicko - prev.glicko;
+			}
+		}
+
+		return {
+			i: glickoHistory.length - i - 1,
+			chg,
+			...entry,
+		};
+	});
 
 	const yAxisRange = React.useMemo(() => {
 		if (!glickoHistory || glickoHistory.length === 0) {
@@ -122,12 +139,20 @@ const CustomTooltip: React.FC<TooltipProps<number, string>> = ({ active, payload
 
 		const realPayload = payload[0].payload;
 
+		const ratingChangeStr = realPayload.chg >= 0 ? `+${Math.round(realPayload.chg)}` : `${Math.round(realPayload.chg)}`;
+		const ratingChangeColor = realPayload.chg >= 0 ? 'hsl(var(--win-color))' : 'hsl(var(--loss-color))';
+
     return (
       <div className="team-elo-chart-tooltip">
 				<div className="team-elo-chart-info-row" key={`${realPayload.name}-${label}`}>
 					<div>
 						<p className="text-primary text-xl font-semibold">
-							{Math.round(realPayload.glicko)}
+							<span className="align-top">
+								{Math.round(realPayload.glicko)}
+							</span>
+							<span className="align-top text-lg font-bold" style={{ color: ratingChangeColor }}>
+								&nbsp;({ratingChangeStr})
+							</span>
 						</p>
 						<p className="text-muted-foreground text-sm">
 							{realPayload.i} {realPayload.i === 1? 'match' : 'matches'} ago
