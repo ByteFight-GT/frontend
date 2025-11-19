@@ -10,7 +10,7 @@ export const EloDisplay = ({ value, decimalPlaces = 0 }: EloDisplayProps) => {
 	const showUnrated = value === null || value === undefined || value === -1;
 
 	return !showUnrated? (
-		<p className='font-bold font-mono w-fit'>
+		<p className='font-bold font-mono w-fit' title={value.toString()}>
 			<span className='text-secondary-foreground'>[</span>
 			<span className='text-primary'>{value.toFixed(decimalPlaces)}</span>
 			<span className='text-secondary-foreground'>]</span>
