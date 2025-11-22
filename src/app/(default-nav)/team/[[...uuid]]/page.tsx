@@ -9,6 +9,7 @@ import { getCurrentTeam, getTeam } from "@/api/bytefight";
 import { getSession } from "@/api/get";
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
 import { AchievementsShowcase } from "../v2/AchievementsShowcase";
+import Link from "next/link";
 
 interface PublicTeamPageProps {
   params: Promise<{ uuid?: string }>;
@@ -37,6 +38,11 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
   return (
     <>
       <div className="team-info-page">
+
+        <Link href="/leaderboard" className="text-secondary-foreground hover:underline">
+          &larr; View Leaderboard
+        </Link>
+
         <TeamPageTop
           team={team}
           session={session}
