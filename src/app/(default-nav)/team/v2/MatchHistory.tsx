@@ -221,11 +221,13 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
       {isLoading ? (
         <LoadingBlock
           text="Loading Matches..."
-        outerStyle={{ minHeight: tablePreviousHeight }} />
+          outerStyle={{ minHeight: tablePreviousHeight }}
+        />
       ) : error ? (
         <ErrorBlock
           text="Failed to Load Matches!"
-        outerStyle={{ minHeight: tablePreviousHeight }} />
+          outerStyle={{ minHeight: tablePreviousHeight }}
+        />
       ) : (
         /* else */ <div
           ref={tableContainerRef}
@@ -276,13 +278,16 @@ export interface MatchHistoryCardProps {
   ourTeamUuid?: string;
   isMyTeam: boolean;
 }
-export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryCardProps) {
+export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistoryCardProps) {
   const opponentTeamName =
     match.teamOneUuid === thisTeamUuid ? match.teamTwoName : match.teamOneName;
   const opponentTeamUuid =
     match.teamOneUuid === thisTeamUuid ? match.teamTwoUuid : match.teamOneUuid;
   
-  const thisTeamSubmissionName = match.teamOneUuid === thisTeamUuid ? match.submissionOneName : match.submissionTwoName;
+    const mySubmissionName =
+    match.teamOneUuid === thisTeamUuid
+      ? match.submissionOneName
+      : match.submissionTwoName;
 
   let thisTeamResult: keyof typeof MATCH_STATUS_COLORS;
   switch (match.status) {
@@ -308,11 +313,19 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryCardProps)
 
     // using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
     // ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
-     case "TEAM_ONE_WIN":
-      thisTeamResult = (match.reason == GameMatchDtoReason.VALIDATION) || (match.teamOneUuid == thisTeamUuid ) ? "WON" : "LOST";
+    case "TEAM_ONE_WIN":
+      thisTeamResult =
+        match.reason == GameMatchDtoReason.VALIDATION ||
+        match.teamOneUuid == thisTeamUuid
+          ? "WON"
+          : "LOST";
       break;
     case "TEAM_TWO_WIN":
-      thisTeamResult = (match.reason != GameMatchDtoReason.VALIDATION) && (match.teamTwoUuid == thisTeamUuid) ? "WON" : "LOST";
+      thisTeamResult =
+        match.reason != GameMatchDtoReason.VALIDATION &&
+        match.teamTwoUuid == thisTeamUuid
+          ? "WON"
+          : "LOST";
       break;
 
     default:
@@ -332,7 +345,8 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryCardProps)
           asLink={true}
           showTeamTypeBadge={false}
           teamName={opponentTeamName}
-        teamUuid={opponentTeamUuid} />
+          teamUuid={opponentTeamUuid}
+        />
       </td>
 
       <td>
@@ -348,9 +362,7 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryCardProps)
         </div>
       </td>
 
-      <td className="match-history-card-info">
-        {thisTeamSubmissionName || "N/A"}
-      </td>
+      {isMyTeam && <td className="match-history-card-info">{mySubmissionName || 'N/A'}</td>}
 
       <td className="match-history-card-info">{match.reason}</td>
 
