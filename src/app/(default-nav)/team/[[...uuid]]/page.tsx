@@ -48,7 +48,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
 
         <div className="team-page-cards-layout">
           <div className="lg:row-span-3 lg:row-start-1 row-start-3 lg:col-start-1 col-start-1">
-            <MatchHistory teamUuid={targetUuid} />
+            <MatchHistory teamUuid={targetUuid} isMyTeam={isMyTeam} />
           </div>
 
           <div className="lg:row-start-1 row-start-1 lg:col-start-2 col-start-1">

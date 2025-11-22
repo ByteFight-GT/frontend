@@ -61,7 +61,11 @@ function getSearchedLogsPage(
   });
 }
 
-export function MatchHistory({ teamUuid }: { teamUuid: string }) {
+interface MatchHistoryProps {
+  teamUuid: string;
+  isMyTeam: boolean;
+}
+export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
   const tableContainerRef = React.useRef<HTMLDivElement>(null);
   // to keep height of the left card consistent during loading/error states
   const [tablePreviousHeight, setTablePreviousHeight] =
@@ -235,6 +239,7 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
                     key={match.uuid}
                     match={match}
                     thisTeamUuid={teamUuid}
+                    isMyTeam={isMyTeam}
                   />
                 ))}
               </tbody>
@@ -265,16 +270,20 @@ export function MatchHistory({ teamUuid }: { teamUuid: string }) {
   );
 }
 
-export interface MatchHistoryProps {
+export interface MatchHistoryCardProps {
   match: GameMatchDto;
   thisTeamUuid: string;
   ourTeamUuid?: string;
+  isMyTeam: boolean;
 }
-export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
+export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryCardProps) {
   const opponentTeamName =
     match.teamOneUuid === thisTeamUuid ? match.teamTwoName : match.teamOneName;
   const opponentTeamUuid =
     match.teamOneUuid === thisTeamUuid ? match.teamTwoUuid : match.teamOneUuid;
+  
+  const thisTeamSubmissionName = match.teamOneUuid === thisTeamUuid ? match.submissionOneName : match.submissionTwoName;
+
   let thisTeamResult: keyof typeof MATCH_STATUS_COLORS;
   switch (match.status) {
     case "DRAW":
@@ -340,6 +349,10 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryProps) {
         >
           {thisTeamResult}
         </div>
+      </td>
+
+      <td className="match-history-card-info">
+        {thisTeamSubmissionName || "N/A"}
       </td>
 
       <td className="match-history-card-info">{match.reason}</td>
