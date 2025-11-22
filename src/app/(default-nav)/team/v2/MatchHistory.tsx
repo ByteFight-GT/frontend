@@ -340,7 +340,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
         window.open(replayLink, "_blank");
       }}
     >
-      <td className="ellipsis">
+      <td className="overflow-x-hidden ellipsis max-w-48">
         <TeamName
           asLink={true}
           showTeamTypeBadge={false}
