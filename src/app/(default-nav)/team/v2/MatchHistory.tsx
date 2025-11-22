@@ -308,7 +308,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
       break;
 
     case "RESCHEDULING":
-      thisTeamResult = "RESCHEDULING";
+      thisTeamResult = "RESCHED";
       break;
 
     // using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
@@ -349,7 +349,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
         />
       </td>
 
-      <td>
+      <td className="w-24">
         <div
           className="match-history-card-statustext"
           style={

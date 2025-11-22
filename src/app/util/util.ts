@@ -5,7 +5,7 @@ export const MATCH_STATUS_COLORS = {
 	'DRAW': 'var(--draw-color)',
 	'WAITING': 'var(--primary)',
 	'RUNNING': 'var(--primary)',
-	'RESCHEDULING': 'var(--primary)',	
+	'RESCHED': 'var(--primary)',	
 	'UNKNOWN': 'var(--muted-foreground)',
 } as const;
 

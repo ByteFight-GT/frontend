@@ -21,7 +21,7 @@
 .match-history-card-statustext {
 	color: hsl(var(--color));
 	background-color: hsla(var(--color) / 0.2);
-	padding: 0.1rem 0.2rem;
+	padding: 0.1rem 0rem;
 	border-radius: var(--radius2);
 	font-weight: 700;
 	text-align: center;
