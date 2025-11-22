@@ -82,7 +82,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     React.useState<string>("");
 
   const [filterMatchType, setFilterMatchType] =
-    React.useState<MatchType_t>("ALL");
+    React.useState<MatchType_t>("LADDER");
   const [filterMap, setFilterMap] = React.useState<Map_t | "">("");
 
   const computeSwrKey = React.useCallback(() => {
