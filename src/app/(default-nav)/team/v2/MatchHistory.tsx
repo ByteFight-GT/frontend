@@ -327,10 +327,7 @@ export function MatchHistoryCard({ match, thisTeamUuid }: MatchHistoryCardProps)
         window.open(replayLink, "_blank");
       }}
     >
-      <td
-        onClick={(e) => e.stopPropagation()}
-        className="text-nowrap text-ellipsis overflow-hidden"
-      >
+      <td className="ellipsis">
         <TeamName
           asLink={true}
           showTeamTypeBadge={false}

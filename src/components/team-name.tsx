@@ -26,12 +26,14 @@ export default function TeamName({
     <span className='inline-flex items-center'>
       {asLink && teamUuid? (
         <Link 
+        onClick={e => e.stopPropagation()}
         href={`/team/${teamUuid}`} 
         className='hover:underline text-[hsl(var(--complementary))] font-semibold'>
           {teamName}
         </Link>
       ) : (
-        <span className='font-semibold'>
+        <span 
+          className='font-semibold'>
           {teamName}
         </span>
       )}
