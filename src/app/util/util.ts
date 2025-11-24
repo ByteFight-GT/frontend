@@ -11,10 +11,12 @@ export const MATCH_STATUS_COLORS = {
 
 export function formatDateTime(dateTimeString: string) {
 	const options: Intl.DateTimeFormatOptions = {
-		month: 'long',
+		month: 'short',
+		year: 'numeric',
 		day: 'numeric',
 		hour: 'numeric',
 		minute: 'numeric',
+		timeZoneName: 'short'
 	};
 	const date = new Date(dateTimeString);
 	return date.toLocaleString(undefined, options);
