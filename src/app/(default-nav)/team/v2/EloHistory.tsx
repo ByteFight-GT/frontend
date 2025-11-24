@@ -1,46 +1,49 @@
 'use client';
 
 import React from "react";
-import { AreaChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps, Area, CartesianGrid } from "recharts";
+import { AreaChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps, Area, CartesianGrid, ReferenceArea } from "recharts";
 import useSWR from "swr";
 import { getGlickoHistory } from "@/api/bytefight";
 import './EloHistory.css';
 import { TeamPageCard } from "./Card";
-import { getAxisTickmarks, toNiceNumber } from "../../../util/util";
+import { formatDateTime, getAxisTickmarks, toNiceNumber } from "../../../util/util";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
+import { FormattedGlickoHistory } from "../types";
 
 /** how much the rating chart y-axis extends outward past min/max rating (in elo) */
 const Y_AXIS_PADDING = 50; 
 
+const DEFAULT_ELO = 1500;
+
 /** idk lmao, just setting this for if theres no matches ig. (doesnt rlly matter) */
-const DEFAULT_AXIS_RANGE = [0, 1000];
+const DEFAULT_AXIS_RANGE = [DEFAULT_ELO - 100, DEFAULT_ELO + 100];
+
+
 
 export function EloGraph({ teamUuid }: { teamUuid: string }) {
-
-	// WTF??? passing in teamUuid works here, but doing any other string causes it to break.. ??????
 	const { data: glickoHistory, error } = useSWR(teamUuid, () => getGlickoHistory(teamUuid));
-
-	const formattedData = glickoHistory?.map((entry, i) => {
-		
-		// computing previous change.
-		// SOMEONE PLEASE MAKE THE FIELDS OF GLICKOHISTORY NON-OPTIONAL!!!!!!!!
-		const prev = glickoHistory[i - 1];
-		let chg = 0;
-		if (entry.glicko !== undefined) {
-			if (i === 0) {
-				chg = entry.glicko - 1500;
-			} else if (prev?.glicko !== undefined) {
-				chg = entry.glicko - prev.glicko;
+	const formattedData: FormattedGlickoHistory[] = React.useMemo(() => (
+		glickoHistory?.map((entry, i) => {
+			// computing previous change.
+			// SOMEONE PLEASE MAKE THE FIELDS OF GLICKOHISTORY NON-OPTIONAL!!!!!!!!
+			const prev = glickoHistory[i - 1];
+			let chg = 0;
+			if (entry.glicko !== undefined) {
+				if (i === 0) {
+					chg = entry.glicko - DEFAULT_ELO;
+				} else if (prev?.glicko !== undefined) {
+					chg = entry.glicko - prev.glicko;
+				}
 			}
-		}
 
-		return {
-			i: glickoHistory.length - i - 1,
-			chg,
-			...entry,
-		};
-	});
+			return {
+				i: glickoHistory.length - i - 1,
+				chg,
+				...entry,
+			};
+		}) || []
+	), [glickoHistory]);
 
 	const yAxisRange = React.useMemo(() => {
 		if (!glickoHistory || glickoHistory.length === 0) {
@@ -63,11 +66,31 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 		return getAxisTickmarks(yAxisRange[0], yAxisRange[1], ticksDist);
 	}, [yAxisRange]);
 
+	// handling dragging to show elo change over a timerange. both null = not currently dragging.
+	const [mouseDragStartX, setMouseDragStartX] = React.useState<number | null>(null);
+	const [mouseDragCurrX, setMouseDragCurrX] = React.useState<number | null>(null);
+
 	return (
 		<TeamPageCard title="Elo History" className="lg:h-[32rem] h-96">
 			{glickoHistory? (
 				<ResponsiveContainer>
-					<AreaChart margin={{left: -60, top: 10, bottom: 20}} data={formattedData}>
+					<AreaChart 
+					onMouseDown={e => {
+						if (e.activeLabel !== undefined) {
+							// typescript thinks its a string even though its actually a number lmao
+							setMouseDragStartX(parseInt(e.activeLabel));
+						}
+					}}
+					onMouseUp={() => {
+						setMouseDragStartX(null);
+						setMouseDragCurrX(null);
+					}}
+					onMouseMove={e => {
+						if (mouseDragStartX !== null && e.activeLabel) {
+							setMouseDragCurrX(parseInt(e.activeLabel));
+						}
+					}} 
+					margin={{left: -60, top: 10, bottom: 20}} data={formattedData}>
 
 						<Area 
 						animationDuration={500}
@@ -78,7 +101,6 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 						fillOpacity={0.1}
 						strokeWidth={2}
 						dot={false} />
-
 
 						<XAxis 
 						dataKey="i" 
@@ -109,6 +131,14 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 							}
 						}} />
 
+						{mouseDragStartX !== null && mouseDragCurrX !== null && (
+							<ReferenceArea 
+							x1={mouseDragStartX}
+							x2={mouseDragCurrX}
+							fill="hsl(var(--primary))"
+							fillOpacity={0.1} />
+						)}
+
 						<Tooltip 
 						cursor={{
 							stroke: 'hsl(var(--primary))',
@@ -118,8 +148,11 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 						}} 
 						animationDuration={0} 
 						animationEasing="linear" 
-						content={<CustomTooltip />} />
-
+						content={
+							<CustomTooltip 
+							dragStartData={mouseDragStartX !== null? formattedData.at(-mouseDragStartX - 1) : undefined} 
+							dragEndData={mouseDragCurrX !== null? formattedData.at(-mouseDragCurrX - 1) : undefined} />
+						} />
 					</AreaChart>
 				</ResponsiveContainer>
 			) : error? (
@@ -131,37 +164,51 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 	);
 }
 
+interface CustomTooltipProps extends TooltipProps<string, string> {
+	dragStartData?: FormattedGlickoHistory;
+	dragEndData?: FormattedGlickoHistory;
+}
 /**
  * Thing that shows up when you hover over the elo graph
  */
-const CustomTooltip: React.FC<TooltipProps<number, string>> = ({ active, payload, label }) => {
-  if (active && payload?.length) {
+function CustomTooltip(props: CustomTooltipProps): React.ReactNode {
+  if (props.active && props.payload?.length) {
 
-		const realPayload = payload[0].payload;
+		const realPayload = props.payload[0].payload;
 
-		const ratingChangeStr = realPayload.chg >= 0 ? `+${Math.round(realPayload.chg)}` : `${Math.round(realPayload.chg)}`;
-		const ratingChangeColor = realPayload.chg >= 0 ? 'hsl(var(--win-color))' : 'hsl(var(--loss-color))';
+		let ratingChangeStr; 
+		let ratingChangeColor;
+		if (props.dragStartData && props.dragEndData) {
+			const change = props.dragEndData.glicko! - props.dragStartData.glicko!;
+			ratingChangeStr = change >= 0 ? `+${Math.round(change)}` : `${Math.round(change)}`;
+			ratingChangeColor = change >= 0 ? 'hsl(var(--win-color))' : 'hsl(var(--loss-color))';
+		} else {
+			ratingChangeStr = realPayload.chg >= 0 ? `+${Math.round(realPayload.chg)}` : `${Math.round(realPayload.chg)}`;
+			ratingChangeColor = realPayload.chg >= 0 ? 'hsl(var(--win-color))' : 'hsl(var(--loss-color))';
+		} 
 
     return (
       <div className="team-elo-chart-tooltip">
-				<div className="team-elo-chart-info-row" key={`${realPayload.name}-${label}`}>
-					<div>
-						<p className="text-primary text-xl font-semibold">
-							<span className="align-top">
-								{Math.round(realPayload.glicko)}
-							</span>
-							<span className="align-top text-lg font-bold" style={{ color: ratingChangeColor }}>
-								&nbsp;({ratingChangeStr})
-							</span>
-						</p>
-						<p className="text-muted-foreground text-sm">
-							{realPayload.i} {realPayload.i === 1? 'match' : 'matches'} ago
-						</p>
-						<p className="text-muted-foreground text-sm">
-							{new Date(realPayload.saveDate).toLocaleString()}
-						</p>
-					</div>
-				</div>
+				<p className="text-primary text-xl font-semibold">
+					<span className="align-top">
+						{Math.round(realPayload.glicko)}
+					</span>
+					<span className="align-top text-lg font-bold" style={{ color: ratingChangeColor }}>
+						&nbsp;({ratingChangeStr})
+					</span>
+				</p>
+				<p className="text-muted-foreground text-sm">
+					{props.dragStartData && props.dragEndData?
+						<>{props.dragStartData.i} &rarr; {props.dragEndData.i}</>
+					:
+						realPayload.i
+					}
+					&nbsp;
+					{realPayload.i === 1? 'match' : 'matches'} ago
+				</p>
+				<p className="text-muted-foreground text-sm">
+					{formatDateTime(realPayload.saveDate)}
+				</p>
       </div>
     );
   }

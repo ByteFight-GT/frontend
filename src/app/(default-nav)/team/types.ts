@@ -1,3 +1,5 @@
+import { GlickoHistoryDTO } from "@/api/model";
+
 export const MATCH_TYPES = {
   'ALL': "All",
   'LADDER': "Ladder",
@@ -24,3 +26,8 @@ export const MAPS = [
   "attrition"
 ] as const;
 export type Map_t = typeof MAPS[number];
+
+export type FormattedGlickoHistory = {
+  i: number; // # matches ago (0 = most recent
+  chg: number; // change in glicko from previous entry
+} & GlickoHistoryDTO;
