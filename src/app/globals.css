@@ -66,6 +66,7 @@
     --navbar-bottomMargin: min(12vh, 6rem); /* spacing underneath navbar */
     --navbar-topMargin: min(2vh, 1rem); /* dist from top of viewport */
 
+    --sponsor-supporter-tier: 60 1% 61%;
     --sponsor-challenger-tier: 343 78% 53%;  
     --sponsor-champion-tier: 316 99% 61%;
   }
