@@ -28,6 +28,7 @@ export const MAPS = [
 export type Map_t = typeof MAPS[number];
 
 export type FormattedGlickoHistory = {
-  i: number; // # matches ago (0 = most recent
+  i: number // actual index. 0 = oldest
+  numAgo: number; // # matches ago (basically opposite of index) (1 = most recent)
   chg: number; // change in glicko from previous entry
 } & GlickoHistoryDTO;
