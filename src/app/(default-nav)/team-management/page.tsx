@@ -13,7 +13,7 @@ export default async function TeamManagementPage() {
 	}
 		
 	return (
-		<GenericPage title="Team Management">
+		<GenericPage titleEle="Team Management">
 			<div className="grid gap-6 md:grid-cols-2">
 				<CreateTeamCard />
 				<JoinTeamCard />

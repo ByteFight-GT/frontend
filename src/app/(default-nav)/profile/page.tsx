@@ -18,7 +18,7 @@ export default async function ProfilePage() {
 	const mePlayer = await getPlayer();
 
 	return (
-		<GenericPage title="Profile">
+		<GenericPage titleEle="Profile">
 			<div className="grid gap-6 md:grid-cols-2">
 				<UserInfoCard player={mePlayer} />
 				<TeamInfoCard />
