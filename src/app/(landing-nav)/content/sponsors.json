@@ -3,18 +3,21 @@
 		"name": "Millennium",
 		"link": "https://www.mlp.com/",
 		"logo": "logo-mlp.png",
+		"desc": "Millennium is a global, diversified alternative investment firm. With over $81 billion AUM, Millennium leverages cutting-edge quantitative and discretionary strategies across hundreds of independent investment teams.",
 		"tier": 2
 	},
 	{
 		"name": "Georgia Tech Student Foundation",
 		"link": "https://gtsf.gatech.edu/",
 		"logo": "logo-gtsf.jpg",
+		"desc": "The Georgia Tech Alumni Association's Student Foundation provides up to $40,000 in funding for student initiatives each semester, offering opportunities for professional development, philanthropy, and strong leadership among its members.",
 		"tier": 2
 	},
 	{
 		"name": "AI @ GT",
 		"link": "https://www.aigatech.org/",
 		"logo": "logo-aigt.png",
-		"tier": 2
+		"desc": "Ai@GT is Georgia Tech's premier student AI organization, fostering innovation through research, workshops, hackathons, and compute infrastructure for interested students of all levels!",
+		"tier": 1
 	}
 ]

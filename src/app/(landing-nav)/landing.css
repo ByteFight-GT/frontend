@@ -32,3 +32,12 @@
 	box-shadow: 0 -10px 50px 10px hsl(var(--themecolor)/0.9);
 }
 
+.sponsor-card {
+	display: flex;
+	flex-direction: column;
+	background-color: hsl(var(--background));
+	border: 1px solid hsl(var(--border));
+	box-shadow: 0 4px 30px hsl(var(--shadow)/0.1);
+	border-radius: var(--radius);
+	overflow: hidden;
+}
