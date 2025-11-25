@@ -1,0 +1,71 @@
+[
+	{
+		"date": "Dec 1, 2025",
+		"title": "Registration Opens",
+		"description": "Registration opens for the Spring 2026 competition!",
+		"type": "registration"
+	},
+	{
+		"date": "Feb, TBD",
+		"title": "Info Session",
+		"description": "Meet sponsors, drop off resumes, and get information about prizes, the games, and more!",
+		"type": "ceremony"
+	},
+	{
+		"date": "Mar 6",
+		"title": "Opening Ceremony",
+		"description": "Official start of the ByteFight 2026 competition season. Good Luck!!",
+		"type": "ceremony",
+		"emph": true
+	},
+	{
+		"date": "Mar 6 - 13",
+		"title": "Week 1",
+		"description": "First week of competitive matches",
+		"type": "week"
+	},
+	{
+		"date": "Mar 13 - 19",
+		"title": "Week 2",
+		"description": "Second week of competitive matches",
+		"type": "week"
+	},
+	{
+		"date": "Mar 19, 8pm EST",
+		"title": "Submissions Locked for Mid-Season Tournament",
+		"description": "Deadline for bot submissions before mid-season tournament",
+		"type": "deadline"
+	},
+	{
+		"date": "Mar 20",
+		"title": "Mid-Season Tournament",
+		"description": "Mid-season tournament",
+		"type": "tournament",
+		"emph": true
+	},
+	{
+		"date": "Mar 20 - 27",
+		"title": "Week 3",
+		"description": "Third week of competitive matches",
+		"type": "week"
+	},
+	{
+		"date": "Mar 27 - Apr 2",
+		"title": "Week 4",
+		"description": "Fourth week of competitive matches",
+		"type": "week"
+	},
+	{
+		"date": "Apr 2, 8pm EST",
+		"title": "Final Submissions Due",
+		"description": "Deadline for bot submissions before final tournament",
+		"type": "deadline"
+	},
+	{
+		"date": "Apr 3",
+		"title": "Final Tournament and Conference",
+		"description": "Top eligible teams by rating will be invited to the championship tournament and closing ceremony!",
+		"type": "tournament",
+		"emph": true
+	}
+]

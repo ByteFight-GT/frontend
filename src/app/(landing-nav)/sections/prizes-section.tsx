@@ -1,7 +1,7 @@
 'use client';
 
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import prizes from '../content/prizes.json';
+import prizes from '@/content/prizes.json';
 
 export const PrizesSection = () => {
 	return (

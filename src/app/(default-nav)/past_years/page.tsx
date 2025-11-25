@@ -7,6 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Play, BookOpen, GraduationCap, ExternalLink } from "lucide-react";
 
+import pastYearsData from "@/content/past_years.json";
+
 type YearEntry = {
   year: number;
   title: string;
@@ -19,32 +21,6 @@ type YearEntry = {
   docsRoute?: string; // route to push to with router.push(...)
   lecturesUrl?: string;
 };
-
-const pastYears: YearEntry[] = [
-  {
-    year: 2025,
-    title: "ByteFight 2025: Snake",
-    videos: [
-      {
-        label: "Watch the 2025 Final Tournament here!",
-        url: "https://www.youtube.com/watch?v=YMaVsT0gEHE", // replace with real URL
-      },
-      {
-        label: "Watch the 2025 Mid Season Tournament here!",
-        url: "https://www.youtube.com/watch?v=NDk6TRl0CYY&t=1565s", // replace with real URL
-      },
-    ],
-    // keep the exact copy you provided; stored as simple HTML so we can preserve line breaks
-    descriptionHtml: `
-      <p>Welcome to Georgia Tech's inaugural ByteFight competition! In the distant future, the digital world is overrun with hyper-intelligent cyber-serpents. They hurtle across the neon landscape in a scramble for domination, constrained only by their programmed protocols: Consume. Grow. Survive.</p><br/>
-      <p><strong>This is ByteFight 2025: Snake.</strong></p>
-    `,
-    docsRoute: "/game-docs/Snake_2024/index.html",
-    lecturesUrl:
-      "https://www.youtube.com/watch?v=GpGqJbBeRnY&list=PLj12cZjIhD06kLfmWMmulYLezoRuz5fqr", // replace with the real lectures URL or route
-  },
-  // Add more years here — just append another object to this array
-];
 
 export default function PastYears() {
   const router = useRouter();
@@ -66,7 +42,7 @@ export default function PastYears() {
 
       {/* Year Cards */}
       <div className="grid grid-cols-1 gap-8">
-        {pastYears.map((entry) => (
+        {pastYearsData.map((entry: YearEntry) => (
           <Card
             key={entry.year}
             className="bg-card border-2 border-border rounded-xl p-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:border-primary/50 overflow-hidden group"

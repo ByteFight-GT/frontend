@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
-import sponsors from '../content/sponsors.json';
+import sponsors from '@/content/sponsors.json';
 import { Button } from '@/components/ui/button';
 import { ArrowUpRightIcon } from 'lucide-react';
 import { SponsorTierBadge } from '@/components/sponsor-tier';

@@ -4,106 +4,9 @@ import { GenericPage } from "@/components/generic-page";
 import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
 
+import devsData from "@/content/devs.json";
+
 export default function DevsPage() {
-  const developers = [
-    {
-      name: "Roopjeet Singh",
-      role: "President",
-      image: "/Devs_images/Roopjeet.jpeg",
-      linkedin: "https://www.linkedin.com/in/roopjeet-singh-166a3127b/",
-    },
-    {
-      name: "Marianna Cao",
-      role: "President",
-      image: "/Devs_images/Marianna.jpeg",
-      linkedin: "https://www.linkedin.com/in/mariannacao/",
-    },
-    {
-      name: "Jaeheon Shim",
-      role: "Infrastructure Lead",
-      image: "/Devs_images/Jaeheon.jpeg",
-      linkedin: "https://www.linkedin.com/in/jaeheonshim/",
-    },
-    {
-      name: "Michael Sheng",
-      role: "Frontend Lead",
-      image: "/Devs_images/Michael.jpg",
-      linkedin: "https://www.linkedin.com/in/msh379/",
-    },
-    {
-      name: "Tanishq Punj",
-      role: "Backend Developer, Outreach",
-      image: "/Devs_images/Tanishq.jpeg",
-      linkedin: "https://www.linkedin.com/in/tanishq-punj-64b928244/",
-    },
-    {
-      name: "Ioannis Mermigkas",
-      role: "Infrastructure Developer",
-      image: "/Devs_images/JohnM.jpg",
-      linkedin: "https://www.linkedin.com/in/john-mermigkas-61997117b/",
-    },
-    {
-      name: "Henry Liao",
-      role: "Founder & Advisor (Engine & Client)",
-      image: "/Devs_images/Henry.jpeg",
-      linkedin: "https://www.linkedin.com/in/henry-l-890470198/",
-    }
-  ];
-
-  const alumni = [
-    {
-      name: "Tyler Kwok",
-      role: "Founder & Advisor (Infrastructure & Frontend)",
-      image: "/Devs_images/Tyler.jpeg",
-      linkedin: "https://www.linkedin.com/in/tylerkwok/",
-    },
-    {
-      name: "Miguel Schlicht",
-      role: "Infrastructure & Frontend Developer",
-      image: "/Devs_images/MiguelS.jpg",
-      linkedin: "https://www.linkedin.com/in/miguel-schlicht/",
-    },
-    {
-      name: "Revanth Reddy",
-      role: "Frontend Developer",
-      image: "/Devs_images/Revanth.jpg",
-      linkedin: "https://www.linkedin.com/in/revbr/",
-    },
-    {
-      name: "Alex Thummalapalli",
-      role: "Frontend Developer",
-      image: "/Devs_images/AlexT.jpg",
-      linkedin: "https://www.linkedin.com/in/alext101/",
-    },
-  ];
-
-
-  const advisors = [
-    {
-      name: "Abrahim Ladha",
-      role: "Main Advisor",
-      image: "/Devs_images/Ladha.jpg",
-      linkedin: "https://faculty.cc.gatech.edu/~ladha/",
-    },
-    {
-      name: "Pedro Feijoo-Garcia",
-      role: "Research Mentor",
-      image: "/Devs_images/PFeijooGarcia.jpeg",
-      linkedin: "https://www.pfeijoo.com/",
-    },
-    {
-      name: "Aaron Hillegass",
-      role: "Academic Collaborator",
-      image: "/Devs_images/hillegass.jpg",
-      linkedin: "https://www.linkedin.com/in/aaronhillegass/",
-    },
-    {
-      name: "Thad Starner",
-      role: "Academic Collaborator",
-      image: "/Devs_images/starner.jpg",
-      linkedin: "https://faculty.cc.gatech.edu/~thad/",
-    },
-  ];
 
   return (
     <GenericPage 
@@ -112,7 +15,7 @@ export default function DevsPage() {
     subtitleEle="Meet the talented developers behind ByteFight!">
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-        {developers.map((dev, index) => (
+        {devsData.devs.map((dev, index) => (
           <Card
             key={index}
             className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer"
@@ -163,7 +66,7 @@ export default function DevsPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-        {alumni.map((alum, index) => (
+        {devsData.alumni.map((alum, index) => (
           <Card
             key={index}
             className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer"
@@ -214,7 +117,7 @@ export default function DevsPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-        {advisors.map((advisor, index) => (
+        {devsData.advisors.map((advisor, index) => (
           <Card
             key={index}
             className="bg-background border rounded-lg p-6 shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer"
