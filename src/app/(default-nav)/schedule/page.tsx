@@ -42,7 +42,7 @@ export default function SchedulePage() {
               </div>
 
               <div className={`
-                flex flex-col lg:flex-row justify-between gap-4 p-4 rounded-lg bg-secondary flex-1 border shadow-sm 
+                flex flex-col lg:flex-row justify-between gap-4 p-6 rounded-lg bg-secondary flex-1 border shadow-sm 
                 ${event.emph? 'border-[hsl(var(--gold))]' : 'border-border'}
               `}>
                 <div>
