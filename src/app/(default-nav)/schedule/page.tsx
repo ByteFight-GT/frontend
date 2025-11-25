@@ -1,6 +1,7 @@
 "use client";
 
 import { GenericPage } from "@/components/generic-page";
+import Link from "next/link";
 
 export default function SchedulePage() {
   const scheduleEvents = [
@@ -99,7 +100,9 @@ export default function SchedulePage() {
     titleEle="Schedule"
     subtitleEle="Important dates and events for the Spring 2026 ByteFight competition season!">
       <div className="relative">
-        <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-muted"></div>
+
+        {/* the vertical line */}
+        <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-muted" />
 
         <div className="space-y-8">
           {scheduleEvents.map((event, index) => (
@@ -123,6 +126,23 @@ export default function SchedulePage() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="bg-[hsl(var(--secondary-background))] p-8 rounded-lg shadow-sm mt-8">
+        <h3 className="text-4xl font-bold text-center text-muted-foreground">More... ByteFight...</h3>
+        <p className="text-center text-muted-foreground mt-2">
+          ByteFight is here to stay! Stay tuned for competitions each year, as well as any mini competitions we host in collaboration with GT classes.
+          <br />
+          For more updates, join our&nbsp;
+          <Link
+          href="https://discord.gg/uakrHEcAaN"
+          target="_blank"
+          rel="noopener noreferrer">
+            <span className="text-[hsl(var(--complementary))]">
+              Discord
+            </span>
+          </Link>!
+        </p>
       </div>
     </GenericPage>
   );
