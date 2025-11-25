@@ -1,7 +1,7 @@
 .team-page-card {
 	display: flex;
 	flex-direction: column;
-	background-color: hsl(var(--secondary-background));
+	background-color: hsl(var(--secondary));
 	border: 1px solid hsl(var(--border));
 	border-radius: var(--radius);
 	padding: 0.75rem;

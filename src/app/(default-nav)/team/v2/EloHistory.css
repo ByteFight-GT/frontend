@@ -1,6 +1,6 @@
 .team-elo-chart-tooltip {
 	user-select: none;
-	background-color: hsl(var(--secondary-background));
+	background-color: hsl(var(--secondary));
 	border: 1px solid hsl(var(--border));
 	border-radius: var(--radius);
 	padding: 0.25rem 0.5rem;

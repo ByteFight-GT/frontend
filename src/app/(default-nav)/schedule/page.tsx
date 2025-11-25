@@ -42,7 +42,7 @@ export default function SchedulePage() {
               </div>
 
               <div className={`
-                flex flex-col lg:flex-row justify-between gap-4 p-4 rounded-lg bg-[hsl(var(--secondary-background))] flex-1 border shadow-sm 
+                flex flex-col lg:flex-row justify-between gap-4 p-4 rounded-lg bg-secondary flex-1 border shadow-sm 
                 ${event.emph? 'border-[hsl(var(--gold))]' : 'border-border'}
               `}>
                 <div>
@@ -58,7 +58,7 @@ export default function SchedulePage() {
         </div>
       </div>
 
-      <div className="bg-[hsl(var(--secondary-background))] p-8 rounded-lg shadow-sm mt-8">
+      <div className="bg-secondary p-8 rounded-lg shadow-sm mt-8">
         <h3 className="text-4xl font-bold text-center text-muted-foreground">More... ByteFight...</h3>
         <p className="text-center text-muted-foreground mt-2">
           ByteFight is here to stay! Stay tuned for competitions each year, as well as any mini competitions we host in collaboration with GT classes.

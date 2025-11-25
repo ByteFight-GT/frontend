@@ -12,7 +12,6 @@
   :root {
     --themecolor: 0 0 100%;
     --background: 0 0% 100%;
-    --secondary-background: 225 10% 95%;
     --foreground: 20 14% 4%;
     --card: 0 0% 100%;
     --card-foreground: 20 14% 4%;
@@ -25,7 +24,7 @@
 
     --complementary: 240 40% 60%;
 
-    --secondary: 60 4.8% 96%;
+    --secondary: 225 10% 95%;
     --secondary-foreground: 24 10% 18%;
     
     --muted: 60 4.8% 96%;
@@ -74,7 +73,6 @@
   .dark {
     --themecolor: 0 0% 0%; /* black */
     --background: 20 6% 6%;
-    --secondary-background: 20 2% 10%;
     --foreground: 60 9% 95%;
     --card: 20 14% 4%;
     --card-foreground: 60 9% 95%;
@@ -83,7 +81,7 @@
     --primary: 48 96% 55%;
     --primary2: 32 88% 40%;
     --primary-foreground: 26 83% 14%;
-    --secondary: 12 6.5% 15%;
+    --secondary: 20 2% 10%;
     --secondary-foreground: 60 5% 75%;
     --muted: 12 6.5% 15%;
     --muted-foreground: 320 2% 50%;

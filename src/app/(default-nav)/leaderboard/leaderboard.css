@@ -32,7 +32,7 @@
 }
 
 .sticky-lb-card {
-	background-color: hsl(var(--secondary-background));
+	background-color: hsl(var(--secondary));
 	border-radius: var(--radius);
 	border: 1px solid hsl(var(--gold));
 	box-sizing: border-box;
