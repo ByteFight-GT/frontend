@@ -1,76 +1,78 @@
 "use client";
 
 import { GenericPage } from "@/components/generic-page";
-import { Card, CardContent } from "@/components/ui/card";
 
 export default function SchedulePage() {
   const scheduleEvents = [
     {
-      date: "December 1",
+      date: "Dec 1, 2025",
       title: "Registration Opens",
-      description: "Teams can begin registering for the competition",
+      description: "Registration opens for the Spring 2026 competition!",
       type: "registration",
     },
     {
-      date: "February, TBD",
+      date: "Feb, TBD",
       title: "Info Session",
       description:
         "Meet sponsors, drop off resumes, and get information about prizes, the games, and more!",
       type: "ceremony",
     },
     {
-      date: "March 6",
+      date: "Mar 6",
       title: "Opening Ceremony",
-      description: "Official start of the ByteFight 2026 competition season",
+      description: "Official start of the ByteFight 2026 competition season. Good Luck!!",
       type: "ceremony",
+      emph: true,
     },
     {
-      date: "March 6 - March 13",
+      date: "Mar 6 - 13",
       title: "Week 1",
       description: "First week of competitive matches",
       type: "week",
     },
     {
-      date: "March 13 - March 19",
+      date: "Mar 13 - 19",
       title: "Week 2",
       description: "Second week of competitive matches",
       type: "week",
     },
     {
-      date: "March 19, 8 PM",
-      title: "Submissions Locked for Mid Season Tournament",
+      date: "Mar 19, 8pm EST",
+      title: "Submissions Locked for Mid-Season Tournament",
       description: "Deadline for bot submissions before mid-season tournament",
       type: "deadline",
     },
     {
-      date: "March 20",
-      title: "Mid Season Tournament",
+      date: "Mar 20",
+      title: "Mid-Season Tournament",
       description: "Mid-season tournament",
       type: "tournament",
+      emph: true,
     },
     {
-      date: "March 20 - March 27",
+      date: "Mar 20 - 27",
       title: "Week 3",
       description: "Third week of competitive matches",
       type: "week",
     },
     {
-      date: "March 27 - April 2",
+      date: "Mar 27 - Apr 2",
       title: "Week 4",
       description: "Fourth week of competitive matches",
       type: "week",
     },
     {
-      date: "April 2, 8 PM",
-      title: "Submissions Locked for Final Tournament",
+      date: "Apr 2, 8pm EST",
+      title: "Final Submissions Due",
       description: "Deadline for bot submissions before final tournament",
       type: "deadline",
     },
     {
-      date: "April 3",
-      title: "Final Conference and Final Tournament",
-      description: "Championship tournament and closing ceremony",
+      date: "Apr 3",
+      title: "Final Tournament and Conference",
+      description: "Top eligible teams by rating will be invited to the championship tournament and closing ceremony!",
       type: "tournament",
+      emph: true,
     },
   ];
 
@@ -95,31 +97,29 @@ export default function SchedulePage() {
     <GenericPage
     variant="thin"
     titleEle="Schedule"
-    subtitleEle="Important dates and events for the main ByteFight competition season!">
+    subtitleEle="Important dates and events for the Spring 2026 ByteFight competition season!">
       <div className="relative">
-        {/* Timeline line */}
-        <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/20 via-primary/40 to-primary/20"></div>
+        <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-muted"></div>
 
         <div className="space-y-8">
           {scheduleEvents.map((event, index) => (
             <div key={index} className="relative flex items-start gap-6">
-              {/* Timeline dot */}
-              <div className="relative z-10 flex-shrink-0 w-16 h-16 bg-background border-4 border-primary rounded-full flex items-center justify-center">
-                <span className="text-2xl">{getEventIcon(event.type)}</span>
+              <div className="relative z-10 flex-shrink-0 w-12 h-12 bg-background border-2 border-primary rounded-full flex items-center justify-center">
+                <span className="text-lg">{getEventIcon(event.type)}</span>
               </div>
 
-              {/* Event card */}
-              <Card className="flex-1 border-2 shadow-sm transition-transform duration-300">
-                <CardContent className="p-2">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                    <h3 className="text-xl font-bold">{event.title}</h3>
-                    <span className="text-sm font-medium text-muted-foreground bg-background/50 px-3 py-1 rounded-full">
-                      {event.date}
-                    </span>
-                  </div>
+              <div className={`
+                flex flex-col lg:flex-row justify-between gap-4 p-4 rounded-lg bg-[hsl(var(--secondary-background))] flex-1 border shadow-sm 
+                ${event.emph? 'border-[hsl(var(--gold))]' : 'border-border'}
+              `}>
+                <div>
+                  <h3 className={`font-mono text-2xl font-bold ${event.emph? 'text-primary' : ''}`}>{event.title}</h3>
                   <p className="text-muted-foreground">{event.description}</p>
-                </CardContent>
-              </Card>
+                </div>
+                <span className={`font-mono text-nowrap text-xl ${event.emph? '' : 'text-muted-foreground'}`}>
+                  {event.date}
+                </span>
+              </div>
             </div>
           ))}
         </div>
