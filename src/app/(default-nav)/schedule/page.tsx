@@ -1,12 +1,13 @@
 "use client";
 
+import { GenericPage } from "@/components/generic-page";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function SchedulePage() {
   const scheduleEvents = [
     {
       date: "December 1",
-      title: "Registration Starts",
+      title: "Registration Opens",
       description: "Teams can begin registering for the competition",
       type: "registration",
     },
@@ -73,11 +74,6 @@ export default function SchedulePage() {
     },
   ];
 
-  const getEventColor = (type: string) => {
-    // All events use the same yellow-gold theme to match the primary color
-    return "border-primary dark:bg-amber-950/30";
-  };
-
   const getEventIcon = (type: string) => {
     switch (type) {
       case "registration":
@@ -96,18 +92,10 @@ export default function SchedulePage() {
   };
 
   return (
-    <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-row justify-between">
-          <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
-            Competition Schedule
-          </h1>
-        </div>
-        <p className="leading-7">
-          Important dates and events for the ByteFight competition season.
-        </p>
-      </div>
-
+    <GenericPage
+    variant="thin"
+    titleEle="Schedule"
+    subtitleEle="Important dates and events for the main ByteFight competition season!">
       <div className="relative">
         {/* Timeline line */}
         <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/20 via-primary/40 to-primary/20"></div>
@@ -121,12 +109,8 @@ export default function SchedulePage() {
               </div>
 
               {/* Event card */}
-              <Card
-                className={`flex-1 border-2 ${getEventColor(
-                  event.type
-                )} shadow-sm hover:scale-105 transition-transform duration-300`}
-              >
-                <CardContent className="p-6">
+              <Card className="flex-1 border-2 shadow-sm transition-transform duration-300">
+                <CardContent className="p-2">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                     <h3 className="text-xl font-bold">{event.title}</h3>
                     <span className="text-sm font-medium text-muted-foreground bg-background/50 px-3 py-1 rounded-full">
@@ -140,33 +124,6 @@ export default function SchedulePage() {
           ))}
         </div>
       </div>
-
-      {/* Legend */}
-      <div className="mt-12">
-        <h2 className="text-2xl font-semibold mb-6">Event Types</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-lg">📝</span>
-            <span className="text-sm">Registration</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-lg">🎉</span>
-            <span className="text-sm">Ceremony</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-lg">⚔️</span>
-            <span className="text-sm">Competition Week</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-lg">⏰</span>
-            <span className="text-sm">Deadline</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-lg">🏆</span>
-            <span className="text-sm">Tournament</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    </GenericPage>
   );
 }

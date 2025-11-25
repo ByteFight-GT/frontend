@@ -1,5 +1,6 @@
 "use client";
 
+import { GenericPage } from "@/components/generic-page";
 import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
 
@@ -105,17 +106,10 @@ export default function DevsPage() {
   ];
 
   return (
-    <div className="flex flex-col max-w-6xl px-8 mx-auto gap-8">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-row justify-between">
-          <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
-            Development Team
-          </h1>
-        </div>
-        <p className="leading-7">
-          Meet the talented developers behind ByteFight.
-        </p>
-      </div>
+    <GenericPage 
+    variant="thin" 
+    titleEle="Development Team" 
+    subtitleEle="Meet the talented developers behind ByteFight!">
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
         {developers.map((dev, index) => (
@@ -258,6 +252,6 @@ export default function DevsPage() {
           </Card>
         ))}
       </div>
-    </div>
+    </GenericPage>
   );
 }
