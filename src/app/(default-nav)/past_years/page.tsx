@@ -45,14 +45,14 @@ export default function PastYears() {
         {pastYearsData.map((entry: YearEntry) => (
           <Card
             key={entry.year}
-            className="bg-card border-2 border-border rounded-xl p-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:border-primary/50 overflow-hidden group"
+            className="bg-card border-2 border-border rounded-xl p-0 shadow-lg overflow-hidden group"
           >
             <CardContent className="flex flex-col gap-6 p-8">
               {/* Title and Year Badge */}
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
-                    <h2 className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    <h2 className="text-3xl font-bold text-foreground transition-colors">
                       {entry.title}
                     </h2>
                     <span className="px-3 py-1 rounded-full bg-primary/20 text-primary font-semibold text-sm border border-primary/30">
