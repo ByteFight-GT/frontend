@@ -15,7 +15,7 @@ function getResultString(gameMatch, gameMatchResult) {
     if(gameMatchResult.win_reason === "EGGS_LAID") {
       return `${gameMatch.teamOneName} won because they laid more eggs than ${gameMatch.teamTwoName}!`;
     } else if(gameMatchResult.win_reason === "BLOCKING_END") {
-      return `${gameMatch.teamOneName} won because they blocked ${gameMatch.teamTwoName}!`;
+      return `${gameMatch.teamOneName} won because they had more eggs after a block than ${gameMatch.teamTwoName}!`;
     } else if(gameMatchResult.win_reason === "TIMEOUT") {
       return `${gameMatch.teamOneName} won because ${gameMatch.teamTwoName} timed out!`;
     } else if(gameMatchResult.win_reason === "INVALID_TURN") {
@@ -34,7 +34,7 @@ function getResultString(gameMatch, gameMatchResult) {
     if(gameMatchResult.win_reason === "EGGS_LAID") {
       return `${gameMatch.teamTwoName} won because they laid more eggs than ${gameMatch.teamOneName}!`;
     } else if(gameMatchResult.win_reason === "BLOCKING_END") {
-      return `${gameMatch.teamTwoName} won because they blocked ${gameMatch.teamOneName}!`;
+      return `${gameMatch.teamTwoName} won because they had more eggs after a block than ${gameMatch.teamOneName}!`;
     } else if(gameMatchResult.win_reason === "TIMEOUT") {
       return `${gameMatch.teamTwoName} won because ${gameMatch.teamOneName} timed out!`;
     } else if(gameMatchResult.win_reason === "INVALID_TURN") {
