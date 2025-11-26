@@ -1,6 +1,6 @@
 import { ChickenBoard, ChickenGameState } from "./chicken_game_engine";
 
-class Match {
+export class Match {
   match_states: MatchState[];
   win_reason: string;
   result: number;
@@ -12,7 +12,7 @@ class Match {
   }
 }
 
-class MatchState {
+export class MatchState {
   map_state: number[][];
   game_state: ChickenGameState;
 
