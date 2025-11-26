@@ -6,6 +6,7 @@ import Image from 'next/image';
 
 import './OnePlayerStats.css';
 import { ClockIcon, MoveIcon } from 'lucide-react';
+import { LoadingBlock } from '@/components/loading-block';
 
 type OnePlayerStatsProps = {
   matchState: MatchState | null,
@@ -21,13 +22,15 @@ type OnePlayerStatsProps = {
  * shows info about one specific player in the game
  */
 export const OnePlayerStats = (props: OnePlayerStatsProps) => {
-  if (!props.matchState) {
-    return <div>Loading Player Stats...</div>;
-  }
-
-  const gameState = props.matchState.game_state;
+  const gameState = props.matchState?.game_state;
   if (!gameState) {
-    return <div>Loading Game State...</div>;
+    return (
+			<div className='font-mono sm:w-56 w-full'>
+				<div className="border rounded-lg overflow-hidden bg-secondary border-border">
+					<LoadingBlock text="Loading Match..." />
+				</div>
+			</div>
+		)
   }
 
 	let eggsLaid;
