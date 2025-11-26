@@ -355,17 +355,13 @@ export default function Game({
   ]);
 
   return (
-    <div className="flex justify-center items-center min-w-screen">
-      <div
-        style={{
-          width: CANVAS_SIZE_PX,
-          height: CANVAS_SIZE_PX,
-          position: "relative",
-        }}
-      >
+      <div style={{
+        width: `min(${CANVAS_SIZE_PX}px, 100%)`,
+        height: `min(${CANVAS_SIZE_PX}px, 100%)`,
+        position: "relative",
+      }}>
         <canvas ref={boardCanvasRef} className="game-canvas" />
-        <canvas ref={spriteCanvasRef} className="game-canvas" />
+        <canvas ref={spriteCanvasRef} className="absolute top-0 left-0 game-canvas" />
       </div>
-    </div>
   );
 }

@@ -3,10 +3,10 @@
 import React, { useEffect, useState } from "react";
 import Game from "./Game";
 import Selector from "./Selector";
-import Navigation from "./Navigation";
-import PlayerStats from "./PlayerStats";
 import { processData } from "../replay/process_replay";
 import { getCurrentTeam, getGameMatchByUuid, getGameMatchLogsByGameMatchUuid } from "@/api/bytefight";
+import { OnePlayerStats } from "./OnePlayerStats";
+import { GameNavigator } from "./GameNavigator";
 
 function getResultString(gameMatch, gameMatchResult) {
   // Win reason possible options: EGGS_LAID, BLOCKING_END, TIMEOUT, INVALID_TURN, CODE_CRASH, MEMORY_ERROR, FAILED_INIT
@@ -86,6 +86,12 @@ export default function Renderer({
   const [gameMatchResult, setGameMatchResult] = useState(null);
   const [myTeam, setMyTeam] = useState(null);
 
+  const handleSetRound = (round) => {
+    if (round >= 0 && round < matchStates.length) {
+      setCurrentMatchStateIndex(round);
+    }
+  };
+  
   const handleBack = () => {
     setCurrentMatchStateIndex((prevIndex) => Math.max(prevIndex - 1, 0));
   };
@@ -115,16 +121,17 @@ export default function Renderer({
     }
   };
 
-  const togglePlay = () => {
-    setIsPlaying((prevIsPlaying) => !prevIsPlaying);
+  const handleSpeedChange = (newSpeed) => {
+    setPlaySpeed(newSpeed);
   };
 
-  const handleSpeedChange = (event) => {
-    const value = parseInt(event.target.value, 10);
-    if (!isNaN(value)) {
-      setPlaySpeed(value);
+  const handlePlayingChange = (playing) => {
+    if (playing && currentMatchStateIndex >= matchStates.length - 1) {
+      // restart from beginning if clicking play at end
+      setCurrentMatchStateIndex(0);
     }
-  };
+    setIsPlaying(playing);
+  }
 
   useEffect(() => {
     const fetchData = async () => {
@@ -166,7 +173,7 @@ export default function Renderer({
     setIsPlaying(false);
     setCurrentMatchStateIndex(0);
     fetchData();
-  }, [matchUuid, sampleData]);
+  }, [incomingMatchUuid, matchUuid, sampleData]);
 
   useEffect(() => {
     let interval;
@@ -187,42 +194,55 @@ export default function Renderer({
   }, [isPlaying, playSpeed, matchStates]);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4">
+    <div className="flex flex-col items-center justify-center gap-4 px-2">
       {showSelector && <Selector setMatchId={setMatchUuid} />}
-      <div className="flex flex-col lg:flex-row gap-4 items-center">
-        <Game
+      
+      <div className="renderer-grid">
+
+        {/* left side: team 1, white */}
+        <div className="-renderer-p1stats">
+          <OnePlayerStats
+          matchState={matchStates? matchStates[currentMatchStateIndex] : null}
+          isFirstMove={currentMatchStateIndex === 0}
+          teamName={gameMatch?.teamOneName || "Unnamed Team"}
+          color="white"
+          result={gameMatchResult && gameMatchResult.result}
+          isMyself={true} />
+        </div>
+
+        <div className="-renderer-game">
+          <Game
           currentMatchStateIndex={currentMatchStateIndex}
           matchStates={matchStates}
           playerASkin={playerASkin}
-          playerBSkin={playerBSkin}
-        />
-        <PlayerStats
-          currentMatchStateIndex={currentMatchStateIndex}
-          matchStates={matchStates}
-          teamOne={gameMatch?.teamOneName || "..."}
-          teamTwo={gameMatch?.teamTwoName || "..."}
+          playerBSkin={playerBSkin} />
+
+          {!validationMatch&&
+            <GameNavigator
+            setRound={handleSetRound}
+            currRound={currentMatchStateIndex}
+            maxRounds={matchStates?.length ?? 0}
+
+            setSpeed={handleSpeedChange}
+            currSpeed={playSpeed}
+
+            setPlaying={handlePlayingChange}
+            isPlaying={isPlaying} />
+          }
+        </div>
+
+        {/* right side: team 2, black */}
+        <div className="-renderer-p2stats">
+          <OnePlayerStats
+          matchState={matchStates? matchStates[currentMatchStateIndex] : null}
+          isFirstMove={currentMatchStateIndex === 0}
+          teamName={gameMatch?.teamTwoName || "Unnamed Team"}
+          color="black"
           result={gameMatchResult && gameMatchResult.result}
-          selfTeam={myTeam && ((myTeam.uuid == gameMatch.teamOneUuid) ? 0 : (myTeam.uuid == gameMatch.teamTwoUuid) ? 1 : null)}
-        />
+          isMyself={myTeam && (myTeam.uuid == gameMatch?.teamTwoUuid)} />
+        </div>
+
       </div>
-      {validationMatch ? (
-        <p className="text-red-500">
-          This is a validation match. No gameplay data is available.
-        </p>
-      ) : (
-        <Navigation
-          onBack={handleBack}
-          onForward={handleForward}
-          onInputChange={handleInputChange}
-          togglePlay={togglePlay}
-          inputValue={currentMatchStateIndex}
-          isPlaying={isPlaying}
-          onSpeedChange={handleSpeedChange}
-        />
-      )}
-      <p>
-        Result: {validationMatch ? "Validation Match" : (gameMatch && gameMatchResult && getResultString(gameMatch, gameMatchResult))}
-      </p>
     </div>
   );
 }
