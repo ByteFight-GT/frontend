@@ -25,6 +25,7 @@ export const SPRITE_RENDERING_SCALE = 3;
 export const BOARD_RENDERING_SCALE = 6;
 export const BOARD_FILE = "/game-assets/2025_3600/board.png";
 export const SPRITESHEET_FILE = "/game-assets/2025_3600/spritesheet.png";
+const CANVAS_SIZE_PX = BOARD_IMAGE_PX * BOARD_RENDERING_SCALE;
 
 const SPRITESHEET_INDEX = {
   trapdoor_light: { x: 0, y: 0 },
@@ -70,8 +71,6 @@ export default function Game({
   const previousTrapdoorActivatedRef = useRef(false);
   const previousMatchStateIndexRef = useRef(null);
   const flashStartTimeRef = useRef(null); // Track when the flash started
-
-  const CANVAS_SIZE_PX = BOARD_IMAGE_PX * BOARD_RENDERING_SCALE;
 
   // Load sprites and board
   useEffect(() => {
@@ -342,20 +341,20 @@ export default function Game({
       }
     }
   }, [
-    matchStates,
-    currentMatchStateIndex,
-    spritesheetLoaded,
-    boardImageLoaded,
-    CANVAS_SIZE_PX,
-    playerASkin,
-    playerBSkin,
-    isFlashing,
-    flashingChicken,
-    flashState,
+    matchStates, 
+    currentMatchStateIndex, 
+    spritesheetLoaded, 
+    boardImageLoaded, 
+    playerASkin, 
+    playerBSkin, 
+    isFlashing, 
+    flashingChicken, 
+    flashState
   ]);
 
   return (
-      <div style={{
+      <div 
+      style={{
         width: `min(${CANVAS_SIZE_PX}px, 100%)`,
         height: `min(${CANVAS_SIZE_PX}px, 100%)`,
         position: "relative",
