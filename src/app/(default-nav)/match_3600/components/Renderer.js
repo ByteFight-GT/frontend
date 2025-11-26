@@ -76,6 +76,8 @@ export default function Renderer({
   }, [queryMatchStatus]);
 
   const [matchStatus, setMatchStatus] = useState(queryMatchStatus);
+  void matchStatus; // TODO - use this? idk
+  
   const [currentMatchStateIndex, setCurrentMatchStateIndex] = useState(0);
   const [validationMatch, setValidationMatch] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -89,35 +91,6 @@ export default function Renderer({
   const handleSetRound = (round) => {
     if (round >= 0 && round < matchStates.length) {
       setCurrentMatchStateIndex(round);
-    }
-  };
-  
-  const handleBack = () => {
-    setCurrentMatchStateIndex((prevIndex) => Math.max(prevIndex - 1, 0));
-  };
-
-  const handleForward = () => {
-    setCurrentMatchStateIndex((prevIndex) =>
-      Math.min(prevIndex + 1, matchStates.length - 1)
-    );
-  };
-
-  const handleInputChange = (event) => {
-    let value = event.target.value;
-
-    if (value === "") {
-      setCurrentMatchStateIndex(0);
-      return;
-    }
-
-    const parsedValue = parseInt(value, 10);
-
-    if (
-      !isNaN(parsedValue) &&
-      parsedValue >= 0 &&
-      parsedValue < matchStates.length
-    ) {
-      setCurrentMatchStateIndex(parsedValue);
     }
   };
 
@@ -196,6 +169,14 @@ export default function Renderer({
   return (
     <div className="flex flex-col items-center justify-center gap-4 px-2">
       {showSelector && <Selector setMatchId={setMatchUuid} />}
+
+      <p className="w-full text-center font-mono">
+        {validationMatch? 
+          "(Validation Match)" 
+        : 
+          gameMatch && gameMatchResult && getResultString(gameMatch, gameMatchResult)
+        }
+      </p>
       
       <div className="renderer-grid">
 
