@@ -209,7 +209,7 @@ export default function Renderer({
           teamName={gameMatch?.teamOneName || "Unnamed Team"}
           color="white"
           result={gameMatchResult && gameMatchResult.result}
-          isMyself={true} />
+          isMyself={myTeam && (myTeam.uuid == gameMatch?.teamOneUuid)} />
         </div>
 
         <div className="-renderer-game">
