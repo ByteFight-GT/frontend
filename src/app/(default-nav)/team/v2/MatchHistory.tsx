@@ -283,8 +283,8 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
     match.teamOneUuid === thisTeamUuid ? match.teamTwoName : match.teamOneName;
   const opponentTeamUuid =
     match.teamOneUuid === thisTeamUuid ? match.teamTwoUuid : match.teamOneUuid;
-  
-    const mySubmissionName =
+
+  const mySubmissionName =
     match.teamOneUuid === thisTeamUuid
       ? match.submissionOneName
       : match.submissionTwoName;
@@ -316,14 +316,14 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
     case "TEAM_ONE_WIN":
       thisTeamResult =
         match.reason == GameMatchDtoReason.VALIDATION ||
-        match.teamOneUuid == thisTeamUuid
+          match.teamOneUuid == thisTeamUuid
           ? "WON"
           : "LOST";
       break;
     case "TEAM_TWO_WIN":
       thisTeamResult =
         match.reason != GameMatchDtoReason.VALIDATION &&
-        match.teamTwoUuid == thisTeamUuid
+          match.teamTwoUuid == thisTeamUuid
           ? "WON"
           : "LOST";
       break;
@@ -332,12 +332,15 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
       thisTeamResult = "UNKNOWN";
   }
 
-  const replayLink = `/match_3600/${match.uuid}?&matchStatus=${thisTeamResult}`;
+  const replayLink = match.reason == GameMatchDtoReason.VALIDATION ? `/match_3600/validation/${match.uuid}` : `/match_3600/${match.uuid}?&matchStatus=${thisTeamResult}`;
+  const shouldDisplayReplay = match.reason != GameMatchDtoReason.VALIDATION || isMyTeam;
 
   return (
     <tr
       onClick={() => {
-        window.open(replayLink, "_blank");
+        if(shouldDisplayReplay) {
+          window.open(replayLink, "_blank");
+        }
       }}
     >
       <td className="overflow-x-hidden ellipsis max-w-48">
@@ -381,23 +384,26 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
         )}
       </td>
 
-      <td
-        onClick={(e) => e.stopPropagation()}
-        className="match-history-card-info"
-      >
-        <Button
-          variant="ghost"
-          size="iconsm"
-          onClick={(e) => {
-            e.stopPropagation();
-            window.open(replayLink, "_blank");
-          }}
-          className="h-6 w-6 p-0 opacity-70 hover:opacity-100"
-          title="Open replay in new tab"
+      {
+        shouldDisplayReplay &&
+        <td
+          onClick={(e) => e.stopPropagation()}
+          className="match-history-card-info"
         >
-          <ExternalLink />
-        </Button>
-      </td>
+          <Button
+            variant="ghost"
+            size="iconsm"
+            onClick={(e) => {
+              e.stopPropagation();
+              window.open(replayLink, "_blank");
+            }}
+            className="h-6 w-6 p-0 opacity-70 hover:opacity-100"
+            title="Open replay in new tab"
+          >
+            <ExternalLink />
+          </Button>
+        </td>
+      }
     </tr>
   );
 }
