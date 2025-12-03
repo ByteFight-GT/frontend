@@ -9,6 +9,8 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { ScrimmageButton } from '../../team/v2/ScrimmageButton';
 import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
 import { RankDisplay } from '@/components/rank-display';
+import { useTeamStore } from '../../team/teamStore';
+import { Button } from '@/components/ui/button';
 
 type LeaderboardCardProps = {
 	isMyTeam: boolean;
@@ -17,6 +19,8 @@ type LeaderboardCardProps = {
 
 export const LeaderboardCard = React.forwardRef<HTMLTableRowElement, LeaderboardCardProps>(
 	({ team, isMyTeam }, ref) => {
+
+		const teamStore = useTeamStore();
 
 		return (
 			<TableRow 
@@ -31,7 +35,7 @@ export const LeaderboardCard = React.forwardRef<HTMLTableRowElement, Leaderboard
 					<RankDisplay rank={team.glicko === GLICKO_UNRATED? null : team.rank} />
 				</TableCell>
 
-				<TableCell className='w-fit text-xl font-mono'>
+				<TableCell className='text-xl font-mono'>
 					<EloDisplay value={team.glicko} />
 				</TableCell>
 
@@ -55,11 +59,11 @@ export const LeaderboardCard = React.forwardRef<HTMLTableRowElement, Leaderboard
 					}
 				</TableCell>
 
-				<TableCell className='max-w-xl'>
+				<TableCell>
 					{team.quote?
 						<TooltipProvider>
 							<Tooltip>
-								<TooltipTrigger className='max-w-full cursor-default'>
+								<TooltipTrigger className='max-w-full'>
 									<p className='text-left ellipsis text-secondary-foreground'>{team.quote}</p>
 								</TooltipTrigger>
 								<TooltipContent>
@@ -72,11 +76,9 @@ export const LeaderboardCard = React.forwardRef<HTMLTableRowElement, Leaderboard
 					}
 				</TableCell>
 
-				<TableCell>
-					<div className='w-fit ml-auto'>
-						<ScrimmageButton variant="secondary" isSelf={isMyTeam} teamUuid={team.teamUuid} />
-					</div>
-				</TableCell>
+				{teamStore.team && !teamStore.error && <TableCell className='flex justify-end'>
+					<ScrimmageButton variant="secondary" isSelf={isMyTeam} teamUuid={team.teamUuid} />
+				</TableCell>}
 
 			</TableRow>
 		);

@@ -111,14 +111,16 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 
 	return (
 		<>
-			<Table>
+			<Table className='table-fixed'>
+
+				{/* this is so DIGUSTING but its the only way :sob: :sob::sob::sob::sob: */}
 				<TableHeader>
 					<TableRow>
-						<TableHead className="lg:w-16 font-bold text-yellow-400">Rank</TableHead>
-						<TableHead className="lg:w-24 font-bold text-yellow-400">Elo</TableHead>
-						<TableHead className="font-bold text-yellow-400">Team</TableHead>
-						<TableHead className="font-bold text-yellow-400">Quote</TableHead>
-						{/* no header for scrimmage btn */}
+						<TableHead className="w-16 font-bold text-yellow-400">Rank</TableHead>
+						<TableHead className="w-24 font-bold text-yellow-400">Elo</TableHead>
+						<TableHead className="w-64 font-bold text-yellow-400">Team</TableHead>
+						<TableHead className="w-full font-bold text-yellow-400">Quote</TableHead>
+						{teamStore.team && !teamStore.error && <TableHead className="w-48"></TableHead>}
 					</TableRow>
 				</TableHeader>
 				<TableBody>
