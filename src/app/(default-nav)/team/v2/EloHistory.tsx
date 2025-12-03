@@ -23,7 +23,12 @@ const DEFAULT_AXIS_RANGE = [DEFAULT_ELO - 100, DEFAULT_ELO + 100];
 export function EloGraph({ teamUuid }: { teamUuid: string }) {
 	const { data: glickoHistory, error } = useSWR(teamUuid, () => getGlickoHistory(teamUuid));
 	const formattedData: FormattedGlickoHistory[] = React.useMemo(() => (
-		glickoHistory?.map((entry, i) => {
+		glickoHistory?.sort((a, b) => (
+			a.saveDate && b.saveDate?
+				new Date(a.saveDate).getTime() - new Date(b.saveDate).getTime() 
+			: 
+				0
+		))?.map((entry, i) => {
 			// computing previous change.
 			// SOMEONE PLEASE MAKE THE FIELDS OF GLICKOHISTORY NON-OPTIONAL!!!!!!!!
 			const prev = glickoHistory[i - 1];
