@@ -10,7 +10,6 @@ import { ScrimmageButton } from '../../team/v2/ScrimmageButton';
 import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
 import { RankDisplay } from '@/components/rank-display';
 import { useTeamStore } from '../../team/teamStore';
-import { Button } from '@/components/ui/button';
 
 type LeaderboardCardProps = {
 	isMyTeam: boolean;
