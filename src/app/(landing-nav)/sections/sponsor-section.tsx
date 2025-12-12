@@ -16,11 +16,11 @@ export const SponsorSection = () => {
 			<h2 className="font-semibold text-3xl text-center text-foreground mb-2 sm:mb-6">Sponsors</h2>
 			<br />
 			
-			<div className='flex justify-center gap-x-4 lg:gap-x-8 gap-y-8 lg:gap-y-16 flex-wrap'>
+			<div className='flex justify-center gap-4 gap-8 flex-wrap'>
 				{sponsors.map((sponsor) => (
 					<Link href={sponsor.link} target="_blank" rel="noopener noreferrer" key={sponsor.name}>
-						<div className='w-96 h-full sponsor-card'>
-							<div className='w-full h-48 overflow-hidden bg-black'>
+						<div className='lg:w-96 w-full h-full sponsor-card'>
+							<div className='w-full h-48 overflow-hidden' style={{backgroundColor: sponsor.imageBgColor || 'black'}}>
 								<Image
 								width={384} // these dont do anything but are still reqd?? wtf nextjs
 								height={192} // these dont do anything but are still reqd?? wtf nextjs
