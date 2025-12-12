@@ -13,7 +13,7 @@
 		"logo": "logo-palantir.png",
 		"desc": "Palantir is a public American technology company whose software powers real-time, AI-driven decisions in critical government and commercial enterprises in the West, from the factory floors to the front lines.",
 		"tier": 2,
-		"imageBgColor": "#FFFFFF"
+		"imageBgColor": "#000000"
 	},
 	{
 		"name": "Georgia Tech Student Foundation",
