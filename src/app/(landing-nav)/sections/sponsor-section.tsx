@@ -16,7 +16,7 @@ export const SponsorSection = () => {
 			<h2 className="font-semibold text-3xl text-center text-foreground mb-2 sm:mb-6">Sponsors</h2>
 			<br />
 			
-			<div className='flex justify-center gap-4 gap-8 flex-wrap'>
+			<div className='flex justify-center gap-4 lg:gap-8 flex-wrap'>
 				{sponsors.map((sponsor) => (
 					<Link href={sponsor.link} target="_blank" rel="noopener noreferrer" key={sponsor.name}>
 						<div className='lg:w-96 w-full h-full sponsor-card'>
