@@ -225,5 +225,5 @@ hr {
 }
 
 .card-shadow {
-  box-shadow: 0px 10px 30px 5px hsl(var(--themecolor)/0.5);
+  box-shadow: 0px 10px 30px 5px hsl(var(--themecolor)/0.4);
 }

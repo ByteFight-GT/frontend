@@ -37,7 +37,6 @@
 	flex-direction: column;
 	background-color: hsl(var(--background));
 	border: 1px solid hsl(var(--border));
-	box-shadow: 0 4px 30px hsl(var(--shadow)/0.1);
 	border-radius: var(--radius);
 	overflow: hidden;
 }

@@ -25,7 +25,7 @@ export const CodeBlockSection = () => {
 			<h2 className="!leading-tight text-4xl sm:text-5xl md:text-6xl text-foreground">
 				Build Your First Bot with just <span className="text-primary font-semibold">Two Functions</span>
 			</h2>
-			<div className="max-w-full sm:max-w-xl md:max-w-2xl">
+			<div className="max-w-full sm:max-w-xl md:max-w-2xl card-shadow">
 				<CodeBlock
 				language="python"
 				filename="PlayerController.py"

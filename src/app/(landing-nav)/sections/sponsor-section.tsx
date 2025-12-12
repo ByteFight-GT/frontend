@@ -19,12 +19,12 @@ export const SponsorSection = () => {
 			<div className='flex justify-center gap-4 lg:gap-8 flex-wrap'>
 				{sponsors.map((sponsor) => (
 					<Link href={sponsor.link} target="_blank" rel="noopener noreferrer" key={sponsor.name}>
-						<div className='lg:w-96 w-full h-full sponsor-card'>
+						<div className='lg:w-96 w-full h-full sponsor-card card-shadow'>
 							<div className='w-full h-48 overflow-hidden' style={{backgroundColor: sponsor.imageBgColor || 'black'}}>
 								<Image
 								width={384} // these dont do anything but are still reqd?? wtf nextjs
 								height={192} // these dont do anything but are still reqd?? wtf nextjs
-								key={sponsor.name}
+								key={sponsor.name} 
 								alt={sponsor.name} 
 								src={`${SPONSOR_LOGOS_DIR}${sponsor.logo}`}
 								className="w-full h-full object-contain" />
