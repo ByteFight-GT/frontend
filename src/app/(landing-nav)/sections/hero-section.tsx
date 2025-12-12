@@ -64,23 +64,27 @@ export default function Hero() {
 					Level up your
 				</motion.span>
 
-				<AnimatePresence mode="wait">
-					<motion.span
-					key={heroTextPhrases[index][0]+heroTextPhrases[index][1]}
-					variants={heroTextVariants}
-					initial="enter"
-					animate="center"
-					exit="exit"
-					transition={{ duration: 0.1, ease: "easeOut" }}
-					className="hero-phrase py-4 sm:py-8 md:py-10 xl:py-10 text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
-						<span className='mr-8'>
-							{heroTextPhrases[index][0]}	
-						</span>
-						<span>
-							{heroTextPhrases[index][1]}
-						</span>
-					</motion.span>
-				</AnimatePresence>
+				<motion.span 
+				variants={fadeUpVariants} 
+				className="block">
+					<AnimatePresence mode="wait">
+						<motion.span
+						key={heroTextPhrases[index][0]+heroTextPhrases[index][1]}
+						variants={heroTextVariants}
+						initial="enter"
+						animate="center"
+						exit="exit"
+						transition={{ duration: 0.1, ease: "easeOut" }}
+						className="hero-phrase py-4 sm:py-8 md:py-10 xl:py-10 text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
+							<span className='mr-8'>
+								{heroTextPhrases[index][0]}	
+							</span>
+							<span>
+								{heroTextPhrases[index][1]}
+							</span>
+						</motion.span>
+					</AnimatePresence>
+				</motion.span>
 
 				<motion.span 
 				variants={fadeUpVariants} 
