@@ -7,12 +7,6 @@
       "linkedin": "https://www.linkedin.com/in/roopjeet-singh-166a3127b/"
     },
     {
-      "name": "Marianna Cao",
-      "role": "President",
-      "image": "/Devs_images/Marianna.jpeg",
-      "linkedin": "https://www.linkedin.com/in/mariannacao/"
-    },
-    {
       "name": "Jaeheon Shim",
       "role": "Infrastructure Lead",
       "image": "/Devs_images/Jaeheon.jpeg",
@@ -29,6 +23,12 @@
       "role": "Backend Developer, Outreach",
       "image": "/Devs_images/Tanishq.jpeg",
       "linkedin": "https://www.linkedin.com/in/tanishq-punj-64b928244/"
+    },
+    {
+      "name": "Dean Chen",
+      "role": "Engine Developer",
+      "image": "/Devs_images/Dean.png",
+      "linkedin": "https://www.linkedin.com/in/deanchen2718/"
     },
     {
       "name": "Ioannis Mermigkas",
@@ -49,6 +49,12 @@
       "role": "Founder & Advisor (Infrastructure & Frontend)",
       "image": "/Devs_images/Tyler.jpeg",
       "linkedin": "https://www.linkedin.com/in/tylerkwok/"
+    },
+    {
+      "name": "Marianna Cao",
+      "role": "President",
+      "image": "/Devs_images/Marianna.jpeg",
+      "linkedin": "https://www.linkedin.com/in/mariannacao/"
     },
     {
       "name": "Miguel Schlicht",
