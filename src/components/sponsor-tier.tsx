@@ -24,9 +24,9 @@ export const SPONSOR_TIERS = {
 		"iconpath": "/sponsors/tier_icons/champion.png"
 	},
 	3: {
-		"title": "Main Sponsor",
-		"color": "--sponsor-main-tier",
-		"iconpath": "/sponsors/tier_icons/champion.png"
+		"title": "Legend Tier",
+		"color": "--sponsor-legend-tier",
+		"iconpath": "/sponsors/tier_icons/legend.png"
 	}
 };
 
