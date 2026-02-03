@@ -85,7 +85,7 @@ function ContributorCard({ person }) {
         className="w-20 h-20 rounded-full object-cover" />
 
         <h3 className="font-bold text-lg mt-4">{person.name}</h3>
-        <p className="text-muted-foreground text-sm">{person.role}</p>
+        <p className="text-muted-foreground text-sm whitespace-pre-line">{person.role}</p>
       </CardContent>
     </Card>
   );
