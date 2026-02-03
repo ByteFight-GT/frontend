@@ -68,6 +68,7 @@
     --sponsor-supporter-tier: 60 1% 61%;
     --sponsor-challenger-tier: 343 78% 53%;  
     --sponsor-champion-tier: 316 99% 61%;
+    --sponsor-main-tier: 300 50% 99%;
   }
 
   .dark {
