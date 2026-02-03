@@ -4,7 +4,7 @@
 		"link": "https://www.mlp.com/",
 		"logo": "logo-mlp.png",
 		"desc": "Millennium is a global, diversified alternative investment firm. With over $81 billion AUM, Millennium leverages cutting-edge quantitative and discretionary strategies across hundreds of independent investment teams.",
-		"tier": 2,
+		"tier": 3,
 		"imageBgColor": "#000000"
 	},
 	{
@@ -24,10 +24,26 @@
 		"imageBgColor": "#e5e5e5"
 	},
 	{
+		"name": "Fiserv",
+		"link": "https://gtsf.gatech.edu/",
+		"logo": "logo-fiserv.png",
+		"desc": "Fiserv is a global fintech and payments company with solutions for banking, global commerce, merchant acquiring, billing and payments, and point-of-sale.",
+		"tier": 1,
+		"imageBgColor": "#e5e5e5"
+	},
+	{
+		"name": "Google",
+		"link": "https://gtsf.gatech.edu/",
+		"logo": "logo-google.jpg",
+		"desc": "Googlers build products that help create opportunities for everyone, whether down the street or across the globe.",
+		"tier": 1,
+		"imageBgColor": "#e5e5e5"
+	},
+	{
 		"name": "AI @ GT",
 		"link": "https://www.aigatech.org/",
 		"logo": "logo-aigt.png",
-		"desc": "Ai@GT is Georgia Tech's premier student AI organization, fostering innovation through research, workshops, hackathons, and compute infrastructure for interested students of all levels!",
+		"desc": "AI@GT is Georgia Tech's premier student AI organization, fostering innovation through research, workshops, hackathons, and compute infrastructure for interested students of all levels!",
 		"tier": 0,
 		"imageBgColor": "#000000"
 	}
