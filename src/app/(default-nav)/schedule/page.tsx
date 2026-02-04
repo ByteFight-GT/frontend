@@ -17,6 +17,8 @@ const getEventIcon = (type: string) => {
       return "⏰";
     case "tournament":
       return "🏆";
+    case "info_session":
+      return "💬";
     default:
       return "📅";
   }

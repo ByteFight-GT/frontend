@@ -15,7 +15,7 @@ const footerNavItems = [
   { label: "Past Years", href: "/past_years" },
   { label: "Request Form", href: "https://forms.gle/5twBt8aSgbg7UDSY8" },
   { label: "Sign Up", href: "/signup" },
-  { label: "Sponsor", href: "mailto:" + email },
+  // { label: "Sponsor", href: "mailto:" + email },
 ];
 
 export default function Footer() {
