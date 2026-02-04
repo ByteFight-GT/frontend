@@ -20,15 +20,27 @@
     },
     {
       "name": "Tanishq Punj",
-      "role": "Backend Developer, Outreach",
+      "role": "Infrastructure Developer, Outreach",
       "image": "/Devs_images/Tanishq.jpeg",
       "linkedin": "https://www.linkedin.com/in/tanishq-punj-64b928244/"
     },
     {
       "name": "Dean Chen",
-      "role": "Engine Developer",
+      "role": "Engine Lead",
       "image": "/Devs_images/Dean.png",
       "linkedin": "https://www.linkedin.com/in/deanchen2718/"
+    },
+    {
+      "name": "Jayan Sirikonda",
+      "role": "Business Operations",
+      "image": "/Devs_images/Jayan.jpg",
+      "linkedin": "https://www.linkedin.com/in/jayan-sirikonda/"
+    },
+    {
+      "name": "Andy Huang",
+      "role": "Engine & Infrastructure Developer",
+      "image": "/Devs_images/Andy.jpg",
+      "linkedin": "https://www.linkedin.com/in/andy-huang-563469276/"
     },
     {
       "name": "Ioannis Mermigkas",
@@ -46,7 +58,7 @@
 	"alumni": [
     {
       "name": "Tyler Kwok",
-      "role": "Founder & Advisor (Infrastructure & Frontend)",
+      "role": "Founder & Advisor \n (Infra & Frontend)",
       "image": "/Devs_images/Tyler.jpeg",
       "linkedin": "https://www.linkedin.com/in/tylerkwok/"
     },
@@ -83,7 +95,7 @@
       "linkedin": "https://faculty.cc.gatech.edu/~ladha/"
     },
     {
-      "name": "Pedro Feijoo-Garcia",
+      "name": "Dr. Feijóo-García",
       "role": "Research Mentor",
       "image": "/Devs_images/PFeijooGarcia.jpeg",
       "linkedin": "https://www.pfeijoo.com/"

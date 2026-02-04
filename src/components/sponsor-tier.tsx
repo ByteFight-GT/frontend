@@ -9,7 +9,7 @@ type SponsorTierBadgeProps = {
 
 export const SPONSOR_TIERS = {
 	0: {
-		"title": "Supporter",
+		"title": "Partner",
 		"color": "--sponsor-supporter-tier",
 		"iconpath": "/sponsors/tier_icons/supporter.png"
 	},
@@ -22,6 +22,11 @@ export const SPONSOR_TIERS = {
 		"title": "Champion Tier",
 		"color": "--sponsor-champion-tier",
 		"iconpath": "/sponsors/tier_icons/champion.png"
+	},
+	3: {
+		"title": "Legend Tier",
+		"color": "--sponsor-legend-tier",
+		"iconpath": "/sponsors/tier_icons/legend.png"
 	}
 };
 
