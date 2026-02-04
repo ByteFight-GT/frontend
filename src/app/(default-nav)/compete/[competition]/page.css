@@ -1,0 +1,47 @@
+.scp-container {
+	display: flex;
+	gap: 1rem;
+	width: 100%;
+	font-size: 0.9em;
+	font-family: var(--font-mono);
+}
+
+.scp-sidebar {
+	display: flex;
+	position: sticky;
+	top: var(--navbar-topMargin);
+	flex-direction: column;
+	background-color: hsl(var(--secondary));
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius2);
+	padding: 0.5rem;
+	box-sizing: border-box;
+	width: 20rem;
+	height: fit-content;
+}
+
+.scp-sidebar-link {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.3rem 0.5rem;
+	border-radius: var(--radius2);
+	color: hsl(var(--muted-foreground));
+	text-decoration: none;
+	transition: 0.1s;
+}
+.scp-sidebar-link:hover {
+	background-color: hsl(var(--foreground) / 0.05);
+	color: hsl(var(--foreground));
+}
+.scp-sidebar-link svg {
+	color: hsl(var(--muted-foreground));
+}
+
+.scp-sidebar-link.active {
+	background-color: hsl(var(--foreground) / 0.15);
+	color: hsl(var(--foreground));
+}
+.scp-sidebar-link.active svg {
+	color: hsl(var(--foreground));
+}
