@@ -32,7 +32,15 @@ export function SearchFilter(props: SearchFilterProps) {
 			<Button className="flex-shrink-0" variant="default" size="iconsm" onClick={() => props.handleSearch(inputValue)}>
 				<ArrowRightIcon />
 			</Button>
-			<Button className="flex-shrink-0" variant="outline" size="iconsm" onClick={props.handleClearSearch}>
+			<Button
+				className="flex-shrink-0"
+				variant="outline"
+				size="iconsm"
+				onClick={() => {
+					setInputValue("");
+					props.handleClearSearch();
+				}}
+			>
 				<BanIcon />
 			</Button>
 		</div>
