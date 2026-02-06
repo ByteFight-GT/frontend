@@ -1,5 +1,6 @@
 .scp-container {
-	display: flex;
+	display: grid;
+	grid-template-columns: 18rem 1fr;
 	gap: 1rem;
 	width: 100%;
 	font-size: 0.9em;
@@ -16,7 +17,6 @@
 	border-radius: var(--radius2);
 	padding: 0.5rem;
 	box-sizing: border-box;
-	width: 20rem;
 	height: fit-content;
 }
 

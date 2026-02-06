@@ -3,7 +3,7 @@
 import { GenericPage } from "@/components/generic-page";
 import { SCPSidebar } from "./components/SCPSidebar";
 
-import './page.css';
+import './layout.css';
 
 export default async function SCPLayout({ children, params }) {
 
