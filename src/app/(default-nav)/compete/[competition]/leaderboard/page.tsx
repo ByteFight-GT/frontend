@@ -1,12 +1,11 @@
-import React from "react";
+'use server';
 
-export default function SCPLeaderboard() {
-  return (
-    <div>
-      <h1>Leaderboard page!</h1>
-      <p>1. team 1 - 100 points</p>
-      <p>2. team 2 - 90 points</p>
-      <p>3. team 3 - 80 points</p>
-    </div>
-  );
+import './page.css';
+
+import LeaderboardMain from './components/LeaderboardMain';
+
+export default async function LeaderboardPage() {	  
+	return (
+		<LeaderboardMain />
+	);
 }
