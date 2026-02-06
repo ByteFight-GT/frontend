@@ -43,9 +43,9 @@ export default function LandingPageInfo() {
 
 			<PrizesSection />
 
-			<hr />
+			{/* <hr />
 
-			<HostsSection />
+			<HostsSection /> */}
 		</div>
 	);
 }
