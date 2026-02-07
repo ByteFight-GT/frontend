@@ -123,7 +123,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 			}
 
 			<div className='leaderboard-table'>
-				<div className='leaderboard-table-row font-bold text-yellow-400'>
+				<div className='leaderboard-table-row font-bold text-primary'>
 					<div>Rank</div>
 					<div>Elo</div>
 					<div>Team</div>
