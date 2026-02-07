@@ -1,39 +1,21 @@
+import { getCompetitionBySlug } from "@/api/bytefight";
 import React from "react";
 
-export default async function SCPOverview() {
+export default async function SCPOverview({
+  params,
+}: {
+  params: { competition: string };
+}) {
+  const competition = await getCompetitionBySlug(params.competition);
+
+  console.log(competition);
+
   return (
     <div>
-      <h1>Overview page!</h1>
-      <p>some stuff here....</p>
-      <div className="h-96 w-24 bg-red-400" />
-      <p>
-        more long stuff...
-        <br />
-        more more more 
-        <br />
-        i love text!!!
-      </p>
-
-      <div className="h-96 w-24 bg-red-400" />
-      
-      <p>
-        more long stuff...
-        <br />
-        more more more 
-        <br />
-        i love text!!!
-      </p>
-
-      <div className="h-96 w-24 bg-red-400" />
-      
-      <p>
-        more long stuff...
-        <br />
-        more more more 
-        <br />
-        i love text!!!
-      </p>
-
+      <div
+        className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-muted-foreground prose-strong:text-foreground prose-strong:font-semibold"
+        dangerouslySetInnerHTML={{ __html: competition.description ?? "" }}
+      />
     </div>
   );
 }

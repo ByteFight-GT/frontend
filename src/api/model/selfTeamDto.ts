@@ -4,25 +4,21 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { SelfTeamDtoType } from "./selfTeamDtoType";
+import type { CompetitionDto } from "./competitionDto";
 import type { SubmissionDTO } from "./submissionDTO";
+import type { SelfTeamDtoType } from "./selfTeamDtoType";
+import type { PublicPlayerDto } from "./publicPlayerDto";
+import type { TimestampsDto } from "./timestampsDto";
 
 export interface SelfTeamDto {
+  competition: CompetitionDto;
   uuid: string;
   name: string;
   quote: string;
+  joinCode?: string;
   displayMembers: boolean;
-  glicko: number;
-  matchesPlayed: number;
-  numberWins: number;
-  numberLosses: number;
-  numberDraws: number;
-  numberOfPlayers: number;
-  rank: number;
-  type: SelfTeamDtoType;
   currentSubmissionDTO?: SubmissionDTO;
-  teamCode?: string;
-  creationDateTime: string;
-  lastModifiedDate: string;
-  isDeleted: boolean;
+  type: SelfTeamDtoType;
+  members: PublicPlayerDto[];
+  timestampsDto: TimestampsDto;
 }

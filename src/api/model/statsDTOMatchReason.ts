@@ -10,9 +10,9 @@ export type StatsDTOMatchReason =
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const StatsDTOMatchReason = {
-  VALIDATION: "VALIDATION",
-  SCRIMMAGE: "SCRIMMAGE",
-  LADDER: "LADDER",
-  TOURNAMENT: "TOURNAMENT",
-  UNKNOWN: "UNKNOWN",
+  validation: "validation",
+  scrimmage: "scrimmage",
+  ladder: "ladder",
+  tournament: "tournament",
+  other: "other",
 } as const;

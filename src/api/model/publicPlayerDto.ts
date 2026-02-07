@@ -4,12 +4,10 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
+import type { TimestampsDto } from "./timestampsDto";
 
 export interface PublicPlayerDto {
-  uuid?: string;
-  name?: string;
-  teamUuid?: string;
-  hasTeam?: boolean;
-  badges?: string[];
-  creationDateTime?: string;
+  uuid: string;
+  username: string;
+  timestampsDto: TimestampsDto;
 }

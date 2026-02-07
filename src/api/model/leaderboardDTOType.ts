@@ -10,6 +10,6 @@ export type LeaderboardDTOType =
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const LeaderboardDTOType = {
-  NORMAL: "NORMAL",
-  TA_BOT: "TA_BOT",
+  regular: "regular",
+  ta_bot: "ta_bot",
 } as const;
