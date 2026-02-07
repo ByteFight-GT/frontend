@@ -2,7 +2,7 @@
 
 import React from 'react';
 import '../page.css';
-import { LeaderboardDTO } from '@/api/model';
+import { LeaderboardDto, LeaderboardDTO } from '@/api/model';
 import TeamName from '@/components/team-name';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ScrimmageButton } from '@/app/(default-nav)/team/v2/ScrimmageButton';
@@ -12,7 +12,7 @@ import { useTeamStore } from '@/app/(default-nav)/team/teamStore';
 
 type LeaderboardRowProps = {
 	isMyTeam: boolean;
-	team: LeaderboardDTO;
+	team: LeaderboardDto;
 };
 
 export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
@@ -21,7 +21,7 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
 	return (
 		<>
 			<div className='text-xl flex items-center'>
-				<RankDisplay rank={team.glicko === GLICKO_UNRATED? null : team.rank} />
+				<RankDisplay rank={team.rank} />
 			</div>
 
 			<div className='text-xl flex items-center'>
@@ -37,7 +37,7 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
 					teamName={team.teamName} 
 					teamUuid={team.teamUuid} />
 				</h2>
-				{team.type !== 'TA_BOT' && (
+				{team.type !== 'ta_bot' && (
 					team.members?
 						<p className='text-xs text-secondary-foreground'>
 							{team.members.join(", ")}
@@ -50,14 +50,14 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
 			</div>
 
 			<div className='overflow-x-hidden flex items-center'>
-				{team.quote?
+				{team.teamQuote?
 					<TooltipProvider>
 						<Tooltip>
 							<TooltipTrigger className='max-w-full cursor-default'>
-								<p className='text-left ellipsis text-muted-foreground'>{team.quote}</p>
+								<p className='text-left ellipsis text-muted-foreground'>{team.teamQuote}</p>
 							</TooltipTrigger>
 							<TooltipContent>
-								<p className='max-w-xl'>{team.quote}</p>
+								<p className='max-w-xl'>{team.teamQuote}</p>
 							</TooltipContent>
 						</Tooltip>
 					</TooltipProvider>
