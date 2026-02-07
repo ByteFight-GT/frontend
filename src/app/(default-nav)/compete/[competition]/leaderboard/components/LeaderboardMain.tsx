@@ -1,9 +1,9 @@
 "use client"
 
 import React from 'react';
-import { SearchFilter } from './SearchFilter';
-import { LeaderboardTable } from './LeaderboardTable';
+import { SearchFilter } from '@/components/SearchFilter';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { LeaderboardTable } from './LeaderboardTable';
 import { LeaderboardMobile } from './mobile/LeaderboardMobile';
 
 export default function LeaderboardMain() {
