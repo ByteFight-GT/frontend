@@ -1,8 +1,8 @@
 [
 	{
-		"date": "Dec 1, 2025",
+		"date": "Feb 9",
 		"title": "Registration Opens",
-		"description": "Registration opens for the Spring 2026 competition!",
+		"description": "Registration and Team formation opens for the Spring 2026 competition!",
 		"type": "registration"
 	},
 	{
@@ -33,7 +33,7 @@
 	{
 		"date": "Mar 20",
 		"title": "Mid-Season Tournament",
-		"description": "Mid-season tournament",
+		"description": "Mid-season tournament! No eligibility restrictions, open to all top competitors",
 		"type": "tournament",
 		"emph": true
 	},
