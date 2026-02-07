@@ -7,8 +7,6 @@ import { getAllCompetitions } from "@/api/bytefight";
 export default async function CompetitionsPage() {
   const competitions = await getAllCompetitions();
 
-  console.log(competitions)
-
   return (
     <GenericPage variant="thin" titleEle="Competitions">
       MAIN COMPETITIONS PAGE!

@@ -6,7 +6,11 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { LeaderboardTable } from './LeaderboardTable';
 import { LeaderboardMobile } from './mobile/LeaderboardMobile';
 
-export default function LeaderboardMain() {
+export default function LeaderboardMain({
+	competitionSlug
+} : {
+	competitionSlug: string
+}) {
 
 	const [searchTeamName, setSearchTeamName] = React.useState("");
 	const isMobile = useIsMobile();
@@ -20,7 +24,7 @@ export default function LeaderboardMain() {
 			{isMobile ?
 				<LeaderboardMobile searchTeamName={searchTeamName} />
 				:
-				<LeaderboardTable searchTeamName={searchTeamName} />
+				<LeaderboardTable searchTeamName={searchTeamName} competitionSlug={competitionSlug} ladderSlug='ranked' />
 			}
 		</div>
 	);

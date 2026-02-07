@@ -21,11 +21,11 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 		className={`
 			flex flex-col px-2 py-4 border-t border-border 
 			${isMyTeam? 'my-lb-card' : ''}
-			${team.type == 'TA_BOT' ? 'ta-lb-card' : ''}
+			${team.type == 'ta_bot' ? 'ta-lb-card' : ''}
 		`}>
 			<div className='flex items-center'>
 				<div className='text-2xl'>
-					<RankDisplay rank={team.glicko === GLICKO_UNRATED? null : team.rank} />
+					<RankDisplay rank={team.rank} />
 				</div>
 				&ensp;
 				<div className='font-mono text-2xl'>
