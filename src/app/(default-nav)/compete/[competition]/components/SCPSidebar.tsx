@@ -30,11 +30,12 @@ const TEAM_SIDEBAR_LINKS = [
 
 type CompetePageSidebarProps = {
   competition: string;
+  collapsed: boolean;
+  setCollapsed: (collapsed: boolean) => void;
 };
 
-export const SCPSidebar = ({ competition }: CompetePageSidebarProps) => {
+export const SCPSidebar = ({ competition, collapsed, setCollapsed}: CompetePageSidebarProps) => {
   const segment = useSelectedLayoutSegment();
-  const [collapsed, setCollapsed] = useState(false);
 
   return (
     <div className={`scp-sidebar ${collapsed ? "collapsed" : ""}`}>
