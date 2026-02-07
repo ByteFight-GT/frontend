@@ -16,4 +16,5 @@ export interface PermissionsDto {
   allowLeaveTeam?: boolean;
   runScheduledMatchmaking?: boolean;
   restrictTeamCreationToStudentEmails?: boolean;
+  allowScrimmage?: boolean;
 }

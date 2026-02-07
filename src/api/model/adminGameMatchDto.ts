@@ -10,16 +10,18 @@ import type { AdminGameMatchDtoReason } from "./adminGameMatchDtoReason";
 export interface AdminGameMatchDto {
   id: number;
   uuid: string;
-  teamOneName: string;
-  teamTwoName: string;
-  teamOneUuid: string;
-  teamTwoUuid: string;
-  submissionOneName?: string;
-  submissionTwoName?: string;
+  competitionId: number;
+  ladder: string;
+  teamAId: number;
+  teamBId: number;
+  teamAUuid: string;
+  teamBUuid: string;
+  submissionAId: number;
+  submissionBId: number;
   status?: AdminGameMatchDtoStatus;
   reason?: AdminGameMatchDtoReason;
+  scheduledAt?: string;
+  startedAt?: string;
+  finishedAt?: string;
   createdAt: string;
-  processedAt: string;
-  timesQueued?: number;
-  map?: string;
 }

@@ -71,6 +71,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@google-cloud/storage": "^7.15.0",
+    "@tailwindcss/typography": "^0.5.19",
     "@types/aos": "^3.0.7",
     "@types/node": "^20.17.16",
     "@types/react": "^19",

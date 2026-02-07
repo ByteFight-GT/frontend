@@ -14,12 +14,12 @@ export default function LeaderboardMain() {
 	return (
 		<div>
 			<SearchFilter
-			handleSearch={(val: string) => setSearchTeamName(val)}
-			handleClearSearch={() => setSearchTeamName("")} />
+				handleSearch={(val: string) => setSearchTeamName(val)}
+				handleClearSearch={() => setSearchTeamName("")} />
 			<br />
-			{isMobile? 
-				<LeaderboardMobile searchTeamName={searchTeamName} /> 
-			:
+			{isMobile ?
+				<LeaderboardMobile searchTeamName={searchTeamName} />
+				:
 				<LeaderboardTable searchTeamName={searchTeamName} />
 			}
 		</div>
