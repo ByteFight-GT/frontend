@@ -139,6 +139,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 							leaderboard-table-row${teamStore.hasTeam? '' : '-no-scrim'}
 							${i === myTeamIdx? 'my-lb-card ' : ''}
 							${team.type === 'TA_BOT'? 'ta-lb-card' : ''}
+							border-t border-border
 						`}>
 							<LeaderboardRow
 							team={team} 
