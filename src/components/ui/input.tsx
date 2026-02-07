@@ -2,7 +2,7 @@ import React from "react"
 import { cn } from "@/lib/utils"
 import { Label } from "./label";
 
-interface InputProps extends React.ComponentPropsWithoutRef<"input"> {
+export interface InputProps extends React.ComponentPropsWithoutRef<"input"> {
   label?: string
 }
 
