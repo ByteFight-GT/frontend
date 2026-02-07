@@ -5,11 +5,11 @@
  * OpenAPI spec version: v0
  */
 
-export type LeaderboardDTOType =
-  (typeof LeaderboardDTOType)[keyof typeof LeaderboardDTOType];
+export type LeaderboardDtoType =
+  (typeof LeaderboardDtoType)[keyof typeof LeaderboardDtoType];
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
-export const LeaderboardDTOType = {
+export const LeaderboardDtoType = {
   regular: "regular",
   ta_bot: "ta_bot",
 } as const;

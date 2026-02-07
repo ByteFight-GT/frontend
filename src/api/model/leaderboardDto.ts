@@ -4,15 +4,15 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { LeaderboardDTOType } from "./leaderboardDTOType";
+import type { LeaderboardDtoType } from "./leaderboardDtoType";
+import type { MemberSummaryDto } from "./memberSummaryDto";
 
-export interface LeaderboardDTO {
+export interface LeaderboardDto {
   teamUuid: string;
   teamName: string;
-  quote: string;
-  createdAt: string;
-  type: LeaderboardDTOType;
-  rank: number;
+  teamQuote: string;
+  type: LeaderboardDtoType;
   glicko: number;
-  members?: string[];
+  rank?: number;
+  members?: MemberSummaryDto[];
 }

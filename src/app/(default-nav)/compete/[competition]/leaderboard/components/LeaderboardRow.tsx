@@ -2,7 +2,7 @@
 
 import React from 'react';
 import '../page.css';
-import { LeaderboardDto, LeaderboardDTO } from '@/api/model';
+import { LeaderboardDto } from '@/api/model';
 import TeamName from '@/components/team-name';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ScrimmageButton } from '@/app/(default-nav)/team/v2/ScrimmageButton';
