@@ -4,10 +4,10 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { LeaderboardDto } from "./leaderboardDto";
+import type { LeaderboardDTO } from "./leaderboardDTO";
 import type { PageMetadata } from "./pageMetadata";
 
-export interface PagedModelLeaderboardDto {
-  content?: LeaderboardDto[];
+export interface PagedModelLeaderboardDTO {
+  content?: LeaderboardDTO[];
   page?: PageMetadata;
 }
