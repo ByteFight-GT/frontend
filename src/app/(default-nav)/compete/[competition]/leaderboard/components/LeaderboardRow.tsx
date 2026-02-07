@@ -53,7 +53,7 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
 				{team.quote?
 					<TooltipProvider>
 						<Tooltip>
-							<TooltipTrigger className='w-full cursor-default'>
+							<TooltipTrigger className='max-w-full cursor-default'>
 								<p className='text-left ellipsis text-muted-foreground'>{team.quote}</p>
 							</TooltipTrigger>
 							<TooltipContent>
