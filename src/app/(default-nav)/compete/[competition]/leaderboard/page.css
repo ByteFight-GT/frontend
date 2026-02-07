@@ -38,8 +38,8 @@
 }
 
 .my-lb-card {
-	background-color: hsl(var(--gold) / 0.3);
-	border-left: 2px solid hsl(var(--gold));
+	background-color: hsl(var(--primary) / 0.1);
+	border-left: 2px solid hsl(var(--primary));
 	/*outline: 1px solid hsl(var(--gold));
 	outline-offset: -1px;*/
 }
