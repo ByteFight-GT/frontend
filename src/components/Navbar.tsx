@@ -11,7 +11,7 @@ import { getSession } from "@/api/get";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Compete", href: "/compete" },
+  { label: "Compete", href: "/compete/Snake" },
   { label: "Leaderboard", href: "/leaderboard" },
   { label: "Schedule", href: "/schedule" },
   { label: "Devs", href: "/devs" },

@@ -4,11 +4,13 @@ import React from "react";
 export default async function SCPOverview({
   params,
 }: {
-  params: { competition: string };
+  params: Promise<{ competition: string }>;
 }) {
-  const competition = await getCompetitionBySlug(params.competition);
+  const { competition } = await params;
 
-  console.log(competition);
+  const competitionData = await getCompetitionBySlug(competition);
+
+  console.log(competitionData);
 
   return (
     <div>
