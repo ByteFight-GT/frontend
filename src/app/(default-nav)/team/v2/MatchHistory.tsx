@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/select";
 
 import { MATCH_TYPES, MatchType_t, Map_t } from "../types";
-import { MATCH_STATUS_COLORS, timeAgo } from "../../../util/util";
+import { MATCH_STATUS_COLORS, timeAgo } from "@/app/util/util";
 import { TeamPageCard } from "./Card";
 
 import useSWR from "swr";

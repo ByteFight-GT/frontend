@@ -1,0 +1,34 @@
+.match-history-table {
+	min-width: 100%;
+}
+.match-history-table tr {
+	cursor: pointer;
+	border-radius: var(--radius);
+}
+.match-history-table tr:hover {
+	background-color: hsl(var(--secondary-foreground) / 0.1);
+}
+.match-history-table td {
+	padding: 0.1rem 0.4rem;
+}
+.match-history-table tr td:first-child {
+	padding-left: 0;
+}
+.match-history-table tr td:last-child {
+	padding-right: 0;
+}
+
+.match-history-card-statustext {
+	color: hsl(var(--color));
+	background-color: hsla(var(--color) / 0.2);
+	padding: 0.1rem 0rem;
+	border-radius: var(--radius2);
+	font-weight: 700;
+	text-align: center;
+}
+
+.match-history-card-info {
+	font-size: 0.8rem;
+	text-align: center;
+	color: hsl(var(--muted-foreground));
+}

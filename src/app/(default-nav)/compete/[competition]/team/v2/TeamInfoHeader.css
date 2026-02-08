@@ -1,0 +1,17 @@
+.team-info-subheader-item {
+	font-size: 1em;
+	color: hsl(var(--muted-foreground));
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+.team-info-subheader-item.right {
+	justify-content: flex-end;
+}
+
+.info-banner.tTA {
+	background-color: hsl(var(--ta-highlight-color) / 0.25);
+	border: 1px solid hsl(var(--ta-highlight-color));
+	border-radius: var(--radius);
+	padding: 0.6em;
+}

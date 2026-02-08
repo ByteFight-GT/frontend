@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { formatDateTime, formatPlural } from '../../../util/util';
+import { formatDateTime, formatPlural } from "@/app/util/util";
 
 import './TeamInfoHeader.css';
 import { PublicTeamDto, SelfTeamDto } from '@/api/model';
@@ -9,7 +9,7 @@ import { Trash2Icon } from 'lucide-react';
 import { SessionInfo } from '@/api/get';
 import { EditTeam } from "./EditTeam";
 import { ScrimmageButton } from "./ScrimmageButton";
-import { ManageSubmissionButton } from "../../competitions/[competition]/components";
+import { ManageSubmissionButton } from '../../compete/[competition]/components';
 import { LeaveTeam } from "./LeaveTeam";
 
 interface TeamInfoHeaderProps {
