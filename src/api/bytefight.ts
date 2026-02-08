@@ -297,6 +297,28 @@ export const createCompetitionTeam = async (
 /**
  * @summary Leave competition team
  */
+export const getGetMyCompetitionTeamUrl = (competitionSlug: string) => {
+  return `/api/v1/competition/${competitionSlug}/teams/leave`;
+};
+
+export const getMyCompetitionTeam = async (
+  competitionSlug: string,
+  options?: RequestInit,
+): Promise<SelfTeamDto> => {
+  return orvalServerMutator<SelfTeamDto>(
+    getGetMyCompetitionTeamUrl(competitionSlug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+
+
+/**
+ * @summary Leave competition team
+ */
 export const getLeaveCompetitionTeamUrl = (competitionSlug: string) => {
   return `/api/v1/competition/${competitionSlug}/teams/leave`;
 };

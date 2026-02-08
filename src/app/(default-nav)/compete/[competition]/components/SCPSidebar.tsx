@@ -16,8 +16,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
-import React, { useState } from "react";
+import React, { useState, useEffect} from "react";
 import { SessionInfo } from '@/api/get';
+import { useTeamStore } from "@/app/(default-nav)/team/teamStore";
 
 const GENERAL_SIDEBAR_LINKS = [
   { href: "", name: "Overview", icon: <HomeIcon /> },
@@ -33,9 +34,6 @@ const COMPETITOR_SIDEBAR_LINKS = [
   { href: "submissions", name: "Submissions", icon: <UploadIcon /> },
 ];
 
-const LOGIN_SIDEBAR_LINKS = [
-  { href: "team", name: "My Team", icon: <UsersRoundIcon /> },
-];
 
 type CompetePageSidebarProps = {
   competition: string;
@@ -46,6 +44,11 @@ type CompetePageSidebarProps = {
 
 export const SCPSidebar = ({ competition, collapsed, setCollapsed, session}: CompetePageSidebarProps) => {
   const segment = useSelectedLayoutSegment();
+
+  const { fetchTeam, getTeam, hasTeam, isLoading } = useTeamStore();
+  useEffect(() => {
+    fetchTeam(competition); // fetch for this competition
+  }, [competition]);
 
   return (
     <div className={`scp-sidebar ${collapsed ? "collapsed" : ""}`}>
@@ -90,16 +93,31 @@ export const SCPSidebar = ({ competition, collapsed, setCollapsed, session}: Com
 
       {session.isAuthenticated ? (
         <>
-        {COMPETITOR_SIDEBAR_LINKS.map(link => (
-        <SCPSidebarLink
-          key={link.href}
-          href={`/compete/${competition}/${link.href}`}
-          name={link.name}
-          icon={link.icon}
-          active={(segment ?? "") === link.href}
+        {
+          hasTeam(competition) ? (
+          COMPETITOR_SIDEBAR_LINKS.map(link => (
+          <SCPSidebarLink
+            key={link.href}
+            href={`/compete/${competition}/${link.href}`}
+            name={link.name}
+            icon={link.icon}
+            active={(segment ?? "") === link.href}
+            collapsed={collapsed}
+          />
+          ))
+        ) : (
+          <SCPSidebarLink
+          key={"login"}
+          href={`/compete/${competition}/join-team`}
+          name={"Create/Join Team"}
+          icon={<UserIcon/>}
+          active={false}
           collapsed={collapsed}
         />
-      ))}
+
+        )
+      
+        }
         </>) : (<>
 
         <SCPSidebarLink
