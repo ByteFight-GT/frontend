@@ -1,22 +1,26 @@
-import { MatchHistory } from "./v2/MatchHistory";
+import { MatchHistory } from "../v2/MatchHistory";
 import { notFound } from "next/navigation";
-import { EloGraph } from "./v2/EloHistory";
+import { EloGraph } from "../v2/EloHistory";
 
-// import "../page.css"
-import { TeamPageTop } from "./v2/TeamPageTop";
-import { WDLView } from "./v2/WDLView";
-import { getCurrentTeam, getTeam } from "@/api/bytefight";
+import "../page.css";
+import { TeamPageTop } from "../v2/TeamPageTop";
+import { WDLView } from "../v2/WDLView";
+import { getMyCompetitionTeam, getPublicTeamByUuid } from "@/api/bytefight";
 import { getSession } from "@/api/get";
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
-import { AchievementsShowcase } from "./v2/AchievementsShowcase";
+import { AchievementsShowcase } from "../v2/AchievementsShowcase";
 import Link from "next/link";
 
 interface PublicTeamPageProps {
-  params: Promise<{ uuid?: string }>;
+  params:  {
+    uuid?: string ;
+    competition: string;
+  }
+  
 }
 
 export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
-  const myTeam = await getCurrentTeam().catch(() => null) || null;
+  const myTeam = await getMyCompetitionTeam(params.competition).catch(() => null) || null;
   const myTeamUuid = myTeam?.uuid;
   const urlUuid = (await params).uuid!;
   const isMyTeam = Boolean(!urlUuid || (myTeamUuid && urlUuid === myTeamUuid));
@@ -27,7 +31,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
 
   const team: PublicTeamDto | SelfTeamDto | null = isMyTeam
     ? myTeam
-    : await getTeam(targetUuid).catch(() => null);
+    : await getPublicTeamByUuid(targetUuid).catch(() => null);
 
   if (!team) {
     return notFound();
@@ -39,15 +43,16 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
     <>
       <div className="team-info-page">
 
-        <Link href="/leaderboard" className="text-secondary-foreground hover:underline">
+        {/* <Link href="/leaderboard" className="text-secondary-foreground hover:underline">
           &larr; View Leaderboard
-        </Link>
+        </Link>*/}
 
         <TeamPageTop
           team={team}
           session={session}
           isMyTeam={isMyTeam}
           teamUuid={targetUuid}
+          competitionSlug={params.competition}
         />
 
         <br />
@@ -57,7 +62,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
             <MatchHistory teamUuid={targetUuid} isMyTeam={isMyTeam} />
           </div>
 
-          <div className="lg:row-start-1 row-start-1 lg:col-start-2 col-start-1">
+          {/* <div className="lg:row-start-1 row-start-1 lg:col-start-2 col-start-1">
             <WDLView team={team} />
           </div>
           <div className="lg:row-start-2 row-start-2 lg:col-start-2 col-start-1">
@@ -65,7 +70,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
           </div>
           <div className="lg:row-start-3 row-start-4 lg:col-start-2 col-start-1">
             <AchievementsShowcase team={team} />
-          </div>
+          </div> */}
         </div>
       </div>
     </>

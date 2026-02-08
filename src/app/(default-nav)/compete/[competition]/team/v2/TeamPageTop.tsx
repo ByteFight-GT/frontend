@@ -6,13 +6,14 @@ import { TeamInfoHeader } from "./TeamInfoHeader";
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
 import { SessionInfo } from "@/api/get";
 import useSWR from "swr";
-import { getCurrentTeam } from "@/api/bytefight";
+import { getMyCompetitionTeam } from "@/api/bytefight";
 
 interface TeamPageTopProps {
   team: PublicTeamDto | SelfTeamDto;
   session: SessionInfo;
   isMyTeam: boolean;
   teamUuid: string;
+  competitionSlug: string;
 }
 
 export function TeamPageTop({
@@ -20,6 +21,7 @@ export function TeamPageTop({
   session,
   isMyTeam,
   teamUuid,
+  competitionSlug
 }: TeamPageTopProps) {
   const [teamName, setTeamName] = useState<string>(team.name);
   const [teamQuote, setTeamQuote] = useState<string>(team.quote);
@@ -27,7 +29,7 @@ export function TeamPageTop({
   // Watch for SWR updates if this is my team
   const { data: updatedTeam } = useSWR(
     isMyTeam ? "/api/v1/team/my-team" : null,
-    getCurrentTeam,
+    () => {return getMyCompetitionTeam(competitionSlug)},
     {
       revalidateOnFocus: false,
       revalidateOnReconnect: false,
@@ -68,7 +70,9 @@ export function TeamPageTop({
       isMyTeam={isMyTeam}
       teamUuid={teamUuid} 
       onNameUpdate={setTeamName}
-      onQuoteUpdate={setTeamQuote} />
+      onQuoteUpdate={setTeamQuote} 
+      competitionSlug={competitionSlug}
+      />
     </>
   );
 }

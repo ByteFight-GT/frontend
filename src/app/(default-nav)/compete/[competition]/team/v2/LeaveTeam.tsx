@@ -14,11 +14,14 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useRouter } from "next/navigation";
-import { useTeamStore } from "../teamStore";
-import { leaveTeam } from "@/api/bytefight";
+import { useTeamStore } from "@/app/(default-nav)/team/teamStore";
+import { leaveCompetitionTeam } from "@/api/bytefight";
 import { SelfTeamDto } from "@/api/model";
 import { toast } from "sonner";
 import { ApiError } from "@/app/types/api-error";
+
+
+
 
 export function LeaveTeam({ team }: { team: SelfTeamDto }) {
   const router = useRouter();
@@ -26,10 +29,11 @@ export function LeaveTeam({ team }: { team: SelfTeamDto }) {
   const clearTeam = useTeamStore((state) => state.clearTeam);
 
   const onLeaveTeam = async () => {
+    const slug: string = team.competition.slug;
     setIsLoading(true);
     try {
-      await leaveTeam();
-      clearTeam();
+      await leaveCompetitionTeam(slug);
+      clearTeam(slug);
       toast.info("Left team.");
       router.push("/team/" + team.uuid);
     } catch (error) {
@@ -54,7 +58,7 @@ export function LeaveTeam({ team }: { team: SelfTeamDto }) {
           <AlertDialogDescription>
             Are you sure you want to leave your team <i>{team.name}</i>?
 
-            {team.numberOfPlayers <= 1 &&
+            {team.members.length <= 1 &&
               <span className="font-bold text-2xl mt-3"><br />You are the last player on this team. Once you leave, this team will be <span className="underline">PERMANENTLY DELETED</span>.</span>
             }
           </AlertDialogDescription>

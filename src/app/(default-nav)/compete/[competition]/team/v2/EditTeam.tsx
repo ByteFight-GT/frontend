@@ -5,7 +5,7 @@ import { PencilIcon } from "lucide-react";
 import { toast } from "sonner";
 import useSWR, { mutate } from "swr";
 
-import { editTeam, getCurrentTeam } from "@/api/bytefight";
+import { editTeam, getMyCompetitionTeam } from "@/api/bytefight";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -20,20 +20,22 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox"; // ✅ import checkbox
 import { ApiError } from "@/app/types/api-error";
+import { TeamSettingsDto } from "@/api/model";
 
 const QUOTE_MAX_LENGTH = 100;
 
 interface EditTeamProps {
   onNameUpdate?: (name: string) => void;
   onQuoteUpdate?: (quote: string) => void;
+  competitionSlug: string;
 }
 
-export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
+export function EditTeam({ onNameUpdate, onQuoteUpdate, competitionSlug }: EditTeamProps) {
   const {
     data: team,
     error: teamError,
     isLoading,
-  } = useSWR("/api/v1/team/my-team", getCurrentTeam);
+  } = useSWR(`/api/v1/competition/${competitionSlug}/teams/my-team`, ()=>{return getMyCompetitionTeam(competitionSlug)});
 
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -66,7 +68,12 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
     setError(null);
 
     try {
-      await editTeam({ name, quote, displayMembers });
+      const dto: TeamSettingsDto = { name, quote, displayMembers }
+      if (!team?.uuid) {
+        throw new Error("Team UUID is not defined");
+      }
+
+      await editTeam(team.uuid, dto);
       toast.success("Team updated successfully");
       setIsDialogOpen(false);
 

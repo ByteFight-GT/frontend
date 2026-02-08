@@ -26,12 +26,24 @@ import { MATCH_TYPES, MatchType_t, Map_t } from "../types";
 import { MATCH_STATUS_COLORS, timeAgo } from "@/app/util/util";
 import { TeamPageCard } from "./Card";
 
-
 import useSWR from "swr";
+import { SearchGameMatchesReason } from "@/api/model";
 import { searchGameMatches } from "@/api/bytefight";
 import { GameMatchDto, GameMatchDtoReason } from "@/api/model";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
+const matchTypeToReasonMap: Record<MatchType_t, SearchGameMatchesReason | undefined> = {
+  ALL: undefined,       // undefined for "ALL"
+  LADDER: "ladder",
+  TOURNAMENT: "tournament",
+  VALIDATION: "validation",
+  SCRIMMAGE: "scrimmage",
+};
+
+function getSearchGameMatchesReason(filterMatchType: MatchType_t): SearchGameMatchesReason | undefined {
+  return matchTypeToReasonMap[filterMatchType];
+}
+
 
 const PAGE_SIZE = 20;
 function getSearchedLogsPage(
@@ -57,7 +69,7 @@ function getSearchedLogsPage(
     size: PAGE_SIZE,
     teamUuid: teamUuid,
     teamSearchParam: filterOtherTeam || undefined,
-    reason: filterMatchType === "ALL" ? undefined : filterMatchType,
+    reason: getSearchGameMatchesReason(filterMatchType),
     map: filterMap || undefined,
   });
 }

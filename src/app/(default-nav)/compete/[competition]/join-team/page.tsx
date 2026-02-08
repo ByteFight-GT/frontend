@@ -8,9 +8,9 @@ import { GenericPage } from '@/components/generic-page';
 export default async function TeamManagementPage({
   params,
 }: {
-  params: Promise<{ competition: string }>;
+  params: { competition: string };
 }) {
-	const { competition } = await params;
+	const { competition } = params;
 		
 	return (
 		<div className="grid gap-6 md:grid-cols-2">

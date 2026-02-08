@@ -18,7 +18,7 @@ import { Label } from '@/components/ui/label';
 import { SwordsIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { createScrimmageMatch } from '@/api/bytefight';
-import { useTeamStore } from '../teamStore';
+import { useTeamStore } from "@/app/(default-nav)/team/teamStore";
 import { MAPS } from '../types';
 import { ApiError } from '@/app/types/api-error';
 
@@ -27,9 +27,10 @@ interface ScrimmageButtonProps {
   noButtonText?: boolean,
   variant?: ButtonProps["variant"],
   isSelf: boolean
-  className?: string
+  className?: string,
+  competitionSlug: string
 }
-export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, className }: ScrimmageButtonProps) {
+export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, className, competitionSlug }: ScrimmageButtonProps) {
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
@@ -39,7 +40,7 @@ export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, class
   const teamStore = useTeamStore();
 
   if (!teamUuid) {
-    teamUuid = teamStore.team?.uuid?.toString();
+    teamUuid = teamStore.teams[competitionSlug].uuid?.toString();
   }
 
   const handleCancel = () => {
@@ -49,7 +50,7 @@ export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, class
   };
 
   const handleSubmit = async () => {
-    if (!teamStore.team) {
+    if (!teamStore.teams) {
       setError("Please select a map and ensure you have a team.");
       return;
     }
@@ -79,7 +80,7 @@ export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, class
 
   return (
     <>
-      {teamStore.team && !teamStore.error &&
+      {teamStore.teams[competitionSlug] && !teamStore.error &&
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button 
