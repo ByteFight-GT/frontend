@@ -2,6 +2,7 @@
 import { GenericPage } from "@/components/generic-page";
 import { SCPWindow } from "./components/SCPWindow";
 import { getCompetitionBySlug } from "@/api/bytefight";
+import { getSession } from "@/api/get";
 import './layout.css';
 
 type SCPLayoutProps = {
@@ -11,14 +12,17 @@ type SCPLayoutProps = {
 
 export default async function SCPLayout({ children, params }: SCPLayoutProps) {
   const { competition, subpage } = params;
+  const session = await getSession();
+  
 
   // Fetch competition data on the server
   const competitionData = await getCompetitionBySlug(competition);
 
   return (
     <GenericPage variant="wide" titleEle={`${competitionData.name} - ${subpage ?? 'Overview'}`}>
-      <SCPWindow competition={competition} >
+      <SCPWindow competition={competition} session={session} >
           {children}
+          
       </SCPWindow>
     </GenericPage>
   );

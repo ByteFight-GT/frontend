@@ -3,13 +3,15 @@
 
 import { useState, ReactNode } from "react";
 import { SCPSidebar } from "./SCPSidebar";
+import { SessionInfo } from '@/api/get';
 
 type SCPWindowProps = {
   competition: string;
   children: ReactNode;
+  session: SessionInfo;
 };
 
-export function SCPWindow({ competition, children }: SCPWindowProps) {
+export function SCPWindow({ competition, children, session }: SCPWindowProps) {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
@@ -18,6 +20,8 @@ export function SCPWindow({ competition, children }: SCPWindowProps) {
         competition={competition}
         collapsed={collapsed}
         setCollapsed={setCollapsed}
+        session={session}
+        
       />
 
       <div className="scp-content">

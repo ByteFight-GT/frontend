@@ -10,31 +10,41 @@ import {
   UsersRoundIcon,
   ChevronsLeft,
   ChevronsRight,
+  TimerIcon,
+  UserIcon
+
 } from "lucide-react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import React, { useState } from "react";
+import { SessionInfo } from '@/api/get';
 
-const COMPETITION_SIDEBAR_LINKS = [
+const GENERAL_SIDEBAR_LINKS = [
   { href: "", name: "Overview", icon: <HomeIcon /> },
   { href: "leaderboard", name: "Leaderboard", icon: <ChartNoAxesCombinedIcon /> },
   { href: "resources", name: "Resources", icon: <FileIcon /> },
   { href: "schedule", name: "Schedule", icon: <CalendarIcon /> },
   { href: "results", name: "Results", icon: <TrophyIcon /> },
+  { href: "queue", name: "Match Queue", icon: <TimerIcon /> },
 ];
 
-const TEAM_SIDEBAR_LINKS = [
-  { href: "myteam", name: "My Team", icon: <UsersRoundIcon /> },
+const COMPETITOR_SIDEBAR_LINKS = [
+  { href: "team", name: "My Team", icon: <UsersRoundIcon /> },
   { href: "submissions", name: "Submissions", icon: <UploadIcon /> },
+];
+
+const LOGIN_SIDEBAR_LINKS = [
+  { href: "team", name: "My Team", icon: <UsersRoundIcon /> },
 ];
 
 type CompetePageSidebarProps = {
   competition: string;
   collapsed: boolean;
   setCollapsed: (collapsed: boolean) => void;
+  session: SessionInfo;
 };
 
-export const SCPSidebar = ({ competition, collapsed, setCollapsed}: CompetePageSidebarProps) => {
+export const SCPSidebar = ({ competition, collapsed, setCollapsed, session}: CompetePageSidebarProps) => {
   const segment = useSelectedLayoutSegment();
 
   return (
@@ -65,7 +75,7 @@ export const SCPSidebar = ({ competition, collapsed, setCollapsed}: CompetePageS
         </Link>
       )}
 
-      {COMPETITION_SIDEBAR_LINKS.map(link => (
+      {GENERAL_SIDEBAR_LINKS.map(link => (
         <SCPSidebarLink
           key={link.href}
           href={`/compete/${competition}/${link.href}`}
@@ -78,7 +88,9 @@ export const SCPSidebar = ({ competition, collapsed, setCollapsed}: CompetePageS
 
       <hr className="my-2" />
 
-      {TEAM_SIDEBAR_LINKS.map(link => (
+      {session.isAuthenticated ? (
+        <>
+        {COMPETITOR_SIDEBAR_LINKS.map(link => (
         <SCPSidebarLink
           key={link.href}
           href={`/compete/${competition}/${link.href}`}
@@ -88,6 +100,19 @@ export const SCPSidebar = ({ competition, collapsed, setCollapsed}: CompetePageS
           collapsed={collapsed}
         />
       ))}
+        </>) : (<>
+
+        <SCPSidebarLink
+          key={"login"}
+          href={`/login`}
+          name={"Login to play!"}
+          icon={<UserIcon/>}
+          active={false}
+          collapsed={collapsed}
+        />
+        </>)}
+
+      
 
       {!collapsed && (
         <>

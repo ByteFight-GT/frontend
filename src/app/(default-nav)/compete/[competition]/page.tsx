@@ -1,5 +1,6 @@
 import { getCompetitionBySlug } from "@/api/bytefight";
 
+
 type SCPOverviewProps = {
   params: { competition: string; subpage?: string };
 };
