@@ -1,37 +1,25 @@
-'use client';
-
-import { use, useState } from 'react';
+// app/compete/[competition]/layout.tsx
 import { GenericPage } from "@/components/generic-page";
-import { SCPSidebar } from "./components/SCPSidebar";
-
+import { SCPWindow } from "./components/SCPWindow";
+import { getCompetitionBySlug } from "@/api/bytefight";
 import './layout.css';
 
 type SCPLayoutProps = {
   children: React.ReactNode;
-  params: Promise<{
-    competition: string;
-    subpage?: string;
-  }>;
+  params: { competition: string; subpage?: string };
 };
 
+export default async function SCPLayout({ children, params }: SCPLayoutProps) {
+  const { competition, subpage } = params;
 
-export default function SCPLayout({ children, params }: SCPLayoutProps) {
-  // const { competition, subpage } = params;
-  const { competition, subpage } = use(params);
-  const [collapsed, setCollapsed] = useState(false);
+  // Fetch competition data on the server
+  const competitionData = await getCompetitionBySlug(competition);
 
   return (
-    <GenericPage variant="wide" titleEle={`${competition} - ${subpage ?? 'Overview'}`}>
-      <div className={`scp-container ${collapsed ? 'collapsed' : ''}`}>
-        <SCPSidebar 
-          competition={competition} 
-          collapsed={collapsed}
-          setCollapsed={setCollapsed}
-        />
-        <div className="scp-content">
+    <GenericPage variant="wide" titleEle={`${competitionData.name} - ${subpage ?? 'Overview'}`}>
+      <SCPWindow competition={competition} >
           {children}
-        </div>
-      </div>
+      </SCPWindow>
     </GenericPage>
   );
 }

@@ -1,6 +1,6 @@
 .scp-container {
   display: grid;
-  grid-template-columns: 18rem 1fr;
+  grid-template-columns: 12rem 1fr;
   gap: 2rem;
   margin-top: 1rem;
   width: 100%;
@@ -10,7 +10,7 @@
 }
 
 .scp-container.collapsed {
-  grid-template-columns: 4rem 1fr;
+  grid-template-columns: 3rem 1fr;
   
 }
 
@@ -58,7 +58,7 @@
 	box-sizing: border-box;
 	height: fit-content;
 	transition: width 250ms ease; /* Add smooth transition */
-	width: 18rem; /* Add this - matches your grid column */
+	width: 12rem; /* Add this - matches your grid column */
 
 }
 
