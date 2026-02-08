@@ -32,7 +32,7 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
 	}
 	return (
 		<div className='flex-grow'>
-			{(props.team.type != 'TA_BOT') && <div className='team-info-subheader-item'>
+			{(props.team.type != 'ta_bot') && <div className='team-info-subheader-item'>
 				<p>Team Created: </p>
 				<p className='font-bold'>{formatDateTime(props.team.creationDateTime)}</p>
 			</div>}
@@ -44,7 +44,7 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
 				</div>
 			}
 
-			{(props.team.type != 'TA_BOT') && <div className='team-info-subheader-item'>
+			{(props.team.type != 'ta_bot') && <div className='team-info-subheader-item'>
 				<p className='font-bold'>{formatPlural(props.team.numberOfPlayers, 'Member', 'Members')}</p>
 			</div>}
 

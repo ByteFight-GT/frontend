@@ -2,7 +2,7 @@ import { MatchHistory } from "./v2/MatchHistory";
 import { notFound } from "next/navigation";
 import { EloGraph } from "./v2/EloHistory";
 
-import "../page.css";
+// import "../page.css"
 import { TeamPageTop } from "./v2/TeamPageTop";
 import { WDLView } from "./v2/WDLView";
 import { getCurrentTeam, getTeam } from "@/api/bytefight";

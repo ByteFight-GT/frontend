@@ -6,7 +6,7 @@ import useSWR from "swr";
 import { getGlickoHistory } from "@/api/bytefight";
 import './EloHistory.css';
 import { TeamPageCard } from "./Card";
-import { formatDateTime, getAxisTickmarks, toNiceNumber } from "../../../util/util";
+import { formatDateTime, getAxisTickmarks, toNiceNumber } from "@/app/util/util";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
 import { FormattedGlickoHistory } from "../types";
