@@ -9,7 +9,7 @@ import { Trash2Icon } from 'lucide-react';
 import { SessionInfo } from '@/api/get';
 import { EditTeam } from "./EditTeam";
 import { ScrimmageButton } from "./ScrimmageButton";
-import { ManageSubmissionButton } from '../../compete/[competition]/components';
+import { ManageSubmissionButton } from '../../compete/[competition]/util_components';
 import { LeaveTeam } from "./LeaveTeam";
 
 interface TeamInfoHeaderProps {

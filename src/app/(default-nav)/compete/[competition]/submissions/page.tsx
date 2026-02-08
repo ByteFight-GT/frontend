@@ -7,7 +7,7 @@ import { getSession } from "@/api/get";
 import './page.css';
 
 import { redirect } from "next/navigation";
-import { getCurrentTeam } from "@/api/bytefight";
+import { getMyCompetitionTeam } from "@/api/bytefight";
 import { SelfTeamDto, SelfTeamDtoType, SubmissionDTOValidity } from "@/api/model";
 import { URLSearchFilter } from "@/components/URLSearchFilter";
 

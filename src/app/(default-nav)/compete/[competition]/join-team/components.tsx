@@ -34,7 +34,7 @@ export function CreateTeamCard({
     await toast.promise(async () => {
       await createCompetitionTeam(competitionSlug,dto);
       await fetchTeam(competitionSlug);
-      router.push(`/compete/${competitionSlug}/my-team`);
+      router.push(`/compete/${competitionSlug}/team`);
     }, {
       loading: "Creating team...",
       success: "Team created!",
@@ -100,7 +100,7 @@ export function JoinTeamCard({
     await toast.promise(async () => {
       await joinCompetitionTeam(competitionSlug, dto);
       await fetchTeam(competitionSlug);
-      router.push(`/compete/${competitionSlug}/my-team`);
+      router.push(`/compete/${competitionSlug}/team`);
     }, {
       loading: "Joining team...",
       success: "Team joined successfully!",

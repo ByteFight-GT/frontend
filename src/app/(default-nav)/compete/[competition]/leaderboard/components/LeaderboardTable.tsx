@@ -46,13 +46,13 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 
   const myTeamIdx = React.useMemo(() => {
     return 25; // TESTING PURPOSES ONLY
-    if (!renderedData || !teamStore.team) {
+    if (!renderedData || !teamStore.teams[props.competitionSlug]) {
       return -1;
     }
     return renderedData.findIndex(
-      (team) => team.teamUuid === teamStore.team?.uuid,
+      (team) => team.teamUuid === teamStore.teams[props.competitionSlug]?.uuid,
     );
-  }, [renderedData, teamStore.team]);
+  }, [renderedData, teamStore.teams[props.competitionSlug]]);
 
   // 1=bottom (our row is downward) | 2=top (our row is upward) | 3=none (our row is onscreen)
   const [myRowLocation, setMyRowLocation] = React.useState<
@@ -99,7 +99,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
       {myRowLocation === "top" && (
         <div
           className={`
-					leaderboard-table-row${teamStore.hasTeam ? "" : "-no-scrim"}
+					leaderboard-table-row${teamStore.hasTeam(props.competitionSlug) ? "" : "-no-scrim"}
 					sticky-lb-card sticky-top
 				`}
         >
@@ -113,7 +113,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
           <div>Elo</div>
           <div>Team</div>
           <div>Quote</div>
-          {teamStore.hasTeam && <div>Scrimmage</div>}
+          {teamStore.hasTeam(props.competitionSlug) && <div>Scrimmage</div>}
         </div>
         {renderedData && renderedData.length > 0 ? (
           renderedData.map((team, i) => (
@@ -121,7 +121,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
               key={team.teamUuid}
               ref={i === myTeamIdx ? myRowElement : null}
               className={`
-							leaderboard-table-row${teamStore.hasTeam ? "" : "-no-scrim"}
+							leaderboard-table-row${teamStore.hasTeam(props.competitionSlug) ? "" : "-no-scrim"}
 							${i === myTeamIdx ? "my-lb-card " : ""}
 							${team.type === "ta_bot" ? "ta-lb-card" : ""}
 							border-t border-border
@@ -140,7 +140,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
       {myRowLocation === "bottom" && (
         <div
           className={`
-					leaderboard-table-row${teamStore.hasTeam ? "" : "-no-scrim"}
+					leaderboard-table-row${teamStore.hasTeam(props.competitionSlug) ? "" : "-no-scrim"}
 					sticky-lb-card sticky-bottom
 				`}
         >

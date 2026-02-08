@@ -35,7 +35,8 @@ export function LeaveTeam({ team }: { team: SelfTeamDto }) {
       await leaveCompetitionTeam(slug);
       clearTeam(slug);
       toast.info("Left team.");
-      router.push("/team/" + team.uuid);
+      console.log(slug);
+      router.push(`/compete/${slug}/join-team`);
     } catch (error) {
       if (error instanceof ApiError) {
         toast.error("Failed to leave team", { description: error.problem?.detail });
