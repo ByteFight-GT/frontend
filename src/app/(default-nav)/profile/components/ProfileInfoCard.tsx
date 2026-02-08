@@ -3,22 +3,24 @@
 import React from 'react';
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { PlayerDTO } from '@/api/dto/common';
+import { SelfPlayerDto, SelfUserDto } from '@/api/model';
 import { EditProfile } from './EditProfile';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { SessionInfo } from '@/api/get';
 
 interface UserInfoCardProps {
-	player: PlayerDTO;
+	player: SelfPlayerDto;
+	session: SessionInfo;
 }
 export function UserInfoCard(props: UserInfoCardProps) {
-	const [displayName, setDisplayName] = React.useState<string>(props.player.name);
+	const [displayName, setDisplayName] = React.useState<string>(props.player.username);
 
 	React.useEffect(() => {
-		setDisplayName(props.player.name);
-	}, [props.player.name]);
+		setDisplayName(props.player.username);
+	}, [props.player.username]);
 
-	const fmtCreationDate = new Date(props.player.creationDateTime).toLocaleDateString();
+	const fmtCreationDate = new Date(props.player.timestampsDto.createdAt).toLocaleDateString();
 
 	return (
 		<Card>
@@ -32,7 +34,7 @@ export function UserInfoCard(props: UserInfoCardProps) {
 				</div>
 				<div>
 					<p className="text-sm text-muted-foreground">Email</p>
-					<p className="text-lg font-medium">{props.player.email}</p>
+					<p className="text-lg font-medium">{props.session.user?.email}</p>
 				</div>
 				<div>
 					<p className="text-sm text-muted-foreground">Account Created</p>
