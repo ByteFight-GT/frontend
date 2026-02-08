@@ -1,11 +1,20 @@
 'use client';
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import './WDLView.css';
-import { PublicTeamDto, SelfTeamDto } from "@/api/model";
+import { PublicTeamDto, SelfTeamDto, StatsReason } from "@/api/model";
 import { TeamPageCard } from "./Card";
+import useSWR from "swr";
+import { stats } from "@/api/bytefight";
+
 
 export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
+	const [reason, setReason] = useState<StatsReason>("ladder");
+	
+	matches_played = useSWR([team.uuid, reason], ([uuid, reason]) => stats(
+		uuid, reason
+	)
+	)
 	const winrate = team.matchesPlayed > 0? 
 		(team.numberWins / team.matchesPlayed) * 100 : 0;
 	const drawrate = team.matchesPlayed > 0? 

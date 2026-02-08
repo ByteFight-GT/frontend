@@ -295,7 +295,7 @@ export const createCompetitionTeam = async (
 };
 
 /**
- * @summary Leave competition team
+ * @summary Get current competition team
  */
 export const getGetMyCompetitionTeamUrl = (competitionSlug: string) => {
   return `/api/v1/competition/${competitionSlug}/teams/my-team`;
