@@ -1,6 +1,13 @@
 "use client";
 
 import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+
+import {
   CalendarIcon,
   ChartNoAxesCombinedIcon,
   FileIcon,
@@ -11,7 +18,8 @@ import {
   ChevronsLeft,
   ChevronsRight,
   TimerIcon,
-  UserIcon
+  UserIcon,
+  Trophy
 
 } from "lucide-react";
 import Link from "next/link";
@@ -19,6 +27,8 @@ import { useSelectedLayoutSegment } from "next/navigation";
 import React, { useState, useEffect} from "react";
 import { SessionInfo } from '@/api/get';
 import { useTeamStore } from "@/app/(default-nav)/team/teamStore";
+import { Select, SelectTrigger, SelectContent, SelectValue, SelectItem } from "@radix-ui/react-select";
+import { useRouter } from "next/navigation";
 
 const GENERAL_SIDEBAR_LINKS = [
   { href: "", name: "Overview", icon: <HomeIcon /> },
@@ -37,22 +47,23 @@ const COMPETITOR_SIDEBAR_LINKS = [
 
 type CompetePageSidebarProps = {
   competition: string;
+  competitionMap: Record<string, string>;
   collapsed: boolean;
   setCollapsed: (collapsed: boolean) => void;
   session: SessionInfo;
 };
 
-export const SCPSidebar = ({ competition, collapsed, setCollapsed, session}: CompetePageSidebarProps) => {
+export const SCPSidebar = ({ competition, competitionMap, collapsed, setCollapsed, session}: CompetePageSidebarProps) => {
   const segment = useSelectedLayoutSegment();
+  const router = useRouter();
 
   const { fetchTeam, getTeam, hasTeam, isLoading } = useTeamStore();
   useEffect(() => {
     fetchTeam(competition); // fetch for this competition
   }, [competition]);
 
-
-  console.log("has team");
-  console.log(hasTeam(competition));
+  console.log("hello");
+  console.log(competition);
 
   return (
     <div className={`scp-sidebar ${collapsed ? "collapsed" : ""}`}>
@@ -66,21 +77,45 @@ export const SCPSidebar = ({ competition, collapsed, setCollapsed, session}: Com
         {collapsed ? <ChevronsRight /> : <ChevronsLeft />}
       </button>
 
-      {collapsed ? 
-	  	<Link
-          href="/compete"
-          className="text-muted-foreground hover:underline text-sm w-fit my-2 mx-2"
-        >	
-			&larr;
-		</Link>  : 
-	   (
-        <Link
-          href="/compete"
-          className="text-muted-foreground hover:underline text-sm w-fit my-2 mx-2"
+      {/* Competition Selector */}
+      
+      
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            className={`cursor-pointer bg-zinc-800 hover:bg-zinc-700 transition rounded-md
+              ${collapsed ? "w-10 h-10 p-2" : "w-full px-3 py-2"}
+              flex items-center gap-2`}
+            title={collapsed ? "Change competition" : undefined}
+          >
+            <TrophyIcon className="w-5 h-5 shrink-0" />
+
+            {!collapsed && (
+              <span className="truncate">
+                {competitionMap[competition] ?? "Select Competition"}
+              </span>
+            )}
+          </button>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent
+          align="start"
+          side="right"
+          className="min-w-48"
         >
-          &larr; All Competitions
-        </Link>
-      )}
+          {Object.entries(competitionMap).map(([slug, name]) => (
+            <DropdownMenuItem
+              key={slug}
+              onClick={() => router.push(`/compete/${slug}`)}
+              className={slug === competition ? "font-semibold" : ""}
+            >
+              {name}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+
 
       {GENERAL_SIDEBAR_LINKS.map(link => (
         <SCPSidebarLink
