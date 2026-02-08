@@ -50,6 +50,10 @@ export const SCPSidebar = ({ competition, collapsed, setCollapsed, session}: Com
     fetchTeam(competition); // fetch for this competition
   }, [competition]);
 
+
+  console.log("has team");
+  console.log(hasTeam(competition));
+
   return (
     <div className={`scp-sidebar ${collapsed ? "collapsed" : ""}`}>
       

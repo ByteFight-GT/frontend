@@ -298,7 +298,7 @@ export const createCompetitionTeam = async (
  * @summary Leave competition team
  */
 export const getGetMyCompetitionTeamUrl = (competitionSlug: string) => {
-  return `/api/v1/competition/${competitionSlug}/teams/leave`;
+  return `/api/v1/competition/${competitionSlug}/teams/my-team`;
 };
 
 export const getMyCompetitionTeam = async (

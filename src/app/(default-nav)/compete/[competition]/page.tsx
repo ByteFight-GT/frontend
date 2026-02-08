@@ -6,7 +6,7 @@ type SCPOverviewProps = {
 };
 
 export default async function SCPOverview({ params }: SCPOverviewProps) {
-  const { competition } = params;
+  const { competition } = await params;
 
   const competitionData = await getCompetitionBySlug(competition);
 

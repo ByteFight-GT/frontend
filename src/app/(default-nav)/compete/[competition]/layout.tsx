@@ -11,7 +11,7 @@ type SCPLayoutProps = {
 };
 
 export default async function SCPLayout({ children, params }: SCPLayoutProps) {
-  const { competition, subpage } = params;
+  const { competition, subpage } = await params;
   const session = await getSession();
   
 
