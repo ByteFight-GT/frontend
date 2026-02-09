@@ -1,7 +1,7 @@
 "use client";
 
 import { LeaderboardDTO } from '@/api/model';
-import { ScrimmageButton } from '@/app/(default-nav)/team/v2/ScrimmageButton';
+import { ScrimmageButton } from '../../../team/v2/ScrimmageButton';
 import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
 import TeamName from '@/components/team-name';
 import { RankDisplay } from '@/components/rank-display';

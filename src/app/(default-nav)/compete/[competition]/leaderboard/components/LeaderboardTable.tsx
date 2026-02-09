@@ -7,7 +7,7 @@ import { LeaderboardRow } from "./LeaderboardRow";
 import { useTeamStore } from "../../../../team-utils/teamStore";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
-import { LeaderboardDTOType } from "@/api/model";
+
 import {
   getGetLadderLeaderboardByCompetitionUrl,
   getLadderLeaderboardByCompetition,
@@ -127,7 +127,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 							border-t border-border
 						`}
             >
-              <LeaderboardRow team={team} isMyTeam={i === myTeamIdx} />
+              <LeaderboardRow team={team} isMyTeam={i === myTeamIdx} competitionSlug={props.competitionSlug} />
             </div>
           ))
         ) : (

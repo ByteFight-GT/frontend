@@ -21,11 +21,11 @@ export default function LeaderboardMain({
 				handleSearch={(val: string) => setSearchTeamName(val)}
 				handleClearSearch={() => setSearchTeamName("")} />
 			<br />
-			{isMobile ?
+			{/* {isMobile ?
 				<LeaderboardMobile searchTeamName={searchTeamName} />
-				:
+				: */}
 				<LeaderboardTable searchTeamName={searchTeamName} competitionSlug={competitionSlug} ladderSlug='ranked' />
-			}
+			{/* } */}
 		</div>
 	);
 }
