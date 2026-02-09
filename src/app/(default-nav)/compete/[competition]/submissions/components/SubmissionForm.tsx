@@ -27,7 +27,7 @@ import Link from "next/link";
 type SubmissionFormProps = {
   session: SessionInfo;
   competition: string;
-  team?: SelfTeamDto | null;
+  team: SelfTeamDto;
 }
 export function SubmissionForm({ session, competition, team }: SubmissionFormProps) {
   const [file, setFile] = React.useState<File | null>(null);
@@ -87,7 +87,7 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
 
   return (
     <>
-      {team ?
+      {/* {team ? */
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={() => {
@@ -146,18 +146,18 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
             </DialogFooter>
           </DialogContent>
         </Dialog>
-        :
-        <Button asChild>
-          {session.isAuthenticated ?
-            <Link href='/team-management'>
-              Join Team
-            </Link>
-            :
-            <Link href='/login'>
-              Login
-            </Link>
-          }
-        </Button>
+        // :
+        // <Button asChild>
+        //   {session.isAuthenticated ?
+        //     <Link href='/team-management'>
+        //       Join Team
+        //     </Link>
+        //     :
+        //     <Link href='/login'>
+        //       Login
+        //     </Link>
+        //   }
+        // </Button>
       }
     </>
   );

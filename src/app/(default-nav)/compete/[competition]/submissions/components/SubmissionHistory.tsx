@@ -28,6 +28,7 @@ import { ApiError } from "@/app/types/api-error";
 import { DeleteDialog } from "./DeleteDialog";
 import { WithTooltip } from "@/components/WithTooltip";
 import { LoadingBlock } from "@/components/loading-block";
+import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 
 type SubmissionHistoryProps = {
   team: SelfTeamDto;
@@ -40,6 +41,12 @@ export function SubmissionHistory({ team, searchSubmissionName }: SubmissionHist
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [allowSetSubmission, setAllowSetSubmission] = React.useState<boolean>(false);
+
+
+  const { fetchTeam, getTeam, hasTeam, teamIsLoading} = useTeamStore();
+
+
+  
 
   //const { data: submissions, error: submissionsError } = useSWR('/api/v1/submission/team', getTeamSubmissions);
   const submissions = Array.from({ length: 25 }, (_, i) => ({

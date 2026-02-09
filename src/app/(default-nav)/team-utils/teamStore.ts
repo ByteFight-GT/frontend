@@ -4,7 +4,7 @@ import { create } from 'zustand';
 
 interface TeamState {
   teams: Record<string, SelfTeamDto>;
-  isLoading: boolean;
+  teamIsLoading: boolean;
   error: string | null;
 
   fetchTeam: (competitionSlug: string) => Promise<void>;
@@ -16,14 +16,14 @@ interface TeamState {
 
 export const useTeamStore = create<TeamState>((set, get) => ({
   teams: {},
-  isLoading: true,
+  teamIsLoading: true,
   error: null,
 
   fetchTeam: async (competitionSlug: string) => {
     const state = get();
     if (state.teams[competitionSlug]) return; // already cached
 
-    set({ isLoading: true, error: null });
+    set({ teamIsLoading: true, error: null });
 
     try {
       try {
@@ -34,19 +34,19 @@ export const useTeamStore = create<TeamState>((set, get) => ({
             ...state.teams,
             [competitionSlug]: team
           },
-          isLoading: false
+          teamIsLoading: false
         }));
       } catch {
         // 404 → user has no team in this competition
         set((state) => {
           const { [competitionSlug]: _, ...rest } = state.teams;
-          return { teams: rest, isLoading: false };
+          return { teams: rest, teamIsLoading: false };
         });
       }
     } catch (error) {
       set({
         error: error instanceof Error ? error.message : 'Unknown error',
-        isLoading: false
+        teamIsLoading: false
       });
     }
   },

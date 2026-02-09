@@ -57,7 +57,7 @@ export const SCPSidebar = ({ competition, competitionMap, collapsed, setCollapse
   const segment = useSelectedLayoutSegment();
   const router = useRouter();
 
-  const { fetchTeam, getTeam, hasTeam, isLoading } = useTeamStore();
+  const { fetchTeam, getTeam, hasTeam, teamIsLoading} = useTeamStore();
   useEffect(() => {
     fetchTeam(competition); // fetch for this competition
   }, [competition]);
@@ -141,7 +141,7 @@ export const SCPSidebar = ({ competition, competitionMap, collapsed, setCollapse
       {session.isAuthenticated ? (
         <>
         {
-          isLoading ? (
+          teamIsLoading ? (
             // Placeholder while loading
             <div className={`scp-sidebar-link ${collapsed ? "collapsed" : ""}`}>
               <span className="icon">
