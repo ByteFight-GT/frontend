@@ -71,10 +71,10 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
           </div> */}
           {/* <div className="lg:row-start-2 row-start-2 lg:col-start-2 col-start-1">
             <EloGraph teamUuid={targetUuid} />
-          </div>
+          </div> */}
           <div className="lg:row-start-3 row-start-4 lg:col-start-2 col-start-1">
             <AchievementsShowcase team={team} />
-          </div> */}
+          </div>
         </div>
       </div>
     </>
