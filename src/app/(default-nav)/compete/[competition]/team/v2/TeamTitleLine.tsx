@@ -13,20 +13,20 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 		<div className='lg:mb-4 mb-2'>
 			<div className='flex lg:flex-row flex-col lg:items-center items-start'>
 				<h1 className='lg:text-5xl lg:mr-4 text-[2.5rem] font-bold'>
-					<TeamName showTeamTypeBadge={true} teamName={team.name} teamType={team.type} />
+					<TeamName competitionSlug={team.competition.slug} showTeamTypeBadge={true} teamName={team.name} teamType={team.type} />
 				</h1>
 
-				<div>
+				{/* <div>
 					<h2 className='inline-block align-middle lg:text-5xl text-3xl mr-4'>
 						<EloDisplay value={team.glicko} />
 					</h2>
 					<h2 className='inline-block align-middle lg:text-5xl text-3xl'>
 						<RankDisplay rank={((!team.rank) || team.glicko === GLICKO_UNRATED)? null : team.rank} />
 					</h2>
-				</div>
+				</div> */}
 			</div>
 
-			{!team.isDeleted && <div className='team-info-subheader-item'>
+			{!team.deletionDto.deleted && <div className='team-info-subheader-item'>
 				<p className="lg:text-2xl text-lg mt-2 italic">
 					<MessageCircleMoreIcon className='inline' />
 					&nbsp;
@@ -34,7 +34,7 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 				</p>
 			</div>}
 
-			{(team.type == 'TA_BOT') && 
+			{(team.type == 'ta_bot') && 
 				<div className='info-banner tTA flex gap-2 items-center mt-4'>
 					<div className='flex-shrink-0'>
 						<InfoIcon className='text-foreground' />

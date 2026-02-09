@@ -27,11 +27,11 @@ export function TeamPageTop({
   const [teamQuote, setTeamQuote] = useState<string>(team.quote);
 
   // Watch for SWR updates if this is my team
-  const { data: updatedTeam, error, isLoading } = useSWR(
-    isMyTeam && competitionSlug && teamUuid
-      ? [competitionSlug, teamUuid]  // key changes when either value changes
+  const { data: updatedTeam } = useSWR(
+    isMyTeam && competitionSlug 
+      ? `/api/v1/competition/${competitionSlug}/teams/my-team` 
       : null,
-    ([slug, uuid]) => getMyCompetitionTeam(slug), // fetcher receives both
+    () => getMyCompetitionTeam(competitionSlug),
     {
       revalidateOnFocus: false,
       revalidateOnReconnect: false,
@@ -41,7 +41,6 @@ export function TeamPageTop({
 
   // Sync state when team prop changes
   useEffect(() => {
-    setTeamName(team.name);
     setTeamQuote(team.quote);
   }, [team.name, team.quote]);
 

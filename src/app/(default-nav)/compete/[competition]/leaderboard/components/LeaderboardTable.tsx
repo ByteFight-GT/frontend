@@ -103,7 +103,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 					sticky-lb-card sticky-top
 				`}
         >
-          <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
+          <LeaderboardRow competitionSlug={props.competitionSlug} isMyTeam={true} team={renderedData[myTeamIdx]} />
         </div>
       )}
 
@@ -144,7 +144,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 					sticky-lb-card sticky-bottom
 				`}
         >
-          <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
+          <LeaderboardRow competitionSlug={props.competitionSlug} isMyTeam={true} team={renderedData[myTeamIdx]} />
         </div>
       )}
     </>

@@ -80,7 +80,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate, competitionSlug }: EditT
       onNameUpdate?.(name);
       onQuoteUpdate?.(quote);
 
-      mutate("/api/v1/team/my-team");
+      mutate(`/api/v1/competition/${competitionSlug}/teams/my-team`);
     } catch (e) {
       if (e instanceof ApiError) {
         toast.error(e.problem?.detail || e.message);

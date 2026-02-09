@@ -42,7 +42,7 @@ export const LeaderboardRow = ({ team, isMyTeam, competitionSlug}: LeaderboardRo
 				{team.type !== 'ta_bot' && (
 					team.members?
 						<p className='text-xs text-secondary-foreground'>
-							{team.members.join(", ")}
+							{team.members?.map(member => member.username).join(', ') || 'No members'}
 						</p>
 					:
 						<p className='text-xs italic text-muted-foreground'>
@@ -68,8 +68,8 @@ export const LeaderboardRow = ({ team, isMyTeam, competitionSlug}: LeaderboardRo
 				}
 			</div>
 
-			{teamStore.hasTeam &&
-				<ScrimmageButton noButtonText variant="secondary" isSelf={isMyTeam} teamUuid={team.teamUuid} />
+			{teamStore.hasTeam(competitionSlug) &&
+				<ScrimmageButton noButtonText variant="secondary" competitionSlug={competitionSlug} isSelf={isMyTeam} teamUuid={team.teamUuid} />
 			}
 		</>
 	);
