@@ -26,7 +26,7 @@ import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import React, { useState, useEffect} from "react";
 import { SessionInfo } from '@/api/get';
-import { useTeamStore } from "@/app/(default-nav)/team/teamStore";
+import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { Select, SelectTrigger, SelectContent, SelectValue, SelectItem } from "@radix-ui/react-select";
 import { useRouter } from "next/navigation";
 

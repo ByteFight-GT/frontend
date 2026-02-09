@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useTeamStore } from "@/app/(default-nav)/team/teamStore";
+import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { toast } from 'sonner';
 import { createCompetitionTeam, joinCompetitionTeam } from '@/api/bytefight';
 import { TeamSettingsDto, JoinTeamDto } from '@/api/model';

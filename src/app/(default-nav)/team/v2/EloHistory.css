@@ -1,9 +1,0 @@
-.team-elo-chart-tooltip {
-	user-select: none;
-	background-color: hsl(var(--secondary));
-	border: 1px solid hsl(var(--border));
-	border-radius: var(--radius);
-	padding: 0.25rem 0.5rem;
-	box-shadow: 0 4px 20px 8px hsl(var(--background) / 0.4);
-	color: hsl(var(--foreground));
-}

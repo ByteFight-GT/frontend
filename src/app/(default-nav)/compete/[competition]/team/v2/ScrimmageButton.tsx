@@ -18,7 +18,7 @@ import { Label } from '@/components/ui/label';
 import { SwordsIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { createScrimmageMatch } from '@/api/bytefight';
-import { useTeamStore } from "@/app/(default-nav)/team/teamStore";
+import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { MAPS } from '../types';
 import { ApiError } from '@/app/types/api-error';
 

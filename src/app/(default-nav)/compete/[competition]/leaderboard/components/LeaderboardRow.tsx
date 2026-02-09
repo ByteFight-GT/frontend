@@ -8,7 +8,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { ScrimmageButton } from '@/app/(default-nav)/team/v2/ScrimmageButton';
 import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
 import { RankDisplay } from '@/components/rank-display';
-import { useTeamStore } from '@/app/(default-nav)/team/teamStore';
+import { useTeamStore } from '@/app/(default-nav)/team-utils/teamStore';
 
 type LeaderboardRowProps = {
 	isMyTeam: boolean;

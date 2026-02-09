@@ -4,7 +4,7 @@ import React from "react";
 
 import useSWR from "swr";
 import { LeaderboardRow } from "./LeaderboardRow";
-import { useTeamStore } from "../../../../team/teamStore";
+import { useTeamStore } from "../../../../team-utils/teamStore";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
 import { LeaderboardDTOType } from "@/api/model";

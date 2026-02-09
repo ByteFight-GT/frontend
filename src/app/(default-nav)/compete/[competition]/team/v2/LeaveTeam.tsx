@@ -14,7 +14,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useRouter } from "next/navigation";
-import { useTeamStore } from "@/app/(default-nav)/team/teamStore";
+import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { leaveCompetitionTeam } from "@/api/bytefight";
 import { SelfTeamDto } from "@/api/model";
 import { toast } from "sonner";
