@@ -80,40 +80,48 @@ export const SCPSidebar = ({ competition, competitionMap, collapsed, setCollapse
       {/* Competition Selector */}
       
       
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <button
-            className={`cursor-pointer bg-zinc-800 hover:bg-zinc-700 transition rounded-md
-              ${collapsed ? "w-10 h-10 p-2" : "w-full px-3 py-2"}
-              flex items-center gap-2`}
-            title={collapsed ? "Change competition" : undefined}
-          >
-            <TrophyIcon className="w-5 h-5 shrink-0" />
 
-            {!collapsed && (
-              <span className="truncate">
-                {competitionMap[competition] ?? "Select Competition"}
-              </span>
-            )}
-          </button>
-        </DropdownMenuTrigger>
+  <DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <button
+      type="button"
+      title={collapsed ? "Change competition" : undefined}
+      className={`
+        scp-sidebar-link 
+        bg-[rgb(10,10,10)] hover:bg-zinc-900 transition-colors rounded-md flex items-center
+        ${collapsed ? "collapsed" : ""}
+      `}
+    >
+      <span className="icon">
+        <TrophyIcon className="w-5 h-5 shrink-0 !text-yellow-400" />
+      </span>
 
-        <DropdownMenuContent
-          align="start"
-          side="right"
-          className="min-w-48"
-        >
-          {Object.entries(competitionMap).map(([slug, name]) => (
-            <DropdownMenuItem
-              key={slug}
-              onClick={() => router.push(`/compete/${slug}`)}
-              className={slug === competition ? "font-semibold" : ""}
-            >
-              {name}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {!collapsed && (
+        <span className="label truncate">
+          {competitionMap[competition] ?? "Select Competition"}
+        </span>
+      )}
+    </button>
+  </DropdownMenuTrigger>
+  
+  <DropdownMenuContent
+    side="right"
+    align="start"
+    sideOffset={8}
+    className="bg-black border border-zinc-800 shadow-lg min-w-48"
+  >
+    {Object.entries(competitionMap).map(([slug, name]) => (
+      <DropdownMenuItem
+        key={slug}
+        onClick={() => router.push(`/compete/${slug}`)}
+        className={slug === competition ? "bg-zinc-900 font-semibold" : ""}
+      >
+        {name}
+      </DropdownMenuItem>
+    ))}
+  </DropdownMenuContent>
+</DropdownMenu>
+
 
 
 
