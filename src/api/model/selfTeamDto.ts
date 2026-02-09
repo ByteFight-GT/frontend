@@ -9,6 +9,7 @@ import type { SubmissionDTO } from "./submissionDTO";
 import type { SelfTeamDtoType } from "./selfTeamDtoType";
 import type { PublicPlayerDto } from "./publicPlayerDto";
 import type { TimestampsDto } from "./timestampsDto";
+import type { DeletionDto } from "./deletionDto";
 
 export interface SelfTeamDto {
   competition: CompetitionDto;
@@ -21,4 +22,5 @@ export interface SelfTeamDto {
   type: SelfTeamDtoType;
   members: PublicPlayerDto[];
   timestampsDto: TimestampsDto;
+  deletionDto: DeletionDto;
 }

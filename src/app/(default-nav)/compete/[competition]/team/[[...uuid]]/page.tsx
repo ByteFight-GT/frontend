@@ -12,20 +12,21 @@ import { AchievementsShowcase } from "../v2/AchievementsShowcase";
 import Link from "next/link";
 
 interface PublicTeamPageProps {
-  params:  {
-    uuid?: string ;
+  params: Promise<{
+    uuid?: string[];
     competition: string;
-  }
-  
+  }>;
 }
 
 export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
-  const myTeam = await getMyCompetitionTeam(params.competition).catch(() => null) || null;
+  const { competition, uuid } = await params;
+  const myTeam =
+    (await getMyCompetitionTeam(competition).catch(() => null)) || null;
   const myTeamUuid = myTeam?.uuid;
-  const urlUuid = (await params).uuid!;
+  const urlUuid = uuid?.[0];
   const isMyTeam = Boolean(!urlUuid || (myTeamUuid && urlUuid === myTeamUuid));
 
-  const targetUuid = isMyTeam ? myTeamUuid : urlUuid[0];
+  const targetUuid = isMyTeam ? myTeamUuid : urlUuid;
 
   if (!targetUuid) return notFound();
 
@@ -42,7 +43,6 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
   return (
     <>
       <div className="team-info-page">
-
         {/* <Link href="/leaderboard" className="text-secondary-foreground hover:underline">
           &larr; View Leaderboard
         </Link>*/}
@@ -52,15 +52,19 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
           session={session}
           isMyTeam={isMyTeam}
           teamUuid={targetUuid}
-          competitionSlug={params.competition}
+          competitionSlug={competition}
         />
 
         <br />
 
         <div className="team-page-cards-layout">
-          {/* <div className="lg:row-span-3 lg:row-start-1 row-start-3 lg:col-start-1 col-start-1">
-            <MatchHistory teamUuid={targetUuid} isMyTeam={isMyTeam} />
-          </div> */}
+          <div className="lg:row-span-3 lg:row-start-1 row-start-3 lg:col-start-1 col-start-1">
+            <MatchHistory
+              competitionSlug={competition}
+              teamUuid={targetUuid}
+              isMyTeam={isMyTeam}
+            />
+          </div>
 
           {/* <div className="lg:row-start-1 row-start-1 lg:col-start-2 col-start-1">
             <WDLView team={team} />

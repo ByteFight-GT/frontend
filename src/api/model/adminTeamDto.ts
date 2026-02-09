@@ -6,6 +6,7 @@
  */
 import type { AdminTeamDtoType } from "./adminTeamDtoType";
 import type { TimestampsDto } from "./timestampsDto";
+import type { DeletionDto } from "./deletionDto";
 
 export interface AdminTeamDto {
   id?: number;
@@ -17,5 +18,6 @@ export interface AdminTeamDto {
   displayMembers?: boolean;
   type?: AdminTeamDtoType;
   timestamps?: TimestampsDto;
+  deletion?: DeletionDto;
   deleted?: boolean;
 }

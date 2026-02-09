@@ -5,18 +5,18 @@ import { EloGraph } from "../v2/EloHistory";
 import "../page.css";
 import { TeamPageTop } from "../v2/TeamPageTop";
 import { WDLView } from "../v2/WDLView";
-import { getCurrentTeam, getTeam } from "@/api/bytefight";
 import { getSession } from "@/api/get";
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
 import { AchievementsShowcase } from "../v2/AchievementsShowcase";
 import Link from "next/link";
+import { getMyCompetitionTeam } from "@/api/bytefight";
 
 interface PublicTeamPageProps {
-  params: Promise<{ uuid?: string }>;
+  params: Promise<{ uuid?: string, competitionSlug: string }>;
 }
 
 export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
-  const myTeam = await getCurrentTeam().catch(() => null) || null;
+  const myTeam = await getMyCompetitionTeam(params.competitionSlug).catch(() => null) || null;
   const myTeamUuid = myTeam?.uuid;
   const urlUuid = (await params).uuid!;
   const isMyTeam = Boolean(!urlUuid || (myTeamUuid && urlUuid === myTeamUuid));

@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { mutate } from "swr";
-import { getPermissionField, uploadSubmission } from "@/api/bytefight";
+import { uploadSubmission } from "@/api/bytefight";
 import { toast } from "sonner";
 import { LockIcon } from "lucide-react";
 import { SessionInfo } from "@/api/get";
@@ -36,14 +36,7 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
   const [isUploading, setIsUploading] = React.useState(false);
   const router = useRouter();
   const [currentCheck, setCurrentCheck] = React.useState(true);
-  const [allowNewSubmission, setAllowNewSubmission] = React.useState<boolean>(false);
-
-  React.useEffect(() => {
-    getPermissionField("allowNewSubmission").then((value) => {
-      setAllowNewSubmission(value.allowNewSubmission === true);
-    });
-  }, []); 
-  
+  const [allowNewSubmission, setAllowNewSubmission] = React.useState<boolean>(false);  
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0] || null;
@@ -67,10 +60,10 @@ export function SubmissionForm({ session, competition, team }: SubmissionFormPro
     setError(null);
 
     toast.promise(async () => {
-      await uploadSubmission({
-        file,
-        isAutoSet: currentCheck
-      });
+      // await uploadSubmission({
+      //   file,
+      //   isAutoSet: currentCheck
+      // });
       setIsDialogOpen(false);
       router.push(`/competitions/${competition}/submission`);
     }, {

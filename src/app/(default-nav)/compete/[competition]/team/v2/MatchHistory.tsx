@@ -44,41 +44,14 @@ function getSearchGameMatchesReason(filterMatchType: MatchType_t): SearchGameMat
   return matchTypeToReasonMap[filterMatchType];
 }
 
-
 const PAGE_SIZE = 20;
-function getSearchedLogsPage(
-  page: number,
-  teamUuid: string,
-  filterOtherTeam: string,
-  filterMatchType: MatchType_t,
-  filterMap: Map_t | ""
-) {
-  const searchParams = new URLSearchParams();
-  if (filterOtherTeam) {
-    searchParams.append("teamSearchParam", filterOtherTeam);
-  }
-  if (filterMatchType && filterMatchType !== "ALL") {
-    searchParams.append("reason", filterMatchType);
-  }
-  if (filterMap) {
-    searchParams.append("map", filterMap);
-  }
-
-  return searchGameMatches({
-    page: page,
-    size: PAGE_SIZE,
-    teamUuid: teamUuid,
-    teamSearchParam: filterOtherTeam || undefined,
-    reason: getSearchGameMatchesReason(filterMatchType),
-    map: filterMap || undefined,
-  });
-}
 
 interface MatchHistoryProps {
+  competitionSlug: string;
   teamUuid: string;
   isMyTeam: boolean;
 }
-export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
+export function MatchHistory({ competitionSlug, teamUuid, isMyTeam }: MatchHistoryProps) {
   const tableContainerRef = React.useRef<HTMLDivElement>(null);
   // to keep height of the left card consistent during loading/error states
   const [tablePreviousHeight, setTablePreviousHeight] =
@@ -113,13 +86,12 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     isLoading,
     error,
   } = useSWR(swrKey, () =>
-    getSearchedLogsPage(
-      pageIndex,
+    searchGameMatches({
+      competitionSlug,
       teamUuid,
-      filterOtherTeam,
-      filterMatchType,
-      filterMap
-    )
+      page: pageIndex,
+      size: PAGE_SIZE
+    })
   );
   React.useEffect(() => {
     setTotalPages((prev) => matchData?.page?.totalPages ?? prev);
@@ -293,50 +265,49 @@ export interface MatchHistoryCardProps {
 }
 export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistoryCardProps) {
   const opponentTeamName =
-    match.teamOneUuid === thisTeamUuid ? match.teamTwoName : match.teamOneName;
+    match.teamAUuid === thisTeamUuid ? match.teamBName : match.teamAName;
   const opponentTeamUuid =
-    match.teamOneUuid === thisTeamUuid ? match.teamTwoUuid : match.teamOneUuid;
+    match.teamAUuid === thisTeamUuid ? match.teamBUuid : match.teamAUuid;
 
   const mySubmissionName =
-    match.teamOneUuid === thisTeamUuid
-      ? match.submissionOneName
-      : match.submissionTwoName;
+    match.teamAUuid === thisTeamUuid
+      ? match.submissionAName
+      : match.submissionBName;
 
   let thisTeamResult: keyof typeof MATCH_STATUS_COLORS;
   switch (match.status) {
-    case "DRAW":
+    case "draw":
       thisTeamResult = "DRAW";
       break;
-    case "WAITING":
+    case "waiting":
       thisTeamResult = "WAITING";
       break;
 
-    case "FAILED":
-    case "MANUALLY_FAILED":
+    case "failed":
       thisTeamResult = "FAILED";
       break;
 
-    case "IN_PROGRESS":
+    case "in_progress":
       thisTeamResult = "RUNNING";
       break;
 
-    case "RESCHEDULING":
+    case "scheduling":
       thisTeamResult = "RESCHED";
       break;
 
     // using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
     // ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
-    case "TEAM_ONE_WIN":
+    case "team_a_win":
       thisTeamResult =
-        match.reason == GameMatchDtoReason.VALIDATION ||
-          match.teamOneUuid == thisTeamUuid
+        match.reason == GameMatchDtoReason.validation ||
+          match.teamAUuid == thisTeamUuid
           ? "WON"
           : "LOST";
       break;
-    case "TEAM_TWO_WIN":
+    case "team_b_win":
       thisTeamResult =
-        match.reason != GameMatchDtoReason.VALIDATION &&
-          match.teamTwoUuid == thisTeamUuid
+        match.reason != GameMatchDtoReason.validation &&
+          match.teamBUuid == thisTeamUuid
           ? "WON"
           : "LOST";
       break;
@@ -345,13 +316,13 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
       thisTeamResult = "UNKNOWN";
   }
 
-  const replayLink = match.reason == GameMatchDtoReason.VALIDATION ? `/match_3600/validation/${match.uuid}` : `/match_3600/${match.uuid}?&matchStatus=${thisTeamResult}`;
-  const shouldDisplayReplay = match.reason != GameMatchDtoReason.VALIDATION || isMyTeam;
+  const replayLink = match.reason == GameMatchDtoReason.validation ? `/match_3600/validation/${match.uuid}` : `/match_3600/${match.uuid}?&matchStatus=${thisTeamResult}`;
+  const shouldDisplayReplay = match.reason != GameMatchDtoReason.validation || isMyTeam;
 
   return (
     <tr
       onClick={() => {
-        if(shouldDisplayReplay) {
+        if (shouldDisplayReplay) {
           window.open(replayLink, "_blank");
         }
       }}
@@ -384,14 +355,14 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
 
       <td
         title={
-          match.status !== "WAITING"
-            ? new Date(match.processedAt).toLocaleString()
+          match.status !== "waiting"
+            ? new Date(match.scheduledAt).toLocaleString()
             : "Processing..."
         }
         className="match-history-card-info"
       >
-        {match.status !== "WAITING" ? (
-          timeAgo(new Date(match.processedAt))
+        {match.status !== "waiting" ? (
+          timeAgo(new Date(match.scheduledAt))
         ) : (
           <ClockIcon className="mx-auto opacity-50" />
         )}

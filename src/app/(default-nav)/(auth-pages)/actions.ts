@@ -12,27 +12,97 @@ import apiFetch from "../../../api/apiFetch";
 import { ProblemDetail } from "@/app/types/problem-detail";
 import { ApiError } from "@/app/types/api-error";
 import { supabase } from "@/utils/supabase";
+import {
+  GOAUTH_ANON_KEY,
+  GOAUTH_BASE_URL,
+  GOAUTH_JWT_COOKIE,
+  isGoAuth,
+} from "@/utils/authProvider";
 
 export type ActionResult =
   | { success: true; data: any }
   | { success: false; error?: string; fieldErrors?: Record<string, string> };
 
 export async function login(formData: FormData) {
+  const email = formData.get("email") as string;
+  const password = formData.get("password") as string;
+
+  if (isGoAuth) {
+    if (!GOAUTH_BASE_URL) {
+      return {
+        success: false,
+        error_message: "GoAuth base URL is not configured",
+        error_code: "goauth_config_missing",
+      };
+    }
+
+    if (!GOAUTH_ANON_KEY) {
+      return {
+        success: false,
+        error_message: "GoAuth anon key is not configured",
+        error_code: "goauth_config_missing",
+      };
+    }
+
+    const res = await fetch(
+      `${GOAUTH_BASE_URL}/token?grant_type=password`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: GOAUTH_ANON_KEY,
+        },
+        body: JSON.stringify({ email, password }),
+      },
+    );
+
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return {
+        success: false,
+        error_message:
+          payload?.error_description || payload?.message || "Login failed",
+        error_code: payload?.error || "goauth_login_failed",
+      };
+    }
+
+    const token = payload?.access_token as string | undefined;
+    if (!token) {
+      return {
+        success: false,
+        error_message: "Missing access token from GoAuth",
+        error_code: "goauth_missing_token",
+      };
+    }
+
+    const cookieStore = await cookies();
+    cookieStore.set(GOAUTH_JWT_COOKIE, token, {
+      httpOnly: false,
+      sameSite: "lax",
+      path: "/",
+      secure: process.env.NODE_ENV === "production",
+    });
+
+    revalidatePath("/", "layout");
+
+    return {
+      success: true,
+      token,
+    };
+  }
+
   const supabase = await createClient();
-
-  const dat = {
-    email: formData.get("email") as string,
-    password: formData.get("password") as string,
-  };
-
-  const { data, error } = await supabase.auth.signInWithPassword(dat);
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
   const token = data.session?.access_token;
 
   if (error) {
     return {
       success: false,
       error_message: error.message,
-      error_code: error.code
+      error_code: error.code,
     };
   }
 
@@ -72,7 +142,7 @@ export async function signup(formData: FormData): Promise<ActionResult> {
 
     await supabase.auth.resend({
       type: "signup",
-      email: email
+      email: email,
     });
 
     return {
@@ -97,9 +167,13 @@ export async function signup(formData: FormData): Promise<ActionResult> {
 }
 
 export async function signout() {
-  const supabase = await createClient();
-
-  await supabase.auth.signOut();
+  if (isGoAuth) {
+    const cookieStore = await cookies();
+    cookieStore.delete(GOAUTH_JWT_COOKIE);
+  } else {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+  }
 
   revalidatePath("/", "layout");
   redirect("/login");
@@ -127,7 +201,7 @@ export const forgotPasswordAction = async (formData: FormData) => {
     return encodedRedirect(
       "error",
       "/forgot-password",
-      "Could not reset password"
+      "Could not reset password",
     );
   }
 
@@ -138,7 +212,7 @@ export const forgotPasswordAction = async (formData: FormData) => {
   return encodedRedirect(
     "success",
     "/forgot-password",
-    "Check your email for a link to reset your password."
+    "Check your email for a link to reset your password.",
   );
 };
 
@@ -152,7 +226,7 @@ export const resetPasswordAction = async (formData: FormData) => {
     encodedRedirect(
       "error",
       "/reset-password",
-      "Password and confirm password are required"
+      "Password and confirm password are required",
     );
   }
 
@@ -168,7 +242,7 @@ export const resetPasswordAction = async (formData: FormData) => {
     encodedRedirect(
       "error",
       "/reset-password",
-      `Password update failed: ${error.message}`
+      `Password update failed: ${error.message}`,
     );
   }
 

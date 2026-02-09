@@ -7,6 +7,7 @@
 import type { CompetitionDto } from "./competitionDto";
 import type { PublicTeamDtoType } from "./publicTeamDtoType";
 import type { TimestampsDto } from "./timestampsDto";
+import type { DeletionDto } from "./deletionDto";
 import type { PublicPlayerDto } from "./publicPlayerDto";
 
 export interface PublicTeamDto {
@@ -17,5 +18,6 @@ export interface PublicTeamDto {
   displayMembers: boolean;
   type: PublicTeamDtoType;
   timestampsDto: TimestampsDto;
+  deletionDto: DeletionDto;
   members?: PublicPlayerDto[];
 }
