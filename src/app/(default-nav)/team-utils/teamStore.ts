@@ -16,7 +16,7 @@ interface TeamState {
 
 export const useTeamStore = create<TeamState>((set, get) => ({
   teams: {},
-  isLoading: false,
+  isLoading: true,
   error: null,
 
   fetchTeam: async (competitionSlug: string) => {

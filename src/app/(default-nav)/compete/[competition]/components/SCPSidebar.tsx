@@ -141,29 +141,39 @@ export const SCPSidebar = ({ competition, competitionMap, collapsed, setCollapse
       {session.isAuthenticated ? (
         <>
         {
-          hasTeam(competition) ? (
-          COMPETITOR_SIDEBAR_LINKS.map(link => (
-          <SCPSidebarLink
-            key={link.href}
-            href={`/compete/${competition}/${link.href}`}
-            name={link.name}
-            icon={link.icon}
-            active={(segment ?? "") === link.href}
-            collapsed={collapsed}
-          />
-          ))
-        ) : (
-          <SCPSidebarLink
-          key={"login"}
-          href={`/compete/${competition}/join-team`}
-          name={"Create/Join Team"}
-          icon={<UserIcon/>}
-          active={false}
-          collapsed={collapsed}
-        />
-
-        )
-      
+          isLoading ? (
+            // Placeholder while loading
+            <div className={`scp-sidebar-link ${collapsed ? "collapsed" : ""}`}>
+              <span className="icon">
+                <div className="w-5 h-5 bg-zinc-700 rounded animate-pulse" />
+              </span>
+              {!collapsed && (
+                <span className="label">
+                  <div className="h-4 bg-zinc-700 rounded animate-pulse w-24" />
+                </span>
+              )}
+            </div>
+          ) : hasTeam(competition) ? (
+            COMPETITOR_SIDEBAR_LINKS.map(link => (
+              <SCPSidebarLink
+                key={link.href}
+                href={`/compete/${competition}/${link.href}`}
+                name={link.name}
+                icon={link.icon}
+                active={(segment ?? "") === link.href}
+                collapsed={collapsed}
+              />
+            ))
+          ) : (
+            <SCPSidebarLink
+              key={"join"}
+              href={`/compete/${competition}/join-team`}
+              name={"Create/Join Team"}
+              icon={<UserIcon/>}
+              active={false}
+              collapsed={collapsed}
+            />
+          )
         }
         </>) : (<>
 
@@ -175,7 +185,8 @@ export const SCPSidebar = ({ competition, competitionMap, collapsed, setCollapse
           active={false}
           collapsed={collapsed}
         />
-        </>)}
+        </>)
+      }
 
       
 
