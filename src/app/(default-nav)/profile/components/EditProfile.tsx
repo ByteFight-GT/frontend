@@ -42,8 +42,11 @@ export function EditProfile({ currentName, onNameUpdate }: EditProfileProps) {
 			username: name,
 		};
 
+		
+		let result;
 		try{
-			const result = await updateCurrentPlayer(dto);
+			result = await updateCurrentPlayer(dto);
+			
 			toast.success('Name updated successfully');
 			if (onNameUpdate) {
 				onNameUpdate(name);

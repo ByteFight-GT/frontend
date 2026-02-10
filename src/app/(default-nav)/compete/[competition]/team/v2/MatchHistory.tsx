@@ -329,6 +329,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
     >
       <td className="overflow-x-hidden ellipsis max-w-48">
         <TeamName
+          competitionSlug={match.competitionSlug}
           asLink={true}
           showTeamTypeBadge={false}
           teamName={opponentTeamName}

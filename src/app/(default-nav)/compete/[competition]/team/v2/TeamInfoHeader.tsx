@@ -23,14 +23,14 @@ interface TeamInfoHeaderProps {
 }
 
 export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
-	// if (props.team.isDeleted) {
-	// 	return (
-	// 		<div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-gray-600 text-white text-md font-normal tracking-wide">
-	// 			<Trash2Icon size={14} className="inline-block" />
-	// 			<span>Team Deleted</span>
-	// 		</div>
-	// 	)
-	// }
+	if (props.team.deletionDto.deleted) {
+		return (
+			<div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-gray-600 text-white text-md font-normal tracking-wide">
+				<Trash2Icon size={14} className="inline-block" />
+				<span>Team Deleted</span>
+			</div>
+		)
+	}
 	return (
 		<div className='flex-grow'>
 			{(props.team.type != 'ta_bot') && <div className='team-info-subheader-item'>
@@ -53,9 +53,7 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
 
 
 			<div className="flex flex-wrap flex-col md:flex-row gap-2 mt-4">
-        {/* {!props.team?.isDeleted && <ScrimmageButton isSelf={props.isMyTeam} teamUuid={props.teamUuid} /> } */}
-
-		{<ScrimmageButton isSelf={props.isMyTeam} teamUuid={props.teamUuid} competitionSlug={props.competitionSlug}/>}
+        {!props.team?.deletionDto.deleted && <ScrimmageButton competitionSlug={props.competitionSlug} isSelf={props.isMyTeam} teamUuid={props.teamUuid} /> }
         {props.isMyTeam &&
           <>
             <ManageSubmissionButton session={props.session} competition={props.competitionSlug} team={props.team as SelfTeamDto} />
