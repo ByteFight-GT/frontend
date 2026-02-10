@@ -885,20 +885,20 @@ export const getLadderLeaderboardByCompetition = async (
 /**
  * @summary Get a teams Glicko History
  */
-export const getGetTeamStatsByTeamUuidAndLadder1Url = (
+export const getGetGlickoHistoryByTeamUuidAndLadderUrl = (
   teamUuid: string,
   ladderSlug: string,
 ) => {
   return `/api/v1/public/glicko-history/${teamUuid}/${ladderSlug}`;
 };
 
-export const getTeamStatsByTeamUuidAndLadder1 = async (
+export const getGlickoHistoryByTeamUuidAndLadder = async (
   teamUuid: string,
   ladderSlug: string,
   options?: RequestInit,
 ): Promise<TeamGlickoHistoryDto[]> => {
   return orvalServerMutator<TeamGlickoHistoryDto[]>(
-    getGetTeamStatsByTeamUuidAndLadder1Url(teamUuid, ladderSlug),
+    getGetGlickoHistoryByTeamUuidAndLadderUrl(teamUuid, ladderSlug),
     {
       ...options,
       method: "GET",
