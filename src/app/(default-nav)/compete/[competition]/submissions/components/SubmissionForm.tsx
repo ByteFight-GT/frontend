@@ -21,7 +21,7 @@ import { uploadSubmission } from "@/api/bytefight";
 import { toast } from "sonner";
 import { LockIcon } from "lucide-react";
 import { SessionInfo } from "@/api/get";
-import { SelfTeamDto } from "@/api/model";
+import { SelfTeamDto, UploadSubmissionDto } from "@/api/model";
 import Link from "next/link";
 import { useCompetition } from "../../components/CompetitionProvider";
 
@@ -37,8 +37,6 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
   const [isUploading, setIsUploading] = React.useState(false);
   const router = useRouter();
   const [currentCheck, setCurrentCheck] = React.useState(true);
-  const [allowNewSubmission, setAllowNewSubmission] =
-    React.useState<boolean>(false);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0] || null;
@@ -63,12 +61,17 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
 
     toast.promise(
       async () => {
-        // await uploadSubmission({
-        //   file,
-        //   isAutoSet: currentCheck
-        // });
+        const dto : UploadSubmissionDto = {
+          file:file,
+          description: "Description here", 
+          isAutoSet: currentCheck
+        }
+        await uploadSubmission(
+          team.uuid,
+          dto, 
+          );
         setIsDialogOpen(false);
-        router.push(`/competitions/${competition.slug}/submission`);
+        router.push(`/compete/${competition.slug}/submissions`);
       },
       {
         success: "Uploaded submission",
@@ -101,9 +104,9 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
                 setFile(null);
                 setIsDialogOpen(true);
               }}
-              disabled={!allowNewSubmission}
+              disabled={!competition.allowNewSubmission}
             >
-              {!allowNewSubmission && <LockIcon />} Submit Bot
+              {!competition.allowNewSubmission && <LockIcon />} Submit Bot
             </Button>
           </DialogTrigger>
           <DialogContent>

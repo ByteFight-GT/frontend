@@ -14,10 +14,10 @@ import { Button } from "@/components/ui/button";
 import { mutate } from "swr";
 import { toast } from "sonner";
 import { deleteSubmission } from "@/api/bytefight";
-import { SubmissionDTO } from "@/api/model";
+import { SubmissionDto } from "@/api/model";
 
 type DeleteDialogProps = {
-  submission: SubmissionDTO
+  submission: SubmissionDto
   currentUuid: string
 }
 export function DeleteDialog({ submission, currentUuid }: DeleteDialogProps) {
@@ -28,7 +28,7 @@ export function DeleteDialog({ submission, currentUuid }: DeleteDialogProps) {
   function handleTrashClick() {
     if (currentUuid == submission.uuid) {
       toast("Cannot delete current submission!")
-    } else if (submission.validity == "NOT_EVALUATED") {
+    } else if (submission.validity == "not_evaluated") {
       toast("Cannot delete not evaluate submission!")
     } else {
       setIsDialogOpen(true);

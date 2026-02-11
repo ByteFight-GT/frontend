@@ -18,9 +18,9 @@ import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 
 interface SubmissionPageProps {
   params: Promise<{ competition: string }>;
-  searchParams: {
+  searchParams: Promise<{
     q?: string;
-  };
+  }>;
 }
 
 export default async function SubmissionPage({
@@ -28,7 +28,7 @@ export default async function SubmissionPage({
   searchParams,
 }: SubmissionPageProps) {
   const { competition } = await params;
-  const { q } = searchParams;
+  const { q } = await searchParams;
 
   const session = await getSession();
 
@@ -48,7 +48,7 @@ export default async function SubmissionPage({
         />
       </div>
       <br />
-      {/* <SubmissionHistory team={team} searchSubmissionName={q ?? ""} /> */}
+      <SubmissionHistory team={team} searchSubmissionName={q ?? ""} />
     </div>
   );
 }

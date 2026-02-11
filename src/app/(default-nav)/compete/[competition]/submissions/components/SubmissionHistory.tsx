@@ -22,13 +22,14 @@ import {
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button";
 import useSWR from "swr";
-import { getPermissionField, getSubmissionDownloadUrl, getTeamSubmissions, setCurrentSubmission } from "@/api/bytefight";
-import { SelfTeamDto, SubmissionDTOValidity } from "@/api/model";
+import { getAllSubmissionsByTeam, getSubmissionDownloadUrl, setCurrentSubmission } from "@/api/bytefight";
+import { SelfTeamDto, SetSubmissionDto, SubmissionDtoValidity } from "@/api/model";
 import { ApiError } from "@/app/types/api-error";
 import { DeleteDialog } from "./DeleteDialog";
 import { WithTooltip } from "@/components/WithTooltip";
 import { LoadingBlock } from "@/components/loading-block";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
+import { useCompetition } from "../../components/CompetitionProvider";
 
 type SubmissionHistoryProps = {
   team: SelfTeamDto;
@@ -40,29 +41,27 @@ export function SubmissionHistory({ team, searchSubmissionName }: SubmissionHist
   const [newCurrent, setNewCurrent] = React.useState<string>()
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const [allowSetSubmission, setAllowSetSubmission] = React.useState<boolean>(false);
-
-
   const { fetchTeam, getTeam, hasTeam, teamIsLoading} = useTeamStore();
+  const competition = useCompetition();
+
+  const { data: submissions, error:submissionError } = useSWR(team.uuid, (teamUuid) =>
+    getAllSubmissionsByTeam(teamUuid)
+  );
+
+  
 
 
   
 
   //const { data: submissions, error: submissionsError } = useSWR('/api/v1/submission/team', getTeamSubmissions);
-  const submissions = Array.from({ length: 25 }, (_, i) => ({
-    uuid: `submission-${i}`,
-    teamUuid: team.uuid,
-    validity: i % 10? SubmissionDTOValidity.VALID : SubmissionDTOValidity.INVALID,
-    createdAt: "2026-02-07T08:08:31.900Z",
-    name: i % 3? `testdfsd-${i*10}` : `submission-long-name-lol-i-gottatyprandomstuffsoimmastopinsertingspacesholythisisweirdtotype-fdfs_${i}.zip`,
-    isAutoSet: false,
-  }))
-
-  React.useEffect(() => {
-    getPermissionField("allowSetSubmission").then((value) => {
-      setAllowSetSubmission(value.allowSetSubmission === true);
-    });
-  }, []);
+  // const submissions = Array.from({ length: 25 }, (_, i) => ({
+  //   uuid: `submission-${i}`,
+  //   teamUuid: team.uuid,
+  //   validity: i % 10? SubmissionDTOValidity.VALID : SubmissionDTOValidity.INVALID,
+  //   createdAt: "2026-02-07T08:08:31.900Z",
+  //   name: i % 3? `testdfsd-${i*10}` : `submission-long-name-lol-i-gottatyprandomstuffsoimmastopinsertingspacesholythisisweirdtotype-fdfs_${i}.zip`,
+  //   isAutoSet: false,
+  // }))
 
   // filtering names based on search params
   const renderedData = React.useMemo(() => {
@@ -95,7 +94,10 @@ export function SubmissionHistory({ team, searchSubmissionName }: SubmissionHist
     if (newCurrent) {
       setIsLoading(true);
       try {
-        const result = await setCurrentSubmission({ submissionUuid: newCurrent });
+        const dto : SetSubmissionDto = ({
+          submissionUuid: newCurrent
+        })
+        const result = await setCurrentSubmission(team.uuid, dto );
         setCurrent(newCurrent)
         console.log("Current submission updated successfully:", result);
         setIsDialogOpen(false);
@@ -147,7 +149,7 @@ export function SubmissionHistory({ team, searchSubmissionName }: SubmissionHist
         <TableHeader>
           <TableRow>
             <TableHead className="w-24">Current</TableHead>
-            <TableHead className="w-24">Validity</TableHead>
+            <TableHead className="w-25">Validity</TableHead>
             <TableHead>File</TableHead>
             <TableHead className="w-56 text-right">Date</TableHead>
             <TableHead className="w-12" />
@@ -162,7 +164,7 @@ export function SubmissionHistory({ team, searchSubmissionName }: SubmissionHist
               className={submission.uuid === current? 'submission-history-row-active' : ''}>
 
                 <TableCell className="text-left">
-                  {!allowSetSubmission? (
+                  {!competition.allowSetSubmission? (
                     submission.uuid === current? (
                       <WithTooltip 
                       className="h-full flex items-center"
@@ -176,9 +178,9 @@ export function SubmissionHistory({ team, searchSubmissionName }: SubmissionHist
                 </TableCell>
 
                 <TableCell className={
-                  submission.validity === "VALID"? 
+                  submission.validity === "valid"? 
                     "text-[hsl(var(--success))]"
-                  : submission.validity === "INVALID"?
+                  : submission.validity === "invalid"?
                     "text-destructive font-bold"
                   : "text-muted-foreground"
                 }>
@@ -187,7 +189,7 @@ export function SubmissionHistory({ team, searchSubmissionName }: SubmissionHist
 
                 <TableCell>
                   <div className={`
-                    ${submission.validity !== "VALID" ? "text-muted-foreground" : ""}
+                    ${submission.validity !== "valid" ? "text-muted-foreground" : ""}
                     flex items-center gap-2 max-w-full overflow-hidden
                   `}>
                     <DownloadIcon className="cursor-pointer text-muted-foreground flex-shrink-0" onClick={() => handleDownload(submission.uuid)} />
@@ -199,7 +201,7 @@ export function SubmissionHistory({ team, searchSubmissionName }: SubmissionHist
 
                 <TableCell className="text-right text-muted-foreground">
                   <span className="ellipsis">
-                    {new Date(submission.createdAt).toLocaleString()}
+                    {new Date(submission.timestampsDto.createdAt).toLocaleString()}
                   </span>
                 </TableCell>
 
