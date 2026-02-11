@@ -7,12 +7,20 @@ import { TeamPageCard } from "./Card";
 import useSWR from "swr";
 import { getAggregateTeamStatsByUuid, getLaddersByCompetition, getTeamStatsByTeamUuidAndLadder} from "@/api/bytefight";
 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
 
 export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 	const [ladder, setLadder] = useState<string>("All");
 
 	const { data: ladders, isLoading: getLaddersLoading } = useSWR(
-		[team.competition.name], 
+		[team.competition.slug], 
 		([competitionSlug]) => getLaddersByCompetition(competitionSlug)
 	);
 
@@ -28,7 +36,6 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 	);
 
 	
-
     const activeStats = ladder === "All" ? aggregateStats : ladderStats;
 
     const wins = activeStats?.wins ?? 0;
@@ -41,27 +48,32 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
     const lossrate = matchesPlayed > 0 ? (losses / matchesPlayed) * 100 : 0;
 
 
-	useEffect
 	return (
 		<TeamPageCard title="Record">
 			<div className="flex justify-between items-center mb-4">
                 <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-                    Match Type Filter
+
                 </h3>
-                <select 
-                    value={ladder} 
-                    onChange={(e) => setLadder(e.target.value)}
-                    disabled={getLaddersLoading}
-                    className="bg-secondary text-secondary-foreground border rounded px-2 py-1 text-sm outline-none"
-                >
-                    <option value="All">All</option>
-                    
-                    {ladders?.map((l) => (
-                        <option key={l.ladder} value={l.ladder}>
-                            {l.ladder}
-                        </option>
+
+				<Select
+					value={ladder} 
+					onValueChange={(e) => setLadder(e)}
+				>
+					<SelectTrigger className="md:w-36 overflow-x-hidden text-ellipsis text-nowrap">
+					<SelectValue placeholder={ladder || "Type..."} />
+					</SelectTrigger>
+					<SelectContent>
+					<SelectItem key={"All"} value={"All"}>
+						{"All"}
+					</SelectItem>
+					{ladders?.map((l) => (
+                        <SelectItem key={l.ladder} value={l.ladder}>
+						{l.ladder}
+						</SelectItem>
                     ))}
-                </select>
+					</SelectContent>
+				</Select>
+                
             </div>
 			
 			<div className="flex lg:flex-row flex-col-reverse gap-2 justify-between mb-2">
