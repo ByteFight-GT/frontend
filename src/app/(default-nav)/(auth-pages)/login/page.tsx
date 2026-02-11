@@ -1,19 +1,27 @@
-import { createClient } from "@/utils/server";
 import { redirect } from "next/navigation";
 import LoginFrame from "./components";
+import { cookies } from "next/headers";
+import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
+import { createClient } from "@/utils/server";
 
 export default async function LoginPage() {
-  const supabase = await createClient();
+  if (isGoAuth) {
+    const cookieStore = await cookies();
+    const token = cookieStore.get(GOAUTH_JWT_COOKIE)?.value;
+    if (token) {
+      return redirect("/");
+    }
+  } else {
+    const supabase = await createClient();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
-  if (user) {
-    return redirect("/");
+    if (user) {
+      return redirect("/");
+    }
   }
 
-  return (
-    <LoginFrame/>
-  );
+  return <LoginFrame />;
 }

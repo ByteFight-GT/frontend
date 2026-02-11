@@ -14,7 +14,8 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { postSetPlayerName } from '@/api/post';
+import { updateCurrentPlayer } from '@/api/bytefight';
+import { UpdatePlayerProfileDto } from '@/api/model';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 
@@ -37,22 +38,32 @@ export function EditProfile({ currentName, onNameUpdate }: EditProfileProps) {
 
 		setIsSaving(true);
 
-		const result = await postSetPlayerName(name);
-		setIsDialogOpen(false);
-		setIsSaving(false);
-		if (!result?.success) {
+		const dto: UpdatePlayerProfileDto = {
+			username: name,
+		};
+
+		
+		let result;
+		try{
+			result = await updateCurrentPlayer(dto);
+			
+			toast.success('Name updated successfully');
+			if (onNameUpdate) {
+				onNameUpdate(name);
+			}
+			setIsDialogOpen(false);
+			setIsSaving(false);
+			mutate('/api/v1/player/me');
+			return { success: true, data: result };
+			
+		} catch{
+
+			setIsDialogOpen(false);
+			setIsSaving(false);
 			toast.error("Failed to set name", { description: result?.error });
 			return { success: false };
 		}
 
-		toast.success('Name updated successfully');
-		setIsDialogOpen(false);
-		setIsSaving(false);
-		if (onNameUpdate) {
-			onNameUpdate(name);
-		}
-		mutate('/api/v1/player/me');
-		return { success: true, data: result?.data };
 	}
 
 	return (
@@ -88,7 +99,7 @@ export function EditProfile({ currentName, onNameUpdate }: EditProfileProps) {
 						<Button variant={"outline"} onClick={handleCancel}>
 							Cancel
 						</Button>
-						<Button onClick={handleSave} disabled={isSaving || !name.trim()}>
+						<Button onClick={handleSave} disabled={isSaving || !name || !name.trim()}>
 							{isSaving ? "Saving..." : "Save"}
 						</Button>
 					</div>

@@ -10,7 +10,8 @@ export type SubmissionDTOValidity =
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const SubmissionDTOValidity = {
-  VALID: "VALID",
-  INVALID: "INVALID",
-  NOT_EVALUATED: "NOT_EVALUATED",
+  valid: "valid",
+  invalid: "invalid",
+  not_evaluated: "not_evaluated",
+  not_evaluated_autoset: "not_evaluated_autoset",
 } as const;

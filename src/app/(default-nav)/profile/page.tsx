@@ -20,7 +20,7 @@ export default async function ProfilePage() {
 	return (
 		<GenericPage titleEle="Profile">
 			<div className="grid gap-6 md:grid-cols-2">
-				<UserInfoCard player={mePlayer} />
+				<UserInfoCard player={mePlayer} session={userSession} />
 				<TeamInfoCard />
 				<BadgesCard />
 			</div>

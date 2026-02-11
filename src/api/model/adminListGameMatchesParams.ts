@@ -4,12 +4,8 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { Pageable } from "./pageable";
-import type { AdminListGameMatchesStatusItem } from "./adminListGameMatchesStatusItem";
-import type { AdminListGameMatchesReasonItem } from "./adminListGameMatchesReasonItem";
+import type { RestPageRequest } from "./restPageRequest";
 
 export type AdminListGameMatchesParams = {
-  pageable: Pageable;
-  status?: AdminListGameMatchesStatusItem[];
-  reason?: AdminListGameMatchesReasonItem[];
+  pageRequest: RestPageRequest;
 };
