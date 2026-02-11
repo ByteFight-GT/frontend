@@ -3,7 +3,7 @@
 import React from "react";
 import { AreaChart, Tooltip, ResponsiveContainer, XAxis, YAxis, Label, TooltipProps, Area, CartesianGrid, ReferenceArea } from "recharts";
 import useSWR from "swr";
-import { getGlickoHistory } from "@/api/bytefight";
+import { getGlickoHistoryByTeamUuidAndLadder } from "@/api/bytefight";
 import './EloHistory.css';
 import { TeamPageCard } from "./Card";
 import { formatDateTime, getAxisTickmarks, toNiceNumber } from "@/app/util/util";
@@ -21,25 +21,17 @@ const DEFAULT_AXIS_RANGE = [DEFAULT_ELO - 100, DEFAULT_ELO + 100];
 
 
 export function EloGraph({ teamUuid }: { teamUuid: string }) {
-	const { data: glickoHistory, error } = useSWR(teamUuid, () => getGlickoHistory(teamUuid));
+	const { data: glickoHistory, error } = useSWR(teamUuid, () => getGlickoHistoryByTeamUuidAndLadder(teamUuid, "ranked"));
 	const formattedData: FormattedGlickoHistory[] = React.useMemo(() => (
 		glickoHistory?.sort((a, b) => (
-			a.saveDate && b.saveDate?
-				new Date(a.saveDate).getTime() - new Date(b.saveDate).getTime() 
+			a.recordedAt && b.recordedAt?
+				new Date(a.recordedAt).getTime() - new Date(b.recordedAt).getTime() 
 			: 
 				0
 		))?.map((entry, i) => {
 			// computing previous change.
 			// SOMEONE PLEASE MAKE THE FIELDS OF GLICKOHISTORY NON-OPTIONAL!!!!!!!!
-			const prev = glickoHistory[i - 1];
-			let chg = 0;
-			if (entry.glicko !== undefined) {
-				if (i === 0) {
-					chg = entry.glicko - DEFAULT_ELO;
-				} else if (prev?.glicko !== undefined) {
-					chg = entry.glicko - prev.glicko;
-				}
-			}
+			let chg =  entry.newGlicko - entry.oldGlicko
 
 			return {
 				i,
@@ -54,12 +46,12 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
 		if (!formattedData || formattedData.length === 0) {
 			return DEFAULT_AXIS_RANGE;
 		}
-		let minRating = formattedData[0].glicko;
-		let maxRating = formattedData[0].glicko;
+		let minRating = formattedData[0].newGlicko;
+		let maxRating = formattedData[0].newGlicko;
 		formattedData.forEach(entry => {
-			if (entry.glicko !== undefined) {
-				if (minRating === undefined || entry.glicko < minRating) minRating = entry.glicko;
-				if (maxRating === undefined || entry.glicko > maxRating) maxRating = entry.glicko;
+			if (entry.newGlicko !== undefined) {
+				if (minRating === undefined || entry.newGlicko < minRating) minRating = entry.newGlicko;
+				if (maxRating === undefined || entry.newGlicko > maxRating) maxRating = entry.newGlicko;
 			}
 		});
 
@@ -186,7 +178,7 @@ function CustomTooltip(props: CustomTooltipProps): React.ReactNode {
 		let ratingChangeStr; 
 		let ratingChangeColor;
 		 if (props.dragStartData && props.dragEndData) {
-			const change = props.dragEndData.glicko! - props.dragStartData.glicko!;
+			const change = props.dragEndData.newGlicko! - props.dragStartData.newGlicko!;
 			ratingChangeStr = change >= 0 ? `+${Math.round(change)}` : `${Math.round(change)}`;
 			ratingChangeColor = change >= 0 ? 'hsl(var(--win-color))' : 'hsl(var(--loss-color))';
 		} else if (realPayload.i === 0) {

@@ -44,6 +44,7 @@ import type {
   PagedModelGameMatchDto,
   PagedModelPublicTeamDto,
   Ping200,
+  PublicLadderDto,
   PublicPlayerDto,
   PublicTeamDto,
   RegisterUserDto,
@@ -991,6 +992,26 @@ export const ping = async (options?: RequestInit): Promise<Ping200> => {
     ...options,
     method: "GET",
   });
+};
+
+/**
+ * @summary List all ladders  for a competition
+ */
+export const getGetLaddersByCompetitionUrl = (competitionSlug: string) => {
+  return `/api/v1/ladder/${competitionSlug}`;
+};
+
+export const getLaddersByCompetition = async (
+  competitionSlug: string,
+  options?: RequestInit,
+): Promise<PublicLadderDto[]> => {
+  return orvalServerMutator<PublicLadderDto[]>(
+    getGetLaddersByCompetitionUrl(competitionSlug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
 };
 
 /**

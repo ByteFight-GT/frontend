@@ -10,6 +10,6 @@ export interface TeamGlickoHistoryDto {
   competitionSlug: string;
   ladder: string;
   recordedAt: string;
-  oldGlicko?: number;
-  newGlicko?: number;
+  oldGlicko: number;
+  newGlicko: number;
 }

@@ -1,4 +1,4 @@
-import { GlickoHistoryDTO } from "@/api/model";
+import { TeamGlickoHistoryDto } from "@/api/model";
 
 export const MATCH_TYPES = {
   'ALL': "All",
@@ -31,4 +31,4 @@ export type FormattedGlickoHistory = {
   i: number // actual index. 0 = oldest
   numAgo: number; // # matches ago (basically opposite of index) (1 = most recent)
   chg: number; // change in glicko from previous entry
-} & GlickoHistoryDTO;
+} & TeamGlickoHistoryDto;

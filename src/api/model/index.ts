@@ -97,6 +97,7 @@ export * from "./permissionsDto";
 export * from "./ping200";
 export * from "./problemDetail";
 export * from "./problemDetailProperties";
+export * from "./publicLadderDto";
 export * from "./publicPlayerDto";
 export * from "./publicTeamDto";
 export * from "./publicTeamDtoType";
