@@ -1,6 +1,6 @@
-'use client'
+"use client";
 
-import React from 'react'
+import React from "react";
 
 import { Button, ButtonProps } from "@/components/ui/button";
 import {
@@ -10,32 +10,40 @@ import {
   DialogHeader,
   DialogTitle,
   Dialog,
-  DialogTrigger
-} from "@/components/ui/dialog"
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
-import { SwordsIcon } from 'lucide-react';
-import { toast } from 'sonner';
-import { createScrimmageMatch } from '@/api/bytefight';
+import { SwordsIcon } from "lucide-react";
+import { toast } from "sonner";
+import { createScrimmageMatch } from "@/api/bytefight";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
-import { MAPS } from '../types';
-import { ApiError } from '@/app/types/api-error';
+import { MAPS } from "../types";
+import { ApiError } from "@/app/types/api-error";
+import { useCompetition } from "../../components/CompetitionProvider";
 
 interface ScrimmageButtonProps {
-  teamUuid?: string,
-  noButtonText?: boolean,
-  variant?: ButtonProps["variant"],
-  isSelf: boolean
-  className?: string,
-  competitionSlug: string
+  teamUuid?: string;
+  noButtonText?: boolean;
+  variant?: ButtonProps["variant"];
+  isSelf: boolean;
+  className?: string;
 }
-export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, className, competitionSlug }: ScrimmageButtonProps) {
+export function ScrimmageButton({
+  teamUuid,
+  noButtonText,
+  variant,
+  isSelf,
+  className,
+}: ScrimmageButtonProps) {
+  const competition = useCompetition();
+  const competitionSlug = competition.slug;
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
   const [selectedMap, setSelectedMap] = React.useState<string | null>(null);
-  const [numScrimmages, setNumScrimmages] = React.useState<number>(1)
+  const [numScrimmages, setNumScrimmages] = React.useState<number>(1);
 
   const teamStore = useTeamStore();
 
@@ -61,18 +69,16 @@ export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, class
     await toast.promise(
       createScrimmageMatch({
         team2Uuid: teamUuid,
-        number: numScrimmages
+        number: numScrimmages,
       }),
       {
         success: () => {
           setIsDialogOpen(false);
-          return "Successfully submitted scrimmages"
+          return "Successfully submitted scrimmages";
         },
         error: (e) =>
-          e instanceof ApiError
-            ? e.problem?.detail
-            : "Submissions failed",
-      }
+          e instanceof ApiError ? e.problem?.detail : "Submissions failed",
+      },
     );
 
     setIsUploading(false);
@@ -80,25 +86,28 @@ export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, class
 
   return (
     <>
-      {teamStore.teams[competitionSlug] && !teamStore.error &&
+      {teamStore.teams[competitionSlug] && !teamStore.error && (
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button 
-            variant={variant}
-            size={noButtonText? "icon" : "default"}
-            className={className}
-            onClick={() => {
-              setError(null);
-              setIsDialogOpen(true);
-            }}>
+            <Button
+              variant={variant}
+              size={noButtonText ? "icon" : "default"}
+              className={className}
+              onClick={() => {
+                setError(null);
+                setIsDialogOpen(true);
+              }}
+            >
               <SwordsIcon />
-              {!noButtonText && (isSelf? "Self Scrimmage" : "Scrimmage")}
+              {!noButtonText && (isSelf ? "Self Scrimmage" : "Scrimmage")}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Scrimmage</DialogTitle>
-              <DialogDescription>Submit a scrimmage against {isSelf ? "yourself" : "an opponent"}</DialogDescription>
+              <DialogDescription>
+                Submit a scrimmage against {isSelf ? "yourself" : "an opponent"}
+              </DialogDescription>
             </DialogHeader>
             {/* <Label>
               Map
@@ -117,13 +126,13 @@ export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, class
                 </SelectGroup>
               </SelectContent>
             </Select> */}
-            <Label>
-              Number of Scrimmages
-            </Label>
+            <Label>Number of Scrimmages</Label>
             <Input
               type="number"
               value={numScrimmages}
-              onChange={(e) => setNumScrimmages(Math.max(1, Number(e.target.value) || 1))}
+              onChange={(e) =>
+                setNumScrimmages(Math.max(1, Number(e.target.value) || 1))
+              }
               min={1}
               max={10}
               className="w-[180px]"
@@ -141,7 +150,7 @@ export function ScrimmageButton({ teamUuid, noButtonText, variant, isSelf, class
             </DialogFooter>
           </DialogContent>
         </Dialog>
-      }
+      )}
     </>
   );
 }

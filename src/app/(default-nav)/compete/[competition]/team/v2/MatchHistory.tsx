@@ -32,26 +32,33 @@ import { searchGameMatches } from "@/api/bytefight";
 import { GameMatchDto, GameMatchDtoReason } from "@/api/model";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
-const matchTypeToReasonMap: Record<MatchType_t, SearchGameMatchesReason | undefined> = {
-  ALL: undefined,       // undefined for "ALL"
+import { useCompetition } from "../../components/CompetitionProvider";
+const matchTypeToReasonMap: Record<
+  MatchType_t,
+  SearchGameMatchesReason | undefined
+> = {
+  ALL: undefined, // undefined for "ALL"
   LADDER: "ladder",
   TOURNAMENT: "tournament",
   VALIDATION: "validation",
   SCRIMMAGE: "scrimmage",
 };
 
-function getSearchGameMatchesReason(filterMatchType: MatchType_t): SearchGameMatchesReason | undefined {
+function getSearchGameMatchesReason(
+  filterMatchType: MatchType_t,
+): SearchGameMatchesReason | undefined {
   return matchTypeToReasonMap[filterMatchType];
 }
 
 const PAGE_SIZE = 20;
 
 interface MatchHistoryProps {
-  competitionSlug: string;
   teamUuid: string;
   isMyTeam: boolean;
 }
-export function MatchHistory({ competitionSlug, teamUuid, isMyTeam }: MatchHistoryProps) {
+export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
+  const competition = useCompetition();
+  const competitionSlug = competition.slug;
   const tableContainerRef = React.useRef<HTMLDivElement>(null);
   // to keep height of the left card consistent during loading/error states
   const [tablePreviousHeight, setTablePreviousHeight] =
@@ -78,7 +85,7 @@ export function MatchHistory({ competitionSlug, teamUuid, isMyTeam }: MatchHisto
   const [swrKey, setSwrKey] = React.useState<string>(computeSwrKey());
   React.useEffect(
     () => setSwrKey(computeSwrKey()),
-    [filterMatchType, filterMap, filterOtherTeam, teamUuid, computeSwrKey]
+    [filterMatchType, filterMap, filterOtherTeam, teamUuid, computeSwrKey],
   );
 
   const {
@@ -90,8 +97,8 @@ export function MatchHistory({ competitionSlug, teamUuid, isMyTeam }: MatchHisto
       competitionSlug,
       teamUuid,
       page: pageIndex,
-      size: PAGE_SIZE
-    })
+      size: PAGE_SIZE,
+    }),
   );
   React.useEffect(() => {
     setTotalPages((prev) => matchData?.page?.totalPages ?? prev);
@@ -263,7 +270,11 @@ export interface MatchHistoryCardProps {
   ourTeamUuid?: string;
   isMyTeam: boolean;
 }
-export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistoryCardProps) {
+export function MatchHistoryCard({
+  match,
+  thisTeamUuid,
+  isMyTeam,
+}: MatchHistoryCardProps) {
   const opponentTeamName =
     match.teamAUuid === thisTeamUuid ? match.teamBName : match.teamAName;
   const opponentTeamUuid =
@@ -300,14 +311,14 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
     case "team_a_win":
       thisTeamResult =
         match.reason == GameMatchDtoReason.validation ||
-          match.teamAUuid == thisTeamUuid
+        match.teamAUuid == thisTeamUuid
           ? "WON"
           : "LOST";
       break;
     case "team_b_win":
       thisTeamResult =
         match.reason != GameMatchDtoReason.validation &&
-          match.teamBUuid == thisTeamUuid
+        match.teamBUuid == thisTeamUuid
           ? "WON"
           : "LOST";
       break;
@@ -316,8 +327,12 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
       thisTeamResult = "UNKNOWN";
   }
 
-  const replayLink = match.reason == GameMatchDtoReason.validation ? `/match_3600/validation/${match.uuid}` : `/match_3600/${match.uuid}?&matchStatus=${thisTeamResult}`;
-  const shouldDisplayReplay = match.reason != GameMatchDtoReason.validation || isMyTeam;
+  const replayLink =
+    match.reason == GameMatchDtoReason.validation
+      ? `/match_3600/validation/${match.uuid}`
+      : `/match_3600/${match.uuid}?&matchStatus=${thisTeamResult}`;
+  const shouldDisplayReplay =
+    match.reason != GameMatchDtoReason.validation || isMyTeam;
 
   return (
     <tr
@@ -350,7 +365,9 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
         </div>
       </td>
 
-      {isMyTeam && <td className="match-history-card-info">{mySubmissionName || 'N/A'}</td>}
+      {isMyTeam && (
+        <td className="match-history-card-info">{mySubmissionName || "N/A"}</td>
+      )}
 
       <td className="match-history-card-info">{match.reason}</td>
 
@@ -369,8 +386,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
         )}
       </td>
 
-      {
-        shouldDisplayReplay &&
+      {shouldDisplayReplay && (
         <td
           onClick={(e) => e.stopPropagation()}
           className="match-history-card-info"
@@ -388,7 +404,7 @@ export function MatchHistoryCard({ match, thisTeamUuid, isMyTeam }: MatchHistory
             <ExternalLink />
           </Button>
         </td>
-      }
+      )}
     </tr>
   );
 }

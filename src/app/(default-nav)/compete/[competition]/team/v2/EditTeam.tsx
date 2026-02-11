@@ -21,21 +21,25 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox"; // ✅ import checkbox
 import { ApiError } from "@/app/types/api-error";
 import { TeamSettingsDto } from "@/api/model";
+import { useCompetition } from "../../components/CompetitionProvider";
 
 const QUOTE_MAX_LENGTH = 100;
 
 interface EditTeamProps {
   onNameUpdate?: (name: string) => void;
   onQuoteUpdate?: (quote: string) => void;
-  competitionSlug: string;
 }
 
-export function EditTeam({ onNameUpdate, onQuoteUpdate, competitionSlug }: EditTeamProps) {
+export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
+  const competition = useCompetition();
+  const competitionSlug = competition.slug;
   const {
     data: team,
     error: teamError,
     isLoading,
-  } = useSWR(`/api/v1/competition/${competitionSlug}/teams/my-team`, ()=>{return getMyCompetitionTeam(competitionSlug)});
+  } = useSWR(`/api/v1/competition/${competitionSlug}/teams/my-team`, () => {
+    return getMyCompetitionTeam(competitionSlug);
+  });
 
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -68,7 +72,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate, competitionSlug }: EditT
     setError(null);
 
     try {
-      const dto: TeamSettingsDto = { name, quote, displayMembers }
+      const dto: TeamSettingsDto = { name, quote, displayMembers };
       if (!team?.uuid) {
         throw new Error("Team UUID is not defined");
       }
@@ -146,9 +150,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate, competitionSlug }: EditT
             <Checkbox
               id="display-members"
               checked={displayMembers}
-              onCheckedChange={(checked) =>
-                setDisplayMembers(checked === true)
-              }
+              onCheckedChange={(checked) => setDisplayMembers(checked === true)}
               disabled={isSaving}
             />
             <Label

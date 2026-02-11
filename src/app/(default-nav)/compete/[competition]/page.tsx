@@ -1,16 +1,9 @@
-import { getCompetitionBySlug } from "@/api/bytefight";
+"use client";
 
+import { useCompetition } from "./components/CompetitionProvider";
 
-type SCPOverviewProps = {
-  params: { competition: string; subpage?: string };
-};
-
-export default async function SCPOverview({ params }: SCPOverviewProps) {
-  const { competition } = await params;
-
-  const competitionData = await getCompetitionBySlug(competition);
-
-  console.log(competitionData);
+export default function SCPOverview() {
+  const competitionData = useCompetition();
 
   return (
     <div>

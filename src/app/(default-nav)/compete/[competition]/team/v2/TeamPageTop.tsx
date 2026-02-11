@@ -7,13 +7,13 @@ import { PublicTeamDto, SelfTeamDto } from "@/api/model";
 import { SessionInfo } from "@/api/get";
 import useSWR from "swr";
 import { getMyCompetitionTeam } from "@/api/bytefight";
+import { useCompetition } from "../../components/CompetitionProvider";
 
 interface TeamPageTopProps {
   team: PublicTeamDto | SelfTeamDto;
   session: SessionInfo;
   isMyTeam: boolean;
   teamUuid: string;
-  competitionSlug: string;
 }
 
 export function TeamPageTop({
@@ -21,23 +21,23 @@ export function TeamPageTop({
   session,
   isMyTeam,
   teamUuid,
-  competitionSlug
 }: TeamPageTopProps) {
+  const competition = useCompetition();
+  const competitionSlug = competition.slug;
   const [teamName, setTeamName] = useState<string>(team.name);
   const [teamQuote, setTeamQuote] = useState<string>(team.quote);
 
   // Watch for SWR updates if this is my team
   const { data: updatedTeam } = useSWR(
-    isMyTeam && competitionSlug 
-      ? `/api/v1/competition/${competitionSlug}/teams/my-team` 
+    isMyTeam && competitionSlug
+      ? `/api/v1/competition/${competitionSlug}/teams/my-team`
       : null,
     () => getMyCompetitionTeam(competitionSlug),
     {
       revalidateOnFocus: false,
       revalidateOnReconnect: false,
-    }
+    },
   );
-
 
   // Sync state when team prop changes
   useEffect(() => {
@@ -66,14 +66,13 @@ export function TeamPageTop({
   return (
     <>
       <TeamTitleLine team={displayTeam} />
-      <TeamInfoHeader 
-      team={displayTeam} 
-      session={session}
-      isMyTeam={isMyTeam}
-      teamUuid={teamUuid} 
-      onNameUpdate={setTeamName}
-      onQuoteUpdate={setTeamQuote} 
-      competitionSlug={competitionSlug}
+      <TeamInfoHeader
+        team={displayTeam}
+        session={session}
+        isMyTeam={isMyTeam}
+        teamUuid={teamUuid}
+        onNameUpdate={setTeamName}
+        onQuoteUpdate={setTeamQuote}
       />
     </>
   );

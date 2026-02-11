@@ -7,6 +7,7 @@ import { LeaderboardRow } from "./LeaderboardRow";
 import { useTeamStore } from "../../../../team-utils/teamStore";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
+import { useCompetition } from "../../components/CompetitionProvider";
 
 import {
   getGetLadderLeaderboardByCompetitionUrl,
@@ -14,17 +15,18 @@ import {
 } from "@/api/bytefight";
 
 type LeaderboardTableProps = {
-  competitionSlug: string;
   ladderSlug: string;
   searchTeamName: string;
 };
 
 export function LeaderboardTable(props: LeaderboardTableProps) {
+  const competition = useCompetition();
+  const competitionSlug = competition.slug;
   const teamStore = useTeamStore();
 
   const { data, error } = useSWR(
-    props.competitionSlug && props.ladderSlug
-      ? [props.competitionSlug, props.ladderSlug]
+    competitionSlug && props.ladderSlug
+      ? [competitionSlug, props.ladderSlug]
       : null,
     ([competitionSlug, ladderSlug]) =>
       getLadderLeaderboardByCompetition(competitionSlug, ladderSlug),
@@ -46,13 +48,13 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 
   const myTeamIdx = React.useMemo(() => {
     return 25; // TESTING PURPOSES ONLY
-    if (!renderedData || !teamStore.teams[props.competitionSlug]) {
+    if (!renderedData || !teamStore.teams[competitionSlug]) {
       return -1;
     }
     return renderedData.findIndex(
-      (team) => team.teamUuid === teamStore.teams[props.competitionSlug]?.uuid,
+      (team) => team.teamUuid === teamStore.teams[competitionSlug]?.uuid,
     );
-  }, [renderedData, teamStore.teams[props.competitionSlug]]);
+  }, [renderedData, teamStore.teams[competitionSlug]]);
 
   // 1=bottom (our row is downward) | 2=top (our row is upward) | 3=none (our row is onscreen)
   const [myRowLocation, setMyRowLocation] = React.useState<
@@ -99,11 +101,11 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
       {myRowLocation === "top" && (
         <div
           className={`
-					leaderboard-table-row${teamStore.hasTeam(props.competitionSlug) ? "" : "-no-scrim"}
+					leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
 					sticky-lb-card sticky-top
 				`}
         >
-          <LeaderboardRow competitionSlug={props.competitionSlug} isMyTeam={true} team={renderedData[myTeamIdx]} />
+          <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
         </div>
       )}
 
@@ -113,7 +115,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
           <div>Elo</div>
           <div>Team</div>
           <div>Quote</div>
-          {teamStore.hasTeam(props.competitionSlug) && <div>Scrimmage</div>}
+          {teamStore.hasTeam(competitionSlug) && <div>Scrimmage</div>}
         </div>
         {renderedData && renderedData.length > 0 ? (
           renderedData.map((team, i) => (
@@ -121,13 +123,13 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
               key={team.teamUuid}
               ref={i === myTeamIdx ? myRowElement : null}
               className={`
-							leaderboard-table-row${teamStore.hasTeam(props.competitionSlug) ? "" : "-no-scrim"}
+							leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
 							${i === myTeamIdx ? "my-lb-card " : ""}
 							${team.type === "ta_bot" ? "ta-lb-card" : ""}
 							border-t border-border
 						`}
             >
-              <LeaderboardRow team={team} isMyTeam={i === myTeamIdx} competitionSlug={props.competitionSlug} />
+              <LeaderboardRow team={team} isMyTeam={i === myTeamIdx} />
             </div>
           ))
         ) : (
@@ -140,11 +142,11 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
       {myRowLocation === "bottom" && (
         <div
           className={`
-					leaderboard-table-row${teamStore.hasTeam(props.competitionSlug) ? "" : "-no-scrim"}
+					leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
 					sticky-lb-card sticky-bottom
 				`}
         >
-          <LeaderboardRow competitionSlug={props.competitionSlug} isMyTeam={true} team={renderedData[myTeamIdx]} />
+          <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
         </div>
       )}
     </>
