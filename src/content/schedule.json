@@ -6,6 +6,12 @@
 		"type": "registration"
 	},
 	{
+		"date": "Mar 5",
+		"title": "Millennium Info Session",
+		"description": "Information session with Millennium about their company, work culture, and internship opportunities.",
+		"type": "info_session"
+	},
+	{
 		"date": "Mar 6",
 		"title": "Opening Ceremony",
 		"description": "Official start of the ByteFight 2026 competition season. Good Luck!!",
