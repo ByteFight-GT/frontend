@@ -1,6 +1,6 @@
 "use client";
 
-import { LeaderboardDTO } from '@/api/model';
+import { LeaderboardDto } from '@/api/model';
 import { ScrimmageButton } from '../../../team/v2/ScrimmageButton';
 import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
 import TeamName from '@/components/team-name';
@@ -10,7 +10,7 @@ import React from 'react';
 
 type LeaderboardCardMobileProps = {
 	isMyTeam: boolean;
-	team: LeaderboardDTO;
+	team: LeaderboardDto;
 };
 
 export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, LeaderboardCardMobileProps>(
