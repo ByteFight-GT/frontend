@@ -7,14 +7,21 @@ import TeamName from '@/components/team-name';
 import { RankDisplay } from '@/components/rank-display';
 import { MessageCircleMoreIcon, UsersIcon } from 'lucide-react';
 import React from 'react';
+import { useCompetition } from '../../../components/CompetitionProvider';
+
 
 type LeaderboardCardMobileProps = {
 	isMyTeam: boolean;
 	team: LeaderboardDto;
 };
 
+
+
 export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, LeaderboardCardMobileProps>(
+	
+	
 	({ team, isMyTeam }, ref) => {
+	const competition = useCompetition();
 	return (
 		<div 
 		ref={ref} 
@@ -33,34 +40,36 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 				</div>
 				&ensp;
 				<h2 className='ellipsis text-xl'>
-					{/* <TeamName 
+					<TeamName 
+					competitionSlug={competition.slug}
 					asLink={true}
 					showTeamTypeBadge={true} 
 					teamType={team.type} 
 					teamName={team.teamName} 
-					teamUuid={team.teamUuid} /> */}
+					teamUuid={team.teamUuid} />
 				</h2>
 			</div>
 
 			<div className='w-full text-base'>
-				{/* {team.quote?
+				{team.teamQuote?
 					<p className='text-secondary-foreground'>
 						<MessageCircleMoreIcon className='inline align-middle' />&nbsp;
-						{team.quote}
+						{team.teamQuote}
 					</p>
 					:
 					<p className='italic text-muted-foreground'>
 						<MessageCircleMoreIcon className='inline align-middle' />&nbsp;
 						No team quote set
 					</p>
-				} */}
+				}
 			</div>
 
 			<div className='w-full'>
 				{team.members?
 					<p className='text-sm text-secondary-foreground'>
 						<UsersIcon className='inline align-middle' />&nbsp;
-						{team.members.join(", ")}
+						{team.members?.map((member) => member.username).join(", ") ||
+                "No members"}
 					</p>
 					:
 					<p className='text-sm italic text-muted-foreground'>

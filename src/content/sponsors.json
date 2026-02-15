@@ -24,14 +24,6 @@
 		"imageBgColor": "#e5e5e5"
 	},
 	{
-		"name": "Fiserv",
-		"link": "https://gtsf.gatech.edu/",
-		"logo": "logo-fiserv.png",
-		"desc": "Fiserv is a global fintech and payments company with solutions for banking, global commerce, merchant acquiring, billing and payments, and point-of-sale.",
-		"tier": 1,
-		"imageBgColor": "#e5e5e5"
-	},
-	{
 		"name": "Google",
 		"link": "https://gtsf.gatech.edu/",
 		"logo": "logo-google.jpg",
