@@ -274,6 +274,8 @@ export function MatchHistoryCard({
   thisTeamUuid,
   isMyTeam,
 }: MatchHistoryCardProps) {
+  const competition = useCompetition();
+
   const opponentTeamName =
     match.teamAUuid === thisTeamUuid ? match.teamBName : match.teamAName;
   const opponentTeamUuid =
@@ -326,10 +328,7 @@ export function MatchHistoryCard({
       thisTeamResult = "UNKNOWN";
   }
 
-  const replayLink =
-    match.reason == GameMatchDtoReason.validation
-      ? `/match_3600/validation/${match.uuid}`
-      : `/match_3600/${match.uuid}?&matchStatus=${thisTeamResult}`;
+  const replayLink = `/compete/${competition.slug}/match/${match.uuid}`;
   const shouldDisplayReplay =
     match.reason != GameMatchDtoReason.validation || isMyTeam;
 
