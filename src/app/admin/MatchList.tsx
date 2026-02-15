@@ -54,7 +54,7 @@ export default function MatchList() {
         <List perPage={25} pagination={<Pagination rowsPerPageOptions={[25, 50, 100, 200]}/>} sort={{ field: 'createdAt', order: 'DESC' }} filters={MatchFilters}>
             <Datagrid bulkActionButtons={<BulkActions />}>
                 <TextField source="id" />
-                <FunctionField
+                {/* <FunctionField
                     label="Status"
                     render={(record: GameMatchDto) => (
                         <Chip
@@ -66,7 +66,7 @@ export default function MatchList() {
                             }
                         />
                     )}
-                />
+                /> */}
                 <TextField source="reason" />
                 <TextField source="teamOneName" />
                 <TextField source="teamTwoName" />

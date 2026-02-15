@@ -13,7 +13,7 @@ import { RankDisplay } from "@/components/rank-display";
 import TeamName from "@/components/team-name";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { LeaveTeam } from "../../team-utils/v2/LeaveTeam";
+import { LeaveTeam } from "../../compete/[competition]/team/v2/LeaveTeam";
 
 export function TeamInfoCard() {
 	// const { data: team, error, isLoading } = useSWR('/api/v1/team/my-team', getCurrentTeam);

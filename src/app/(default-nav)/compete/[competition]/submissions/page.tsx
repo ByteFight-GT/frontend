@@ -11,7 +11,7 @@ import { getMyCompetitionTeam } from "@/api/bytefight";
 import {
   SelfTeamDto,
   SelfTeamDtoType,
-  SubmissionDTOValidity,
+  SubmissionDtoValidity,
 } from "@/api/model";
 import { URLSearchFilter } from "@/components/URLSearchFilter";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";

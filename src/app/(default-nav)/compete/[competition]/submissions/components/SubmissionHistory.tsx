@@ -25,7 +25,7 @@ import useSWR from "swr";
 import { getAllSubmissionsByTeam, getSubmissionDownloadUrl, setCurrentSubmission } from "@/api/bytefight";
 import { SelfTeamDto, SetSubmissionDto, SubmissionDtoValidity } from "@/api/model";
 import { ApiError } from "@/app/types/api-error";
-import { DeleteDialog } from "./DeleteDialog";
+// import { DeleteDialog } from "./DeleteDialog";
 import { WithTooltip } from "@/components/WithTooltip";
 import { LoadingBlock } from "@/components/loading-block";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
@@ -205,9 +205,9 @@ export function SubmissionHistory({ team, searchSubmissionName }: SubmissionHist
                   </span>
                 </TableCell>
 
-                <TableCell className="text-right">
+                {/* <TableCell className="text-right">
                   <DeleteDialog submission={submission} currentUuid={current} />
-                </TableCell>
+                </TableCell> */}
               
               </TableRow>
             ))

@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { mutate } from "swr";
 import { toast } from "sonner";
-import { deleteSubmission } from "@/api/bytefight";
+// import { deleteSubmission } from "@/api/bytefight";
 import { SubmissionDto } from "@/api/model";
 
 type DeleteDialogProps = {
@@ -40,7 +40,7 @@ export function DeleteDialog({ submission, currentUuid }: DeleteDialogProps) {
     if (currentUuid != submission.uuid) {
       setIsLoading(true);
       try {
-        await deleteSubmission({ submissionUuid: submission.uuid });
+        // await deleteSubmission({ submissionUuid: submission.uuid });
         setIsDialogOpen(false);
         mutate('/api/v1/submission/team')
         setError(null)

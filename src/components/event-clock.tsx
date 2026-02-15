@@ -3,8 +3,8 @@
 import React, { useEffect } from 'react';
 import useSWR from 'swr';
 import moment from 'moment-timezone';
-import { getMatchMakingStatus } from '@/api/bytefight';
-import { MatchMakingStatusDto } from '@/api/model';
+// import { getMatchMakingStatus } from '@/api/bytefight';
+// import { MatchMakingStatusDto } from '@/api/model';
 import { LoadingBlock } from './loading-block';
 import { ErrorBlock } from './error-block';
 
@@ -19,45 +19,45 @@ const INITIAL: CountdownTimeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 }
 
 function EventClock() {
 
-  const { data: status, error: fetchError } = useSWR<MatchMakingStatusDto>(
-    '/api/v1/public/matches/status',
-    getMatchMakingStatus
-  );
+  // const { data: status, error: fetchError } = useSWR<MatchMakingStatusDto>(
+  //   '/api/v1/public/matches/status',
+  //   getMatchMakingStatus
+  // );
 
-  const [timeLeft, setTimeLeft] = React.useState<CountdownTimeLeft>(INITIAL);
+  // const [timeLeft, setTimeLeft] = React.useState<CountdownTimeLeft>(INITIAL);
 
-  useEffect(() => {
-    if (!status?.nextRunAt) return;
+  // useEffect(() => {
+  //   if (!status?.nextRunAt) return;
 
-    const next = moment.utc(status.nextRunAt);
+  //   const next = moment.utc(status.nextRunAt);
 
-    const calc = (): CountdownTimeLeft => {
-      const now = moment.utc();
-      const diffMs = next.diff(now);
-      if (diffMs <= 0) return { ...INITIAL };
+  //   const calc = (): CountdownTimeLeft => {
+  //     const now = moment.utc();
+  //     const diffMs = next.diff(now);
+  //     if (diffMs <= 0) return { ...INITIAL };
 
-      const totalSeconds = Math.floor(diffMs / 1000);
-      const days = Math.floor(totalSeconds / (24 * 3600));
-      const hours = Math.floor((totalSeconds % (24 * 3600)) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-      return { days, hours, minutes, seconds };
-    };
+  //     const totalSeconds = Math.floor(diffMs / 1000);
+  //     const days = Math.floor(totalSeconds / (24 * 3600));
+  //     const hours = Math.floor((totalSeconds % (24 * 3600)) / 3600);
+  //     const minutes = Math.floor((totalSeconds % 3600) / 60);
+  //     const seconds = totalSeconds % 60;
+  //     return { days, hours, minutes, seconds };
+  //   };
 
-    setTimeLeft(calc());
-    const timer = setInterval(() => setTimeLeft(calc()), 1000);
-    return () => clearInterval(timer);
-  }, [status?.nextRunAt]);
+  //   setTimeLeft(calc());
+  //   const timer = setInterval(() => setTimeLeft(calc()), 1000);
+  //   return () => clearInterval(timer);
+  // }, [status?.nextRunAt]);
 
   return (
     <div className="flex text-xs flex-col gap-2 bg-black border-gold-gradient rounded p-4 w-full lg:max-w-xs card-shadow">
-      {fetchError?
+      {/* {fetchError?
         <ErrorBlock /> :
       !status?
         <LoadingBlock /> :  
       !status.nextRunAt?
         <div className="text-muted-foreground text-center text-sm">No event scheduled.</div> :
-      /* else */
+\
         <>
           <h2 className="text-base font-semibold text-secondary-foreground text-center tracking-wide">
             Next Matchmaking Event
@@ -89,7 +89,7 @@ function EventClock() {
             </span>
           </div>
         </>
-      }
+      } */}
     </div>
   );
 }

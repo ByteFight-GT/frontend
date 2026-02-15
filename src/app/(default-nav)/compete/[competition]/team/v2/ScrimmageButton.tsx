@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label";
 
 import { SwordsIcon } from "lucide-react";
 import { toast } from "sonner";
-import { createScrimmageMatch } from "@/api/bytefight";
+// import { createScrimmageMatch } from "@/api/bytefight";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { MAPS } from "../types";
 import { ApiError } from "@/app/types/api-error";
@@ -66,20 +66,20 @@ export function ScrimmageButton({
     setIsUploading(true);
     setError(null);
 
-    await toast.promise(
-      createScrimmageMatch({
-        team2Uuid: teamUuid,
-        number: numScrimmages,
-      }),
-      {
-        success: () => {
-          setIsDialogOpen(false);
-          return "Successfully submitted scrimmages";
-        },
-        error: (e) =>
-          e instanceof ApiError ? e.problem?.detail : "Submissions failed",
-      },
-    );
+    // await toast.promise(
+    //   createScrimmageMatch({
+    //     team2Uuid: teamUuid,
+    //     number: numScrimmages,
+    //   }),
+    //   {
+    //     success: () => {
+    //       setIsDialogOpen(false);
+    //       return "Successfully submitted scrimmages";
+    //     },
+    //     error: (e) =>
+    //       e instanceof ApiError ? e.problem?.detail : "Submissions failed",
+    //   },
+    // );
 
     setIsUploading(false);
   };

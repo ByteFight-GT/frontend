@@ -5,10 +5,10 @@ import useSWR from "swr";
 
 import { adminListGameMatches, getAdminListGameMatchesUrl } from "@/api/bytefight";
 import type { AdminListGameMatchesParams } from "@/api/model/adminListGameMatchesParams";
-import { AdminListGameMatchesStatusItem } from "@/api/model/adminListGameMatchesStatusItem";
+// import { AdminListGameMatchesStatusItem } from "@/api/model/adminListGameMatchesStatusItem";
 import type { AdminGameMatchDto } from "@/api/model/adminGameMatchDto";
 
-import { SearchFilter } from "../leaderboard/v2/SearchFilter";
+// import { SearchFilter } from "../leaderboard/v2/SearchFilter";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { LoadingBlock } from "@/components/loading-block";
@@ -18,62 +18,62 @@ import { formatDateTime, timeAgo } from "@/app/util/util";
 const PAGE_SIZE = 1000;
 const REFRESH_INTERVAL_MS = 10_000;
 
-function buildParams(): AdminListGameMatchesParams {
-  return {
-    pageable: {
-      page: 0,
-      size: PAGE_SIZE,
-      // oldest first = more "queue-like"
-      sort: ["createdAt,asc"],
-    },
-    status: [AdminListGameMatchesStatusItem.WAITING],
-  };
-}
+// function buildParams(): AdminListGameMatchesParams {
+//   return {
+//     pageable: {
+//       page: 0,
+//       size: PAGE_SIZE,
+//       // oldest first = more "queue-like"
+//       sort: ["createdAt,asc"],
+//     },
+//     status: [AdminListGameMatchesStatusItem.WAITING],
+//   };
+// }
 
 export default function QueueMain() {
   const [searchTeamName, setSearchTeamName] = React.useState("");
   const [lastUpdatedAt, setLastUpdatedAt] = React.useState<Date | null>(null);
 
-  const params = React.useMemo(() => buildParams(), []);
-  const swrKey = React.useMemo(() => getAdminListGameMatchesUrl(params), [params]);
+  // const params = React.useMemo(() => buildParams(), []);
+  // const swrKey = React.useMemo(() => getAdminListGameMatchesUrl(params), [params]);
 
-  const {
-    data,
-    error,
-    isLoading,
-    mutate,
-  } = useSWR(swrKey, () => adminListGameMatches(params), {
-    refreshInterval: REFRESH_INTERVAL_MS,
-    revalidateOnFocus: true,
-  });
+  // const {
+  //   data,
+  //   error,
+  //   isLoading,
+  //   mutate,
+  // } = useSWR(swrKey, () => adminListGameMatches(params), {
+  //   refreshInterval: REFRESH_INTERVAL_MS,
+  //   revalidateOnFocus: true,
+  // });
 
-  React.useEffect(() => {
-    if (data) setLastUpdatedAt(new Date());
-  }, [data]);
+  // React.useEffect(() => {
+  //   if (data) setLastUpdatedAt(new Date());
+  // }, [data]);
 
-  const allMatches: AdminGameMatchDto[] = React.useMemo(
-    () => data?.content ?? [],
-    [data]
-  );
+  // const allMatches: AdminGameMatchDto[] = React.useMemo(
+  //   () => data?.content ?? [],
+  //   [data]
+  // );
 
-  const renderedMatches: AdminGameMatchDto[] = React.useMemo(() => {
-    const q = searchTeamName.trim().toLowerCase();
-    if (!q) return allMatches;
-    return allMatches.filter(
-      (m) =>
-        m.teamOneName.toLowerCase().includes(q) ||
-        m.teamTwoName.toLowerCase().includes(q)
-    );
-  }, [allMatches, searchTeamName]);
+  // const renderedMatches: AdminGameMatchDto[] = React.useMemo(() => {
+  //   const q = searchTeamName.trim().toLowerCase();
+  //   if (!q) return allMatches;
+  //   return allMatches.filter(
+  //     (m) =>
+  //       m.teamOneName.toLowerCase().includes(q) ||
+  //       m.teamTwoName.toLowerCase().includes(q)
+  //   );
+  // }, [allMatches, searchTeamName]);
 
-  const totalWaiting = data?.page?.totalElements ?? allMatches.length;
+  // const totalWaiting = data?.page?.totalElements ?? allMatches.length;
 
-  if (error) return <ErrorBlock />;
-  if (isLoading && !data) return <LoadingBlock />;
+  // if (error) return <ErrorBlock />;
+  // if (isLoading && !data) return <LoadingBlock />;
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-col md:flex-row md:items-center gap-2 justify-between">
+      {/* <div className="flex flex-col md:flex-row md:items-center gap-2 justify-between">
         <SearchFilter
           handleSearch={(val: string) => setSearchTeamName(val)}
           handleClearSearch={() => setSearchTeamName("")}
@@ -145,7 +145,7 @@ export default function QueueMain() {
             ))
           )}
         </TableBody>
-      </Table>
+      </Table> */}
     </div>
   );
 }

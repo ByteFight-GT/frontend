@@ -140,7 +140,7 @@ export async function signup(formData: FormData): Promise<ActionResult> {
       body: JSON.stringify({ name, email, password }),
     });
 
-    await supabase.auth.resend({
+    await supabase!.auth.resend({
       type: "signup",
       email: email,
     });

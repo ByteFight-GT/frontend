@@ -1,4 +1,3 @@
-// app/compete/[competition]/layout.tsx
 import { GenericPage } from "@/components/generic-page";
 import { SCPWindow } from "./components/SCPWindow";
 import { CompetitionProvider } from "./components/CompetitionProvider";
@@ -8,25 +7,29 @@ import "./layout.css";
 
 type SCPLayoutProps = {
   children: React.ReactNode;
-  params: { competition: string; subpage?: string };
+  // Params must be a Promise in Next.js 15+
+  params: Promise<{ competition: string }>;
 };
 
 export default async function SCPLayout({ children, params }: SCPLayoutProps) {
-  const { competition, subpage } = await params;
-  const session = await getSession();
-  const competitions = await getAllCompetitions();
+  // 1. Await the params first
+  const { competition } = await params;
+
+  // 2. Fetch all data in parallel to avoid a waterfall
+  const [session, competitions, competitionData] = await Promise.all([
+    getSession(),
+    getAllCompetitions(),
+    getCompetitionBySlug(competition)
+  ]);
 
   const competitionMap = Object.fromEntries(
     competitions.map((c) => [c.slug, c.name]),
   );
 
-  // Fetch competition data on the server
-  const competitionData = await getCompetitionBySlug(competition);
-
   return (
     <GenericPage
       variant="wide"
-      titleEle={`${competitionData.name} - ${subpage ?? "Overview"}`}
+      titleEle={competitionData?.name ?? "Competition"}
     >
       <CompetitionProvider competition={competitionData}>
         <SCPWindow competitionMap={competitionMap} session={session}>

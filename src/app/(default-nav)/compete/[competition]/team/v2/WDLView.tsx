@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import './WDLView.css';
-import { PublicTeamDto, SelfTeamDto, StatsReason } from "@/api/model";
+import { PublicTeamDto, SelfTeamDto} from "@/api/model";
 import { TeamPageCard } from "./Card";
 import useSWR from "swr";
 import { getAggregateTeamStatsByUuid, getLaddersByCompetition, getTeamStatsByTeamUuidAndLadder} from "@/api/bytefight";

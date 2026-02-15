@@ -33,17 +33,17 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 				</div>
 				&ensp;
 				<h2 className='ellipsis text-xl'>
-					<TeamName 
+					{/* <TeamName 
 					asLink={true}
 					showTeamTypeBadge={true} 
 					teamType={team.type} 
 					teamName={team.teamName} 
-					teamUuid={team.teamUuid} />
+					teamUuid={team.teamUuid} /> */}
 				</h2>
 			</div>
 
 			<div className='w-full text-base'>
-				{team.quote?
+				{/* {team.quote?
 					<p className='text-secondary-foreground'>
 						<MessageCircleMoreIcon className='inline align-middle' />&nbsp;
 						{team.quote}
@@ -53,7 +53,7 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 						<MessageCircleMoreIcon className='inline align-middle' />&nbsp;
 						No team quote set
 					</p>
-				}
+				} */}
 			</div>
 
 			<div className='w-full'>
