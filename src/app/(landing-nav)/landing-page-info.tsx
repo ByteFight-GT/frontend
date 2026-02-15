@@ -26,6 +26,10 @@ export default function LandingPageInfo() {
 
 			<InfoBlockSection />
 
+			<hr />
+
+			<PrizesSection />
+
 			{/*
 				<span className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-center mt-16 md:mt-20 lg:mt-24 text-zinc-400">PAST CHALLENGE:</span>
 				<h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-primary font-bold text-center mt-2">Snake Game</h2>
@@ -38,10 +42,6 @@ export default function LandingPageInfo() {
 			<hr />
 
 			<PlayOtherBotsSection />
-
-			<hr />
-
-			<PrizesSection />
 
 			{/* <hr />
 
