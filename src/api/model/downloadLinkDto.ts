@@ -6,6 +6,6 @@
  */
 
 export interface DownloadLinkDto {
-  uri: string;
   exp: number;
+  uri: string;
 }

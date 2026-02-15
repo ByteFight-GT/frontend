@@ -6,21 +6,21 @@
  */
 import type { CompetitionDto } from "./competitionDto";
 import type { SubmissionDto } from "./submissionDto";
-import type { SelfTeamDtoType } from "./selfTeamDtoType";
+import type { DeletionDto } from "./deletionDto";
 import type { PublicPlayerDto } from "./publicPlayerDto";
 import type { TimestampsDto } from "./timestampsDto";
-import type { DeletionDto } from "./deletionDto";
+import type { SelfTeamDtoType } from "./selfTeamDtoType";
 
 export interface SelfTeamDto {
   competition: CompetitionDto;
-  uuid: string;
+  currentSubmissionDTO?: SubmissionDto;
+  deletionDto: DeletionDto;
+  displayMembers: boolean;
+  joinCode?: string;
+  members: PublicPlayerDto[];
   name: string;
   quote: string;
-  joinCode?: string;
-  displayMembers: boolean;
-  currentSubmissionDTO?: SubmissionDto;
-  type: SelfTeamDtoType;
-  members: PublicPlayerDto[];
   timestampsDto: TimestampsDto;
-  deletionDto: DeletionDto;
+  type: SelfTeamDtoType;
+  uuid: string;
 }

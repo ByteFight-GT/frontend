@@ -7,8 +7,8 @@
 import type { AdminCreateSubmissionDtoValidity } from "./adminCreateSubmissionDtoValidity";
 
 export interface AdminCreateSubmissionDto {
-  teamId: number;
   description?: string;
-  validity?: AdminCreateSubmissionDtoValidity;
   file: Blob;
+  teamId: number;
+  validity?: AdminCreateSubmissionDtoValidity;
 }

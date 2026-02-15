@@ -6,16 +6,16 @@
  */
 
 export interface AdminLadderDto {
-  id?: number;
-  ladder?: string;
   competitionId?: number;
   glickoDefaultRating?: number;
   glickoDefaultRd?: number;
+  glickoPhiInflationPerDay?: number;
   glickoRdMax?: number;
   glickoRdMin?: number;
-  glickoPhiInflationPerDay?: number;
-  glickoTau?: number;
   glickoSigmaDefault?: number;
-  glickoSigmaMin?: number;
   glickoSigmaMax?: number;
+  glickoSigmaMin?: number;
+  glickoTau?: number;
+  id?: number;
+  ladder?: string;
 }

@@ -23,6 +23,7 @@ import type {
   AdminTeamDto,
   AdminUpdateCompetitionDto,
   AdminUpdateLadderDto,
+  AdminUpdateTeamDto,
   AggregateTeamStatsDto,
   CheckPublicUsernameAvailability200,
   CompetitionDto,
@@ -65,249 +66,27 @@ import type {
 
 import { orvalServerMutator } from "./orvalServerMutator";
 
-/**
- * @summary Update a team's settings
- */
-export const getEditTeamUrl = (uuid: string) => {
-  return `/api/v1/team/${uuid}`;
+export const getAdminImpersonateUserUrl = () => {
+  return `/api/v1/admin/auth/impersonate`;
 };
 
-export const editTeam = async (
-  uuid: string,
-  teamSettingsDto: TeamSettingsDto,
+export const adminImpersonateUser = async (
+  impersonateUserDto: ImpersonateUserDto,
   options?: RequestInit,
-): Promise<SelfTeamDto> => {
-  return orvalServerMutator<SelfTeamDto>(getEditTeamUrl(uuid), {
+): Promise<SupabaseMagicLink> => {
+  return orvalServerMutator<SupabaseMagicLink>(getAdminImpersonateUserUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(teamSettingsDto),
+    body: JSON.stringify(impersonateUserDto),
   });
 };
 
 /**
- * @summary List all submissions for a team
+ * @summary REST endpoint to list all competitions
  */
-export const getGetAllSubmissionsByTeamUrl = (teamUuid: string) => {
-  return `/api/v1/submission/team/${teamUuid}`;
-};
-
-export const getAllSubmissionsByTeam = async (
-  teamUuid: string,
-  options?: RequestInit,
-): Promise<SubmissionDto[]> => {
-  return orvalServerMutator<SubmissionDto[]>(
-    getGetAllSubmissionsByTeamUrl(teamUuid),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
-
-/**
- * @summary Upload a submission for a team
- */
-export const getUploadSubmissionUrl = (teamUuid: string) => {
-  return `/api/v1/submission/team/${teamUuid}`;
-};
-
-export const uploadSubmission = async (
-  teamUuid: string,
-  uploadSubmissionDto: UploadSubmissionDto,
-  options?: RequestInit,
-): Promise<SubmissionDto> => {
-  const formData = new FormData();
-  if (uploadSubmissionDto.file !== undefined) {
-    formData.append(`file`, uploadSubmissionDto.file);
-  }
-  if (uploadSubmissionDto.description !== undefined) {
-    formData.append(`description`, uploadSubmissionDto.description);
-  }
-  if (uploadSubmissionDto.isAutoSet !== undefined) {
-    formData.append(`isAutoSet`, uploadSubmissionDto.isAutoSet.toString());
-  }
-
-  return orvalServerMutator<SubmissionDto>(getUploadSubmissionUrl(teamUuid), {
-    ...options,
-    method: "POST",
-    body: formData,
-  });
-};
-
-export const getGenerateMatchesUrl = () => {
-  return `/api/v1/matches/generate`;
-};
-
-export const generateMatches = async (options?: RequestInit): Promise<void> => {
-  return orvalServerMutator<void>(getGenerateMatchesUrl(), {
-    ...options,
-    method: "POST",
-  });
-};
-
-export const getUploadGameMatchFileUrl = () => {
-  return `/api/v1/game-match-file`;
-};
-
-export const uploadGameMatchFile = async (
-  gameMatchFileUploadDto: GameMatchFileUploadDto,
-  options?: RequestInit,
-): Promise<GameMatchFileDto> => {
-  const formData = new FormData();
-  formData.append(`gameMatchUuid`, gameMatchFileUploadDto.gameMatchUuid);
-  if (gameMatchFileUploadDto.teamUuid !== undefined) {
-    formData.append(`teamUuid`, gameMatchFileUploadDto.teamUuid);
-  }
-  formData.append(`slug`, gameMatchFileUploadDto.slug);
-  formData.append(`file`, gameMatchFileUploadDto.file);
-  formData.append(`visibility`, gameMatchFileUploadDto.visibility);
-
-  return orvalServerMutator<GameMatchFileDto>(getUploadGameMatchFileUrl(), {
-    ...options,
-    method: "POST",
-    body: formData,
-  });
-};
-
-/**
- * @summary Create a team within a competition and join it
- */
-export const getCreateCompetitionTeamUrl = (competitionSlug: string) => {
-  return `/api/v1/competition/${competitionSlug}/teams`;
-};
-
-export const createCompetitionTeam = async (
-  competitionSlug: string,
-  teamSettingsDto: TeamSettingsDto,
-  options?: RequestInit,
-): Promise<SelfTeamDto> => {
-  return orvalServerMutator<SelfTeamDto>(
-    getCreateCompetitionTeamUrl(competitionSlug),
-    {
-      ...options,
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...options?.headers },
-      body: JSON.stringify(teamSettingsDto),
-    },
-  );
-};
-
-/**
- * @summary Leave competition team
- */
-export const getLeaveCompetitionTeamUrl = (competitionSlug: string) => {
-  return `/api/v1/competition/${competitionSlug}/teams/leave`;
-};
-
-export const leaveCompetitionTeam = async (
-  competitionSlug: string,
-  options?: RequestInit,
-): Promise<SelfTeamDto> => {
-  return orvalServerMutator<SelfTeamDto>(
-    getLeaveCompetitionTeamUrl(competitionSlug),
-    {
-      ...options,
-      method: "POST",
-    },
-  );
-};
-
-/**
- * @summary Join a competition team by join code
- */
-export const getJoinCompetitionTeamUrl = (competitionSlug: string) => {
-  return `/api/v1/competition/${competitionSlug}/teams/join`;
-};
-
-export const joinCompetitionTeam = async (
-  competitionSlug: string,
-  joinTeamDto: JoinTeamDto,
-  options?: RequestInit,
-): Promise<SelfTeamDto> => {
-  return orvalServerMutator<SelfTeamDto>(
-    getJoinCompetitionTeamUrl(competitionSlug),
-    {
-      ...options,
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...options?.headers },
-      body: JSON.stringify(joinTeamDto),
-    },
-  );
-};
-
-export const getRegisterUrl = () => {
-  return `/api/v1/auth/signup`;
-};
-
-export const register = async (
-  registerUserDto: RegisterUserDto,
-  options?: RequestInit,
-): Promise<void> => {
-  return orvalServerMutator<void>(getRegisterUrl(), {
-    ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(registerUserDto),
-  });
-};
-
-/**
- * @summary REST endpoint to list all teams
- */
-export const getAdminListTeamsUrl = (params: AdminListTeamsParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/admin/team?${stringifiedParams}`
-    : `/api/v1/admin/team`;
-};
-
-export const adminListTeams = async (
-  params: AdminListTeamsParams,
-  options?: RequestInit,
-): Promise<PagedModelAdminTeamDto> => {
-  return orvalServerMutator<PagedModelAdminTeamDto>(
-    getAdminListTeamsUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
-
-/**
- * @summary REST endpoint to create a team
- */
-export const getAdminCreateTeamUrl = () => {
-  return `/api/v1/admin/team`;
-};
-
-export const adminCreateTeam = async (
-  adminCreateTeamDto: AdminCreateTeamDto,
-  options?: RequestInit,
-): Promise<AdminTeamDto> => {
-  return orvalServerMutator<AdminTeamDto>(getAdminCreateTeamUrl(), {
-    ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(adminCreateTeamDto),
-  });
-};
-
-/**
- * @summary REST endpoint to list all submissions
- */
-export const getAdminListSubmissionsUrl = (
-  params: AdminListSubmissionsParams,
+export const getAdminListCompetitionsUrl = (
+  params: AdminListCompetitionsParams,
 ) => {
   const normalizedParams = new URLSearchParams();
 
@@ -320,16 +99,16 @@ export const getAdminListSubmissionsUrl = (
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/api/v1/admin/submission?${stringifiedParams}`
-    : `/api/v1/admin/submission`;
+    ? `/api/v1/admin/competition?${stringifiedParams}`
+    : `/api/v1/admin/competition`;
 };
 
-export const adminListSubmissions = async (
-  params: AdminListSubmissionsParams,
+export const adminListCompetitions = async (
+  params: AdminListCompetitionsParams,
   options?: RequestInit,
-): Promise<PagedModelAdminSubmissionDto> => {
-  return orvalServerMutator<PagedModelAdminSubmissionDto>(
-    getAdminListSubmissionsUrl(params),
+): Promise<PagedModelAdminCompetitionDto> => {
+  return orvalServerMutator<PagedModelAdminCompetitionDto>(
+    getAdminListCompetitionsUrl(params),
     {
       ...options,
       method: "GET",
@@ -338,58 +117,40 @@ export const adminListSubmissions = async (
 };
 
 /**
- * @summary REST endpoint to create a submission
+ * @summary REST endpoint to create a competition
  */
-export const getAdminCreateSubmissionUrl = () => {
-  return `/api/v1/admin/submission`;
+export const getAdminCreateCompetitionUrl = () => {
+  return `/api/v1/admin/competition`;
 };
 
-export const adminCreateSubmission = async (
-  adminCreateSubmissionDto: AdminCreateSubmissionDto,
+export const adminCreateCompetition = async (
+  adminCreateCompetitionDto: AdminCreateCompetitionDto,
   options?: RequestInit,
-): Promise<AdminSubmissionDto> => {
-  const formData = new FormData();
-  formData.append(`teamId`, adminCreateSubmissionDto.teamId.toString());
-  if (adminCreateSubmissionDto.description !== undefined) {
-    formData.append(`description`, adminCreateSubmissionDto.description);
-  }
-  if (adminCreateSubmissionDto.validity !== undefined) {
-    formData.append(`validity`, adminCreateSubmissionDto.validity);
-  }
-  formData.append(`file`, adminCreateSubmissionDto.file);
-
-  return orvalServerMutator<AdminSubmissionDto>(getAdminCreateSubmissionUrl(), {
-    ...options,
-    method: "POST",
-    body: formData,
-  });
+): Promise<AdminCompetitionDto> => {
+  return orvalServerMutator<AdminCompetitionDto>(
+    getAdminCreateCompetitionUrl(),
+    {
+      ...options,
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(adminCreateCompetitionDto),
+    },
+  );
 };
 
 /**
- * @summary REST endpoint to list ladders by competition
+ * @summary REST endpoint to get a competition
  */
-export const getAdminListLaddersUrl = (params: AdminListLaddersParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/admin/ladder?${stringifiedParams}`
-    : `/api/v1/admin/ladder`;
+export const getAdminGetCompetitionUrl = (id: number) => {
+  return `/api/v1/admin/competition/${id}`;
 };
 
-export const adminListLadders = async (
-  params: AdminListLaddersParams,
+export const adminGetCompetition = async (
+  id: number,
   options?: RequestInit,
-): Promise<PagedModelAdminLadderDto> => {
-  return orvalServerMutator<PagedModelAdminLadderDto>(
-    getAdminListLaddersUrl(params),
+): Promise<AdminCompetitionDto> => {
+  return orvalServerMutator<AdminCompetitionDto>(
+    getAdminGetCompetitionUrl(id),
     {
       ...options,
       method: "GET",
@@ -398,22 +159,26 @@ export const adminListLadders = async (
 };
 
 /**
- * @summary REST endpoint to create a ladder
+ * @summary REST endpoint to update a competition
  */
-export const getAdminCreateLadderUrl = () => {
-  return `/api/v1/admin/ladder`;
+export const getAdminUpdateCompetitionUrl = (id: number) => {
+  return `/api/v1/admin/competition/${id}`;
 };
 
-export const adminCreateLadder = async (
-  adminCreateLadderDto: AdminCreateLadderDto,
+export const adminUpdateCompetition = async (
+  id: number,
+  adminUpdateCompetitionDto: AdminUpdateCompetitionDto,
   options?: RequestInit,
-): Promise<AdminLadderDto> => {
-  return orvalServerMutator<AdminLadderDto>(getAdminCreateLadderUrl(), {
-    ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(adminCreateLadderDto),
-  });
+): Promise<AdminCompetitionDto> => {
+  return orvalServerMutator<AdminCompetitionDto>(
+    getAdminUpdateCompetitionUrl(id),
+    {
+      ...options,
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(adminUpdateCompetitionDto),
+    },
+  );
 };
 
 export const getAdminListGameMatchesUrl = (
@@ -493,11 +258,9 @@ export const reschduleStaleMatches = async (
 };
 
 /**
- * @summary REST endpoint to list all competitions
+ * @summary REST endpoint to list ladders by competition
  */
-export const getAdminListCompetitionsUrl = (
-  params: AdminListCompetitionsParams,
-) => {
+export const getAdminListLaddersUrl = (params: AdminListLaddersParams) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -509,16 +272,16 @@ export const getAdminListCompetitionsUrl = (
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/api/v1/admin/competition?${stringifiedParams}`
-    : `/api/v1/admin/competition`;
+    ? `/api/v1/admin/ladder?${stringifiedParams}`
+    : `/api/v1/admin/ladder`;
 };
 
-export const adminListCompetitions = async (
-  params: AdminListCompetitionsParams,
+export const adminListLadders = async (
+  params: AdminListLaddersParams,
   options?: RequestInit,
-): Promise<PagedModelAdminCompetitionDto> => {
-  return orvalServerMutator<PagedModelAdminCompetitionDto>(
-    getAdminListCompetitionsUrl(params),
+): Promise<PagedModelAdminLadderDto> => {
+  return orvalServerMutator<PagedModelAdminLadderDto>(
+    getAdminListLaddersUrl(params),
     {
       ...options,
       method: "GET",
@@ -527,95 +290,21 @@ export const adminListCompetitions = async (
 };
 
 /**
- * @summary REST endpoint to create a competition
+ * @summary REST endpoint to create a ladder
  */
-export const getAdminCreateCompetitionUrl = () => {
-  return `/api/v1/admin/competition`;
+export const getAdminCreateLadderUrl = () => {
+  return `/api/v1/admin/ladder`;
 };
 
-export const adminCreateCompetition = async (
-  adminCreateCompetitionDto: AdminCreateCompetitionDto,
+export const adminCreateLadder = async (
+  adminCreateLadderDto: AdminCreateLadderDto,
   options?: RequestInit,
-): Promise<AdminCompetitionDto> => {
-  return orvalServerMutator<AdminCompetitionDto>(
-    getAdminCreateCompetitionUrl(),
-    {
-      ...options,
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...options?.headers },
-      body: JSON.stringify(adminCreateCompetitionDto),
-    },
-  );
-};
-
-export const getAdminImpersonateUserUrl = () => {
-  return `/api/v1/admin/auth/impersonate`;
-};
-
-export const adminImpersonateUser = async (
-  impersonateUserDto: ImpersonateUserDto,
-  options?: RequestInit,
-): Promise<SupabaseMagicLink> => {
-  return orvalServerMutator<SupabaseMagicLink>(getAdminImpersonateUserUrl(), {
+): Promise<AdminLadderDto> => {
+  return orvalServerMutator<AdminLadderDto>(getAdminCreateLadderUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(impersonateUserDto),
-  });
-};
-
-/**
- * @summary Set the team's current submission
- */
-export const getSetCurrentSubmissionUrl = (uuid: string) => {
-  return `/api/v1/team/${uuid}/current-submission`;
-};
-
-export const setCurrentSubmission = async (
-  uuid: string,
-  setSubmissionDto: SetSubmissionDto,
-  options?: RequestInit,
-): Promise<SelfTeamDto> => {
-  return orvalServerMutator<SelfTeamDto>(getSetCurrentSubmissionUrl(uuid), {
-    ...options,
-    method: "PATCH",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(setSubmissionDto),
-  });
-};
-
-/**
- * @summary Get current player profile
- */
-export const getGetCurrentPlayerUrl = () => {
-  return `/api/v1/player/me`;
-};
-
-export const getCurrentPlayer = async (
-  options?: RequestInit,
-): Promise<SelfPlayerDto> => {
-  return orvalServerMutator<SelfPlayerDto>(getGetCurrentPlayerUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
-/**
- * @summary Update current player profile
- */
-export const getUpdateCurrentPlayerUrl = () => {
-  return `/api/v1/player/me`;
-};
-
-export const updateCurrentPlayer = async (
-  updatePlayerProfileDto: UpdatePlayerProfileDto,
-  options?: RequestInit,
-): Promise<SelfPlayerDto> => {
-  return orvalServerMutator<SelfPlayerDto>(getUpdateCurrentPlayerUrl(), {
-    ...options,
-    method: "PATCH",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(updatePlayerProfileDto),
+    body: JSON.stringify(adminCreateLadderDto),
   });
 };
 
@@ -657,18 +346,32 @@ export const adminUpdateLadder = async (
 };
 
 /**
- * @summary REST endpoint to get a competition
+ * @summary REST endpoint to list all submissions
  */
-export const getAdminGetCompetitionUrl = (id: number) => {
-  return `/api/v1/admin/competition/${id}`;
+export const getAdminListSubmissionsUrl = (
+  params: AdminListSubmissionsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/submission?${stringifiedParams}`
+    : `/api/v1/admin/submission`;
 };
 
-export const adminGetCompetition = async (
-  id: number,
+export const adminListSubmissions = async (
+  params: AdminListSubmissionsParams,
   options?: RequestInit,
-): Promise<AdminCompetitionDto> => {
-  return orvalServerMutator<AdminCompetitionDto>(
-    getAdminGetCompetitionUrl(id),
+): Promise<PagedModelAdminSubmissionDto> => {
+  return orvalServerMutator<PagedModelAdminSubmissionDto>(
+    getAdminListSubmissionsUrl(params),
     {
       ...options,
       method: "GET",
@@ -677,382 +380,293 @@ export const adminGetCompetition = async (
 };
 
 /**
- * @summary REST endpoint to update a competition
+ * @summary REST endpoint to create a submission
  */
-export const getAdminUpdateCompetitionUrl = (id: number) => {
-  return `/api/v1/admin/competition/${id}`;
+export const getAdminCreateSubmissionUrl = () => {
+  return `/api/v1/admin/submission`;
 };
 
-export const adminUpdateCompetition = async (
-  id: number,
-  adminUpdateCompetitionDto: AdminUpdateCompetitionDto,
+export const adminCreateSubmission = async (
+  adminCreateSubmissionDto: AdminCreateSubmissionDto,
   options?: RequestInit,
-): Promise<AdminCompetitionDto> => {
-  return orvalServerMutator<AdminCompetitionDto>(
-    getAdminUpdateCompetitionUrl(id),
+): Promise<AdminSubmissionDto> => {
+  const formData = new FormData();
+  if (adminCreateSubmissionDto.description !== undefined) {
+    formData.append(`description`, adminCreateSubmissionDto.description);
+  }
+  formData.append(`file`, adminCreateSubmissionDto.file);
+  formData.append(`teamId`, adminCreateSubmissionDto.teamId.toString());
+  if (adminCreateSubmissionDto.validity !== undefined) {
+    formData.append(`validity`, adminCreateSubmissionDto.validity);
+  }
+
+  return orvalServerMutator<AdminSubmissionDto>(getAdminCreateSubmissionUrl(), {
+    ...options,
+    method: "POST",
+    body: formData,
+  });
+};
+
+/**
+ * @summary REST endpoint to list all teams
+ */
+export const getAdminListTeamsUrl = (params: AdminListTeamsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/team?${stringifiedParams}`
+    : `/api/v1/admin/team`;
+};
+
+export const adminListTeams = async (
+  params: AdminListTeamsParams,
+  options?: RequestInit,
+): Promise<PagedModelAdminTeamDto> => {
+  return orvalServerMutator<PagedModelAdminTeamDto>(
+    getAdminListTeamsUrl(params),
     {
       ...options,
-      method: "PATCH",
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary REST endpoint to create a team
+ */
+export const getAdminCreateTeamUrl = () => {
+  return `/api/v1/admin/team`;
+};
+
+export const adminCreateTeam = async (
+  adminCreateTeamDto: AdminCreateTeamDto,
+  options?: RequestInit,
+): Promise<AdminTeamDto> => {
+  return orvalServerMutator<AdminTeamDto>(getAdminCreateTeamUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(adminCreateTeamDto),
+  });
+};
+
+/**
+ * @summary REST endpoint to get a team
+ */
+export const getAdminGetTeamUrl = (id: number) => {
+  return `/api/v1/admin/team/${id}`;
+};
+
+export const adminGetTeam = async (
+  id: number,
+  options?: RequestInit,
+): Promise<AdminTeamDto> => {
+  return orvalServerMutator<AdminTeamDto>(getAdminGetTeamUrl(id), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary REST endpoint to update a team
+ */
+export const getAdminUpdateTeamUrl = (id: number) => {
+  return `/api/v1/admin/team/${id}`;
+};
+
+export const adminUpdateTeam = async (
+  id: number,
+  adminUpdateTeamDto: AdminUpdateTeamDto,
+  options?: RequestInit,
+): Promise<AdminTeamDto> => {
+  return orvalServerMutator<AdminTeamDto>(getAdminUpdateTeamUrl(id), {
+    ...options,
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(adminUpdateTeamDto),
+  });
+};
+
+/**
+ * @summary REST endpoint to list all users
+ */
+export const getAdminListAllUsersUrl = (params: AdminListAllUsersParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/user?${stringifiedParams}`
+    : `/api/v1/admin/user`;
+};
+
+export const adminListAllUsers = async (
+  params: AdminListAllUsersParams,
+  options?: RequestInit,
+): Promise<PagedModelAdminUserDto> => {
+  return orvalServerMutator<PagedModelAdminUserDto>(
+    getAdminListAllUsersUrl(params),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Get current authenticated user
+ */
+export const getGetCurrentUserUrl = () => {
+  return `/api/v1/auth/me`;
+};
+
+export const getCurrentUser = async (
+  options?: RequestInit,
+): Promise<SelfUserDto> => {
+  return orvalServerMutator<SelfUserDto>(getGetCurrentUserUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getRegisterUrl = () => {
+  return `/api/v1/auth/signup`;
+};
+
+export const register = async (
+  registerUserDto: RegisterUserDto,
+  options?: RequestInit,
+): Promise<void> => {
+  return orvalServerMutator<void>(getRegisterUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(registerUserDto),
+  });
+};
+
+/**
+ * @summary Create a team within a competition and join it
+ */
+export const getCreateCompetitionTeamUrl = (competitionSlug: string) => {
+  return `/api/v1/competition/${competitionSlug}/teams`;
+};
+
+export const createCompetitionTeam = async (
+  competitionSlug: string,
+  teamSettingsDto: TeamSettingsDto,
+  options?: RequestInit,
+): Promise<SelfTeamDto> => {
+  return orvalServerMutator<SelfTeamDto>(
+    getCreateCompetitionTeamUrl(competitionSlug),
+    {
+      ...options,
+      method: "POST",
       headers: { "Content-Type": "application/json", ...options?.headers },
-      body: JSON.stringify(adminUpdateCompetitionDto),
-    },
-  );
-};
-
-export const getDownloadUrl = (uuid: string, params: DownloadParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/files/${uuid}?${stringifiedParams}`
-    : `/files/${uuid}`;
-};
-
-export const download = async (
-  uuid: string,
-  params: DownloadParams,
-  options?: RequestInit,
-): Promise<Blob> => {
-  return orvalServerMutator<Blob>(getDownloadUrl(uuid, params), {
-    ...options,
-    method: "GET",
-  });
-};
-
-/**
- * @summary Get a signed download URL for a submission
- */
-export const getGetSubmissionDownloadUrlUrl = (
-  params: GetSubmissionDownloadUrlParams,
-) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/submission/get-download-url?${stringifiedParams}`
-    : `/api/v1/submission/get-download-url`;
-};
-
-export const getSubmissionDownloadUrl = async (
-  params: GetSubmissionDownloadUrlParams,
-  options?: RequestInit,
-): Promise<DownloadLinkDto> => {
-  return orvalServerMutator<DownloadLinkDto>(
-    getGetSubmissionDownloadUrlUrl(params),
-    {
-      ...options,
-      method: "GET",
+      body: JSON.stringify(teamSettingsDto),
     },
   );
 };
 
 /**
- * @summary Get a public team by UUID
+ * @summary Join a competition team by join code
  */
-export const getGetPublicTeamByUuidUrl = (uuid: string) => {
-  return `/api/v1/public/team/${uuid}`;
+export const getJoinCompetitionTeamUrl = (competitionSlug: string) => {
+  return `/api/v1/competition/${competitionSlug}/teams/join`;
 };
 
-export const getPublicTeamByUuid = async (
-  uuid: string,
-  options?: RequestInit,
-): Promise<PublicTeamDto> => {
-  return orvalServerMutator<PublicTeamDto>(getGetPublicTeamByUuidUrl(uuid), {
-    ...options,
-    method: "GET",
-  });
-};
-
-export const getCountTeamsWithSubmissionUrl = () => {
-  return `/api/v1/public/team/teams-with-submission`;
-};
-
-export const countTeamsWithSubmission = async (
-  options?: RequestInit,
-): Promise<number> => {
-  return orvalServerMutator<number>(getCountTeamsWithSubmissionUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
-/**
- * @summary Get a teams stats
- */
-export const getGetTeamStatsByTeamUuidAndLadderUrl = (
-  teamUuid: string,
-  ladderSlug: string,
-) => {
-  return `/api/v1/public/team-stats/${teamUuid}/${ladderSlug}`;
-};
-
-export const getTeamStatsByTeamUuidAndLadder = async (
-  teamUuid: string,
-  ladderSlug: string,
-  options?: RequestInit,
-): Promise<TeamStatsDto> => {
-  return orvalServerMutator<TeamStatsDto>(
-    getGetTeamStatsByTeamUuidAndLadderUrl(teamUuid, ladderSlug),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
-
-/**
- * @summary Get a teams stats for all ladders
- */
-export const getGetAggregateTeamStatsByUuidUrl = (teamUuid: string) => {
-  return `/api/v1/public/team-stats/${teamUuid}/`;
-};
-
-export const getAggregateTeamStatsByUuid = async (
-  teamUuid: string,
-  options?: RequestInit,
-): Promise<AggregateTeamStatsDto> => {
-  return orvalServerMutator<AggregateTeamStatsDto>(
-    getGetAggregateTeamStatsByUuidUrl(teamUuid),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
-
-export const getSearchTeamUrl = (params: SearchTeamParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/public/search/team?${stringifiedParams}`
-    : `/api/v1/public/search/team`;
-};
-
-export const searchTeam = async (
-  params: SearchTeamParams,
-  options?: RequestInit,
-): Promise<PagedModelPublicTeamDto> => {
-  return orvalServerMutator<PagedModelPublicTeamDto>(getSearchTeamUrl(params), {
-    ...options,
-    method: "GET",
-  });
-};
-
-/**
- * @summary Get a public player profile
- */
-export const getGetPublicPlayerByUuidUrl = (uuid: string) => {
-  return `/api/v1/public/player/${uuid}`;
-};
-
-export const getPublicPlayerByUuid = async (
-  uuid: string,
-  options?: RequestInit,
-): Promise<PublicPlayerDto> => {
-  return orvalServerMutator<PublicPlayerDto>(
-    getGetPublicPlayerByUuidUrl(uuid),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
-
-/**
- * @summary Check if a username is available
- */
-export const getCheckPublicUsernameAvailabilityUrl = (username: string) => {
-  return `/api/v1/public/player/check-username/${username}`;
-};
-
-export const checkPublicUsernameAvailability = async (
-  username: string,
-  options?: RequestInit,
-): Promise<CheckPublicUsernameAvailability200> => {
-  return orvalServerMutator<CheckPublicUsernameAvailability200>(
-    getCheckPublicUsernameAvailabilityUrl(username),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
-
-/**
- * @summary Get a full leaderboard by the competition slug
- */
-export const getGetLadderLeaderboardByCompetitionUrl = (
+export const joinCompetitionTeam = async (
   competitionSlug: string,
-  ladderSlug: string,
-) => {
-  return `/api/v1/public/leaderboard/${competitionSlug}/${ladderSlug}`;
-};
-
-export const getLadderLeaderboardByCompetition = async (
-  competitionSlug: string,
-  ladderSlug: string,
+  joinTeamDto: JoinTeamDto,
   options?: RequestInit,
-): Promise<LeaderboardDto[]> => {
-  return orvalServerMutator<LeaderboardDto[]>(
-    getGetLadderLeaderboardByCompetitionUrl(competitionSlug, ladderSlug),
+): Promise<SelfTeamDto> => {
+  return orvalServerMutator<SelfTeamDto>(
+    getJoinCompetitionTeamUrl(competitionSlug),
     {
       ...options,
-      method: "GET",
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(joinTeamDto),
     },
   );
 };
 
 /**
- * @summary Get a teams Glicko History
+ * @summary Leave competition team
  */
-export const getGetGlickoHistoryByTeamUuidAndLadderUrl = (
-  teamUuid: string,
-  ladderSlug: string,
-) => {
-  return `/api/v1/public/glicko-history/${teamUuid}/${ladderSlug}`;
+export const getLeaveCompetitionTeamUrl = (competitionSlug: string) => {
+  return `/api/v1/competition/${competitionSlug}/teams/leave`;
 };
 
-export const getGlickoHistoryByTeamUuidAndLadder = async (
-  teamUuid: string,
-  ladderSlug: string,
-  options?: RequestInit,
-): Promise<TeamGlickoHistoryDto[]> => {
-  return orvalServerMutator<TeamGlickoHistoryDto[]>(
-    getGetGlickoHistoryByTeamUuidAndLadderUrl(teamUuid, ladderSlug),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
-
-export const getSearchGameMatchesUrl = (params: SearchGameMatchesParams) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/public/game-match?${stringifiedParams}`
-    : `/api/v1/public/game-match`;
-};
-
-export const searchGameMatches = async (
-  params: SearchGameMatchesParams,
-  options?: RequestInit,
-): Promise<PagedModelGameMatchDto> => {
-  return orvalServerMutator<PagedModelGameMatchDto>(
-    getSearchGameMatchesUrl(params),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
-
-export const getGetGameMatchByUuidUrl = (uuid: string) => {
-  return `/api/v1/public/game-match/${uuid}`;
-};
-
-export const getGameMatchByUuid = async (
-  uuid: string,
-  options?: RequestInit,
-): Promise<GameMatchDto> => {
-  return orvalServerMutator<GameMatchDto>(getGetGameMatchByUuidUrl(uuid), {
-    ...options,
-    method: "GET",
-  });
-};
-
-/**
- * @summary Get a public competition by slug
- */
-export const getGetCompetitionBySlugUrl = (slug: string) => {
-  return `/api/v1/public/competition/${slug}`;
-};
-
-export const getCompetitionBySlug = async (
-  slug: string,
-  options?: RequestInit,
-): Promise<CompetitionDto> => {
-  return orvalServerMutator<CompetitionDto>(getGetCompetitionBySlugUrl(slug), {
-    ...options,
-    method: "GET",
-  });
-};
-
-/**
- * @summary Return all competitions
- */
-export const getGetAllCompetitionsUrl = () => {
-  return `/api/v1/public/competition/`;
-};
-
-export const getAllCompetitions = async (
-  options?: RequestInit,
-): Promise<CompetitionDto[]> => {
-  return orvalServerMutator<CompetitionDto[]>(getGetAllCompetitionsUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
-export const getPingUrl = () => {
-  return `/api/v1/ping`;
-};
-
-export const ping = async (options?: RequestInit): Promise<Ping200> => {
-  return orvalServerMutator<Ping200>(getPingUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
-/**
- * @summary List all ladders  for a competition
- */
-export const getGetLaddersByCompetitionUrl = (competitionSlug: string) => {
-  return `/api/v1/ladder/${competitionSlug}`;
-};
-
-export const getLaddersByCompetition = async (
+export const leaveCompetitionTeam = async (
   competitionSlug: string,
   options?: RequestInit,
-): Promise<PublicLadderDto[]> => {
-  return orvalServerMutator<PublicLadderDto[]>(
-    getGetLaddersByCompetitionUrl(competitionSlug),
+): Promise<SelfTeamDto> => {
+  return orvalServerMutator<SelfTeamDto>(
+    getLeaveCompetitionTeamUrl(competitionSlug),
+    {
+      ...options,
+      method: "POST",
+    },
+  );
+};
+
+/**
+ * @summary Gets the current team a player is on
+ */
+export const getGetMyCompetitionTeamUrl = (competitionSlug: string) => {
+  return `/api/v1/competition/${competitionSlug}/teams/my-team`;
+};
+
+export const getMyCompetitionTeam = async (
+  competitionSlug: string,
+  options?: RequestInit,
+): Promise<SelfTeamDto> => {
+  return orvalServerMutator<SelfTeamDto>(
+    getGetMyCompetitionTeamUrl(competitionSlug),
     {
       ...options,
       method: "GET",
     },
   );
+};
+
+export const getUploadGameMatchFileUrl = () => {
+  return `/api/v1/game-match-file`;
+};
+
+export const uploadGameMatchFile = async (
+  gameMatchFileUploadDto: GameMatchFileUploadDto,
+  options?: RequestInit,
+): Promise<GameMatchFileDto> => {
+  const formData = new FormData();
+  formData.append(`file`, gameMatchFileUploadDto.file);
+  formData.append(`gameMatchUuid`, gameMatchFileUploadDto.gameMatchUuid);
+  formData.append(`slug`, gameMatchFileUploadDto.slug);
+  if (gameMatchFileUploadDto.teamUuid !== undefined) {
+    formData.append(`teamUuid`, gameMatchFileUploadDto.teamUuid);
+  }
+  formData.append(`visibility`, gameMatchFileUploadDto.visibility);
+
+  return orvalServerMutator<GameMatchFileDto>(getUploadGameMatchFileUrl(), {
+    ...options,
+    method: "POST",
+    body: formData,
+  });
 };
 
 /**
@@ -1106,18 +720,18 @@ export const getTeamGameMatchFile = async (
 };
 
 /**
- * @summary Gets the current team a player is on
+ * @summary List all ladders  for a competition
  */
-export const getGetMyCompetitionTeamUrl = (competitionSlug: string) => {
-  return `/api/v1/competition/${competitionSlug}/teams/my-team`;
+export const getGetLaddersByCompetitionUrl = (competitionSlug: string) => {
+  return `/api/v1/ladder/${competitionSlug}`;
 };
 
-export const getMyCompetitionTeam = async (
+export const getLaddersByCompetition = async (
   competitionSlug: string,
   options?: RequestInit,
-): Promise<SelfTeamDto> => {
-  return orvalServerMutator<SelfTeamDto>(
-    getGetMyCompetitionTeamUrl(competitionSlug),
+): Promise<PublicLadderDto[]> => {
+  return orvalServerMutator<PublicLadderDto[]>(
+    getGetLaddersByCompetitionUrl(competitionSlug),
     {
       ...options,
       method: "GET",
@@ -1125,26 +739,97 @@ export const getMyCompetitionTeam = async (
   );
 };
 
-/**
- * @summary Get current authenticated user
- */
-export const getGetCurrentUserUrl = () => {
-  return `/api/v1/auth/me`;
+export const getGenerateMatchesUrl = () => {
+  return `/api/v1/matches/generate`;
 };
 
-export const getCurrentUser = async (
-  options?: RequestInit,
-): Promise<SelfUserDto> => {
-  return orvalServerMutator<SelfUserDto>(getGetCurrentUserUrl(), {
+export const generateMatches = async (options?: RequestInit): Promise<void> => {
+  return orvalServerMutator<void>(getGenerateMatchesUrl(), {
+    ...options,
+    method: "POST",
+  });
+};
+
+export const getPingUrl = () => {
+  return `/api/v1/ping`;
+};
+
+export const ping = async (options?: RequestInit): Promise<Ping200> => {
+  return orvalServerMutator<Ping200>(getPingUrl(), {
     ...options,
     method: "GET",
   });
 };
 
 /**
- * @summary REST endpoint to list all users
+ * @summary Get current player profile
  */
-export const getAdminListAllUsersUrl = (params: AdminListAllUsersParams) => {
+export const getGetCurrentPlayerUrl = () => {
+  return `/api/v1/player/me`;
+};
+
+export const getCurrentPlayer = async (
+  options?: RequestInit,
+): Promise<SelfPlayerDto> => {
+  return orvalServerMutator<SelfPlayerDto>(getGetCurrentPlayerUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary Update current player profile
+ */
+export const getUpdateCurrentPlayerUrl = () => {
+  return `/api/v1/player/me`;
+};
+
+export const updateCurrentPlayer = async (
+  updatePlayerProfileDto: UpdatePlayerProfileDto,
+  options?: RequestInit,
+): Promise<SelfPlayerDto> => {
+  return orvalServerMutator<SelfPlayerDto>(getUpdateCurrentPlayerUrl(), {
+    ...options,
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(updatePlayerProfileDto),
+  });
+};
+
+/**
+ * @summary Return all competitions
+ */
+export const getGetAllCompetitionsUrl = () => {
+  return `/api/v1/public/competition/`;
+};
+
+export const getAllCompetitions = async (
+  options?: RequestInit,
+): Promise<CompetitionDto[]> => {
+  return orvalServerMutator<CompetitionDto[]>(getGetAllCompetitionsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary Get a public competition by slug
+ */
+export const getGetCompetitionBySlugUrl = (slug: string) => {
+  return `/api/v1/public/competition/${slug}`;
+};
+
+export const getCompetitionBySlug = async (
+  slug: string,
+  options?: RequestInit,
+): Promise<CompetitionDto> => {
+  return orvalServerMutator<CompetitionDto>(getGetCompetitionBySlugUrl(slug), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getSearchGameMatchesUrl = (params: SearchGameMatchesParams) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -1156,19 +841,396 @@ export const getAdminListAllUsersUrl = (params: AdminListAllUsersParams) => {
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/api/v1/admin/user?${stringifiedParams}`
-    : `/api/v1/admin/user`;
+    ? `/api/v1/public/game-match?${stringifiedParams}`
+    : `/api/v1/public/game-match`;
 };
 
-export const adminListAllUsers = async (
-  params: AdminListAllUsersParams,
+export const searchGameMatches = async (
+  params: SearchGameMatchesParams,
   options?: RequestInit,
-): Promise<PagedModelAdminUserDto> => {
-  return orvalServerMutator<PagedModelAdminUserDto>(
-    getAdminListAllUsersUrl(params),
+): Promise<PagedModelGameMatchDto> => {
+  return orvalServerMutator<PagedModelGameMatchDto>(
+    getSearchGameMatchesUrl(params),
     {
       ...options,
       method: "GET",
     },
   );
+};
+
+/**
+ * @summary Get a public game match file
+ */
+export const getGetPublicGameMatchFileUrl = (
+  matchUuid: string,
+  slug: string,
+) => {
+  return `/api/v1/public/game-match-file/${matchUuid}/${slug}`;
+};
+
+export const getPublicGameMatchFile = async (
+  matchUuid: string,
+  slug: string,
+  options?: RequestInit,
+): Promise<GameMatchFileDto> => {
+  return orvalServerMutator<GameMatchFileDto>(
+    getGetPublicGameMatchFileUrl(matchUuid, slug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export const getGetGameMatchByUuidUrl = (uuid: string) => {
+  return `/api/v1/public/game-match/${uuid}`;
+};
+
+export const getGameMatchByUuid = async (
+  uuid: string,
+  options?: RequestInit,
+): Promise<GameMatchDto> => {
+  return orvalServerMutator<GameMatchDto>(getGetGameMatchByUuidUrl(uuid), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary Get a teams Glicko History
+ */
+export const getGetGlickoHistoryByTeamUuidAndLadderUrl = (
+  teamUuid: string,
+  ladderSlug: string,
+) => {
+  return `/api/v1/public/glicko-history/${teamUuid}/${ladderSlug}`;
+};
+
+export const getGlickoHistoryByTeamUuidAndLadder = async (
+  teamUuid: string,
+  ladderSlug: string,
+  options?: RequestInit,
+): Promise<TeamGlickoHistoryDto[]> => {
+  return orvalServerMutator<TeamGlickoHistoryDto[]>(
+    getGetGlickoHistoryByTeamUuidAndLadderUrl(teamUuid, ladderSlug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Get a full leaderboard by the competition slug
+ */
+export const getGetLadderLeaderboardByCompetitionUrl = (
+  competitionSlug: string,
+  ladderSlug: string,
+) => {
+  return `/api/v1/public/leaderboard/${competitionSlug}/${ladderSlug}`;
+};
+
+export const getLadderLeaderboardByCompetition = async (
+  competitionSlug: string,
+  ladderSlug: string,
+  options?: RequestInit,
+): Promise<LeaderboardDto[]> => {
+  return orvalServerMutator<LeaderboardDto[]>(
+    getGetLadderLeaderboardByCompetitionUrl(competitionSlug, ladderSlug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Check if a username is available
+ */
+export const getCheckPublicUsernameAvailabilityUrl = (username: string) => {
+  return `/api/v1/public/player/check-username/${username}`;
+};
+
+export const checkPublicUsernameAvailability = async (
+  username: string,
+  options?: RequestInit,
+): Promise<CheckPublicUsernameAvailability200> => {
+  return orvalServerMutator<CheckPublicUsernameAvailability200>(
+    getCheckPublicUsernameAvailabilityUrl(username),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Get a public player profile
+ */
+export const getGetPublicPlayerByUuidUrl = (uuid: string) => {
+  return `/api/v1/public/player/${uuid}`;
+};
+
+export const getPublicPlayerByUuid = async (
+  uuid: string,
+  options?: RequestInit,
+): Promise<PublicPlayerDto> => {
+  return orvalServerMutator<PublicPlayerDto>(
+    getGetPublicPlayerByUuidUrl(uuid),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export const getSearchTeamUrl = (params: SearchTeamParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/public/search/team?${stringifiedParams}`
+    : `/api/v1/public/search/team`;
+};
+
+export const searchTeam = async (
+  params: SearchTeamParams,
+  options?: RequestInit,
+): Promise<PagedModelPublicTeamDto> => {
+  return orvalServerMutator<PagedModelPublicTeamDto>(getSearchTeamUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary Get a teams stats for all ladders
+ */
+export const getGetAggregateTeamStatsByUuidUrl = (teamUuid: string) => {
+  return `/api/v1/public/team-stats/${teamUuid}/`;
+};
+
+export const getAggregateTeamStatsByUuid = async (
+  teamUuid: string,
+  options?: RequestInit,
+): Promise<AggregateTeamStatsDto> => {
+  return orvalServerMutator<AggregateTeamStatsDto>(
+    getGetAggregateTeamStatsByUuidUrl(teamUuid),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Get a teams stats
+ */
+export const getGetTeamStatsByTeamUuidAndLadderUrl = (
+  teamUuid: string,
+  ladderSlug: string,
+) => {
+  return `/api/v1/public/team-stats/${teamUuid}/${ladderSlug}`;
+};
+
+export const getTeamStatsByTeamUuidAndLadder = async (
+  teamUuid: string,
+  ladderSlug: string,
+  options?: RequestInit,
+): Promise<TeamStatsDto> => {
+  return orvalServerMutator<TeamStatsDto>(
+    getGetTeamStatsByTeamUuidAndLadderUrl(teamUuid, ladderSlug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export const getCountTeamsWithSubmissionUrl = () => {
+  return `/api/v1/public/team/teams-with-submission`;
+};
+
+export const countTeamsWithSubmission = async (
+  options?: RequestInit,
+): Promise<number> => {
+  return orvalServerMutator<number>(getCountTeamsWithSubmissionUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary Get a public team by UUID
+ */
+export const getGetPublicTeamByUuidUrl = (uuid: string) => {
+  return `/api/v1/public/team/${uuid}`;
+};
+
+export const getPublicTeamByUuid = async (
+  uuid: string,
+  options?: RequestInit,
+): Promise<PublicTeamDto> => {
+  return orvalServerMutator<PublicTeamDto>(getGetPublicTeamByUuidUrl(uuid), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary Get a signed download URL for a submission
+ */
+export const getGetSubmissionDownloadUrlUrl = (
+  params: GetSubmissionDownloadUrlParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/submission/get-download-url?${stringifiedParams}`
+    : `/api/v1/submission/get-download-url`;
+};
+
+export const getSubmissionDownloadUrl = async (
+  params: GetSubmissionDownloadUrlParams,
+  options?: RequestInit,
+): Promise<DownloadLinkDto> => {
+  return orvalServerMutator<DownloadLinkDto>(
+    getGetSubmissionDownloadUrlUrl(params),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary List all submissions for a team
+ */
+export const getGetAllSubmissionsByTeamUrl = (teamUuid: string) => {
+  return `/api/v1/submission/team/${teamUuid}`;
+};
+
+export const getAllSubmissionsByTeam = async (
+  teamUuid: string,
+  options?: RequestInit,
+): Promise<SubmissionDto[]> => {
+  return orvalServerMutator<SubmissionDto[]>(
+    getGetAllSubmissionsByTeamUrl(teamUuid),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Upload a submission for a team
+ */
+export const getUploadSubmissionUrl = (teamUuid: string) => {
+  return `/api/v1/submission/team/${teamUuid}`;
+};
+
+export const uploadSubmission = async (
+  teamUuid: string,
+  uploadSubmissionDto: UploadSubmissionDto,
+  options?: RequestInit,
+): Promise<SubmissionDto> => {
+  const formData = new FormData();
+  if (uploadSubmissionDto.description !== undefined) {
+    formData.append(`description`, uploadSubmissionDto.description);
+  }
+  if (uploadSubmissionDto.file !== undefined) {
+    formData.append(`file`, uploadSubmissionDto.file);
+  }
+  if (uploadSubmissionDto.isAutoSet !== undefined) {
+    formData.append(`isAutoSet`, uploadSubmissionDto.isAutoSet.toString());
+  }
+
+  return orvalServerMutator<SubmissionDto>(getUploadSubmissionUrl(teamUuid), {
+    ...options,
+    method: "POST",
+    body: formData,
+  });
+};
+
+/**
+ * @summary Update a team's settings
+ */
+export const getEditTeamUrl = (uuid: string) => {
+  return `/api/v1/team/${uuid}`;
+};
+
+export const editTeam = async (
+  uuid: string,
+  teamSettingsDto: TeamSettingsDto,
+  options?: RequestInit,
+): Promise<SelfTeamDto> => {
+  return orvalServerMutator<SelfTeamDto>(getEditTeamUrl(uuid), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(teamSettingsDto),
+  });
+};
+
+/**
+ * @summary Set the team's current submission
+ */
+export const getSetCurrentSubmissionUrl = (uuid: string) => {
+  return `/api/v1/team/${uuid}/current-submission`;
+};
+
+export const setCurrentSubmission = async (
+  uuid: string,
+  setSubmissionDto: SetSubmissionDto,
+  options?: RequestInit,
+): Promise<SelfTeamDto> => {
+  return orvalServerMutator<SelfTeamDto>(getSetCurrentSubmissionUrl(uuid), {
+    ...options,
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(setSubmissionDto),
+  });
+};
+
+export const getDownloadUrl = (uuid: string, params: DownloadParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/files/${uuid}?${stringifiedParams}`
+    : `/files/${uuid}`;
+};
+
+export const download = async (
+  uuid: string,
+  params: DownloadParams,
+  options?: RequestInit,
+): Promise<Blob> => {
+  return orvalServerMutator<Blob>(getDownloadUrl(uuid, params), {
+    ...options,
+    method: "GET",
+  });
 };

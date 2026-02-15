@@ -6,10 +6,10 @@
  */
 
 export interface AggregateTeamStatsDto {
-  teamUuid: string;
   competitionSlug: string;
-  matchesPlayed?: number;
-  wins?: number;
-  losses?: number;
   draws?: number;
+  losses?: number;
+  matchesPlayed?: number;
+  teamUuid: string;
+  wins?: number;
 }

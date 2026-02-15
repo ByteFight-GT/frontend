@@ -4,13 +4,13 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { SubmissionDtoValidity } from "./submissionDtoValidity";
 import type { TimestampsDto } from "./timestampsDto";
+import type { SubmissionDtoValidity } from "./submissionDtoValidity";
 
 export interface SubmissionDto {
-  uuid: string;
-  teamUuid: string;
   name: string;
-  validity: SubmissionDtoValidity;
+  teamUuid: string;
   timestampsDto: TimestampsDto;
+  uuid: string;
+  validity: SubmissionDtoValidity;
 }

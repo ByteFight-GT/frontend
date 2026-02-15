@@ -6,8 +6,8 @@
  */
 
 export interface PublicLadderDto {
+  competitionId: number;
+  competitionSlug: string;
   id: number;
   ladder: string;
-  competitionSlug: string;
-  competitionId: number;
 }

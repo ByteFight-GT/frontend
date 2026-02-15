@@ -7,17 +7,17 @@
 import type { TimestampsDto } from "./timestampsDto";
 
 export interface AdminCompetitionDto {
-  id?: number;
-  slug?: string;
-  name?: string;
-  description?: string;
-  isActive?: boolean;
-  isWhitelisted?: boolean;
-  maxPlayersPerTeam?: number;
-  timestamps?: TimestampsDto;
-  allowNewSubmission?: boolean;
-  allowSetSubmission?: boolean;
   allowCreateTeam?: boolean;
   allowJoinTeam?: boolean;
   allowLeaveTeam?: boolean;
+  allowNewSubmission?: boolean;
+  allowSetSubmission?: boolean;
+  description?: string;
+  id?: number;
+  isActive?: boolean;
+  isWhitelisted?: boolean;
+  maxPlayersPerTeam?: number;
+  name?: string;
+  slug?: string;
+  timestamps?: TimestampsDto;
 }

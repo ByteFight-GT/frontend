@@ -6,8 +6,8 @@
  */
 
 export interface SelfUserDto {
-  uuid?: string;
-  email?: string;
-  createdAt?: string;
   admin?: boolean;
+  createdAt?: string;
+  email?: string;
+  uuid?: string;
 }

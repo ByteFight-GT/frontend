@@ -8,11 +8,11 @@
 export interface AdminUpdateLadderDto {
   glickoDefaultRating?: number;
   glickoDefaultRd?: number;
+  glickoPhiInflationPerDay?: number;
   glickoRdMax?: number;
   glickoRdMin?: number;
-  glickoPhiInflationPerDay?: number;
-  glickoTau?: number;
   glickoSigmaDefault?: number;
-  glickoSigmaMin?: number;
   glickoSigmaMax?: number;
+  glickoSigmaMin?: number;
+  glickoTau?: number;
 }

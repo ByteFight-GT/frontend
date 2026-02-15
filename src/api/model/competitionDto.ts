@@ -7,15 +7,15 @@
 import type { TimestampsDto } from "./timestampsDto";
 
 export interface CompetitionDto {
-  slug: string;
-  name: string;
-  description?: string;
-  allowNewSubmission: boolean;
-  allowSetSubmission: boolean;
+  active?: boolean;
   allowCreateTeam: boolean;
   allowJoinTeam: boolean;
   allowLeaveTeam: boolean;
+  allowNewSubmission: boolean;
+  allowSetSubmission: boolean;
+  description?: string;
+  name: string;
+  slug: string;
   timestamps: TimestampsDto;
   whitelisted?: boolean;
-  active?: boolean;
 }

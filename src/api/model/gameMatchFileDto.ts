@@ -4,15 +4,15 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { TimestampsDto } from "./timestampsDto";
 import type { DownloadLinkDto } from "./downloadLinkDto";
+import type { TimestampsDto } from "./timestampsDto";
 
 export interface GameMatchFileDto {
-  uuid: string;
+  downloadLink?: DownloadLinkDto;
+  fileRecordUuid: string;
   gameMatchUuid: string;
   slug: string;
-  fileRecordUuid: string;
   teamUuid?: string;
   timestamps: TimestampsDto;
-  downloadLink?: DownloadLinkDto;
+  uuid: string;
 }

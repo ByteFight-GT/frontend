@@ -9,9 +9,9 @@ import type { AdminCreateMatchDtoReason } from "./adminCreateMatchDtoReason";
 export interface AdminCreateMatchDto {
   competitionId: number;
   ladderId: number;
-  teamAId: number;
-  teamBId: number;
-  teamASubmissionId: number;
-  teamBSubmissionId: number;
   reason: AdminCreateMatchDtoReason;
+  teamAId: number;
+  teamASubmissionId: number;
+  teamBId: number;
+  teamBSubmissionId: number;
 }

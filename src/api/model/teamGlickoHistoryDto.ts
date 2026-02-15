@@ -6,10 +6,10 @@
  */
 
 export interface TeamGlickoHistoryDto {
-  teamUuid: string;
   competitionSlug: string;
   ladder: string;
-  recordedAt: string;
-  oldGlicko: number;
   newGlicko: number;
+  oldGlicko: number;
+  recordedAt: string;
+  teamUuid: string;
 }

@@ -4,20 +4,20 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { AdminTeamDtoType } from "./adminTeamDtoType";
-import type { TimestampsDto } from "./timestampsDto";
 import type { DeletionDto } from "./deletionDto";
+import type { TimestampsDto } from "./timestampsDto";
+import type { AdminTeamDtoType } from "./adminTeamDtoType";
 
 export interface AdminTeamDto {
-  id?: number;
-  uuid?: string;
   competitionId?: number;
+  deleted?: boolean;
+  deletion?: DeletionDto;
+  displayMembers?: boolean;
+  id?: number;
+  joinCode?: string;
   name?: string;
   quote?: string;
-  joinCode?: string;
-  displayMembers?: boolean;
-  type?: AdminTeamDtoType;
   timestamps?: TimestampsDto;
-  deletion?: DeletionDto;
-  deleted?: boolean;
+  type?: AdminTeamDtoType;
+  uuid?: string;
 }

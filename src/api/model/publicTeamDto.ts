@@ -5,19 +5,19 @@
  * OpenAPI spec version: v0
  */
 import type { CompetitionDto } from "./competitionDto";
-import type { PublicTeamDtoType } from "./publicTeamDtoType";
-import type { TimestampsDto } from "./timestampsDto";
 import type { DeletionDto } from "./deletionDto";
 import type { PublicPlayerDto } from "./publicPlayerDto";
+import type { TimestampsDto } from "./timestampsDto";
+import type { PublicTeamDtoType } from "./publicTeamDtoType";
 
 export interface PublicTeamDto {
   competition: CompetitionDto;
-  uuid: string;
+  deletionDto: DeletionDto;
+  displayMembers: boolean;
+  members?: PublicPlayerDto[];
   name: string;
   quote: string;
-  displayMembers: boolean;
-  type: PublicTeamDtoType;
   timestampsDto: TimestampsDto;
-  deletionDto: DeletionDto;
-  members?: PublicPlayerDto[];
+  type: PublicTeamDtoType;
+  uuid: string;
 }

@@ -6,15 +6,15 @@
  */
 
 export interface AdminUpdateCompetitionDto {
-  name?: string;
-  description?: string;
-  isActive?: boolean;
-  isWhitelisted?: boolean;
-  allowNewSubmission?: boolean;
-  allowSetSubmission?: boolean;
   allowCreateTeam?: boolean;
   allowJoinTeam?: boolean;
   allowLeaveTeam?: boolean;
+  allowNewSubmission?: boolean;
+  allowSetSubmission?: boolean;
+  description?: string;
+  isActive?: boolean;
+  isWhitelisted?: boolean;
   /** @minimum 1 */
   maxPlayersPerTeam?: number;
+  name?: string;
 }

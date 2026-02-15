@@ -7,9 +7,9 @@
 import type { GameMatchFileUploadDtoVisibility } from "./gameMatchFileUploadDtoVisibility";
 
 export interface GameMatchFileUploadDto {
-  gameMatchUuid: string;
-  teamUuid?: string;
-  slug: string;
   file: Blob;
+  gameMatchUuid: string;
+  slug: string;
+  teamUuid?: string;
   visibility: GameMatchFileUploadDtoVisibility;
 }

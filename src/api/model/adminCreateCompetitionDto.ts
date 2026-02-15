@@ -6,12 +6,12 @@
  */
 
 export interface AdminCreateCompetitionDto {
+  /** @minLength 1 */
+  name: string;
   /**
    * @minLength 0
    * @maxLength 255
    * @pattern ^[a-z0-9_]+$
    */
   slug: string;
-  /** @minLength 1 */
-  name: string;
 }

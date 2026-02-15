@@ -5,24 +5,24 @@
  * OpenAPI spec version: v0
  */
 import type { GameMatchDtoMatchSettings } from "./gameMatchDtoMatchSettings";
-import type { GameMatchDtoStatus } from "./gameMatchDtoStatus";
 import type { GameMatchDtoReason } from "./gameMatchDtoReason";
+import type { GameMatchDtoStatus } from "./gameMatchDtoStatus";
 import type { TimestampsDto } from "./timestampsDto";
 
 export interface GameMatchDto {
-  uuid: string;
   competitionSlug: string;
-  teamAName: string;
-  teamBName: string;
-  teamAUuid: string;
-  teamBUuid: string;
-  submissionAName: string;
-  submissionBName: string;
+  finishedAt: string;
   matchSettings: GameMatchDtoMatchSettings;
-  status?: GameMatchDtoStatus;
   reason?: GameMatchDtoReason;
   scheduledAt: string;
   startedAt: string;
-  finishedAt: string;
+  status?: GameMatchDtoStatus;
+  submissionAName: string;
+  submissionBName: string;
+  teamAName: string;
+  teamAUuid: string;
+  teamBName: string;
+  teamBUuid: string;
   timestampsDto: TimestampsDto;
+  uuid: string;
 }

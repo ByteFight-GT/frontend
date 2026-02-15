@@ -7,11 +7,11 @@
 import type { RestPageRequestFilter } from "./restPageRequestFilter";
 
 export interface RestPageRequest {
-  page?: number;
-  perPage?: number;
-  sort?: string;
-  order?: string;
-  range?: string;
   filter?: RestPageRequestFilter;
   filterRaw?: string;
+  order?: string;
+  page?: number;
+  perPage?: number;
+  range?: string;
+  sort?: string;
 }

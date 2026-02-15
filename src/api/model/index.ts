@@ -29,6 +29,8 @@ export * from "./adminTeamDto";
 export * from "./adminTeamDtoType";
 export * from "./adminUpdateCompetitionDto";
 export * from "./adminUpdateLadderDto";
+export * from "./adminUpdateTeamDto";
+export * from "./adminUpdateTeamDtoType";
 export * from "./adminUserDto";
 export * from "./aggregateTeamStatsDto";
 export * from "./checkPublicUsernameAvailability200";

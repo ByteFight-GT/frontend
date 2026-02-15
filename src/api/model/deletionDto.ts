@@ -6,6 +6,6 @@
  */
 
 export interface DeletionDto {
-  deletedAt?: string;
   deleted?: boolean;
+  deletedAt?: string;
 }

@@ -8,7 +8,7 @@
 export interface RegisterUserDto {
   /** @minLength 1 */
   email: string;
+  name?: string;
   /** @minLength 1 */
   password: string;
-  name?: string;
 }

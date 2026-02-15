@@ -6,9 +6,9 @@
  */
 
 export interface AdminUserDto {
+  admin?: boolean;
+  createdAt?: string;
+  email?: string;
   id?: number;
   uuid?: string;
-  email?: string;
-  createdAt?: string;
-  admin?: boolean;
 }

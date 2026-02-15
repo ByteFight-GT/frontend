@@ -7,7 +7,7 @@
 import type { TimestampsDto } from "./timestampsDto";
 
 export interface SelfPlayerDto {
-  uuid: string;
-  username: string;
   timestampsDto: TimestampsDto;
+  username: string;
+  uuid: string;
 }

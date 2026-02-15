@@ -6,7 +6,7 @@
  */
 
 export interface UploadSubmissionDto {
-  file?: Blob;
   description?: string;
+  file?: Blob;
   isAutoSet?: boolean;
 }
