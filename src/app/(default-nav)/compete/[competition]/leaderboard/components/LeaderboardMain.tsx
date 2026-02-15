@@ -17,11 +17,11 @@ export default function LeaderboardMain() {
         handleClearSearch={() => setSearchTeamName("")}
       />
       <br />
-      {/* {isMobile ?
-				<LeaderboardMobile searchTeamName={searchTeamName} />
-				: */}
+      {isMobile ?
+				<LeaderboardMobile searchTeamName={searchTeamName} ladderSlug="ranked"/>
+				:
       <LeaderboardTable searchTeamName={searchTeamName} ladderSlug="ranked" />
-      {/* } */}
+      }
     </div>
   );
 }
