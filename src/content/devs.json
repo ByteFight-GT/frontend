@@ -37,6 +37,12 @@
       "linkedin": "https://www.linkedin.com/in/jayan-sirikonda/"
     },
     {
+      "name": "\"Alistair\" C. Tarver",
+      "role": "Design Lead",
+      "image": "/Devs_images/Alistair.png",
+      "linkedin": "https://www.linkedin.com/in/cjtarver00/"
+    },
+    {
       "name": "Andy Huang",
       "role": "Engine & Infrastructure Developer",
       "image": "/Devs_images/Andy.jpg",
@@ -53,6 +59,18 @@
       "role": "Infrastructure Developer",
       "image": "/Devs_images/JohnM.jpg",
       "linkedin": "https://www.linkedin.com/in/john-mermigkas-61997117b/"
+    },
+    {
+      "name": "Rohan Konaki",
+      "role": "Engine Developer",
+      "image": "/Devs_images/Rohan.jpg",
+      "linkedin": "https://www.linkedin.com/in/rohan-s-konanki/"
+    },
+    {
+      "name": "Thinh Nguyen",
+      "role": "Infrastructure Developer",
+      "image": "/Devs_images/Thinh.jpg",
+      "linkedin": "https://www.linkedin.com/in/thinh-minh-nguyen/"
     },
     {
       "name": "Henry Liao",
