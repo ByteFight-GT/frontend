@@ -8,14 +8,14 @@ const email = "tkwok7@gatech.edu";
 
 const footerNavItems = [
   { label: "Home", href: "/" },
-  // { label: "Compete", href: "/competitions/Snake" },
-  { label: "Leaderboard", href: "/leaderboard" },
-  { label: "Schedule", href: "/schedule" },
+  { label: "Compete", href: "/compete/bf2026" },
+  // { label: "Leaderboard", href: "/leaderboard" },
+  // { label: "Schedule", href: "/schedule" },
   { label: "Devs", href: "/devs" },
   { label: "Past Years", href: "/past_years" },
-  { label: "Request Form", href: "https://forms.gle/5twBt8aSgbg7UDSY8" },
+  { label: "Feature Request", href: "https://forms.gle/5twBt8aSgbg7UDSY8" },
   { label: "Sign Up", href: "/signup" },
-  { label: "Sponsor", href: "mailto:" + email },
+  // { label: "Sponsor", href: "mailto:" + email },
 ];
 
 export default function Footer() {

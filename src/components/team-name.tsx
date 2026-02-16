@@ -6,6 +6,7 @@ import { TeamTypeBadge } from './team-type-badge';
 import { PublicTeamDtoType } from '@/api/model';
 
 interface TeamNameProps {
+  competitionSlug: string;
   teamName: string;
   teamUuid?: string;
   teamType?: PublicTeamDtoType;
@@ -13,6 +14,7 @@ interface TeamNameProps {
   showTeamTypeBadge?: boolean;
 }
 export default function TeamName({ 
+  competitionSlug,
   teamName, 
   teamUuid, 
   teamType, 
@@ -20,14 +22,14 @@ export default function TeamName({
   showTeamTypeBadge = false
 }: TeamNameProps) {
 
-  const badgeExists = teamType && teamType !== 'NORMAL';
+  const badgeExists = teamType && teamType !== 'regular';
 
   return (
     <span className='inline-flex items-center max-w-full'>
       {asLink && teamUuid? (
         <Link 
         onClick={e => e.stopPropagation()}
-        href={`/team/${teamUuid}`} 
+        href={`/compete/${competitionSlug}/team/${teamUuid}`} 
         className='hover:underline ellipsis text-[hsl(var(--complementary))] font-semibold'>
           {teamName}
         </Link>

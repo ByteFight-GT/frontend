@@ -1,0 +1,4 @@
+.submission-history-row-active {
+	background-color: hsl(var(--primary) / 0.1);
+	border-left: 2px solid hsl(var(--primary));
+}

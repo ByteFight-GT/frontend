@@ -10,12 +10,14 @@ export type GameMatchDtoStatus =
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const GameMatchDtoStatus = {
-  WAITING: "WAITING",
-  RESCHEDULING: "RESCHEDULING",
-  IN_PROGRESS: "IN_PROGRESS",
-  FAILED: "FAILED",
-  MANUALLY_FAILED: "MANUALLY_FAILED",
-  TEAM_ONE_WIN: "TEAM_ONE_WIN",
-  TEAM_TWO_WIN: "TEAM_TWO_WIN",
-  DRAW: "DRAW",
+  created: "created",
+  scheduling: "scheduling",
+  waiting: "waiting",
+  in_progress: "in_progress",
+  failed: "failed",
+  team_a_win: "team_a_win",
+  team_b_win: "team_b_win",
+  draw: "draw",
+  submission_valid: "submission_valid",
+  submission_invalid: "submission_invalid",
 } as const;

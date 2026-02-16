@@ -6,7 +6,7 @@
  */
 
 export interface SupabaseMagicLink {
-  id?: string;
-  email?: string;
   action_link?: string;
+  email?: string;
+  id?: string;
 }

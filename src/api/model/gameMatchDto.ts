@@ -4,21 +4,25 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { GameMatchDtoStatus } from "./gameMatchDtoStatus";
+import type { GameMatchDtoMatchSettings } from "./gameMatchDtoMatchSettings";
 import type { GameMatchDtoReason } from "./gameMatchDtoReason";
+import type { GameMatchDtoStatus } from "./gameMatchDtoStatus";
+import type { TimestampsDto } from "./timestampsDto";
 
 export interface GameMatchDto {
-  uuid: string;
-  teamOneName: string;
-  teamTwoName: string;
-  teamOneUuid: string;
-  teamTwoUuid: string;
-  submissionOneName?: string;
-  submissionTwoName?: string;
-  status?: GameMatchDtoStatus;
+  competitionSlug: string;
+  finishedAt: string;
+  matchSettings: GameMatchDtoMatchSettings;
   reason?: GameMatchDtoReason;
-  createdAt: string;
-  processedAt: string;
-  timesQueued?: number;
-  map?: string;
+  scheduledAt: string;
+  startedAt: string;
+  status?: GameMatchDtoStatus;
+  submissionAName: string;
+  submissionBName: string;
+  teamAName: string;
+  teamAUuid: string;
+  teamBName: string;
+  teamBUuid: string;
+  timestampsDto: TimestampsDto;
+  uuid: string;
 }

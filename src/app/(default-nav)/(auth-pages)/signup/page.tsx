@@ -1,28 +1,33 @@
-
-
 import { createClient } from "@/utils/server";
 import { redirect } from "next/navigation";
 import SignUpFrame from "./components";
+import { cookies } from "next/headers";
+import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
 
 export default async function signUpPage({
   searchParams,
 }: {
-  searchParams: Promise<{ [key: string]: string | undefined }>
+  searchParams: Promise<{ [key: string]: string | undefined }>;
 }) {
-
-  const supabase = await createClient();
-
   const message = await searchParams;
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  if (isGoAuth) {
+    const cookieStore = await cookies();
+    const token = cookieStore.get(GOAUTH_JWT_COOKIE)?.value;
+    if (token) {
+      return redirect("/login");
+    }
+  } else {
+    const supabase = await createClient();
 
-  if (user) {
-    return redirect("/login");
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (user) {
+      return redirect("/login");
+    }
   }
 
-  return (
-   <SignUpFrame message={message}/>
-  )
+  return <SignUpFrame message={message} />;
 }

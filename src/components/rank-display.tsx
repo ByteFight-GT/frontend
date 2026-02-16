@@ -4,7 +4,7 @@ import React from 'react';
 import './rank-display.css';
 
 type RankDisplayProps = {
-	rank: number | null; // null = unknown
+	rank?: number | undefined; // null = unknown
 };
 
 export const RankDisplay = (props: RankDisplayProps) => {

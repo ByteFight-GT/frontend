@@ -6,7 +6,7 @@
  */
 
 export interface TeamSettingsDto {
+  displayMembers?: boolean;
   name: string;
   quote?: string;
-  displayMembers?: boolean;
 }

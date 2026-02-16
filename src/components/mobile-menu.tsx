@@ -10,12 +10,12 @@ import { toast } from "sonner";
 
 const loggedOutMobileNav = [
 	{ label: 'Home', href: '/' },
-	// { label: 'Compete', href: '/competitions/Snake' },
-	{ label: 'Leaderboard', href: '/leaderboard' },
-	{ label: "Schedule", href: "/schedule" },
+	{ label: 'Compete', href: '/compete/bf2026' },
+	// { label: 'Leaderboard', href: '/leaderboard' },
+	// { label: "Schedule", href: "/schedule" },
 	{ label: "Devs", href: "/devs" },
-	{ label: "Past Years", href: "/past_years" },
-	{ label: 'Request Form', href: 'https://forms.gle/5twBt8aSgbg7UDSY8' },
+	//{ label: "Past Years", href: "/past_years" },
+	{ label: 'Feature Request', href: 'https://forms.gle/5twBt8aSgbg7UDSY8' },
 	{ label: 'Instagram', href: 'https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr' },
 	{ label: 'Discord', href: 'https://discord.gg/uakrHEcAaN' },
 	{ label: 'Login', href: '/login' },
@@ -24,17 +24,17 @@ const loggedOutMobileNav = [
 
 const loggedInMobileNav = [
 	{ label: 'Home', href: '/' },
-	// { label: 'Compete', href: '/competitions/Snake' },
-	{ label: 'Leaderboard', href: '/leaderboard' },
-	{ label: "Schedule", href: "/schedule" },
+	{ label: 'Compete', href: '/compete/bf2026' },
+	// { label: 'Leaderboard', href: '/leaderboard' },
+	// { label: "Schedule", href: "/schedule" },
 	{ label: "Devs", href: "/devs" },
 	{ label: "Past Years", href: "/past_years" },
-	{ label: 'Request Form', href: 'https://forms.gle/5twBt8aSgbg7UDSY8' },
+	{ label: 'Feature Request', href: 'https://forms.gle/5twBt8aSgbg7UDSY8' },
 	{ label: 'Instagram', href: 'https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr' },
 	{ label: 'Discord', href: 'https://discord.gg/uakrHEcAaN' },
 	{ label: 'Profile', href: '/profile' },
-	{ label: 'Team', href: '/team' },
-	{ label: 'Find Team', href: '/team-management' },
+	// { label: 'Team', href: '/team' },
+	// { label: 'Find Team', href: '/team-management' },
 ];
 
 interface MobileMenuProps {

@@ -8,21 +8,21 @@ import {
 } from '@/components/ui/dropdown-menu'
 import Link from 'next/link'
 import { signout } from '@/app/(default-nav)/(auth-pages)/actions';
-import { useEffect } from 'react'
-import { useTeamStore } from '@/app/(default-nav)/team/teamStore'
+// import { useEffect } from 'react'
+// import { useTeamStore } from '@/app/(default-nav)/team/teamStore'
 import { IconUserFilled } from "@tabler/icons-react";
 import { toast } from 'sonner'
 import { SessionInfo } from '@/api/get';
 
 export default function ProfileDropdown({ session }: { session: SessionInfo }) {
-  const { hasTeam } = useTeamStore();
-  const fetchTeam = useTeamStore((state) => state.fetchTeam);
+  // const { hasTeam } = useTeamStore();
+  // const fetchTeam = useTeamStore((state) => state.fetchTeam);
 
-  useEffect(() => {
-    if (session.isAuthenticated) {
-      fetchTeam();
-    }
-  }, [fetchTeam, session.isAuthenticated]);
+  // useEffect(() => {
+  //   if (session.isAuthenticated) {
+  //     fetchTeam();
+  //   }
+  // }, [fetchTeam, session.isAuthenticated]);
 
   return (
     <DropdownMenu>
@@ -47,7 +47,7 @@ export default function ProfileDropdown({ session }: { session: SessionInfo }) {
             <Link href="/profile">
               <DropdownMenuItem>Profile</DropdownMenuItem>
             </Link>
-            {hasTeam ? (
+            {/* {hasTeam ? (
               <Link href="/team">
                 <DropdownMenuItem>Team</DropdownMenuItem>
               </Link>
@@ -55,7 +55,7 @@ export default function ProfileDropdown({ session }: { session: SessionInfo }) {
               <Link href="/team-management">
                 <DropdownMenuItem>Find Team</DropdownMenuItem>
               </Link>
-            )}
+            )} */}
             {
               session.user?.admin && <Link href="/admin">
                 <DropdownMenuItem>Admin</DropdownMenuItem>

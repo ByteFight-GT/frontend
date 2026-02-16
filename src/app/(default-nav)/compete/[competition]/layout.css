@@ -1,0 +1,101 @@
+.scp-container {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 2rem;
+  margin-top: 1rem;
+  width: 100%;
+  font-size: 0.9em;
+  font-family: var(--font-mono);
+  transition: grid-template-columns 250ms ease; /* Add this */
+}
+
+.scp-container.collapsed {
+  grid-template-columns: 3rem 1fr;
+  
+}
+
+.scp-container > *:last-child {
+  /* Ensure the children container takes full width */
+  min-width: 0; /* Prevents grid blowout */
+  width: 100%;
+}
+
+.scp-content {
+  min-width: 0; /* Critical for grid */
+  width: 100%;
+}
+
+.collapse-btn {
+  position: absolute;
+  top: 0%;
+  right: 0;
+  transform: translate(50%, -50%);
+
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: hsl(var(--secondary));
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+
+  z-index: 10;
+  cursor: pointer;
+}
+
+.scp-sidebar {
+	display: flex;
+	position: sticky;
+	top: var(--navbar-topMargin);
+	flex-direction: column;
+	background-color: hsl(var(--secondary));
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius2);
+	padding: 0.5rem;
+	box-sizing: border-box;
+	height: fit-content;
+	transition: width 250ms ease; /* Add smooth transition */
+	width: 12rem; /* Add this - matches your grid column */
+
+}
+
+.scp-sidebar a {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.scp-sidebar.collapsed {
+  width: 3rem; /* Add this - matches your collapsed grid column */
+}
+
+.scp-sidebar-link {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.3rem 0.5rem;
+	border-radius: var(--radius2);
+	color: hsl(var(--muted-foreground));
+	text-decoration: none;
+	transition: 0.1s;
+	min-height: 2.0rem;
+	
+}
+.scp-sidebar-link:hover {
+	background-color: hsl(var(--foreground) / 0.05);
+	color: hsl(var(--foreground));
+}
+.scp-sidebar-link svg {
+	color: hsl(var(--muted-foreground));
+}
+
+.scp-sidebar-link.active {
+	background-color: hsl(var(--foreground) / 0.15);
+	color: hsl(var(--foreground));
+}
+.scp-sidebar-link.active svg {
+	color: hsl(var(--foreground));
+}

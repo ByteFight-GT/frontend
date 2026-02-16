@@ -6,8 +6,9 @@
  */
 
 export interface AdminCreateTeamDto {
+  competitionId: number;
+  displayMembers?: boolean;
+  /** @minLength 1 */
   name: string;
   quote?: string;
-  submissionUuid?: string;
-  displayMembers?: boolean;
 }
