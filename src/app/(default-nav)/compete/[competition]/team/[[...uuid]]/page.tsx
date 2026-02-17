@@ -26,7 +26,6 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
 
   if (!myTeam && !uuid) {
     redirect(`/compete/${competition}/join-team`);
-    return notFound();
   }
   const myTeamUuid = myTeam?.uuid;
   const urlUuid = uuid?.[0];
@@ -40,7 +39,9 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
     ? myTeam
     : await getPublicTeamByUuid(targetUuid).catch(() => null);
 
- 
+  if(!team){
+    return notFound();
+  }
 
   const session = await getSession();
 
