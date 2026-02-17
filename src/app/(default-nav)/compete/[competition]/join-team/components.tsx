@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -21,6 +21,14 @@ export function CreateTeamCard() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const fetchTeam = useTeamStore((state) => state.fetchTeam);
+
+
+  useEffect(() => {
+      const spritesheet = new Image();
+      const boardImage = new Image();
+  
+    
+    }, []);
 
   const handleCreateTeam = async () => {
     setIsLoading(true);
