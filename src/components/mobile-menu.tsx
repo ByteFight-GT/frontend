@@ -81,7 +81,7 @@ export default function MobileMenu({ session }: MobileMenuProps) {
 							toast.info("Signed out");
 						}}>
 							<Link
-								href="/logout"
+								href="/login"
 								className="text-xl uppercase tracking-wider hover:text-primary transition duration-300 text-destructive-foreground">
 								Log out
 							</Link>

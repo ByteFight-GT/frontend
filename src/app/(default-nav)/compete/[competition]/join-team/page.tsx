@@ -5,24 +5,27 @@ import { getMyCompetitionTeam } from "@/api/bytefight";
 
 
 interface JoinTeamPageProps {
-  params: Promise<{ competitionSlug: string }>;
+  params: Promise<{ competition: string }>;
 }
 
 export default async function TeamManagementPage({ params }: JoinTeamPageProps) {
   const userSession = await getSession();
-  const {competitionSlug} = await params;
+  const {competition : competitionSlug} = await params;
 
   if (!userSession.isAuthenticated) {
     redirect('/login');
   }
 
   let hasTeam = false;
+  console.log(competitionSlug)
   try {
     const team = await getMyCompetitionTeam(competitionSlug);
     if (team) {
+      console.log(team)
       hasTeam = true;
     }
   } catch (error) {
+    console.log(error)
   }
 
   // 4. Redirect OUTSIDE the try/catch block so Next.js doesn't swallow it
