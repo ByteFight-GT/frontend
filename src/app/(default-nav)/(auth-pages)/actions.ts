@@ -26,7 +26,7 @@ export type ActionResult =
 export async function login(formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
-
+  
   if (isGoAuth) {
     if (!GOAUTH_BASE_URL) {
       return {
@@ -113,43 +113,41 @@ export async function login(formData: FormData) {
     token,
   };
 }
-
 export async function signup(formData: FormData): Promise<ActionResult> {
   try {
     const name = formData.get("name")?.toString();
     const email = formData.get("email")?.toString();
     const password = formData.get("password")?.toString();
 
+    // 1. Validations
     if (!email || !password || !name) {
-      return {
-        success: false,
-        error: "All fields are required!",
-      };
+      return { success: false, error: "All fields are required!" };
     }
 
-    if (!email.includes("@")){
-      return {
-        success: false,
-        error: "Must be a valid email",
-      };
-    }
-    else if (!email.includes(".edu")) {
-      return {
-        success: false,
-        error: "Only school emails are allowed",
-      };
+    if (!email.includes("@")) {
+      return { success: false, error: "Must be a valid email" };
+    } else if (!email.includes(".edu")) {
+      return { success: false, error: "Only school emails are allowed" };
     }
 
+    // 2. Main Signup Request (Spring Boot Webserver)
     const user = await apiFetch(`/api/v1/auth/signup`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, password }),
     });
 
-    await supabase!.auth.resend({
-      type: "signup",
-      email: email,
-    });
+    // 3. Conditional Supabase Logic
+    // Only call resend if NOT using GoAuth (Standard Supabase mode)
+    if (!isGoAuth) {
+      const { createClient } = await import("@/utils/server"); 
+      const supabaseServer = await createClient();
+      
+      await supabaseServer.auth.resend({
+        type: "signup",
+        email: email,
+      });
+    }
 
     return {
       success: true,
@@ -163,10 +161,10 @@ export async function signup(formData: FormData): Promise<ActionResult> {
         fieldErrors: e.problem?.errors,
       };
     } else {
-      console.error(e);
+      console.error("Signup failed:", e);
       return {
         success: false,
-        error: "Network error",
+        error: "Network error - is your webserver running at :8080?",
       };
     }
   }
