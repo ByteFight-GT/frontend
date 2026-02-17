@@ -1,5 +1,5 @@
 import { MatchHistory } from "../v2/MatchHistory";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { EloGraph } from "../v2/EloHistory";
 
 import "../page.css";
@@ -22,6 +22,12 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
   const { competition, uuid } = await params;
   const myTeam =
     (await getMyCompetitionTeam(competition).catch(() => null)) || null;
+
+
+  if (!myTeam && !uuid) {
+    redirect(`/compete/${competition}/join-team`);
+    return notFound();
+  }
   const myTeamUuid = myTeam?.uuid;
   const urlUuid = uuid?.[0];
   const isMyTeam = Boolean(!urlUuid || (myTeamUuid && urlUuid === myTeamUuid));
@@ -34,9 +40,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
     ? myTeam
     : await getPublicTeamByUuid(targetUuid).catch(() => null);
 
-  if (!team) {
-    return notFound();
-  }
+ 
 
   const session = await getSession();
 
