@@ -127,10 +127,16 @@ export async function signup(formData: FormData): Promise<ActionResult> {
       };
     }
 
-    if (!email.includes("@gatech.edu")) {
+    if (!email.includes("@")){
       return {
         success: false,
-        error: "Only Georgia Tech emails are allowed",
+        error: "Must be a valid email",
+      };
+    }
+    else if (!email.includes(".edu")) {
+      return {
+        success: false,
+        error: "Only school emails are allowed",
       };
     }
 
