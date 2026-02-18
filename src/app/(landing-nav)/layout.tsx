@@ -3,6 +3,7 @@ import "../globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
+import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
@@ -25,6 +26,9 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <div className="sticky top-0 left-0 z-50">
+            <Navbar />
+          </div>
           <main className="relative">
             {children}
           </main>

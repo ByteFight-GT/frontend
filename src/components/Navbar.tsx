@@ -10,7 +10,7 @@ import ProfileDropdown from "./profile-dropdown";
 import { getSession } from "@/api/get";
 
 const navItems = [
-  { label: "Home", href: "/" },
+  { label: "Home", href: "/home" },
   { label: "Compete", href: "/compete/bf2026" },
   // { label: "Leaderboard", href: "/leaderboard" },
   // { label: "Schedule", href: "/schedule" },
@@ -35,7 +35,7 @@ export default async function Navbar() {
         <nav className="flex items-center justify-between w-full">
           <Link
             className="hover:text-foreground font-bold transition duration-300 text-primary hover:cursor-pointer xl:px-4"
-            href="/"
+            href="/home"
           >
             ByteFight
           </Link>
