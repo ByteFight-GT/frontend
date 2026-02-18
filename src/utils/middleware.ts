@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
 
 // Protected sub-pages under /compete/[competition]/ that require authentication.
-const PROTECTED_COMPETE_SUB_PATHS = ["/submissions", "/join-team", "/team", "/queue"];
+const PROTECTED_COMPETE_SUB_PATHS = ["/submissions", "/join-team", "/queue"];
 
 // Top-level routes that require authentication.
 const PROTECTED_ROUTE_PREFIXES = ["/profile", "/settings", "/private", "/queue", "/admin"];
@@ -14,6 +14,10 @@ function isAuthRequired(pathname: string): boolean {
   const competeSubPageMatch = pathname.match(/^\/compete\/[^/]+(\/.*)/);
   if (competeSubPageMatch) {
     const subPath = competeSubPageMatch[1];
+    // /team/{uuid} is public (viewing another team), but /team alone is protected
+    if (subPath.startsWith("/team")) {
+      return subPath === "/team" || subPath === "/team/";
+    }
     return PROTECTED_COMPETE_SUB_PATHS.some(p => subPath.startsWith(p));
   }
 
