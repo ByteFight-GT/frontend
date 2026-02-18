@@ -15,6 +15,9 @@ import {
 } from "@/api/model";
 import { URLSearchFilter } from "@/components/URLSearchFilter";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
+import { cookies } from "next/headers";
+import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
+import { createClient } from "@/utils/server";
 
 interface SubmissionPageProps {
   params: Promise<{ competition: string }>;
@@ -27,6 +30,23 @@ export default async function SubmissionPage({
   params,
   searchParams,
 }: SubmissionPageProps) {
+  if (isGoAuth) {
+    const cookieStore = await cookies();
+    const token = cookieStore.get(GOAUTH_JWT_COOKIE)?.value;
+    if (!token) {
+      return redirect("/login");
+    }
+  } else {
+    const supabase = await createClient();
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      return redirect("/login");
+    }
+  }
   const { competition } = await params;
   const { q } = await searchParams;
 
