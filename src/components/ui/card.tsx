@@ -1,5 +1,4 @@
 import * as React from "react"
-import './card.css';
 
 import { cn } from "@/lib/utils"
 
@@ -9,7 +8,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("base-card", className)}
+    className={cn("flex flex-col bg-secondary border border-border rounded p-4 overflow-visible w-full", className)}
     {...props}
   />
 ))
@@ -21,7 +20,7 @@ const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("base-card-header", className)}
+    className={cn("font-mono font-semibold mb-1", className)}
     {...props}
   />
 ))

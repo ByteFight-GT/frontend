@@ -1,0 +1,13 @@
+.pastyear-card-section-header {
+  font-family: var(--font-mono);
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+}
+
+.pastyear-card-year-tag {
+  font-family: var(--font-mono);
+  color: hsl(var(--background));
+  width: fit-content;
+  padding: 0 0.25rem;
+  border-radius: var(--radius2);
+}

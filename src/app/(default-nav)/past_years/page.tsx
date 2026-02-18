@@ -1,13 +1,16 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link"
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Play, BookOpen, GraduationCap, ExternalLink } from "lucide-react";
+import { Play, BookOpen, GraduationCap, ExternalLinkIcon } from "lucide-react";
 
 import pastYearsData from "@/content/past_years.json";
+import { GenericPage } from "@/components/generic-page";
+import { yearToColor } from "./hashYearColor";
+import Image from "next/image";
+import "./page.css";
 
 type YearEntry = {
   year: number;
@@ -20,44 +23,33 @@ type YearEntry = {
   descriptionHtml?: string; // use HTML when you want line breaks / formatting
   docsRoute?: string; // route to push to with router.push(...)
   lecturesUrl?: string;
+  previewImage?: string; // url
 };
 
 export default function PastYears() {
-  const router = useRouter();
-
   return (
-    <div className="flex flex-col max-w-6xl px-8 mx-auto gap-10 py-8">
-      {/* Header Section */}
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-row justify-between items-end">
-          <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
-            Past Years
-          </h1>
-        </div>
-        <p className="leading-7 text-muted-foreground text-lg">
-          Previous editions of ByteFight — click into a year to watch matches
-          and view resources.
-        </p>
-      </div>
+    <GenericPage
+    variant="thin" 
+    titleEle="Past Years" 
+    subtitleEle="Take a peek into the exciting history of ByteFight!">
 
       {/* Year Cards */}
       <div className="grid grid-cols-1 gap-8">
         {pastYearsData.map((entry: YearEntry) => (
-          <Card
-            key={entry.year}
-            className="bg-card border-2 border-border rounded-xl p-0 shadow-lg overflow-hidden group"
-          >
-            <CardContent className="flex flex-col gap-6 p-8">
+          <Card key={entry.title} className="shadow-lg overflow-hidden group">
+            <CardContent className="flex flex-col gap-4 p-4">
               {/* Title and Year Badge */}
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <h2 className="text-3xl font-bold text-foreground transition-colors">
+                  <div className="flex items-center gap-4">
+                    <CardHeader className="text-3xl">
+                      <p 
+                      className="pastyear-card-year-tag lg:inline lg:mr-4"
+                      style={{
+                        backgroundColor: yearToColor(entry.year),
+                      }}> {entry.year}</p>
                       {entry.title}
-                    </h2>
-                    <span className="px-3 py-1 rounded-full bg-primary/20 text-primary font-semibold text-sm border border-primary/30">
-                      {entry.year}
-                    </span>
+                    </CardHeader>
                   </div>
                   {entry.subtitle && (
                     <p className="text-muted-foreground mt-2 text-base">
@@ -69,76 +61,73 @@ export default function PastYears() {
                 {/* Action Buttons */}
                 <div className="flex items-center gap-3 flex-wrap">
                   {entry.docsRoute && (
-                    <Button
-                      onClick={() => router.push(entry.docsRoute!)}
-                      variant="outline"
-                      className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
-                    >
-                      <BookOpen className="w-4 h-4 mr-2" />
-                      Documentation
-                    </Button>
+                    <Link href={entry.docsRoute} target="_blank" rel="noopener noreferrer">
+                      <Button><BookOpen /> Documentation</Button>
+                    </Link>
                   )}
                   {entry.lecturesUrl && (
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
-                    >
-                      <Link
-                        href={entry.lecturesUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <GraduationCap className="w-4 h-4 mr-2" />
-                        Lectures
-                      </Link>
-                    </Button>
+                    <Link href={entry.lecturesUrl} target="_blank" rel="noopener noreferrer">
+                      <Button><GraduationCap /> Lectures</Button>
+                    </Link>
                   )}
                 </div>
               </div>
 
-              {/* Videos Section */}
-              {entry.videos && entry.videos.length > 0 && (
-                <div className="flex flex-col gap-3 pt-4 border-t border-border">
-                  <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-                    <Play className="w-5 h-5 text-primary" />
-                    Tournament Videos
-                  </h3>
-                  <div className="flex flex-col gap-3">
-                    {entry.videos.map((v, i) => (
-                      <a
-                        key={i}
-                        href={v.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/video flex items-center gap-3 p-3 rounded-lg border border-border hover:border-primary/50 hover:bg-primary/5 transition-all duration-200"
-                      >
-                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover/video:bg-primary/20 transition-colors">
-                          <Play className="w-5 h-5 text-primary" />
-                        </div>
-                        <span className="flex-1 text-foreground group-hover/video:text-primary transition-colors font-medium">
-                          {v.label}
-                        </span>
-                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover/video:text-primary transition-colors" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
+              <hr />
 
-              {/* Description */}
-              {entry.descriptionHtml && (
-                <div className="pt-4 border-t border-border">
-                  <div
-                    className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-muted-foreground prose-strong:text-foreground prose-strong:font-semibold"
-                    dangerouslySetInnerHTML={{ __html: entry.descriptionHtml }}
-                  />
+              <div className="w-full flex flex-col-reverse lg:flex-row gap-4 justify-between">
+                <div className="space-y-8">
+                  {/* Videos Section */}
+                  {entry.videos && entry.videos.length > 0 && (
+                    <div className="flex flex-col gap-2">
+                      <h3 className="pastyear-card-section-header">./ Videos</h3>
+                      <div className="flex flex-col gap-3">
+                        {entry.videos.map((v, i) => (
+                          <Link
+                          key={i}
+                          href={v.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/video flex items-center gap-3 p-3 rounded-lg border border-border hover:border-primary/50 hover:bg-primary/5 transition-all duration-200">
+                            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover/video:bg-primary/20 transition-colors">
+                              <Play className="w-5 h-5 text-primary" />
+                            </div>
+                            <span className="flex-1 text-foreground group-hover/video:text-primary transition-colors font-medium">
+                              {v.label}
+                            </span>
+                            <ExternalLinkIcon className="w-4 h-4 text-muted-foreground group-hover/video:text-primary transition-colors" />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Description */}
+                  {entry.descriptionHtml && (
+                    <div className="flex flex-col gap-2">
+                      <h3 className="pastyear-card-section-header">./ About</h3>
+                      <div dangerouslySetInnerHTML={{ __html: entry.descriptionHtml }} />
+                    </div>
+                  )}
                 </div>
-              )}
+
+                <div className="w-full lg:w-1/3 flex-shrink-0">
+                  {entry.previewImage && (
+                    <Image
+                      src={entry.previewImage}
+                      alt={`Preview for ${entry.title}`}
+                      width={600}
+                      height={600}
+                      className="rounded-lg border border-border object-cover w-full max-w-md"
+                    />
+                  )}
+                </div>
+              </div>
             </CardContent>
           </Card>
         ))}
       </div>
-    </div>
+
+    </GenericPage>
   );
 }
