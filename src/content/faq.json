@@ -1,0 +1,28 @@
+{
+  "faqs": [
+    {
+      "question": "Can people who do not study at Georgia Tech participate?",
+      "answer": "Undergrad and Graduate students from any college can participate in the competition. If a team is made only of students who are not from Georgia Tech, the team would only be eligible for the Mid-Season Tournament and not the Final Tournament. If a team has one Georgia Tech student, the team is eligible to participate in both tournaments."
+    },
+    {
+      "question": "Can beginners realistically compete?",
+      "answer": "Yes, the winners of the previous competition were Freshman who had little experience with AI and learnt everything during the competition or from the video resources we provide"
+    },
+    {
+      "question": "What is ByteFight?",
+      "answer": "ByteFight is an AI programming competition where students compete by creating bots to play against each other. The competition is designed to be educational and fun, with resources provided to help you learn."
+    },
+    {
+      "question": "How do I register for the competition?",
+      "answer": "You can register by creating an account on our website and joining or creating a team. Make sure to check the competition schedule for registration deadlines."
+    },
+    {
+      "question": "What programming languages are supported?",
+      "answer": "The competition supports multiple programming languages. Check the competition rules and documentation for the most up-to-date list of supported languages and frameworks."
+    },
+    {
+      "question": "How many members can be on a team?",
+      "answer": "Team size requirements are specified in the competition rules. Please refer to the competition guidelines for specific team size limits."
+    }
+  ]
+}
