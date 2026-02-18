@@ -34,7 +34,7 @@ export default async function SubmissionPage({
 
   const team = await getMyCompetitionTeam(competition);
   if (!team) {
-    redirect("/login");
+    redirect(`/compete/${competition}/join-team`);
   }
 
   return (

@@ -9,7 +9,7 @@ export default async function LoginPage() {
     const cookieStore = await cookies();
     const token = cookieStore.get(GOAUTH_JWT_COOKIE)?.value;
     if (token) {
-      return redirect("/");
+      return redirect("/compete/bf2026");
     }
   } else {
     const supabase = await createClient();
@@ -19,7 +19,7 @@ export default async function LoginPage() {
     } = await supabase.auth.getUser();
 
     if (user) {
-      return redirect("/");
+      return redirect("/compete/bf2026");
     }
   }
 
