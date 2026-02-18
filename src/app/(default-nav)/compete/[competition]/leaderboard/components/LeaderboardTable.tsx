@@ -47,14 +47,13 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
   }, [data, props.searchTeamName]);
 
   const myTeamIdx = React.useMemo(() => {
-    return 25; // TESTING PURPOSES ONLY
     if (!renderedData || !teamStore.teams[competitionSlug]) {
       return -1;
     }
     return renderedData.findIndex(
       (team) => team.teamUuid === teamStore.teams[competitionSlug]?.uuid,
     );
-  }, [renderedData, teamStore.teams[competitionSlug]]);
+  }, [competitionSlug, renderedData, teamStore.teams]);
 
   // 1=bottom (our row is downward) | 2=top (our row is upward) | 3=none (our row is onscreen)
   const [myRowLocation, setMyRowLocation] = React.useState<
