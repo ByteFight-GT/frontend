@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Play, BookOpen, GraduationCap, ExternalLink } from "lucide-react";
+import { Play, BookOpen, GraduationCap, ExternalLink, Download } from "lucide-react";
 
 import pastYearsData from "@/content/past_years.json";
 
@@ -13,12 +13,12 @@ type YearEntry = {
   year: number;
   title: string;
   subtitle?: string;
+  competition_code_name?: string; // e.g. "bf_snake_2025" → /past_years/bf_snake_2025/game.zip, sample_agent.zip
   videos?: {
     label: string;
     url: string;
   }[];
   descriptionHtml?: string; // use HTML when you want line breaks / formatting
-  docsRoute?: string; // route to push to with router.push(...)
   lecturesUrl?: string;
 };
 
@@ -68,9 +68,9 @@ export default function PastYears() {
 
                 {/* Action Buttons */}
                 <div className="flex items-center gap-3 flex-wrap">
-                  {entry.docsRoute && (
+                  {entry.competition_code_name && (
                     <Button
-                      onClick={() => router.push(entry.docsRoute!)}
+                      onClick={() => router.push(`/game-docs/${entry.competition_code_name}/index.html`!)}
                       variant="outline"
                       className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
                     >
@@ -96,6 +96,38 @@ export default function PastYears() {
                   )}
                 </div>
               </div>
+
+              {/* Download buttons (game.zip, sample_agent.zip) — before Tournament Videos */}
+              {entry.competition_code_name && (
+                <div className="flex flex-row justify-between items-center w-full gap-4 pt-4 border-t border-border">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
+                  >
+                    <a
+                      href={`/past_years/${entry.competition_code_name}/game.zip`}
+                      download
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Download the Game
+                    </a>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
+                  >
+                    <a
+                      href={`/past_years/${entry.competition_code_name}/sample_agent.zip`}
+                      download
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Download a Sample Agent
+                    </a>
+                  </Button>
+                </div>
+              )}
 
               {/* Videos Section */}
               {entry.videos && entry.videos.length > 0 && (
