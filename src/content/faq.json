@@ -6,11 +6,7 @@
     },
     {
       "question": "Can beginners realistically compete?",
-      "answer": "Yes, the winners of the previous competition were Freshman who had little experience with AI and learnt everything during the competition or from the video resources we provide"
-    },
-    {
-      "question": "What is ByteFight?",
-      "answer": "ByteFight is an AI programming competition where students compete by creating bots to play against each other. The competition is designed to be educational and fun, with resources provided to help you learn."
+      "answer": "Yes, the winners of the previous competition were Freshmen who had little experience with AI and learnt everything during the competition or from the video resources we provide"
     },
     {
       "question": "How do I register for the competition?",
@@ -18,11 +14,63 @@
     },
     {
       "question": "What programming languages are supported?",
-      "answer": "The competition supports multiple programming languages. Check the competition rules and documentation for the most up-to-date list of supported languages and frameworks."
+      "answer": "Participants can only implement their bot in Python. But you may use other languages and then use Python wrappers over them when interacting with the board. A sample of this will be provided."
     },
     {
       "question": "How many members can be on a team?",
-      "answer": "Team size requirements are specified in the competition rules. Please refer to the competition guidelines for specific team size limits."
-    }
+      "answer": "You can either compete solo or in a team of 2."
+    },
+    {
+      "question": "Who can participate?",
+      "answer": "ByteFight is open to all students. It is especially designed for CS or CS aligned students, but anyone interested in AI and programming is welcome."
+    },
+    {
+      "question": "Is there a cost to participate?",
+      "answer": "No. ByteFight is free to enter. All you need is ambition and will-power."
+    },
+    {
+      "question": "What does the game code look like?",
+      "answer": "You should check out the past years page. It has the code for a sample agent as well as the game engine. It also provides you with documentation, video lectures, and final tournament links for those games (if available)."
+    },
+    {
+      "question": "What information does my bot receive each turn?",
+      "answer": "The game is fully observable. So your bot would receive information like Positions of both players, positions of walls, the state at every tile on the board, etc."
+    },
+    {
+      "question": "Is reinforcement learning allowed?",
+      "answer": "Yes. However, training must be done offline. Every bot gets a total time for the entire game. Your submitted bot must operate within the total time limits."
+    },
+    {
+      "question": "What happens if my bot crashes?",
+      "answer": "Sorry, you lose that game."
+    },
+    {
+      "question": "Can I test locally?",
+      "answer": "Yes, we will provide a client that you can test your agent in. You can make your bot compete with itself or with any other bots you made, or a random move maker bot."
+    },
+    {
+      "question": "Can we update our bot after submitting?",
+      "answer": "You may resubmit a new bot to update the bot."
+    },
+    {
+      "question": "Till when can we submit the bot?",
+      "answer": "You should check the schedule as they have the dates when submissions will be locked. After submissions are locked, you may switch between the multiple bots you have submitted, but you can not submit a new bot."
+    },
+    {
+      "question": "How often is the leaderboard updated?",
+      "answer": "We conduct Ranked Matches between players with similar strength every 2 hours. This updates the leaderboard."
+    },
+    {
+      "question": "What are scrimmages?",
+      "answer": "Scrimmages are sample matches where you may challenge another player or yourself and see how your bot performs. Scrimmages do not count for the leaderboard."
+    },
+    {
+      "question": "Which tournaments give prizes and what is the role of ranked matches?",
+      "answer": "Prizes are given for the Mid-Season and the Final Tournament. The Ranked Matches are used to provide seeding for the tournaments. The tournaments are double elimination tournaments, and byes (which depend on the seeding, which depends on Leaderboard rankings) allow you to skip rounds and face an easier competitor."
+    },
+    {
+      "question": "I have more questions, where can I ask them?",
+      "answer": "You can ask more questions through our Discord https://discord.gg/uakrHEcAaN."
+    },
   ]
 }
