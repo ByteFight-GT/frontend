@@ -2,22 +2,42 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
 
+// Protected sub-pages under /compete/[competition]/ that require authentication.
+const PROTECTED_COMPETE_SUB_PATHS = ["/submissions", "/join-team", "/team", "/queue"];
+
+// Top-level routes that require authentication.
+const PROTECTED_ROUTE_PREFIXES = ["/profile", "/settings", "/private", "/queue", "/admin"];
+
+function isAuthRequired(pathname: string): boolean {
+  // The compete landing page (/compete/[comp]) is public,
+  // but sub-pages like /submissions, /join-team, /team require auth.
+  const competeSubPageMatch = pathname.match(/^\/compete\/[^/]+(\/.*)/);
+  if (competeSubPageMatch) {
+    const subPath = competeSubPageMatch[1];
+    return PROTECTED_COMPETE_SUB_PATHS.some(p => subPath.startsWith(p));
+  }
+
+  // Non-compete protected routes
+  return PROTECTED_ROUTE_PREFIXES.some(prefix => pathname.startsWith(prefix));
+}
+
 export async function updateSession(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
   if (isGoAuth) {
     const token = request.cookies.get(GOAUTH_JWT_COOKIE)?.value;
-    if (
-      !token &&
-      !request.nextUrl.pathname.startsWith("/login") &&
-      !request.nextUrl.pathname.startsWith("/auth")
-    ) {
+
+    // Redirect authenticated users from / to /compete/bf2026
+    if (token && pathname === "/") {
       const url = request.nextUrl.clone();
-      url.pathname = "/login";
+      url.pathname = "/compete/bf2026";
       return NextResponse.redirect(url);
     }
 
-    if (token && request.nextUrl.pathname === "/") {
+    // Redirect unauthenticated users to /login only for protected routes
+    if (!token && isAuthRequired(pathname)) {
       const url = request.nextUrl.clone();
-      url.pathname = "/compete/bf2026";
+      url.pathname = "/login";
       return NextResponse.redirect(url);
     }
 
@@ -63,10 +83,9 @@ export async function updateSession(request: NextRequest) {
 
   if (
     !user &&
-    !request.nextUrl.pathname.startsWith("/login") &&
-    !request.nextUrl.pathname.startsWith("/auth")
+    isAuthRequired(request.nextUrl.pathname)
   ) {
-    // no user, potentially respond by redirecting the user to the login page
+    // no user on a protected route, redirect to login
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
