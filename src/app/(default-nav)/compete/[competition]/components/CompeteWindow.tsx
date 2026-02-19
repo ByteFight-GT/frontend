@@ -1,23 +1,23 @@
-// app/compete/[competition]/components/SCPSidebarWrapper.tsx
+// app/compete/[competition]/components/CompeteSidebarWrapper.tsx
 "use client";
 
 import { useState, ReactNode } from "react";
-import { SCPSidebar } from "./SCPSidebar";
-import { SCPMobileHeader } from "./SCPMobileHeader";
+import { CompeteSidebar } from "./CompeteSidebar";
+import { CompeteMobileHeader } from "./CompeteMobileHeader";
 import { SessionInfo } from "@/api/get";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-type SCPWindowProps = {
+type CompeteWindowProps = {
   competitionMap: Record<string, string>;
   children: ReactNode;
   session: SessionInfo;
 };
 
-export function SCPWindow({
+export function CompeteWindow({
   competitionMap,
   children,
   session,
-}: SCPWindowProps) {
+}: CompeteWindowProps) {
   const [collapsed, setCollapsed] = useState(false);
 
   const isMobile = useIsMobile();
@@ -29,12 +29,12 @@ export function SCPWindow({
     }>
       
       {isMobile?
-        <SCPMobileHeader
+        <CompeteMobileHeader
           competitionMap={competitionMap}
           session={session}
         />
       :
-        <SCPSidebar
+        <CompeteSidebar
           competitionMap={competitionMap}
           collapsed={collapsed}
           setCollapsed={setCollapsed}

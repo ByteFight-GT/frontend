@@ -41,15 +41,15 @@ const COMPETITOR_SIDEBAR_LINKS = {
   "Submissions": { href: "submissions", icon: <UploadIcon /> },
 };
 
-type SCPMobileHeaderProps = {
+type CompeteMobileHeaderProps = {
   competitionMap: Record<string, string>;
   session: SessionInfo;
 };
 
-export const SCPMobileHeader = ({
+export const CompeteMobileHeader = ({
   competitionMap,
   session,
-}: SCPMobileHeaderProps) => {
+}: CompeteMobileHeaderProps) => {
   const competition = useCompetition();
   const competitionSlug = competition.slug;
   const segment = useSelectedLayoutSegment();

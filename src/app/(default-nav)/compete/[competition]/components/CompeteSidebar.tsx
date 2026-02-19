@@ -54,7 +54,7 @@ type CompetePageSidebarProps = {
   session: SessionInfo;
 };
 
-export const SCPSidebar = ({
+export const CompeteSidebar = ({
   competitionMap,
   collapsed,
   setCollapsed,
@@ -123,7 +123,7 @@ export const SCPSidebar = ({
       </DropdownMenu>
 
       {GENERAL_SIDEBAR_LINKS.map((link) => (
-        <SCPSidebarLink
+        <CompeteSidebarLink
           key={link.href}
           href={`/compete/${competitionSlug}/${link.href}`}
           name={link.name}
@@ -151,7 +151,7 @@ export const SCPSidebar = ({
             </div>
           ) : hasTeam(competitionSlug) ? (
             COMPETITOR_SIDEBAR_LINKS.map((link) => (
-              <SCPSidebarLink
+              <CompeteSidebarLink
                 key={link.href}
                 href={`/compete/${competitionSlug}/${link.href}`}
                 name={link.name}
@@ -161,7 +161,7 @@ export const SCPSidebar = ({
               />
             ))
           ) : (
-            <SCPSidebarLink
+            <CompeteSidebarLink
               key={"join"}
               href={`/compete/${competitionSlug}/join-team`}
               name={"Create/Join Team"}
@@ -173,7 +173,7 @@ export const SCPSidebar = ({
         </>
       ) : (
         <>
-          <SCPSidebarLink
+          <CompeteSidebarLink
             key={"login"}
             href={`/login`}
             name={"Login to play!"}
@@ -194,7 +194,7 @@ export const SCPSidebar = ({
   );
 };
 
-type SCPSidebarLinkProps = {
+type CompeteSidebarLinkProps = {
   href: string;
   name: string;
   icon: React.ReactNode;
@@ -202,13 +202,13 @@ type SCPSidebarLinkProps = {
   collapsed: boolean;
 };
 
-const SCPSidebarLink = ({
+const CompeteSidebarLink = ({
   href,
   name,
   icon,
   active,
   collapsed,
-}: SCPSidebarLinkProps) => {
+}: CompeteSidebarLinkProps) => {
   return (
     <Link
       href={href}

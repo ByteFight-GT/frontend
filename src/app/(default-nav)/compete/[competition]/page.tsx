@@ -2,7 +2,7 @@
 
 import { useCompetition } from "./components/CompetitionProvider";
 
-export default function SCPOverview() {
+export default function CompeteOverview() {
   const competitionData = useCompetition();
 
   return (

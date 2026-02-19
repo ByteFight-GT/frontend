@@ -1,17 +1,17 @@
 import { GenericPage } from "@/components/generic-page";
-import { SCPWindow } from "./components/SCPWindow";
+import { CompeteWindow } from "./components/CompeteWindow";
 import { CompetitionProvider } from "./components/CompetitionProvider";
 import { getCompetitionBySlug, getAllCompetitions } from "@/api/bytefight";
 import { getSession } from "@/api/get";
 import "./layout.css";
 
-type SCPLayoutProps = {
+type CompeteLayoutProps = {
   children: React.ReactNode;
   // Params must be a Promise in Next.js 15+
   params: Promise<{ competition: string }>;
 };
 
-export default async function SCPLayout({ children, params }: SCPLayoutProps) {
+export default async function CompeteLayout({ children, params }: CompeteLayoutProps) {
   // 1. Await the params first
   const { competition } = await params;
 
@@ -32,9 +32,9 @@ export default async function SCPLayout({ children, params }: SCPLayoutProps) {
       titleEle={competitionData?.name ?? "Competition"}
     >
       <CompetitionProvider competition={competitionData}>
-        <SCPWindow competitionMap={competitionMap} session={session}>
+        <CompeteWindow competitionMap={competitionMap} session={session}>
           {children}
-        </SCPWindow>
+        </CompeteWindow>
       </CompetitionProvider>
     </GenericPage>
   );
