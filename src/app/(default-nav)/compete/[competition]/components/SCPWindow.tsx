@@ -3,7 +3,9 @@
 
 import { useState, ReactNode } from "react";
 import { SCPSidebar } from "./SCPSidebar";
+import { SCPMobileHeader } from "./SCPMobileHeader";
 import { SessionInfo } from "@/api/get";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 type SCPWindowProps = {
   competitionMap: Record<string, string>;
@@ -18,16 +20,29 @@ export function SCPWindow({
 }: SCPWindowProps) {
   const [collapsed, setCollapsed] = useState(false);
 
-  return (
-    <div className={`scp-container ${collapsed ? "collapsed" : ""}`}>
-      <SCPSidebar
-        competitionMap={competitionMap}
-        collapsed={collapsed}
-        setCollapsed={setCollapsed}
-        session={session}
-      />
+  const isMobile = useIsMobile();
 
-      <div className="scp-content">{children}</div>
+  return (
+    <div className={
+      isMobile? "compete-container-mobile" :
+      `compete-container ${collapsed ? "collapsed" : ""}`
+    }>
+      
+      {isMobile?
+        <SCPMobileHeader
+          competitionMap={competitionMap}
+          session={session}
+        />
+      :
+        <SCPSidebar
+          competitionMap={competitionMap}
+          collapsed={collapsed}
+          setCollapsed={setCollapsed}
+          session={session}
+        />
+      }
+
+      <div className="compete-content">{children}</div>
     </div>
   );
 }
