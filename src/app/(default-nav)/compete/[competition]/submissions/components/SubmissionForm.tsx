@@ -59,31 +59,32 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
     setIsUploading(true);
     setError(null);
 
-    toast.promise(
-      async () => {
-        const dto : UploadSubmissionDto = {
-          file:file,
-          description: "Description here", 
-          isAutoSet: currentCheck
-        }
-        await uploadSubmission(
-          team.uuid,
-          dto, 
-          );
-        setIsDialogOpen(false);
-        router.push(`/compete/${competition.slug}/submissions`);
-      },
-      {
-        success: "Uploaded submission",
-        error: (e) => {
-          console.error("Error uploading submission:", error, "/", e);
-          return "Failed to upload submission. Please try again.";
+    try {
+      await toast.promise(
+        async () => {
+          const dto: UploadSubmissionDto = {
+            file: file,
+            description: "Description here",
+            isAutoSet: currentCheck,
+          };
+          await uploadSubmission(team.uuid, dto);
+          setIsDialogOpen(false);
+          router.push(`/compete/${competition.slug}/submissions`);
         },
-      },
-    );
+        {
+          success: "Uploaded submission",
+          error: (e) => {
+            console.error("Error uploading submission:", error, "/", e);
+            return "Failed to upload submission. Please try again.";
+          },
+        },
+      );
 
-    setIsUploading(false);
-    mutate("/api/v1/submission/team");
+      await mutate(["submissions", team.uuid]);
+      await mutate(["submission-status", team.uuid]);
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   const handleCancel = () => {

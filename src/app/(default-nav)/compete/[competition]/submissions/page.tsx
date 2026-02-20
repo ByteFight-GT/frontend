@@ -2,12 +2,13 @@
 
 import { SubmissionForm } from "./components/SubmissionForm";
 import { SubmissionHistory } from "./components/SubmissionHistory";
+import { SubmissionStorageUsage } from "./components/SubmissionStorageUsage";
 import { getSession } from "@/api/get";
 
 import "./page.css";
 
 import { redirect } from "next/navigation";
-import { getMyCompetitionTeam } from "@/api/bytefight";
+import { getMyCompetitionTeam, getTeamSubmissionStatus } from "@/api/bytefight";
 import {
   SelfTeamDto,
   SelfTeamDtoType,
@@ -57,6 +58,8 @@ export default async function SubmissionPage({
     redirect(`/compete/${competition}/join-team`);
   }
 
+  const submissionStatus = await getTeamSubmissionStatus(team.uuid);
+
   return (
     <div>
       <div className="flex items-center gap-4 flex-wrap">
@@ -65,6 +68,10 @@ export default async function SubmissionPage({
           className="w-64"
           placeholder="Search for a submission..."
           initialValue={q ?? ""}
+        />
+        <SubmissionStorageUsage
+          teamUuid={team.uuid}
+          initialStatus={submissionStatus}
         />
       </div>
       <br />
