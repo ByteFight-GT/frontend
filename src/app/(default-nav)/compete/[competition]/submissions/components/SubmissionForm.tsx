@@ -24,6 +24,7 @@ import { SessionInfo } from "@/api/get";
 import { SelfTeamDto, UploadSubmissionDto } from "@/api/model";
 import Link from "next/link";
 import { useCompetition } from "../../components/CompetitionProvider";
+import { ApiError } from "@/app/types/api-error";
 
 type SubmissionFormProps = {
   session: SessionInfo;
@@ -40,11 +41,11 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0] || null;
-    const maxFileSize = 50 * 1000 * 1000;
+    const maxFileSize = 200 * 1000 * 1000;
 
     if (uploadedFile) {
       if (uploadedFile.size > maxFileSize) {
-        setError("The file is too large. Maximum allowed size is 50 MB.");
+        setError("The file is too large. Maximum allowed size is 1 GB.");
         setFile(null);
       } else {
         setError(null);
@@ -75,7 +76,11 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
           success: "Uploaded submission",
           error: (e) => {
             console.error("Error uploading submission:", error, "/", e);
-            return "Failed to upload submission. Please try again.";
+            if (e instanceof ApiError) {
+              return e.problem?.detail;
+            } else {
+              return "Failed to upload submission. Please try again.";
+            }
           },
         },
       );
@@ -123,7 +128,7 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
             </DialogHeader>
             <div className="grid w-full items-center gap-1.5">
               <Label htmlFor="submission">
-                Upload a zip file for submission (50MB max file size)
+                Upload a zip file for submission (200MB max file size)
               </Label>
               <Input
                 id="submission"
