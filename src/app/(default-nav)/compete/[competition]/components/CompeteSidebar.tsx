@@ -15,26 +15,19 @@ import {
   TrophyIcon,
   UploadIcon,
   UsersRoundIcon,
-  ChevronsLeft,
-  ChevronsRight,
   TimerIcon,
   UserIcon,
-  Trophy,
+  SidebarCloseIcon,
+  SidebarOpenIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { SessionInfo } from "@/api/get";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
-import {
-  Select,
-  SelectTrigger,
-  SelectContent,
-  SelectValue,
-  SelectItem,
-} from "@radix-ui/react-select";
 import { useRouter } from "next/navigation";
 import { useCompetition } from "./CompetitionProvider";
+import { Button } from "@/components/ui/button";
 
 const GENERAL_SIDEBAR_LINKS = [
   { href: "", name: "Overview", icon: <HomeIcon /> },
@@ -57,11 +50,11 @@ const COMPETITOR_SIDEBAR_LINKS = [
 type CompetePageSidebarProps = {
   competitionMap: Record<string, string>;
   collapsed: boolean;
-  setCollapsed: (collapsed: boolean) => void;
+  setCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   session: SessionInfo;
 };
 
-export const SCPSidebar = ({
+export const CompeteSidebar = ({
   competitionMap,
   collapsed,
   setCollapsed,
@@ -72,21 +65,17 @@ export const SCPSidebar = ({
   const segment = useSelectedLayoutSegment();
   const router = useRouter();
 
-  const { fetchTeam, getTeam, hasTeam, teamIsLoading } = useTeamStore();
-  useEffect(() => {
+  const { fetchTeam, hasTeam, teamIsLoading } = useTeamStore();
+  React.useEffect(() => {
     fetchTeam(competitionSlug); // fetch for this competition
   }, [competitionSlug, fetchTeam]);
 
   return (
-    <div className={`scp-sidebar ${collapsed ? "collapsed" : ""}`}>
-      {/* Collapse toggle */}
-      <button
-        onClick={() => setCollapsed(!collapsed)}
-        className="collapse-btn"
-        aria-label="Toggle sidebar"
-      >
-        {collapsed ? <ChevronsRight /> : <ChevronsLeft />}
-      </button>
+    <div className={`compete-sidebar ${collapsed ? "collapsed" : ""}`}>
+
+      <Button variant="ghost" size="iconsm" onClick={() => setCollapsed(prev => !prev)}>
+        {collapsed? <SidebarOpenIcon /> : <SidebarCloseIcon />}
+      </Button>
 
       {/* Competition Selector */}
 
@@ -96,7 +85,7 @@ export const SCPSidebar = ({
             type="button"
             title={collapsed ? "Change competition" : undefined}
             className={`
-        scp-sidebar-link 
+        compete-sidebar-link 
         bg-[rgb(10,10,10)] hover:bg-zinc-900 transition-colors rounded-md flex items-center
         ${collapsed ? "collapsed" : ""}
       `}
@@ -117,7 +106,7 @@ export const SCPSidebar = ({
           side="right"
           align="start"
           sideOffset={8}
-          className="bg-black border border-zinc-800 shadow-lg min-w-48"
+          className="shadow-lg min-w-48"
         >
           {Object.entries(competitionMap).map(([slug, name]) => (
             <DropdownMenuItem
@@ -134,7 +123,7 @@ export const SCPSidebar = ({
       </DropdownMenu>
 
       {GENERAL_SIDEBAR_LINKS.map((link) => (
-        <SCPSidebarLink
+        <CompeteSidebarLink
           key={link.href}
           href={`/compete/${competitionSlug}/${link.href}`}
           name={link.name}
@@ -150,7 +139,7 @@ export const SCPSidebar = ({
         <>
           {teamIsLoading ? (
             // Placeholder while loading
-            <div className={`scp-sidebar-link ${collapsed ? "collapsed" : ""}`}>
+            <div className={`compete-sidebar-link ${collapsed ? "collapsed" : ""}`}>
               <span className="icon">
                 <div className="w-5 h-5 bg-zinc-700 rounded animate-pulse" />
               </span>
@@ -162,7 +151,7 @@ export const SCPSidebar = ({
             </div>
           ) : hasTeam(competitionSlug) ? (
             COMPETITOR_SIDEBAR_LINKS.map((link) => (
-              <SCPSidebarLink
+              <CompeteSidebarLink
                 key={link.href}
                 href={`/compete/${competitionSlug}/${link.href}`}
                 name={link.name}
@@ -172,7 +161,7 @@ export const SCPSidebar = ({
               />
             ))
           ) : (
-            <SCPSidebarLink
+            <CompeteSidebarLink
               key={"join"}
               href={`/compete/${competitionSlug}/join-team`}
               name={"Create/Join Team"}
@@ -184,7 +173,7 @@ export const SCPSidebar = ({
         </>
       ) : (
         <>
-          <SCPSidebarLink
+          <CompeteSidebarLink
             key={"login"}
             href={`/login`}
             name={"Login to play!"}
@@ -205,7 +194,7 @@ export const SCPSidebar = ({
   );
 };
 
-type SCPSidebarLinkProps = {
+type CompeteSidebarLinkProps = {
   href: string;
   name: string;
   icon: React.ReactNode;
@@ -213,17 +202,17 @@ type SCPSidebarLinkProps = {
   collapsed: boolean;
 };
 
-const SCPSidebarLink = ({
+const CompeteSidebarLink = ({
   href,
   name,
   icon,
   active,
   collapsed,
-}: SCPSidebarLinkProps) => {
+}: CompeteSidebarLinkProps) => {
   return (
     <Link
       href={href}
-      className={`scp-sidebar-link ${active ? "active" : ""} ${
+      className={`compete-sidebar-link ${active ? "active" : ""} ${
         collapsed ? "collapsed" : ""
       }`}
       title={collapsed ? name : undefined}
