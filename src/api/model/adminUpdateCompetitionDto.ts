@@ -7,6 +7,7 @@
 
 export interface AdminUpdateCompetitionDto {
   allowCreateTeam?: boolean;
+  allowEditTeamName?: boolean;
   allowJoinTeam?: boolean;
   allowLeaveTeam?: boolean;
   allowNewSubmission?: boolean;

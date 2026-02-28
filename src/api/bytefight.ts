@@ -18,6 +18,7 @@ import type {
   AdminListGameMatchesParams,
   AdminListLaddersParams,
   AdminListSubmissionsParams,
+  AdminListTeamMembersParams,
   AdminListTeamsParams,
   AdminSubmissionDto,
   AdminTeamDto,
@@ -27,6 +28,7 @@ import type {
   AggregateTeamStatsDto,
   CheckPublicUsernameAvailability200,
   CompetitionDto,
+  CreateMatchDto,
   DownloadLinkDto,
   DownloadParams,
   GameMatchDto,
@@ -39,9 +41,10 @@ import type {
   PagedModelAdminCompetitionDto,
   PagedModelAdminGameMatchDto,
   PagedModelAdminLadderDto,
+  PagedModelAdminPlayerDto,
   PagedModelAdminSubmissionDto,
   PagedModelAdminTeamDto,
-  PagedModelAdminUserDto,
+  PagedModelAdminUserWithPlayerDto,
   PagedModelGameMatchDto,
   PagedModelPublicTeamDto,
   Ping200,
@@ -56,6 +59,7 @@ import type {
   SelfUserDto,
   SetSubmissionDto,
   SubmissionDto,
+  SubmissionStatusDto,
   SupabaseMagicLink,
   TeamGlickoHistoryDto,
   TeamSettingsDto,
@@ -459,6 +463,40 @@ export const adminCreateTeam = async (
 };
 
 /**
+ * @summary REST endpoint to list team members
+ */
+export const getAdminListTeamMembersUrl = (
+  params: AdminListTeamMembersParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/team-member?${stringifiedParams}`
+    : `/api/v1/admin/team-member`;
+};
+
+export const adminListTeamMembers = async (
+  params: AdminListTeamMembersParams,
+  options?: RequestInit,
+): Promise<PagedModelAdminPlayerDto> => {
+  return orvalServerMutator<PagedModelAdminPlayerDto>(
+    getAdminListTeamMembersUrl(params),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
  * @summary REST endpoint to get a team
  */
 export const getAdminGetTeamUrl = (id: number) => {
@@ -517,8 +555,8 @@ export const getAdminListAllUsersUrl = (params: AdminListAllUsersParams) => {
 export const adminListAllUsers = async (
   params: AdminListAllUsersParams,
   options?: RequestInit,
-): Promise<PagedModelAdminUserDto> => {
-  return orvalServerMutator<PagedModelAdminUserDto>(
+): Promise<PagedModelAdminUserWithPlayerDto> => {
+  return orvalServerMutator<PagedModelAdminUserWithPlayerDto>(
     getAdminListAllUsersUrl(params),
     {
       ...options,
@@ -643,6 +681,22 @@ export const getMyCompetitionTeam = async (
       method: "GET",
     },
   );
+};
+
+export const getCreateGameMatchUrl = () => {
+  return `/api/v1/game-match`;
+};
+
+export const createGameMatch = async (
+  createMatchDto: CreateMatchDto,
+  options?: RequestInit,
+): Promise<GameMatchDto> => {
+  return orvalServerMutator<GameMatchDto>(getCreateGameMatchUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(createMatchDto),
+  });
 };
 
 export const getUploadGameMatchFileUrl = () => {
@@ -1166,6 +1220,50 @@ export const uploadSubmission = async (
     method: "POST",
     body: formData,
   });
+};
+
+/**
+ * @summary Get status of your current submissions (e.g. amount of storage space used)
+ */
+export const getGetTeamSubmissionStatusUrl = (teamUuid: string) => {
+  return `/api/v1/submission/team/${teamUuid}/status`;
+};
+
+export const getTeamSubmissionStatus = async (
+  teamUuid: string,
+  options?: RequestInit,
+): Promise<SubmissionStatusDto> => {
+  return orvalServerMutator<SubmissionStatusDto>(
+    getGetTeamSubmissionStatusUrl(teamUuid),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Deletes a team's submission
+ */
+export const getDeleteSubmissionUrl = (
+  teamUuid: string,
+  submissionUuid: string,
+) => {
+  return `/api/v1/submission/team/${teamUuid}/${submissionUuid}`;
+};
+
+export const deleteSubmission = async (
+  teamUuid: string,
+  submissionUuid: string,
+  options?: RequestInit,
+): Promise<void> => {
+  return orvalServerMutator<void>(
+    getDeleteSubmissionUrl(teamUuid, submissionUuid),
+    {
+      ...options,
+      method: "DELETE",
+    },
+  );
 };
 
 /**

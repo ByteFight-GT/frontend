@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function SCPQueue() {
+export default function CompeteQueue() {
   return (
     <div>
       <h1>Queue page!</h1>
