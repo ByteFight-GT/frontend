@@ -14,7 +14,7 @@ const loggedOutMobileNav = [
 	// { label: 'Leaderboard', href: '/leaderboard' },
 	// { label: "Schedule", href: "/schedule" },
 	{ label: "Devs", href: "/devs" },
-	//{ label: "Past Years", href: "/past_years" },
+	{ label: "Past Years", href: "/past_years" },
 	{ label: "FAQ", href: "/faq" },
 	{ label: 'Feature Request', href: 'https://forms.gle/5twBt8aSgbg7UDSY8' },
 	{ label: 'Instagram', href: 'https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr' },

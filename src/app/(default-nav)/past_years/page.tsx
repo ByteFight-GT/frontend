@@ -99,11 +99,11 @@ export default function PastYears() {
 
               {/* Download buttons (game.zip, sample_agent.zip) — before Tournament Videos */}
               {entry.competition_code_name && (
-                <div className="flex flex-row justify-between items-center w-full gap-4 pt-4 border-t border-border">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center items-stretch w-full gap-3 pt-4 border-t border-border">
                   <Button
                     asChild
                     variant="outline"
-                    className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
+                    className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
                   >
                     <a
                       href={`/past_years/${entry.competition_code_name}/game.zip`}
@@ -116,7 +116,7 @@ export default function PastYears() {
                   <Button
                     asChild
                     variant="outline"
-                    className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
+                    className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
                   >
                     <a
                       href={`/past_years/${entry.competition_code_name}/sample_agent.zip`}
