@@ -1068,7 +1068,7 @@ export const searchTeam = async (
  * @summary Get a teams stats for all ladders
  */
 export const getGetAggregateTeamStatsByUuidUrl = (teamUuid: string) => {
-  return `/api/v1/public/team-stats/${teamUuid}/`;
+  return `/api/v1/public/team-stats/${teamUuid}`;
 };
 
 export const getAggregateTeamStatsByUuid = async (
