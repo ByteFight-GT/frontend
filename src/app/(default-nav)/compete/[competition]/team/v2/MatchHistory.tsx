@@ -311,19 +311,22 @@ export function MatchHistoryCard({
     // ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
     case "team_a_win":
       thisTeamResult =
-        match.reason == GameMatchDtoReason.validation ||
         match.teamAUuid == thisTeamUuid
           ? "WON"
           : "LOST";
       break;
     case "team_b_win":
       thisTeamResult =
-        match.reason != GameMatchDtoReason.validation &&
         match.teamBUuid == thisTeamUuid
           ? "WON"
           : "LOST";
       break;
-
+    case "submission_valid":
+      thisTeamResult = "WON"
+      break;
+    case "submission_invalid":
+      thisTeamResult = "LOST";
+      break;
     default:
       thisTeamResult = "UNKNOWN";
   }
