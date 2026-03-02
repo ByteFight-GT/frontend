@@ -1,11 +1,11 @@
 import { TeamGlickoHistoryDto } from "@/api/model";
 
 export const MATCH_TYPES = {
-  'ALL': "All",
-  'LADDER': "Ladder",
-  'TOURNAMENT': "Tournament",
-  'VALIDATION': "Validation",
-  'SCRIMMAGE': "Scrimmage"
+  'all': "all",
+  'matchmaking': "matchmaking",
+  'tournament': "tournament",
+  'validation': "validation",
+  'scrimmage': "scrimmage"
 } as const;
 export type MatchType_t = keyof typeof MATCH_TYPES;
 

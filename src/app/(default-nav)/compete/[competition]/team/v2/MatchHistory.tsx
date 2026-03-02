@@ -32,22 +32,22 @@ import { GameMatchDto, GameMatchDtoReason } from "@/api/model";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
 import { useCompetition } from "../../components/CompetitionProvider";
-const matchTypeToReasonMap: Record<
-  MatchType_t,
-  GameMatchDtoReason | undefined
-> = {
-  ALL: undefined, // undefined for "ALL"
-  LADDER: "matchmaking",
-  TOURNAMENT: "tournament",
-  VALIDATION: "validation",
-  SCRIMMAGE: "scrimmage",
-};
+// const matchTypeToReasonMap: Record<
+//   MatchType_t,
+//   GameMatchDtoReason | undefined
+// > = {
+//   ALL: undefined, // undefined for "ALL"
+//   LADDER: "matchmaking",
+//   TOURNAMENT: "tournament",
+//   VALIDATION: "validation",
+//   SCRIMMAGE: "scrimmage",
+// };
 
-function getSearchGameMatchesReason(
-  filterMatchType: MatchType_t,
-): GameMatchDtoReason | undefined {
-  return matchTypeToReasonMap[filterMatchType];
-}
+// function getSearchGameMatchesReason(
+//   filterMatchType: MatchType_t,
+// ): GameMatchDtoReason | undefined {
+//   return matchTypeToReasonMap[filterMatchType];
+// }
 
 const PAGE_SIZE = 20;
 
@@ -74,7 +74,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     React.useState<string>("");
 
   const [filterMatchType, setFilterMatchType] =
-    React.useState<MatchType_t>("ALL");
+    React.useState<MatchType_t>("all");
   const [filterMap, setFilterMap] = React.useState<Map_t | "">("");
 
   const computeSwrKey = React.useCallback(() => {
@@ -86,6 +86,8 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     () => setSwrKey(computeSwrKey()),
     [filterMatchType, filterMap, filterOtherTeam, teamUuid, computeSwrKey],
   );
+
+
 
   const {
     data: matchData,
@@ -106,10 +108,27 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     }
   }, [matchData]);
 
+  // filter matchdata client-side for now until we develop the necessary stuff on webserver
+  const filteredMatches = React.useMemo(() => {
+  if (!matchData?.content) return [];
+
+  return matchData.content.filter((match: GameMatchDto) => {
+    const typeMatch = filterMatchType === "all" || match.reason === filterMatchType;
+
+    const opponentTeamName =
+      match.teamAUuid === teamUuid ? match.teamBName : match.teamAName;
+    
+    const teamMatch =
+      filterOtherTeam === "" ||
+      opponentTeamName.toLowerCase().includes(filterOtherTeam.toLowerCase());
+
+    return typeMatch && teamMatch;
+  });
+}, [matchData, filterMatchType, filterOtherTeam, teamUuid]);
   function handleClearFilters(): void {
     if (
       !filterOtherTeam &&
-      (!filterMatchType || filterMatchType === "ALL") &&
+      (!filterMatchType || filterMatchType === "all") &&
       !filterMap
     ) {
       // alr cleared
@@ -118,7 +137,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
 
     setFilterOtherTeam("");
     _setFilterOtherTeamInputValue("");
-    setFilterMatchType("ALL");
+    setFilterMatchType("all");
     setFilterMap("");
   }
 
@@ -187,7 +206,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             <SelectContent>
               {Object.entries(MATCH_TYPES).map(([key, value]) => (
                 <SelectItem key={key} value={key}>
-                  {value}
+                  {key}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -223,11 +242,14 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
         /* else */ <div
           ref={tableContainerRef}
           className="w-full overflow-x-auto"
-        >
-          {matchData?.content && matchData.content.length > 0 ? (
+        > 
+          {
+            // switch to using filteredmatches instead of matchdata.content
+          //matchData?.content && matchData.content.length > 0 ? (
+          filteredMatches.length > 0 ? (
             <table className="match-history-table">
               <tbody>
-                {matchData.content.map((match: GameMatchDto) => (
+                {filteredMatches.map((match: GameMatchDto) => (
                   <MatchHistoryCard
                     key={match.uuid}
                     match={match}
