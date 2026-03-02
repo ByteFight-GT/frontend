@@ -105,7 +105,7 @@ export default function Hero() {
 			className="flex gap-4 flex-wrap items-center justify-center mt-8"
 			variants={fadeUpVariants}>
 				<Button text="Register" variant="primary" href="/signup" />
-				<Button text="More Info" variant="secondary" href="/competitions/Snake" />
+				<Button text="More Info" variant="secondary" href="/compete/bf2026" />
 			</motion.div>
 		</motion.div>
 	);

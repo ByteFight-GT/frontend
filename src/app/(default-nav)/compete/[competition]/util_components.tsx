@@ -77,7 +77,7 @@ export function ManageSubmissionButton({
   if (hasSubmission) {
     return (
       <Button asChild variant="outline">
-        <Link href={`/competitions/${competition.slug}/submission`}>
+        <Link href={`/compete/${competition.slug}/submission`}>
           View Submission
         </Link>
       </Button>
