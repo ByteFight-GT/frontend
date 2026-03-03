@@ -11,22 +11,39 @@ jobs:
     steps:
       - name: Checkout Frontend
         uses: actions/checkout@v4
+        # Let this step use the default token for the frontend repo
 
-      - name: Force HTTPS with x-access-token
+      - name: 🚨 Verify Token Presence (Diagnostic)
+        env:
+          MY_TOKEN: ${{ secrets.gamerenderer_ACCESS_TOKEN }}
         run: |
-          # 1. Clear any global 'insteadOf' that might be lingering on the self-hosted runner
-          git config --global --remove-section url."https://github.com/" || true
-          
-          # 2. Add the robust redirection including the 'x-access-token' username
-          # This specifically catches the SSH URL and swaps it for the token URL
-          git config --global url."https://x-access-token:${{ secrets.gamerenderer_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git".insteadOf "git@github.com:ByteFight-GT/gamerenderer.git"
+          if [ -z "$MY_TOKEN" ]; then
+            echo "::error::THE SECRET IS EMPTY! GitHub Actions cannot see 'gamerenderer_ACCESS_TOKEN'."
+            echo "Please check if it's an Environment Secret or Repository Secret."
+            exit 1
+          else
+            echo "✅ Secret successfully loaded into the runner! (Length: ${#MY_TOKEN})"
+          fi
 
-          # 3. Nuke the submodule state to start fresh
-          # Self-hosted runners often have 'locked' config files from failed runs
+      - name: Clean Runner State
+        run: |
+          # Force clean the corrupted submodule state from previous failed runs
           git submodule deinit -f . || true
           rm -rf .git/modules/src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
+          rm -rf "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
+
+      - name: Inject Token & Update Submodule
+        run: |
+          # 1. Swap SSH to HTTPS directly in the .gitmodules file
+          sed -i 's|git@github.com:ByteFight-GT/gamerenderer.git|https://github.com/ByteFight-GT/gamerenderer.git|g' .gitmodules
           
-          # 4. Pull the submodule
+          # 2. Sync the new HTTPS URL to Git's internal config
+          git submodule sync
+          
+          # 3. Apply the authorization header securely (bypasses URL injection issues)
+          git config http.https://github.com/ByteFight-GT/gamerenderer.git.extraheader "AUTHORIZATION: basic $(echo -n "x-access-token:${{ secrets.gamerenderer_ACCESS_TOKEN }}" | base64 -w 0)"
+          
+          # 4. Pull the code
           git submodule update --init --recursive
 
       - name: Copy env file
