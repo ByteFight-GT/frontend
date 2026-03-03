@@ -11,20 +11,22 @@ jobs:
     steps:
       - name: Checkout Frontend
         uses: actions/checkout@v4
-        # No 'token' here because it doesn't have access to frontend
 
-      - name: Force Git to use HTTPS Token for Submodule
+      - name: Force HTTPS with x-access-token
         run: |
-          # 1. This global config intercepts the SSH URL from .gitmodules 
-          # and replaces it with the Token URL before the clone starts.
-          git config --global url."https://x-access-token:${{ secrets.gamerenderer_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git".insteadOf "git@github.com:ByteFight-GT/gamerenderer.git"
+          # 1. Clear any global 'insteadOf' that might be lingering on the self-hosted runner
+          git config --global --remove-section url."https://github.com/" || true
           
-          # 2. Clean up any failed state from the self-hosted runner
+          # 2. Add the robust redirection including the 'x-access-token' username
+          # This specifically catches the SSH URL and swaps it for the token URL
+          git config --global url."https://x-access-token:${{ secrets.gamerenderer_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git".insteadOf "git@github.com:ByteFight-GT/gamerenderer.git"
+
+          # 3. Nuke the submodule state to start fresh
+          # Self-hosted runners often have 'locked' config files from failed runs
           git submodule deinit -f . || true
           rm -rf .git/modules/src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
           
-          # 3. Standard Init and Update
-          # Because of step 1, this will now use HTTPS instead of SSH
+          # 4. Pull the submodule
           git submodule update --init --recursive
 
       - name: Copy env file
