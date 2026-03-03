@@ -10,13 +10,21 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Use the default token for the main repo
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Configure Git for Private Submodule
+      - name: Force Submodule to HTTPS with PAT
         run: |
-          git config --global url."https://x-access-token:${{ secrets.GH_PAT }}@github.com/ByteFight-GT/gamerenderer.git".insteadOf "https://github.com/ByteFight-GT/gamerenderer.git"
-
-      - name: Update Submodules
-        run: |
+          # 1. Initialize the submodule entry
+          git submodule init
+          
+          # 2. Overwrite the SSH URL with the HTTPS URL + PAT
+          # This forces Git to ignore the 'git@github.com' path and use the token instead
+          git config submodule."src/app/(default-nav)/compete/[competition]/match/renderer_bf2026".url "https://x-access-token:${{ secrets.GH_PAT }}@github.com/ByteFight-GT/gamerenderer.git"
+          
+          # 3. Sync and Update
+          git submodule sync
           git submodule update --init --recursive
 
       - name: Copy env file
