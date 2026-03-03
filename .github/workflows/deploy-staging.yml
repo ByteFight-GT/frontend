@@ -9,21 +9,25 @@ jobs:
     runs-on: self-hosted
 
     steps:
-      - name: Clean runner state
-        run: |
-          # Remove the old submodule directory and the cached git modules
-          rm -rf .git/modules/src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
-          rm -rf src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
 
       - uses: actions/checkout@v4
 
       - name: Force Submodule to HTTPS with PAT
         run: |
+          # 1. Unregister the submodule from the local git config if it exists
+          git submodule deinit -f "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026" || true
+          
+          # 2. Remove the cached module directory on the runner's disk
+          rm -rf .git/modules/src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
+          
+          # 3. Initialize fresh
           git submodule init
           
-          # Use quotes around the submodule name to handle the brackets safely in the shell
+          # 4. Overwrite with HTTPS URL + PAT
+          # Use double quotes to ensure the shell handles [competition] correctly
           git config submodule."src/app/(default-nav)/compete/[competition]/match/renderer_bf2026".url "https://x-access-token:${{ secrets.GH_PAT }}@github.com/ByteFight-GT/gamerenderer.git"
           
+          # 5. Sync and Pull
           git submodule sync
           git submodule update --init --recursive
 
