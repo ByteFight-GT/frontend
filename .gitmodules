@@ -1,3 +1,3 @@
 [submodule "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"]
 	path = src/app/(default-nav)/compete/[competition]/match/renderer_bf2026
-	url = ../gamerenderer.git
+	url = git@github.com:ByteFight-GT/gamerenderer.git
