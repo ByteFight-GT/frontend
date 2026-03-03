@@ -11,24 +11,20 @@ jobs:
     steps:
       - name: Checkout Frontend
         uses: actions/checkout@v4
-        with:
-          # This uses the default token (scoped to frontend only)
-          # We do NOT set 'submodules: recursive' here because it would fail 
-          # using the frontend-only token.
-          persist-credentials: true
+        # No 'token' here because it doesn't have access to frontend
 
-      - name: Configure Submodule to use PAT
+      - name: Force Git to use HTTPS Token for Submodule
         run: |
-          # 1. Initialize the submodule entry in .git/config
-          git submodule init "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
+          # 1. This global config intercepts the SSH URL from .gitmodules 
+          # and replaces it with the Token URL before the clone starts.
+          git config --global url."https://x-access-token:${{ secrets.gamerenderer_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git".insteadOf "git@github.com:ByteFight-GT/gamerenderer.git"
           
-          # 2. Set the URL specifically for this submodule to include your PAT
-          # This tells Git: "When you look for this repo, use this token"
-          git config submodule."src/app/(default-nav)/compete/[competition]/match/renderer_bf2026".url "https://x-access-token:${{ secrets.gamerenderer_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git"
+          # 2. Clean up any failed state from the self-hosted runner
+          git submodule deinit -f . || true
+          rm -rf .git/modules/src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
           
-          # 3. Synchronize and Update
-          # Sync pushes the URL change from .git/config into the internal git objects
-          git submodule sync "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
+          # 3. Standard Init and Update
+          # Because of step 1, this will now use HTTPS instead of SSH
           git submodule update --init --recursive
 
       - name: Copy env file
