@@ -11,15 +11,14 @@ jobs:
     steps:
       - name: Checkout Frontend
         uses: actions/checkout@v4
-        # Let this step use the default token for the frontend repo
 
       - name: 🚨 Verify Token Presence (Diagnostic)
+        # Using the exact all-caps name you just added
         env:
-          MY_TOKEN: ${{ secrets.gamerenderer_ACCESS_TOKEN }}
+          MY_TOKEN: ${{ secrets.GAMERENDERER_ACCESS_TOKEN }}
         run: |
           if [ -z "$MY_TOKEN" ]; then
-            echo "::error::THE SECRET IS EMPTY! GitHub Actions cannot see 'gamerenderer_ACCESS_TOKEN'."
-            echo "Please check if it's an Environment Secret or Repository Secret."
+            echo "::error::THE SECRET IS STILL EMPTY!"
             exit 1
           else
             echo "✅ Secret successfully loaded into the runner! (Length: ${#MY_TOKEN})"
@@ -41,9 +40,9 @@ jobs:
           git submodule sync
           
           # 3. Apply the authorization header securely (bypasses URL injection issues)
-          git config http.https://github.com/ByteFight-GT/gamerenderer.git.extraheader "AUTHORIZATION: basic $(echo -n "x-access-token:${{ secrets.gamerenderer_ACCESS_TOKEN }}" | base64 -w 0)"
+          git config http.https://github.com/ByteFight-GT/gamerenderer.git.extraheader "AUTHORIZATION: basic $(echo -n "x-access-token:${{ secrets.GAMERENDERER_ACCESS_TOKEN }}" | base64 -w 0)"
           
-          # 4. Pull the code
+          # 4. Pull the code safely
           git submodule update --init --recursive
 
       - name: Copy env file
