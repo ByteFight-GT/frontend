@@ -9,18 +9,19 @@ jobs:
     runs-on: self-hosted
 
     steps:
+      - name: Checkout Frontend
+        uses: actions/checkout@v4
+        with:
+          # 1. Use your specific PAT for the entire checkout
+          token: ${{ secrets.gamerenderer_ACCESS_TOKEN }}
+          # 2. Tell the action to fetch submodules automatically
+          submodules: 'recursive'
 
-      - uses: actions/checkout@v4
-
-      - name: Manual Submodule Pull (Bypass Git Submodule Logic)
+      - name: Reconfigure Git for Self-Hosted Persistence
+        # On self-hosted runners, Git might "remember" the old SSH URL. 
+        # This step ensures any future git commands in this job use the token.
         run: |
-          # 1. Clean the target directory entirely
-          rm -rf "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
-          mkdir -p "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
-          
-          # 2. Clone the renderer repo directly into that folder using the PAT
-          # We use --depth 1 to make it fast and avoid history bloat
-          git clone --depth 1 "https://x-access-token:${{ secrets.GH_PAT }}@github.com/ByteFight-GT/gamerenderer.git" "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
+          git config --global url."https://x-access-token:${{ secrets.gamerenderer_ACCESS_TOKEN }}@github.com/".insteadOf "git@github.com:"
 
       - name: Copy env file
         run: |
