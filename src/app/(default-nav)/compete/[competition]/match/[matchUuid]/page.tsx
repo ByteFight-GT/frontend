@@ -11,7 +11,7 @@ export default function MatchPage() {
   const competition = useCompetition();
   
   const matchUuid = params.matchUuid;
-  const slug = competition?.slug; // Ensure we handle case where competition might be null
+  const slug = "game_log"; // Ensure we handle case where competition might be null
 
   // Guard both values
   if (!matchUuid || !slug) {
