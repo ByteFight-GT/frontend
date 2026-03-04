@@ -16,6 +16,22 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
   const router = useRouter();
 
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
+  const hearAboutOptions = [
+    "Friend",
+    "Reddit Post",
+    "Linkedln post",
+    "COC Marketing Email/Handshake Event",
+    "Georgia Tech Discord post",
+    "Flyers",
+    "CS 1100: Freshman Leap Seminar",
+    "CS 1332: Data Structure & Algorithms",
+    "CS 3600: Intro to AI",
+    "CS 3510: Design and Analysis of Algorithms",
+    "CS 2050: Intro to Discrete Math CS",
+    "AI@GT",
+    "Instagram",
+    "Other",
+  ];
 
   const handleSignup = async (formData: FormData) => {
     setFieldErrors({});
@@ -28,7 +44,7 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
       if (result.fieldErrors) setFieldErrors(result.fieldErrors);
 
       const first = Object.keys(result.fieldErrors ?? {})[0];
-      if (first) document.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
+      if (first) document.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
 
       return;
     }
@@ -106,6 +122,35 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
               />
               {fieldErrors.password && (
                 <p className="text-sm text-red-600">{fieldErrors.password}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="heardAboutByteFight"
+                className="block text-sm font-medium text-foreground"
+              >
+                Where did you hear about ByteFight
+              </label>
+              <select
+                id="heardAboutByteFight"
+                name="heardAboutByteFight"
+                required
+                defaultValue=""
+                aria-invalid={!!fieldErrors.heardAboutByteFight}
+                className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                <option value="" disabled>
+                  Select an option
+                </option>
+                {hearAboutOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              {fieldErrors.heardAboutByteFight && (
+                <p className="text-sm text-red-600">{fieldErrors.heardAboutByteFight}</p>
               )}
             </div>
           </div>

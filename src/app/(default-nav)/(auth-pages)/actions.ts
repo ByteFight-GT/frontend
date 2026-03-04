@@ -118,9 +118,10 @@ export async function signup(formData: FormData): Promise<ActionResult> {
     const name = formData.get("name")?.toString();
     const email = formData.get("email")?.toString();
     const password = formData.get("password")?.toString();
+    const heardAboutByteFight = formData.get("heardAboutByteFight")?.toString();
 
     // 1. Validations
-    if (!email || !password || !name) {
+    if (!email || !password || !name || !heardAboutByteFight) {
       return { success: false, error: "All fields are required!" };
     }
 
@@ -134,7 +135,7 @@ export async function signup(formData: FormData): Promise<ActionResult> {
     const user = await apiFetch(`/api/v1/auth/signup`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, email, password, heardAboutByteFight }),
     });
 
     // 3. Conditional Supabase Logic
