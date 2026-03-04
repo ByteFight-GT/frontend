@@ -17,11 +17,13 @@ import { Label } from "@/components/ui/label";
 
 import { SwordsIcon } from "lucide-react";
 import { toast } from "sonner";
-// import { createScrimmageMatch } from "@/api/bytefight";
+import { createGameMatch} from "@/api/bytefight";
+import { CreateMatchDto } from "@/api/model";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { MAPS } from "../types";
 import { ApiError } from "@/app/types/api-error";
 import { useCompetition } from "../../components/CompetitionProvider";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 interface ScrimmageButtonProps {
   teamUuid?: string;
@@ -66,20 +68,31 @@ export function ScrimmageButton({
     setIsUploading(true);
     setError(null);
 
-    // await toast.promise(
-    //   createScrimmageMatch({
-    //     team2Uuid: teamUuid,
-    //     number: numScrimmages,
-    //   }),
-    //   {
-    //     success: () => {
-    //       setIsDialogOpen(false);
-    //       return "Successfully submitted scrimmages";
-    //     },
-    //     error: (e) =>
-    //       e instanceof ApiError ? e.problem?.detail : "Submissions failed",
-    //   },
-    // );
+    const data : CreateMatchDto = {
+      competitionSlug: competition.slug,
+      ladder: "scrimmage",
+      teamAUuid: teamStore.teams[competitionSlug].uuid?.toString(),
+      teamBUuid: teamUuid,
+      matchSettings: {
+        map: selectedMap
+      }
+
+    }
+    
+
+    
+
+    await toast.promise(
+      createGameMatch(data),
+      {
+        success: () => {
+          setIsDialogOpen(false);
+          return "Successfully submitted scrimmages";
+        },
+        error: (e) =>
+          e instanceof ApiError ? e.problem?.detail : "Submissions failed",
+      },
+    );
 
     setIsUploading(false);
   };
@@ -109,7 +122,7 @@ export function ScrimmageButton({
                 Submit a scrimmage against {isSelf ? "yourself" : "an opponent"}
               </DialogDescription>
             </DialogHeader>
-            {/* <Label>
+            <Label>
               Map
             </Label>
             <Select onValueChange={setSelectedMap}>
@@ -120,12 +133,12 @@ export function ScrimmageButton({
                 <SelectGroup>
                   {MAPS.map((mapName) => (
                     <SelectItem key={mapName} value={mapName}>
-                      {mapName.replace("_", " ")}
+                      {mapName.replaceAll("_", " ")}
                     </SelectItem>
                   ))}
                 </SelectGroup>
               </SelectContent>
-            </Select> */}
+            </Select>
             <Label>Number of Scrimmages</Label>
             <Input
               type="number"
