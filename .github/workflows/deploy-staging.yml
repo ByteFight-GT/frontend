@@ -11,34 +11,26 @@ jobs:
     steps:
       - name: Checkout Frontend
         uses: actions/checkout@v4
-
-      - name: 🚨 Verify Token Presence (Diagnostic)
-        # Using the exact all-caps name you just added
-        env:
-          MY_TOKEN: ${{ secrets.GAMERENDERER_ACCESS_TOKEN }}
-        run: |
-          if [ -z "$MY_TOKEN" ]; then
-            echo "::error::THE SECRET IS STILL EMPTY!"
-            exit 1
-          else
-            echo "✅ Secret successfully loaded into the runner! (Length: ${#MY_TOKEN})"
-          fi
+        with:
+          # THIS IS THE MAGIC KEY
+          # It stops the default GITHUB_TOKEN from overriding our submodule token
+          persist-credentials: false
 
       - name: Clean and Pull Submodule
         run: |
-          # 1. Nuke the old, broken submodule configurations
+          # 1. Clean the broken runner state
           git submodule deinit -f . || true
           rm -rf .git/modules/src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
           rm -rf "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
           
-          # 2. Disable any local credential helpers that might be hijacking the request
-          git config --local --unset-all credential.helper || true
+          # 2. Hard-replace the SSH URL in the .gitmodules file with our Token URL
+          # This ensures Git has literally no other option but to use this token
+          sed -i 's|git@github.com:ByteFight-GT/gamerenderer.git|https://x-access-token:${{ secrets.GAMERENDERER_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git|g' .gitmodules
           
-          # 3. Hardcode the authenticated URL directly into this repository's Git config
-          git config submodule."src/app/(default-nav)/compete/[competition]/match/renderer_bf2026".url "https://x-access-token:${{ secrets.GAMERENDERER_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git"
+          # 3. Sync the modified .gitmodules to Git's internal engine
+          git submodule sync
           
-          # 4. Sync and Pull
-          git submodule sync "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
+          # 4. Clone the submodule
           git submodule update --init "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
 
       - name: Copy env file
