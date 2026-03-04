@@ -24,26 +24,22 @@ jobs:
             echo "✅ Secret successfully loaded into the runner! (Length: ${#MY_TOKEN})"
           fi
 
-      - name: Clean Runner State
+      - name: Clean and Pull Submodule
         run: |
-          # Force clean the corrupted submodule state from previous failed runs
+          # 1. Nuke the old, broken submodule configurations
           git submodule deinit -f . || true
           rm -rf .git/modules/src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
           rm -rf "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
-
-      - name: Inject Token & Update Submodule
-        run: |
-          # 1. Swap SSH to HTTPS directly in the .gitmodules file
-          sed -i 's|git@github.com:ByteFight-GT/gamerenderer.git|https://github.com/ByteFight-GT/gamerenderer.git|g' .gitmodules
           
-          # 2. Sync the new HTTPS URL to Git's internal config
-          git submodule sync
+          # 2. Disable any local credential helpers that might be hijacking the request
+          git config --local --unset-all credential.helper || true
           
-          # 3. Apply the authorization header securely (bypasses URL injection issues)
-          git config http.https://github.com/ByteFight-GT/gamerenderer.git.extraheader "AUTHORIZATION: basic $(echo -n "x-access-token:${{ secrets.GAMERENDERER_ACCESS_TOKEN }}" | base64 -w 0)"
+          # 3. Hardcode the authenticated URL directly into this repository's Git config
+          git config submodule."src/app/(default-nav)/compete/[competition]/match/renderer_bf2026".url "https://x-access-token:${{ secrets.GAMERENDERER_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git"
           
-          # 4. Pull the code safely
-          git submodule update --init --recursive
+          # 4. Sync and Pull
+          git submodule sync "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
+          git submodule update --init "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
 
       - name: Copy env file
         run: |
