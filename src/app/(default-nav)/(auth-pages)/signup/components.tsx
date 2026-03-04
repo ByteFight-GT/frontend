@@ -1,27 +1,29 @@
-"use client"
+"use client";
 
-import React from 'react'
-import Link from "next/link"
-import { signup } from "../actions"
+import React from "react";
+import Link from "next/link";
+import { signup } from "../actions";
 import { SubmitButton } from "@/components/submit-button";
-import { toast } from "sonner"
-import { useRouter } from "next/navigation"
-import { EmailSentToSpamNoticeCard } from '../components';
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { EmailSentToSpamNoticeCard } from "../components";
 
 interface SignUpFrameProps {
-  message: any
+  message: any;
 }
 
 export default function SignUpFrame({ message }: SignUpFrameProps) {
   const router = useRouter();
 
-  const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
+  const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>(
+    {},
+  );
   const hearAboutOptions = [
     "Friend",
     "Reddit Post",
-    "Linkedln post",
+    "LinkedIn Post",
     "COC Marketing Email/Handshake Event",
-    "Georgia Tech Discord post",
+    "Georgia Tech Discord Post",
     "Flyers",
     "CS 1100: Freshman Leap Seminar",
     "CS 1332: Data Structure & Algorithms",
@@ -44,12 +46,15 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
       if (result.fieldErrors) setFieldErrors(result.fieldErrors);
 
       const first = Object.keys(result.fieldErrors ?? {})[0];
-      if (first) document.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      if (first)
+        document.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
 
       return;
     }
 
-    toast.success("Welcome to ByteFight! Your account has been created successfully.");
+    toast.success(
+      "Welcome to ByteFight! Your account has been created successfully.",
+    );
 
     router.push("/login");
   };
@@ -66,7 +71,10 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
             Already have an account?{" "}
-            <Link className="hover:text-primary font-medium underline" href="/login">
+            <Link
+              className="hover:text-primary font-medium underline"
+              href="/login"
+            >
               Login
             </Link>
           </p>
@@ -75,7 +83,10 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
         <form className="mt-8 space-y-6 bg-card p-8 rounded-lg border shadow-sm">
           <div className="space-y-4">
             <div className="space-y-2">
-              <label htmlFor="name" className="block text-sm font-medium text-foreground">
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-foreground"
+              >
                 Username
               </label>
               <input
@@ -91,7 +102,10 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="email" className="block text-sm font-medium text-foreground">
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-foreground"
+              >
                 GT Email
               </label>
               <input
@@ -108,7 +122,10 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-foreground">
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-foreground"
+              >
                 Password
               </label>
               <input
@@ -150,7 +167,9 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
                 ))}
               </select>
               {fieldErrors.heardAboutByteFight && (
-                <p className="text-sm text-red-600">{fieldErrors.heardAboutByteFight}</p>
+                <p className="text-sm text-red-600">
+                  {fieldErrors.heardAboutByteFight}
+                </p>
               )}
             </div>
           </div>
@@ -161,12 +180,14 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
 
           {message && (
             <div className="flex flex-col gap-2 w-full max-w-md text-sm">
-              <div className="text-foreground border-l-2 px-4">{message.error}</div>
+              <div className="text-foreground border-l-2 px-4">
+                {message.error}
+              </div>
             </div>
           )}
         </form>
         <EmailSentToSpamNoticeCard />
       </div>
     </div>
-  )
+  );
 }
