@@ -94,3 +94,8 @@ export * from "./teamStatsDto";
 export * from "./timestampsDto";
 export * from "./updatePlayerProfileDto";
 export * from "./uploadSubmissionDto";
+export * from "./adminTeamWithMemberDto";
+export * from "./adminTeamWithMemberDtoType";
+export * from "./competitionPlayerCountDto";
+export * from "./memberDto";
+export * from "./pagedModelAdminTeamWithMemberDto";

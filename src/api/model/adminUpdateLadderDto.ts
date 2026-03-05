@@ -15,4 +15,6 @@ export interface AdminUpdateLadderDto {
   glickoSigmaMax?: number;
   glickoSigmaMin?: number;
   glickoTau?: number;
+  scheduledMatchmakingCron?: string;
+  scheduledMatchmakingEnabled?: boolean;
 }

@@ -19,6 +19,8 @@ export interface SelfTeamDto {
   joinCode?: string;
   members: PublicPlayerDto[];
   name: string;
+  /** @minimum 0 */
+  numMembers: number;
   quote: string;
   timestampsDto: TimestampsDto;
   type: SelfTeamDtoType;

@@ -18,4 +18,6 @@ export interface AdminLadderDto {
   glickoTau?: number;
   id?: number;
   ladder?: string;
+  scheduledMatchmakingCron?: string;
+  scheduledMatchmakingEnabled?: boolean;
 }
