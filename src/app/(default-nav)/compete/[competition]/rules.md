@@ -4,17 +4,9 @@ In the distant digital future, a mysterious virus has wiped out the primordial c
 
 In the aftermath, desperate travelers from other universes began appearing, realizing that they could siphon computational power from this reality to stabilize their own decaying worlds. These "painters" now vie for control over conduits of power in the ashen ruins of this forgotten domain, tethered to their original reality only by the signal beacons they have brought with them. They know that success will ensure the survival of their existence, and failure will bring catastrophic consequences. This is **ByteFight 2026: Paint**.
 
-Paint the land.
-
-Control the hills.
-
-Stabilize your agent.
-
-Because if your world loses the fight for computational power… it may cease to exist entirely.
-
 ## Objective
 
-The goal of ByteFight 2026: Paint is to defeat your opponent’s agent or achieve strategic control of the battlefield.
+The goal of ByteFight 2026: Paint is to defeat your opponent’s agent and achieve strategic control of the battlefield.
 
 A match can be won in any of the following ways:
 
