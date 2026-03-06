@@ -4,10 +4,25 @@ import React from "react";
 import Game from "./Game";
 import Selector from "./Selector";
 import { processData } from "../replay/process_replay";
-import { getMyCompetitionTeam, getGameMatchByUuid, getPublicGameMatchFile } from "@/api/bytefight";
+import {
+  getMyCompetitionTeam,
+  getGameMatchByUuid,
+  getPublicGameMatchFile,
+} from "@/api/bytefight";
 import { OnePlayerStats } from "./OnePlayerStats";
 import { GameNavigator } from "./GameNavigator";
 import { useCompetition } from "../../components/CompetitionProvider";
+
+/**
+ * @typedef {Object} RendererProps
+ * @property {string | null | undefined} matchStatus
+ * @property {string | null | undefined} matchUuid
+ * @property {boolean} showSelector
+ * @property {any} sampleData
+ * @property {string} playerASkin
+ * @property {string} playerBSkin
+ * @property {string} matchLogSlug
+ */
 
 function getResultString(gameMatch, gameMatchResult) {
   // Win reason possible options: EGGS_LAID, BLOCKING_END, TIMEOUT, INVALID_TURN, CODE_CRASH, MEMORY_ERROR, FAILED_INIT
@@ -50,12 +65,15 @@ function getResultString(gameMatch, gameMatchResult) {
       return "Error";
     }
   } else if (gameMatchResult.result === 2) {
-    return `Tie!`
+    return `Tie!`;
   } else {
-    return "Error"
+    return "Error";
   }
 }
 
+/**
+ * @param {RendererProps} props
+ */
 export default function Renderer({
   matchStatus: queryMatchStatus,
   matchUuid: incomingMatchUuid = null,
@@ -63,6 +81,7 @@ export default function Renderer({
   sampleData = null,
   playerASkin = "chicken_oslo",
   playerBSkin = "chicken_oslo",
+  matchLogSlug = "match_log",
 }) {
   React.useEffect(() => {
     if (incomingMatchUuid) {
@@ -109,24 +128,29 @@ export default function Renderer({
     URL.revokeObjectURL(url);
   }, [rawMatchLog, matchUuid]);
 
-
-  const handleSetRound = React.useCallback((round) => {
-    if (round >= 0 && round < matchStates.length) {
-      setCurrentMatchStateIndex(round);
-    }
-  }, [matchStates]);
+  const handleSetRound = React.useCallback(
+    (round) => {
+      if (round >= 0 && round < matchStates.length) {
+        setCurrentMatchStateIndex(round);
+      }
+    },
+    [matchStates],
+  );
 
   const handleSpeedChange = (newSpeed) => {
     setPlaySpeed(newSpeed);
   };
 
-  const handlePlayingChange = React.useCallback((playing) => {
-    if (playing && currentMatchStateIndex >= matchStates.length - 1) {
-      // restart from beginning if clicking play at end
-      setCurrentMatchStateIndex(0);
-    }
-    setIsPlaying(playing);
-  }, [currentMatchStateIndex, matchStates]);
+  const handlePlayingChange = React.useCallback(
+    (playing) => {
+      if (playing && currentMatchStateIndex >= matchStates.length - 1) {
+        // restart from beginning if clicking play at end
+        setCurrentMatchStateIndex(0);
+      }
+      setIsPlaying(playing);
+    },
+    [currentMatchStateIndex, matchStates],
+  );
 
   React.useEffect(() => {
     const fetchData = async () => {
@@ -142,13 +166,17 @@ export default function Renderer({
       } else if (incomingMatchUuid) {
         try {
           const [gameMatchFileData, gameMatch] = await Promise.all([
-            getPublicGameMatchFile(incomingMatchUuid, "match_log"),
-            getGameMatchByUuid(incomingMatchUuid)
+            getPublicGameMatchFile(incomingMatchUuid, matchLogSlug),
+            getGameMatchByUuid(incomingMatchUuid),
           ]);
 
-          const matchLog = await (await fetch(gameMatchFileData.downloadLink.uri)).json();
+          const matchLog = await (
+            await fetch(gameMatchFileData.downloadLink.uri)
+          ).json();
 
-          const myTeam = getMyCompetitionTeam(competition.slug).catch(() => null);
+          const myTeam = getMyCompetitionTeam(competition.slug).catch(
+            () => null,
+          );
 
           setMyTeam(myTeam);
           setGameMatch(gameMatch);
@@ -191,7 +219,7 @@ export default function Renderer({
   }, [isPlaying, playSpeed, matchStates]);
 
   // quick controls.
-  // left arrow = decrease round, 
+  // left arrow = decrease round,
   // right arrow = increase round
   // space = toggle play/pause
   React.useEffect(() => {
@@ -208,7 +236,7 @@ export default function Renderer({
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-    }
+    };
   }, [currentMatchStateIndex, handlePlayingChange, handleSetRound, isPlaying]);
 
   return (
@@ -216,24 +244,26 @@ export default function Renderer({
       {showSelector && <Selector setMatchId={setMatchUuid} />}
 
       <p className="w-full text-center font-mono">
-        {validationMatch ?
-          "(Validation Match)"
-          :
-          gameMatch && gameMatchResult && getResultString(gameMatch, gameMatchResult)
-        }
+        {validationMatch
+          ? "(Validation Match)"
+          : gameMatch &&
+            gameMatchResult &&
+            getResultString(gameMatch, gameMatchResult)}
       </p>
 
       <div className="renderer-grid">
-
         {/* left side: team 1, white */}
         <div className="-renderer-p1stats">
           <OnePlayerStats
-            matchState={matchStates ? matchStates[currentMatchStateIndex] : null}
+            matchState={
+              matchStates ? matchStates[currentMatchStateIndex] : null
+            }
             isFirstMove={currentMatchStateIndex === 0}
             teamName={gameMatch?.teamAName || "Unnamed Team"}
             color="white"
             result={gameMatchResult && gameMatchResult.result}
-            isMyself={myTeam && (myTeam.uuid == gameMatch?.teamOneUuid)} />
+            isMyself={myTeam && myTeam.uuid == gameMatch?.teamOneUuid}
+          />
         </div>
 
         <div className="-renderer-game">
@@ -241,31 +271,34 @@ export default function Renderer({
             currentMatchStateIndex={currentMatchStateIndex}
             matchStates={matchStates}
             playerASkin={playerASkin}
-            playerBSkin={playerBSkin} />
+            playerBSkin={playerBSkin}
+          />
 
-          {!validationMatch &&
+          {!validationMatch && (
             <GameNavigator
               setRound={handleSetRound}
               currRound={currentMatchStateIndex}
               maxRounds={matchStates?.length ?? 0}
-
               setSpeed={handleSpeedChange}
               currSpeed={playSpeed}
-
               setPlaying={handlePlayingChange}
-              isPlaying={isPlaying} />
-          }
+              isPlaying={isPlaying}
+            />
+          )}
         </div>
 
         {/* right side: team 2, black */}
         <div className="-renderer-p2stats">
           <OnePlayerStats
-            matchState={matchStates ? matchStates[currentMatchStateIndex] : null}
+            matchState={
+              matchStates ? matchStates[currentMatchStateIndex] : null
+            }
             isFirstMove={currentMatchStateIndex === 0}
             teamName={gameMatch?.teamBName || "Unnamed Team"}
             color="black"
             result={gameMatchResult && gameMatchResult.result}
-            isMyself={myTeam && (myTeam.uuid == gameMatch?.teamTwoUuid)} />
+            isMyself={myTeam && myTeam.uuid == gameMatch?.teamTwoUuid}
+          />
         </div>
       </div>
       <button
