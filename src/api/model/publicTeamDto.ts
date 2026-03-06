@@ -16,6 +16,8 @@ export interface PublicTeamDto {
   displayMembers: boolean;
   members?: PublicPlayerDto[];
   name: string;
+  /** @minimum 0 */
+  numMembers: number;
   quote: string;
   timestampsDto: TimestampsDto;
   type: PublicTeamDtoType;

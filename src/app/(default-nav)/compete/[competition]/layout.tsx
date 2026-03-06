@@ -16,11 +16,9 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
   const { competition } = await params;
 
   // 2. Fetch all data in parallel to avoid a waterfall
-  const [session, competitions, competitionData] = await Promise.all([
-    getSession(),
-    getAllCompetitions(),
-    getCompetitionBySlug(competition)
-  ]);
+  const session = await getSession();
+  const competitions = await getAllCompetitions();
+  const competitionData = await getCompetitionBySlug(competition)
 
   const competitionMap = Object.fromEntries(
     competitions.map((c) => [c.slug, c.name]),

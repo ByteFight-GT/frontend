@@ -1,10 +1,6 @@
 import React from "react";
+import QueueMain from "./components/QueueMain";
 
 export default function CompeteQueue() {
-  return (
-    <div>
-      <h1>Queue page!</h1>
-      <p>this shows match queue</p>
-    </div>
-  );
+  return <QueueMain />;
 }

@@ -17,7 +17,7 @@ import {
 
 
 export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
-	const [ladder, setLadder] = useState<string>("All");
+	const [ladder, setLadder] = useState<string>("all");
 
 	const { data: ladders, isLoading: getLaddersLoading } = useSWR(
 		[team.competition.slug], 
@@ -31,12 +31,12 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 		);
 
 	const { data: ladderStats, isLoading: ladderLoading } = useSWR(
-		team?.uuid && ladder !== "All" ? [team.uuid, ladder] : null, 
+		team?.uuid && ladder !== "all" ? [team.uuid, ladder] : null, 
 		([uuid, ldr]) => getTeamStatsByTeamUuidAndLadder(uuid, ldr)
 	);
 
 	
-    const activeStats = ladder === "All" ? aggregateStats : ladderStats;
+    const activeStats = ladder === "all" ? aggregateStats : ladderStats;
 
     const wins = activeStats?.wins ?? 0;
     const draws = activeStats?.draws ?? 0;
@@ -63,8 +63,8 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 					<SelectValue placeholder={ladder || "Type..."} />
 					</SelectTrigger>
 					<SelectContent>
-					<SelectItem key={"All"} value={"All"}>
-						{"All"}
+					<SelectItem key={"all"} value={"all"}>
+						{"all"}
 					</SelectItem>
 					{ladders?.map((l) => (
                         <SelectItem key={l.ladder} value={l.ladder}>
