@@ -15,13 +15,13 @@ import { useCompetition } from "../../components/CompetitionProvider";
 
 /**
  * @typedef {Object} RendererProps
- * @property {string | null | undefined} matchStatus
- * @property {string | null | undefined} matchUuid
- * @property {boolean} showSelector
- * @property {any} sampleData
- * @property {string} playerASkin
- * @property {string} playerBSkin
- * @property {string} matchLogSlug
+ * @property {string | null | undefined} [matchStatus]
+ * @property {string | null | undefined} [matchUuid]
+ * @property {boolean} [showSelector]
+ * @property {any} [sampleData]
+ * @property {string} [playerASkin]
+ * @property {string} [playerBSkin]
+ * @property {string} [matchLogSlug]
  */
 
 function getResultString(gameMatch, gameMatchResult) {

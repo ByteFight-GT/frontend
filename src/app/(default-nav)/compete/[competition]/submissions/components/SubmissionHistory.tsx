@@ -128,7 +128,7 @@ export function SubmissionHistory({
 
   async function handleDownload(submissionUuid: string) {
     try {
-      const downloadUrlDto = await getSubmissionDownloadUrl({ submissionUuid });
+      const downloadUrlDto = await getSubmissionDownloadUrl(submissionUuid);
       window.open(downloadUrlDto.uri, "_blank");
     } catch (error) {
       console.error("Error fetching signed URL:", error);
