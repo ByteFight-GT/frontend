@@ -1,6 +1,7 @@
 import { getPublicGameMatchFile } from "@/api/bytefight";
 import { useEffect, useState } from "react";
 import { GameRenderer } from "../renderer_bf2026/GameRenderer";
+import './style.css'
 
 export const OnlineRenderer = ({ matchUuid, slug }: { matchUuid: string; slug: string }) => {
   const [data, setData] = useState<any>(null);
