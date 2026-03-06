@@ -173,6 +173,7 @@ export function ScrimmageButton({
                 setError(null);
                 setIsDialogOpen(true);
               }}
+              disabled={!competition.allowCreateUserMatch}
             >
               <SwordsIcon className={noButtonText ? "" : "mr-2 h-4 w-4"} />
               {!noButtonText && (isSelf ? "Self Scrimmage" : "Scrimmage")}

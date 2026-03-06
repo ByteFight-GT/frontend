@@ -9,6 +9,7 @@ import type { TimestampsDto } from "./timestampsDto";
 
 export interface AdminCompetitionDto {
   allowCreateTeam?: boolean;
+  allowCreateUserMatch?: boolean;
   allowEditTeamName?: boolean;
   allowJoinTeam?: boolean;
   allowLeaveTeam?: boolean;
