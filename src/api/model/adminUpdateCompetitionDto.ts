@@ -8,6 +8,7 @@ import type { AdminUpdateCompetitionDtoSettings } from "./adminUpdateCompetition
 
 export interface AdminUpdateCompetitionDto {
   allowCreateTeam?: boolean;
+  allowCreateUserMatch?: boolean;
   allowEditTeamName?: boolean;
   allowJoinTeam?: boolean;
   allowLeaveTeam?: boolean;
