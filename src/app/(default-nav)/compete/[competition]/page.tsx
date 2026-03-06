@@ -11,9 +11,7 @@ export default async function CompeteOverview() {
 
   return (
     <div>
-      <article
-        className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-strong:font-semibold"
-      >
+      <article className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-strong:font-semibold">
         <ReactMarkdown>{rulesMarkdown}</ReactMarkdown>
       </article>
     </div>

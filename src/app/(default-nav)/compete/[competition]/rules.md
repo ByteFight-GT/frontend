@@ -20,6 +20,13 @@ A match can be won in any of the following ways:
 
 ByteFight is a turn-based strategy game played on a grid map. Each player controls a single agent that moves around the map painting territory, capturing hills, and competing for resources.
 
+![Sample match board](/overview/images/sample_match.png)
+
+Player agent sprites:
+
+![Player 1 agent](/overview/images/player1.png)
+![Player 2 agent](/overview/images/player2.png)
+
 Players spend a shared resource called stamina to perform actions such as:
 
 - Moving
@@ -68,10 +75,15 @@ A cell may contain one beacon.
 Beacons act as teleport anchors and count as controlled cells.
 Only one player's beacon may occupy a cell.
 
+![Blue beacon example](/overview/images/blue_beacon.png)
+![Green beacon example](/overview/images/green_beacon.png)
+
 ### Hills
 
 Some cells belong to a Hill region.
 Controlling hills increases your maximum stamina.
+
+![Hill region example](/overview/images/hill.png)
 
 ### Powerups
 
@@ -82,6 +94,8 @@ Powerups:
 - Appear at scheduled intervals
 - Spawn locations are randomly chosen at the start of the match
   Powerups restore stamina but cannot exceed your maximum stamina.
+
+![Power cell example](/overview/images/power_cell.png)
 
 ## Controlling Cells
 
