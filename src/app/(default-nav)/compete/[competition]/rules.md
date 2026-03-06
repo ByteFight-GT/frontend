@@ -119,7 +119,7 @@ Stamina is consumed when performing actions such as:
 - Painting
 - Erasing paint
 - Taking multiple moves in a turn
-  If your stamina drops below 0, you immediately lose.
+- If your stamina drops below 0, you immediately lose.
 
 ### Stamina Regeneration
 
