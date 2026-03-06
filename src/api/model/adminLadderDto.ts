@@ -6,6 +6,7 @@
  */
 
 export interface AdminLadderDto {
+  allowUserMatches?: boolean;
   competitionId?: number;
   glickoDefaultRating?: number;
   glickoDefaultRd?: number;
@@ -18,4 +19,6 @@ export interface AdminLadderDto {
   glickoTau?: number;
   id?: number;
   ladder?: string;
+  scheduledMatchmakingCron?: string;
+  scheduledMatchmakingEnabled?: boolean;
 }

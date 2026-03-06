@@ -28,13 +28,13 @@ import type {
   AggregateTeamStatsDto,
   CheckPublicUsernameAvailability200,
   CompetitionDto,
+  CompetitionPlayerCountDto,
   CreateMatchDto,
   DownloadLinkDto,
   DownloadParams,
   GameMatchDto,
   GameMatchFileDto,
   GameMatchFileUploadDto,
-  GetSubmissionDownloadUrlParams,
   ImpersonateUserDto,
   JoinTeamDto,
   LeaderboardDto,
@@ -43,7 +43,7 @@ import type {
   PagedModelAdminLadderDto,
   PagedModelAdminPlayerDto,
   PagedModelAdminSubmissionDto,
-  PagedModelAdminTeamDto,
+  PagedModelAdminTeamWithMemberDto,
   PagedModelAdminUserWithPlayerDto,
   PagedModelGameMatchDto,
   PagedModelPublicTeamDto,
@@ -138,6 +138,26 @@ export const adminCreateCompetition = async (
       method: "POST",
       headers: { "Content-Type": "application/json", ...options?.headers },
       body: JSON.stringify(adminCreateCompetitionDto),
+    },
+  );
+};
+
+/**
+ * @summary REST endpoint to get player count for a competition
+ */
+export const getAdminGetCompetitionPlayerCountUrl = (competitionId: number) => {
+  return `/api/v1/admin/competition-player-count/${competitionId}`;
+};
+
+export const adminGetCompetitionPlayerCount = async (
+  competitionId: number,
+  options?: RequestInit,
+): Promise<CompetitionPlayerCountDto> => {
+  return orvalServerMutator<CompetitionPlayerCountDto>(
+    getAdminGetCompetitionPlayerCountUrl(competitionId),
+    {
+      ...options,
+      method: "GET",
     },
   );
 };
@@ -433,8 +453,8 @@ export const getAdminListTeamsUrl = (params: AdminListTeamsParams) => {
 export const adminListTeams = async (
   params: AdminListTeamsParams,
   options?: RequestInit,
-): Promise<PagedModelAdminTeamDto> => {
-  return orvalServerMutator<PagedModelAdminTeamDto>(
+): Promise<PagedModelAdminTeamWithMemberDto> => {
+  return orvalServerMutator<PagedModelAdminTeamWithMemberDto>(
     getAdminListTeamsUrl(params),
     {
       ...options,
@@ -964,8 +984,8 @@ export const getGlickoHistoryByTeamUuidAndLadder = async (
   teamUuid: string,
   ladderSlug: string,
   options?: RequestInit,
-): Promise<TeamGlickoHistoryDto[]> => {
-  return orvalServerMutator<TeamGlickoHistoryDto[]>(
+): Promise<TeamGlickoHistoryDto> => {
+  return orvalServerMutator<TeamGlickoHistoryDto>(
     getGetGlickoHistoryByTeamUuidAndLadderUrl(teamUuid, ladderSlug),
     {
       ...options,
@@ -1108,19 +1128,6 @@ export const getTeamStatsByTeamUuidAndLadder = async (
   );
 };
 
-export const getCountTeamsWithSubmissionUrl = () => {
-  return `/api/v1/public/team/teams-with-submission`;
-};
-
-export const countTeamsWithSubmission = async (
-  options?: RequestInit,
-): Promise<number> => {
-  return orvalServerMutator<number>(getCountTeamsWithSubmissionUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
 /**
  * @summary Get a public team by UUID
  */
@@ -1141,30 +1148,16 @@ export const getPublicTeamByUuid = async (
 /**
  * @summary Get a signed download URL for a submission
  */
-export const getGetSubmissionDownloadUrlUrl = (
-  params: GetSubmissionDownloadUrlParams,
-) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0
-    ? `/api/v1/submission/get-download-url?${stringifiedParams}`
-    : `/api/v1/submission/get-download-url`;
+export const getGetSubmissionDownloadUrlUrl = (uuid: string) => {
+  return `/api/v1/submission/download/${uuid}`;
 };
 
 export const getSubmissionDownloadUrl = async (
-  params: GetSubmissionDownloadUrlParams,
+  uuid: string,
   options?: RequestInit,
 ): Promise<DownloadLinkDto> => {
   return orvalServerMutator<DownloadLinkDto>(
-    getGetSubmissionDownloadUrlUrl(params),
+    getGetSubmissionDownloadUrlUrl(uuid),
     {
       ...options,
       method: "GET",
