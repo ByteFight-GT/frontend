@@ -1,49 +1,97 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, ChevronRight, ExternalLink, Info, Terminal } from "lucide-react";
+import { 
+  BookOpen, 
+  ChevronRight, 
+  ExternalLink, 
+  FolderDown, 
+  Youtube 
+} from "lucide-react";
+
+// Sub-component for the smaller resource cards to keep the main code clean
+const ResourceCard = ({ icon: Icon, title, description, linkText, href, iconColor = "text-primary" }) => (
+  <Card className="bg-card border-border hover:border-primary/50 transition-all flex flex-col">
+    <CardContent className="p-6 flex flex-col h-full">
+      <div className="flex items-center gap-3 mb-4">
+        <Icon className={`w-6 h-6 ${iconColor}`} />
+        <h3 className="text-lg font-bold">{title}</h3>
+      </div>
+      <p className="text-muted-foreground text-sm mb-6 flex-grow">
+        {description}
+      </p>
+      <Button asChild variant="link" className="p-0 h-auto text-primary justify-start hover:no-underline group">
+        <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center">
+          {linkText} 
+          <ExternalLink className="w-3 h-3 ml-1 opacity-70 group-hover:translate-x-0.5 transition-transform" />
+        </a>
+      </Button>
+    </CardContent>
+  </Card>
+);
 
 export default function CompeteResources() {
-  // This points to public/game-docs/bf_2026/index.html
   const competition_code_name = "bf_2026";
   const docPath = `/game-docs/${competition_code_name}/index.html`;
+  const displayName = competition_code_name.replace(/_/g, ' ');
 
   return (
     <div className="flex flex-col max-w-4xl px-8 mx-auto gap-10 py-12">
       
       {/* Breadcrumbs */}
-      <div className="flex items-center text-sm text-muted-foreground gap-2">
-        <span>Resources</span>
+      <nav className="flex items-center text-sm text-muted-foreground gap-2">
+        <span className="hover:text-foreground cursor-default transition-colors">Resources</span>
         <ChevronRight className="w-4 h-4" />
-        <span className="text-foreground capitalize">
-          {competition_code_name.replace(/_/g, ' ')}
+        <span className="text-foreground capitalize font-medium">
+          {displayName}
         </span>
-      </div>
+      </nav>
 
       {/* Header Section */}
-      <div className="flex flex-col gap-4">
+      <header className="flex flex-col gap-4">
         <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl capitalize">
-          {competition_code_name.replace(/_/g, ' ')} Resources
+          {displayName} Resources
         </h1>
-        <p className="leading-7 text-muted-foreground text-lg">
+        <p className="leading-7 text-muted-foreground text-lg max-w-2xl">
           Access the full technical specifications, API references, and competition rules below.
         </p>
-      </div>
+      </header>
 
-      {/* Main Documentation Link Card */}
+      {/* Additional External Resources */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <ResourceCard 
+          icon={FolderDown}
+          title="Client Downloads"
+          description="Download player_files.zip and read the installation.md. Download the player files and your preferred client version to start developing."
+          linkText="Open Google Drive"
+          href="https://drive.google.com/drive/folders/1TzzlKlM2wT8nvdzCBMrqZJGEs-V1wzsh?usp=sharing" // Add your Google Drive link here
+        />
+
+        <ResourceCard 
+          icon={Youtube}
+          title="YouTube Channel"
+          description="Watch tutorials, stream VODs, and catch the latest match highlights."
+          linkText="Watch Videos"
+          href="https://www.youtube.com/@ByteFight-i3i" // Add your YouTube link here
+          iconColor="text-red-500"
+        />
+      </section>
+
+
+            {/* Main Documentation Link Card */}
       <Card className="bg-card border-2 border-border rounded-xl shadow-lg overflow-hidden transition-all hover:border-primary/50">
         <CardContent className="p-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="flex items-start gap-4">
-              <div className="p-3 rounded-lg bg-primary/10">
-                <BookOpen className="w-8 h-8 text-primary" />
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div className="flex items-start gap-5">
+              <div className="p-4 rounded-xl bg-primary/10 shrink-0">
+                <BookOpen className="w-10 h-10 text-primary" />
               </div>
-              <div>
+              <div className="space-y-1">
                 <h2 className="text-2xl font-bold text-foreground">
                   Game Documentation
                 </h2>
-                <p className="text-muted-foreground mt-1">
-                  Read the complete guide for the current season, hosted as a static HTML resource.
+                <p className="text-muted-foreground leading-relaxed">
+                  Read the complete guide for the current season, including technical specs and rules.
                 </p>
               </div>
             </div>
@@ -51,14 +99,10 @@ export default function CompeteResources() {
             <Button
               asChild
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-md"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-md px-8 shrink-0"
             >
-              <a 
-                href={docPath} 
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                Open Documentation
+              <a href={docPath} target="_blank" rel="noopener noreferrer">
+                Open Docs
                 <ExternalLink className="w-4 h-4 ml-2" />
               </a>
             </Button>
@@ -67,31 +111,6 @@ export default function CompeteResources() {
       </Card>
 
 
-      {/* Additional External Resources */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
-        <Card className="bg-card border-border hover:border-primary/50 transition-all">
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-4">
-              <Terminal className="w-6 h-6 text-primary" />
-              <h3 className="text-xl font-bold">Dev Documentation</h3>
-            </div>
-            <p className="text-muted-foreground text-sm mb-4">
-              Download the player files and your preferred client version here.
-            </p>
-            <Button asChild variant="link" className="p-0 h-auto text-primary">
-              <a href="" target="_blank" rel="noopener noreferrer">
-                View ReadTheDocs <ExternalLink className="w-3 h-3 ml-1" />
-              </a>
-            </Button>
-          </CardContent>
-        </Card>
-
-      </div>
-
-      {/* Secondary Helper Text */}
-      <p className="text-center text-sm text-muted-foreground italic">
-        The documentation opens in a new tab to ensure your environment remains active.
-      </p>
     </div>
   );
 }
