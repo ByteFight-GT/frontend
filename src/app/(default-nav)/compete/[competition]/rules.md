@@ -177,15 +177,15 @@ To control a hill, a player must:
 
 - Control more hill cells than the opponent
 
-- Control at least 33% of the hill’s cells
+- Control at least 50% of the hill’s cells
 
 ### Hill Benefits
 
 Each controlled hill increases:
 
-Maximum stamina by 40
+- Maximum stamina by 40
 
-Capturing enough hills can also trigger the Hill Dominance win condition.
+- Capturing enough hills can also trigger the Hill Dominance win condition.
 
 ## Beacons
 
@@ -201,7 +201,7 @@ A beacon can only be deployed if:
 
 When deploying a beacon:
 
-- The entire 3×3 paint region is consumed
+- The 1 layer of the player's paint in the entire 3×3 paint region is consumed
 
 - The beacon is placed at the player's position
 
@@ -209,9 +209,7 @@ When deploying a beacon:
 
 ### Beacon Teleportation
 
-If a player is standing on one of their own beacons, they may:
-
-Teleport to another beacon they own.
+If a player is standing on one of their own beacons, they may teleport to another beacon they own.
 
 Effects:
 
@@ -285,7 +283,7 @@ Each additional move costs increasing stamina:
 
 When playing `Action.Paint`:
 
-- Paint a cell at Manhattan distance 1
+- Paint a cell at Manhattan distance 1 (you cannot paint on top of yourself!)
 
 - Max 3 layers
 
