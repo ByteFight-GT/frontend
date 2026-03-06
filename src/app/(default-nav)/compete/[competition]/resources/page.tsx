@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, ChevronRight, ExternalLink, Info } from "lucide-react";
+import { BookOpen, ChevronRight, ExternalLink, Info, Terminal } from "lucide-react";
 
 export default function CompeteResources() {
   // This points to public/game-docs/bf_2026/index.html
@@ -64,16 +64,25 @@ export default function CompeteResources() {
             </Button>
           </div>
 
-          {/* Optional Quick Info */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 border-t border-border">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Info className="w-4 h-4 text-primary" />
-              <span>Includes API Reference</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Info className="w-4 h-4 text-primary" />
-              <span>Official Game Rules</span>
-            </div>
+          {/* Additional External Resources */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+            <Card className="bg-card border-border hover:border-primary/50 transition-all">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Terminal className="w-6 h-6 text-primary" />
+                  <h3 className="text-xl font-bold">Dev Documentation</h3>
+                </div>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Access the developer-focused technical documentation and API specifications for the game engine.
+                </p>
+                <Button asChild variant="link" className="p-0 h-auto text-primary">
+                  <a href="https://bytefight-dev.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">
+                    View ReadTheDocs <ExternalLink className="w-3 h-3 ml-1" />
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
+
           </div>
         </CardContent>
       </Card>
