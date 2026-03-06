@@ -35,6 +35,7 @@ import type {
   GameMatchDto,
   GameMatchFileDto,
   GameMatchFileUploadDto,
+  GetCompetitionGameMatchQueueParams,
   ImpersonateUserDto,
   JoinTeamDto,
   LeaderboardDto,
@@ -949,6 +950,39 @@ export const getPublicGameMatchFile = async (
 ): Promise<GameMatchFileDto> => {
   return orvalServerMutator<GameMatchFileDto>(
     getGetPublicGameMatchFileUrl(matchUuid, slug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export const getGetCompetitionGameMatchQueueUrl = (
+  competitionSlug: string,
+  params?: GetCompetitionGameMatchQueueParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/public/game-match/queue/${competitionSlug}?${stringifiedParams}`
+    : `/api/v1/public/game-match/queue/${competitionSlug}`;
+};
+
+export const getCompetitionGameMatchQueue = async (
+  competitionSlug: string,
+  params?: GetCompetitionGameMatchQueueParams,
+  options?: RequestInit,
+): Promise<PagedModelGameMatchDto> => {
+  return orvalServerMutator<PagedModelGameMatchDto>(
+    getGetCompetitionGameMatchQueueUrl(competitionSlug, params),
     {
       ...options,
       method: "GET",
