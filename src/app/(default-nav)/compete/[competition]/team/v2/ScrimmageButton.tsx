@@ -55,7 +55,7 @@ export function ScrimmageButton({
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
-  
+
   // States for match settings
   const [selectedMap, setSelectedMap] = React.useState<string | null>(null);
   const [numScrimmages, setNumScrimmages] = React.useState<number>(1);
@@ -87,6 +87,23 @@ export function ScrimmageButton({
 
     setIsUploading(true);
     setError(null);
+
+    const getErrorMessage = (e: unknown, index: number) => {
+      if (e instanceof ApiError) {
+        const message =
+          typeof e.problem?.message === "string"
+            ? e.problem.message
+            : typeof e.problem?.detail === "string"
+              ? e.problem.detail
+              : undefined;
+
+        if (message) {
+          return message;
+        }
+      }
+
+      return `Submission ${index + 1} failed`;
+    };
 
     const myTeamUuid = teamStore.teams[competitionSlug].uuid?.toString();
 
@@ -122,16 +139,24 @@ export function ScrimmageButton({
         },
       };
 
-      await toast.promise(createGameMatch(data), {
+      const matchPromise = createGameMatch(data);
+
+      toast.promise(matchPromise, {
         success: () => {
           setIsDialogOpen(false);
           return `Successfully submitted scrimmage ${i + 1}/${numScrimmages}`;
         },
-        error: (e) =>
-          e instanceof ApiError ? e.problem?.detail : `Submission ${i + 1} failed`,
+        error: (e) => getErrorMessage(e, i),
       });
+
+      try {
+        await matchPromise;
+      } catch (e) {
+        setError(getErrorMessage(e, i));
+        break;
+      }
     }
-    
+
     setIsUploading(false);
   };
 
@@ -181,7 +206,9 @@ export function ScrimmageButton({
                     Team B
                   </Button>
                   <Button
-                    variant={sideSelection === "ALTERNATING" ? "default" : "outline"}
+                    variant={
+                      sideSelection === "ALTERNATING" ? "default" : "outline"
+                    }
                     onClick={() => setSideSelection("ALTERNATING")}
                     className="flex-1"
                   >
@@ -199,9 +226,7 @@ export function ScrimmageButton({
                   <SelectValue placeholder="Select a map" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="RANDOM">
-                    🎲 Random
-                  </SelectItem>
+                  <SelectItem value="RANDOM">🎲 Random</SelectItem>
                   <SelectGroup>
                     {MAPS.map((mapName) => (
                       <SelectItem key={mapName} value={mapName}>
