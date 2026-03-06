@@ -7,9 +7,8 @@
 
 export interface TeamGlickoHistoryDto {
   competitionSlug: string;
+  glickos: number[];
   ladder: string;
-  newGlicko: number;
-  oldGlicko: number;
-  recordedAt: string;
   teamUuid: string;
+  timestamps: string[];
 }
