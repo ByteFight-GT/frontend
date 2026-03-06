@@ -205,6 +205,8 @@ When deploying a beacon:
 
 - The beacon is placed at the player's position
 
+- Any oppenent paint in the 3x3 region is increased by 1
+
 ### Beacon Teleportation
 
 If a player is standing on one of their own beacons, they may:
