@@ -23,7 +23,12 @@ import {
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import React from "react";
+import useSWR from "swr";
+import * as cronParser from "cron-parser";
+import { toast } from "sonner";
 import { SessionInfo } from "@/api/get";
+import { getLaddersByCompetition } from "@/api/bytefight";
+import type { PublicLadderDto } from "@/api/model";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useRouter } from "next/navigation";
 import { useCompetition } from "./CompetitionProvider";
@@ -46,6 +51,109 @@ const COMPETITOR_SIDEBAR_LINKS = [
   { href: "team", name: "My Team", icon: <UsersRoundIcon /> },
   { href: "submissions", name: "Submissions", icon: <UploadIcon /> },
 ];
+
+const RANKED_LADDER_SLUG = "ranked";
+const COUNTDOWN_TICK_MS = 1000;
+const TOAST_COOLDOWN_MS = 30_000;
+
+type CountdownParts = {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+};
+
+function getRankedLadder(
+  ladders: PublicLadderDto[] | undefined,
+): PublicLadderDto | undefined {
+  if (!ladders) return undefined;
+  return ladders.find(
+    (ladder) => ladder.ladder.toLowerCase() === RANKED_LADDER_SLUG,
+  );
+}
+
+function parseNextRunAt(cronExpression: string, baseDate?: Date): Date | null {
+  const parser = cronParser as unknown as {
+    parseExpression?: (
+      expression: string,
+      options?: { currentDate?: Date; tz?: string },
+    ) => { next: () => { toDate: () => Date } };
+    CronExpressionParser?: {
+      parse: (
+        expression: string,
+        options?: { currentDate?: Date; tz?: string },
+      ) => { next: () => { toDate: () => Date } };
+    };
+    default?: {
+      parseExpression?: (
+        expression: string,
+        options?: { currentDate?: Date; tz?: string },
+      ) => { next: () => { toDate: () => Date } };
+      CronExpressionParser?: {
+        parse: (
+          expression: string,
+          options?: { currentDate?: Date; tz?: string },
+        ) => { next: () => { toDate: () => Date } };
+      };
+    };
+  };
+
+  const parseExpression =
+    parser.parseExpression ?? parser.default?.parseExpression;
+  const parse =
+    parser.CronExpressionParser?.parse ??
+    parser.default?.CronExpressionParser?.parse;
+
+  try {
+    if (parseExpression) {
+      return parseExpression(cronExpression, {
+        currentDate: baseDate ?? new Date(),
+        tz: "UTC",
+      })
+        .next()
+        .toDate();
+    }
+    if (parse) {
+      return parse(cronExpression, {
+        currentDate: baseDate ?? new Date(),
+        tz: "UTC",
+      })
+        .next()
+        .toDate();
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+function getCountdownParts(diffMs: number): CountdownParts {
+  const totalSeconds = Math.max(0, Math.ceil(diffMs / 1000));
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return { days, hours, minutes, seconds };
+}
+
+function formatCountdown(parts: CountdownParts): string {
+  const pad = (value: number) => value.toString().padStart(2, "0");
+  const totalHours = parts.days * 24 + parts.hours;
+  return `${pad(totalHours)}:${pad(parts.minutes)}:${pad(parts.seconds)}`;
+}
+
+function formatNextRunDate(nextRunAt: Date): string {
+  return nextRunAt.toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    timeZoneName: "short",
+  });
+}
 
 type CompetePageSidebarProps = {
   competitionMap: Record<string, string>;
@@ -72,9 +180,12 @@ export const CompeteSidebar = ({
 
   return (
     <div className={`compete-sidebar ${collapsed ? "collapsed" : ""}`}>
-
-      <Button variant="ghost" size="iconsm" onClick={() => setCollapsed(prev => !prev)}>
-        {collapsed? <SidebarOpenIcon /> : <SidebarCloseIcon />}
+      <Button
+        variant="ghost"
+        size="iconsm"
+        onClick={() => setCollapsed((prev) => !prev)}
+      >
+        {collapsed ? <SidebarOpenIcon /> : <SidebarCloseIcon />}
       </Button>
 
       {/* Competition Selector */}
@@ -139,7 +250,9 @@ export const CompeteSidebar = ({
         <>
           {teamIsLoading ? (
             // Placeholder while loading
-            <div className={`compete-sidebar-link ${collapsed ? "collapsed" : ""}`}>
+            <div
+              className={`compete-sidebar-link ${collapsed ? "collapsed" : ""}`}
+            >
               <span className="icon">
                 <div className="w-5 h-5 bg-zinc-700 rounded animate-pulse" />
               </span>
@@ -187,9 +300,98 @@ export const CompeteSidebar = ({
       {!collapsed && (
         <>
           <hr className="my-2" />
-          <h2 className="font-semibold mb-2 mx-2">Details</h2>
+          <RankedMatchTimer competitionSlug={competitionSlug} />
         </>
       )}
+    </div>
+  );
+};
+
+type RankedMatchTimerProps = {
+  competitionSlug: string;
+};
+
+const RankedMatchTimer = ({ competitionSlug }: RankedMatchTimerProps) => {
+  const { data: ladders } = useSWR(
+    competitionSlug ? ["ladders", competitionSlug] : null,
+    ([, slug]) => getLaddersByCompetition(slug),
+    {
+      revalidateOnFocus: true,
+    },
+  );
+
+  const rankedLadder = React.useMemo(() => getRankedLadder(ladders), [ladders]);
+
+  const cronExpression = rankedLadder?.scheduledMatchmakingCron;
+  const normalizedCron = cronExpression?.trim().replace(/\s+/g, " ");
+  const isEnabled = rankedLadder?.scheduledMatchmakingEnabled ?? false;
+  const [nextRunAtMs, setNextRunAtMs] = React.useState<number | null>(null);
+  const [nowMs, setNowMs] = React.useState(() => Date.now());
+  const lastToastAtRef = React.useRef<number | null>(null);
+  const lastToastRunAtRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    if (!isEnabled || !normalizedCron) {
+      setNextRunAtMs(null);
+      lastToastAtRef.current = null;
+      lastToastRunAtRef.current = null;
+      return;
+    }
+
+    const next = parseNextRunAt(normalizedCron, new Date());
+    setNextRunAtMs(next ? next.getTime() : null);
+  }, [normalizedCron, isEnabled]);
+
+  React.useEffect(() => {
+    if (!isEnabled || !normalizedCron) return;
+
+    setNowMs(Date.now());
+    const intervalId = setInterval(
+      () => setNowMs(Date.now()),
+      COUNTDOWN_TICK_MS,
+    );
+    return () => clearInterval(intervalId);
+  }, [normalizedCron, isEnabled]);
+
+  React.useEffect(() => {
+    if (!isEnabled || !normalizedCron || nextRunAtMs === null) return;
+    if (nowMs < nextRunAtMs) return;
+
+    const shouldToast =
+      lastToastRunAtRef.current !== nextRunAtMs &&
+      (lastToastAtRef.current === null ||
+        nowMs - lastToastAtRef.current >= TOAST_COOLDOWN_MS);
+
+    if (shouldToast) {
+      toast.info("Ranked matchmaking is running now!");
+      lastToastAtRef.current = nowMs;
+      lastToastRunAtRef.current = nextRunAtMs;
+    }
+
+    const next = parseNextRunAt(normalizedCron, new Date(nowMs + 1000));
+    setNextRunAtMs(next ? next.getTime() : null);
+  }, [normalizedCron, isEnabled, nextRunAtMs, nowMs]);
+
+  if (!rankedLadder || !isEnabled || !normalizedCron) {
+    return null;
+  }
+
+  const countdown = nextRunAtMs ? getCountdownParts(nextRunAtMs - nowMs) : null;
+  const nextRunAt = nextRunAtMs ? new Date(nextRunAtMs) : null;
+
+  if (!nextRunAt || !countdown) {
+    return null;
+  }
+
+  return (
+    <div className="compete-sidebar-timer">
+      <div className="compete-sidebar-timer-label">Next Matchmaking Cycle</div>
+      <div className="compete-sidebar-timer-countdown">
+        {formatCountdown(countdown)}
+      </div>
+      <div className="compete-sidebar-timer-date">
+        {formatNextRunDate(nextRunAt)}
+      </div>
     </div>
   );
 };

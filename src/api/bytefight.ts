@@ -794,26 +794,6 @@ export const getTeamGameMatchFile = async (
   );
 };
 
-/**
- * @summary List all ladders  for a competition
- */
-export const getGetLaddersByCompetitionUrl = (competitionSlug: string) => {
-  return `/api/v1/ladder/${competitionSlug}`;
-};
-
-export const getLaddersByCompetition = async (
-  competitionSlug: string,
-  options?: RequestInit,
-): Promise<PublicLadderDto[]> => {
-  return orvalServerMutator<PublicLadderDto[]>(
-    getGetLaddersByCompetitionUrl(competitionSlug),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
-};
-
 export const getGenerateMatchesUrl = () => {
   return `/api/v1/matches/generate`;
 };
@@ -1021,6 +1001,50 @@ export const getGlickoHistoryByTeamUuidAndLadder = async (
 ): Promise<TeamGlickoHistoryDto> => {
   return orvalServerMutator<TeamGlickoHistoryDto>(
     getGetGlickoHistoryByTeamUuidAndLadderUrl(teamUuid, ladderSlug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary List all ladders  for a competition
+ */
+export const getGetLaddersByCompetitionUrl = (competitionSlug: string) => {
+  return `/api/v1/public/ladder/${competitionSlug}`;
+};
+
+export const getLaddersByCompetition = async (
+  competitionSlug: string,
+  options?: RequestInit,
+): Promise<PublicLadderDto[]> => {
+  return orvalServerMutator<PublicLadderDto[]>(
+    getGetLaddersByCompetitionUrl(competitionSlug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary List all ladders  for a competition
+ */
+export const getGetLaddersByCompetition1Url = (
+  competitionSlug: string,
+  ladderSlug: string,
+) => {
+  return `/api/v1/public/ladder/${competitionSlug}/${ladderSlug}`;
+};
+
+export const getLaddersByCompetition1 = async (
+  competitionSlug: string,
+  ladderSlug: string,
+  options?: RequestInit,
+): Promise<PublicLadderDto> => {
+  return orvalServerMutator<PublicLadderDto>(
+    getGetLaddersByCompetition1Url(competitionSlug, ladderSlug),
     {
       ...options,
       method: "GET",

@@ -10,4 +10,6 @@ export interface PublicLadderDto {
   competitionSlug: string;
   id: number;
   ladder: string;
+  scheduledMatchmakingCron?: string;
+  scheduledMatchmakingEnabled: boolean;
 }
