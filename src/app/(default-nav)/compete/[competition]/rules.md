@@ -20,6 +20,13 @@ A match can be won in any of the following ways:
 
 ByteFight is a turn-based strategy game played on a grid map. Each player controls a single agent that moves around the map painting territory, capturing hills, and competing for resources.
 
+![Sample match board](/compete-images/sample_match.png)
+
+Player agent sprites:
+
+![Player 1 agent](/compete-images/player1.png)
+![Player 2 agent](/compete-images/player2.png)
+
 Players spend a shared resource called stamina to perform actions such as:
 
 - Moving
@@ -68,10 +75,15 @@ A cell may contain one beacon.
 Beacons act as teleport anchors and count as controlled cells.
 Only one player's beacon may occupy a cell.
 
+![Blue beacon example](/compete-images/blue_beacon.png)
+![Green beacon example](/compete-images/green_beacon.png)
+
 ### Hills
 
 Some cells belong to a Hill region.
 Controlling hills increases your maximum stamina.
+
+![Hill region example](/compete-images/hill.png)
 
 ### Powerups
 
@@ -82,6 +94,8 @@ Powerups:
 - Appear at scheduled intervals
 - Spawn locations are randomly chosen at the start of the match
   Powerups restore stamina but cannot exceed your maximum stamina.
+
+![Power cell example](/compete-images/power_cell.png)
 
 ## Controlling Cells
 
@@ -105,7 +119,7 @@ Stamina is consumed when performing actions such as:
 - Painting
 - Erasing paint
 - Taking multiple moves in a turn
-  If your stamina drops below 0, you immediately lose.
+- If your stamina drops below 0, you immediately lose.
 
 ### Stamina Regeneration
 
@@ -163,15 +177,15 @@ To control a hill, a player must:
 
 - Control more hill cells than the opponent
 
-- Control at least 33% of the hill’s cells
+- Control at least 50% of the hill’s cells
 
 ### Hill Benefits
 
 Each controlled hill increases:
 
-Maximum stamina by 40
+- Maximum stamina by 40
 
-Capturing enough hills can also trigger the Hill Dominance win condition.
+- Capturing enough hills can also trigger the Hill Dominance win condition.
 
 ## Beacons
 
@@ -187,15 +201,15 @@ A beacon can only be deployed if:
 
 When deploying a beacon:
 
-- The entire 3×3 paint region is consumed
+- The 1 layer of the player's paint in the entire 3×3 paint region is consumed
 
 - The beacon is placed at the player's position
 
+- Any oppenent paint in the 3x3 region is increased by 1
+
 ### Beacon Teleportation
 
-If a player is standing on one of their own beacons, they may:
-
-Teleport to another beacon they own.
+If a player is standing on one of their own beacons, they may teleport to another beacon they own.
 
 Effects:
 
@@ -269,7 +283,7 @@ Each additional move costs increasing stamina:
 
 When playing `Action.Paint`:
 
-- Paint a cell at Manhattan distance 1
+- Paint a cell at Manhattan distance 1 (you cannot paint on top of yourself!)
 
 - Max 3 layers
 

@@ -2,7 +2,30 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import ReactMarkdown from "react-markdown";
 
-export default async function CompeteOverview() {
+function resolveMarkdownImageSrc(src: string | undefined, competition: string) {
+  if (!src) {
+    return src;
+  }
+
+  if (src.startsWith("./images/")) {
+    const fileName = src.replace("./images/", "");
+    return `/compete/${competition}/images/${fileName}`;
+  }
+
+  if (src.startsWith("/overview/images/")) {
+    const fileName = src.replace("/overview/images/", "");
+    return `/compete/${competition}/images/${fileName}`;
+  }
+
+  return src;
+}
+
+export default async function CompeteOverview({
+  params,
+}: {
+  params: Promise<{ competition: string }>;
+}) {
+  const { competition } = await params;
   const rulesPath = path.join(
     process.cwd(),
     "src/app/(default-nav)/compete/[competition]/rules.md",
@@ -11,10 +34,20 @@ export default async function CompeteOverview() {
 
   return (
     <div>
-      <article
-        className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-strong:font-semibold"
-      >
-        <ReactMarkdown>{rulesMarkdown}</ReactMarkdown>
+      <article className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-strong:font-semibold">
+        <ReactMarkdown
+          components={{
+            img: ({ alt, src, ...props }) => (
+              <img
+                alt={alt ?? ""}
+                src={resolveMarkdownImageSrc(src, competition)}
+                {...props}
+              />
+            ),
+          }}
+        >
+          {rulesMarkdown}
+        </ReactMarkdown>
       </article>
     </div>
   );
