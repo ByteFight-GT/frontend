@@ -1,22 +1,8 @@
 # ByteFight 2026: Paint
 
-In the distant digital future, a catastrophic virus swept through the multiverse and wiped out the primordial cyber-serpents: ancient entities that once regulated the flow of algorithmic energy between realities.
+In the distant digital future, a mysterious virus has wiped out the primordial cyber-serpents, leaving behind only the algorithmic energy upon which they feasted.
 
-Without them, the fabric of the computational cosmos began to fracture. The energy the serpents once consumed did not disappear. Instead, it scattered across unstable fragments of reality, forming contested worlds saturated with raw computational power.
-
-Across the multiverse, entire civilizations began to collapse as their home realities slowly lost stability. Desperate to survive, these civilizations discovered a way to project fragments of themselves into the fractured worlds.
-
-These strategists became known as **Painters**.
-
-Painters cannot enter these unstable worlds directly. Instead, they deploy agents—entities encoded with the algorithms of their home universe—to capture territory and anchor reality itself. Sometimes these agents defend fragments of their own universe. Other times, they invade worlds already contested by rival civilizations. In this apocalypse, there are no heroes or villains—only worlds fighting to survive.
-
-You are one of these "painters" and This is **ByteFight 2026: Paint**.
-
-The terrain of these fractured worlds exists in a fragile computational state. By painting cells, agents imprint fragments of their universe’s algorithms onto the land. Each painted cell strengthens the agent’s connection to its home reality and stabilizes its presence in the world.
-
-This stability manifests as **stamina**. Agents spend stamina to move, paint, and erase other agent's paint. As they claim more territory, their connection to their universe strengthens, allowing them to recover stamina more quickly. But overextending, spending too much stamina without sufficient control of the terrain, can destabilize the agent and lead to mission failure.
-
-The universe is divided into grids where each cell in the grid "capturable" by two methods: either "painting" the cell with markers from your reality, or deploying one of the signal beacons that you brought with you. Scattered throughout these worlds are powerful conduits of algorithmic energy known as **Hills**. By controlling enough cells within a "hill", an agent can activate it and channel its energy. Activated hills dramatically strengthen the agent’s connection to their home universe, allowing them to sustain greater maximum stamina and perform more actions without destabilizing. Control enough hills in a region, and the agent can fully synchronize the world with its home reality—overwriting all opposing signals and banishing rival agents from the domain.
+In the aftermath, desperate travelers from other universes began appearing, realizing that they could siphon computational power from this reality to stabilize their own decaying worlds. These "painters" now vie for control over conduits of power in the ashen ruins of this forgotten domain, tethered to their original reality only by the signal beacons they have brought with them. They know that success will ensure the survival of their existence, and failure will bring catastrophic consequences. This is **ByteFight 2026: Paint**.
 
 Paint the land.
 
