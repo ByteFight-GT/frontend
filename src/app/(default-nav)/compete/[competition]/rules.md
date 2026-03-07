@@ -67,7 +67,7 @@ A Wall is an impassable tile.
 
 A cell may contain paint from only one player at a time.
 Paint represents territorial control and contributes to stamina regeneration.
-Paint can stack up to 3 layers.
+Paint can stack up to 4 layers.
 
 ### Beacons
 
@@ -157,7 +157,7 @@ When performing Action.Paint:
 
 ### Paint Layers
 
-Paint stacks up to 3 layers.
+Paint stacks up to 4 layers.
 
 Layers provide durability against erasing.
 
@@ -211,13 +211,15 @@ A beacon can only be deployed if:
 
 - Beacons do not count as painted cells
 
+Beacons can not be destroyed in any other way then teleporting from another beacon to that beacon.
+
 When deploying a beacon:
 
 - The 1 layer of the player's paint in the entire 3×3 paint region is consumed
 
 - The beacon is placed at the player's position
 
-- Any oppenent paint in the 3x3 region is increased by 1
+- Any opponent paint in the 3x3 region is increased by 1
 
 ### Beacon Teleportation
 
@@ -231,7 +233,7 @@ Effects:
 
 ## Actions
 
-Each turn, your controller may return a list of actions.
+Each turn, your controller may return a list of actions. Any of these actions can be made multiple times in the same turn. An Action.Move Step must be made in a turn. This includes Regular Step, Erase Step, or Beacon Step. Apart from this, you can also make as many Action.Paint steps as you want in a turn.
 
 You may perform multiple actions per turn, limited by stamina.
 
@@ -275,11 +277,11 @@ You may teleport to another beacon you own.
 
 Effects:
 
-- The destination beacon is destroyed.
+- The destination beacon is destroyed as mentioned before.
 
 #### Multiple Moves
 
-You may perform additional moves in the same turn.
+You may perform additional moves in the same turn. Moves refer to any Action.Move step (Regular, Erase, or Beacon)
 
 Each additional move costs increasing stamina:
 
@@ -291,7 +293,12 @@ Each additional move costs increasing stamina:
 
 - etc.
 
-## Paint Action
+Here are a few examples. 
+- If you use Beacon Step in your first step and teleport and then use Erase, Erase would cost 60 stamina.
+- If you use an Erase Step (using 50 stamina) and then use another Erase Step, the second Erase Step would cost 60 stamina, in total costing 110 stamina.
+- If you use a Regular Step and then another Regular step and then a Beacon Step, the first Regular Step would cost 0 stamina, the second would cost 10 stamina, and the Beacons step would cost 20 stamina for a total of 30 stamina used.
+
+### Paint Action
 
 When playing `Action.Paint`:
 
@@ -300,6 +307,8 @@ When playing `Action.Paint`:
 - Max 4 layers
 
 - Cost: 15 stamina
+
+- You may paint multiple times in the same turn, either at the same cell or different cells. All of them will still cost 15 stamina.
 
 ## Collisions
 
@@ -358,8 +367,6 @@ After 1000 turns (500 rounds) the game enters Sudden Death.
 During sudden death:
 
 Every 100 moves, the base stamina regeneration decreases by 1. This can cause base stamina regeneration to become negative, but cannot cause overall stamina regeneration to become negative (overall stamina regeneration is constrained to be at least 0.)
-
-This gradually forces the match toward a conclusion.
 
 ## Tiebreakers
 
