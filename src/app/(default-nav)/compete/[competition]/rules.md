@@ -357,7 +357,7 @@ After 1000 turns (500 rounds) the game enters Sudden Death.
 
 During sudden death:
 
-Every 100 moves, the base stamina regeneration decreases by 1.
+Every 100 moves, the base stamina regeneration decreases by 1. This can cause base stamina regeneration to become negative, but cannot cause overall stamina regeneration to become negative (overall stamina regeneration is constrained to be at least 0.)
 
 This gradually forces the match toward a conclusion.
 
