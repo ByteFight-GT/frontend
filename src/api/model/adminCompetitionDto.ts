@@ -4,10 +4,13 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
+import type { AdminCompetitionDtoSettings } from "./adminCompetitionDtoSettings";
 import type { TimestampsDto } from "./timestampsDto";
 
 export interface AdminCompetitionDto {
   allowCreateTeam?: boolean;
+  allowCreateUserMatch?: boolean;
+  allowEditTeamName?: boolean;
   allowJoinTeam?: boolean;
   allowLeaveTeam?: boolean;
   allowNewSubmission?: boolean;
@@ -18,6 +21,8 @@ export interface AdminCompetitionDto {
   isWhitelisted?: boolean;
   maxPlayersPerTeam?: number;
   name?: string;
+  settings?: AdminCompetitionDtoSettings;
   slug?: string;
+  teamSubmissionStorageSize?: number;
   timestamps?: TimestampsDto;
 }

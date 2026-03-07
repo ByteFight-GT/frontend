@@ -1,0 +1,178 @@
+"use client";
+
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+
+import {
+  CalendarIcon,
+  ChartNoAxesCombinedIcon,
+  FileIcon,
+  HomeIcon,
+  TrophyIcon,
+  UploadIcon,
+  UsersRoundIcon,
+  ChevronDown,
+  TimerIcon,
+  UserIcon,
+} from "lucide-react";;
+import { useSelectedLayoutSegment } from "next/navigation";
+import React, { useEffect } from "react";
+import { SessionInfo } from "@/api/get";
+import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
+import { useRouter } from "next/navigation";
+import { useCompetition } from "./CompetitionProvider";
+import { Button } from "@/components/ui/button";
+
+const GENERAL_SIDEBAR_LINKS = {
+  "Overview": { href: "", icon: <HomeIcon /> },
+  "Leaderboard": { href: "leaderboard", icon: <ChartNoAxesCombinedIcon /> },
+  "Resources": { href: "resources", icon: <FileIcon /> },
+  "Schedule": { href: "schedule", icon: <CalendarIcon /> },
+  "Results": { href: "results", icon: <TrophyIcon /> },
+  "Queue": { href: "queue", icon: <TimerIcon /> },
+};
+
+const COMPETITOR_SIDEBAR_LINKS = {
+  "My Team": { href: "team", icon: <UsersRoundIcon /> },
+  "Submissions": { href: "submissions", icon: <UploadIcon /> },
+};
+
+type CompeteMobileHeaderProps = {
+  competitionMap: Record<string, string>;
+  session: SessionInfo;
+};
+
+export const CompeteMobileHeader = ({
+  competitionMap,
+  session,
+}: CompeteMobileHeaderProps) => {
+  const competition = useCompetition();
+  const competitionSlug = competition.slug;
+  const segment = useSelectedLayoutSegment();
+  const router = useRouter();
+
+  const { fetchTeam, hasTeam, teamIsLoading } = useTeamStore();
+  useEffect(() => {
+    fetchTeam(competitionSlug);
+  }, [competitionSlug, fetchTeam]);
+
+  // Get current page name
+  const currentLink = Object.entries({
+    ...GENERAL_SIDEBAR_LINKS,
+    ...COMPETITOR_SIDEBAR_LINKS,
+    "Join Team": { href: "join-team", icon: <UserIcon /> } // special case
+  }).find(
+    ([, item]) => (segment ?? "") === item.href
+  )?.[0];
+  
+  const currentPage = currentLink || "Overview";
+
+  return (
+    <div className="compete-mobile-header">
+
+      {/* competitoin selector */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline" className="w-full" type="button">
+            {competition.name}
+            <ChevronDown />
+          </Button>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent
+        side="bottom"
+        align="center"
+        className="shadow-lg min-w-48">
+          <p className="text-sm text-center text-muted-foreground pb-2 mb-2 border-b">
+            Switch Competition
+          </p>
+          {Object.entries(competitionMap).map(([slug, name]) => {
+            const isSelected = slug === competitionSlug;
+            return (
+              <DropdownMenuItem
+              key={slug}
+              onClick={() => router.push(`/compete/${slug}`)}
+              className={isSelected ? "text-primary font-semibold" : ""}>
+                {name}
+              </DropdownMenuItem>
+            );
+          })}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* page selector */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="secondary" className="w-full border-primary" type="button">
+            {GENERAL_SIDEBAR_LINKS[currentPage]?.icon}
+            {currentPage}
+            <ChevronDown />
+          </Button>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent
+        side="bottom"
+        align="center"
+        className="shadow-lg min-w-48">
+          <p className="text-sm text-center text-muted-foreground pb-2 mb-2 border-b">
+            Navigate
+          </p>
+
+          {Object.entries(GENERAL_SIDEBAR_LINKS).map(([name, item]) => {
+            const isSelected = (segment ?? "") === item.href;
+            return (
+              <DropdownMenuItem
+              key={item.href}
+              onClick={() => router.push(`/compete/${competitionSlug}/${item.href}`)}
+              className={isSelected ? "text-primary font-semibold" : ""}>
+                <span className={isSelected? "text-primary" : "text-muted-foreground"}>{item.icon}</span>
+                {name}
+              </DropdownMenuItem>
+            )
+          })}
+
+          {/* Authenticated Links */}
+          {session.isAuthenticated && (
+            <div>
+              <p className="text-sm text-center text-muted-foreground py-2 mb-2 border-b">
+                Account
+              </p>
+
+              {teamIsLoading ? (
+                <div className="text-xs text-zinc-500 py-2">Loading...</div>
+              ) : hasTeam(competitionSlug) ? (
+                Object.entries(COMPETITOR_SIDEBAR_LINKS).map(([name, item]) => {
+                  const isSelected = (segment ?? "") === item.href;
+                  return (
+                    <DropdownMenuItem
+                    key={item.href}
+                    onClick={() => router.push(`/compete/${competitionSlug}/${item.href}`)}
+                    className={isSelected ? "text-primary font-semibold" : ""}>
+                      <span className={isSelected? "text-primary" : "text-muted-foreground"}>{item.icon}</span>
+                      {name}
+                    </DropdownMenuItem>
+                   )
+                })
+              ) : (
+                <DropdownMenuItem
+                  onClick={() =>
+                    router.push(`/compete/${competitionSlug}/join-team`)
+                  }
+                >
+                  <span className="mr-2">
+                    <UserIcon />
+                  </span>
+                  Create/Join Team
+                </DropdownMenuItem>
+              )}
+            </div>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+};

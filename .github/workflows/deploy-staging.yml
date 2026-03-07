@@ -9,7 +9,29 @@ jobs:
     runs-on: self-hosted
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Frontend
+        uses: actions/checkout@v4
+        with:
+          # THIS IS THE MAGIC KEY
+          # It stops the default GITHUB_TOKEN from overriding our submodule token
+          persist-credentials: false
+
+      - name: Clean and Pull Submodule
+        run: |
+          # 1. Clean the broken runner state
+          git submodule deinit -f . || true
+          rm -rf .git/modules/src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
+          rm -rf "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
+          
+          # 2. Hard-replace the SSH URL in the .gitmodules file with our Token URL
+          # This ensures Git has literally no other option but to use this token
+          sed -i 's|git@github.com:ByteFight-GT/gamerenderer.git|https://x-access-token:${{ secrets.GAMERENDERER_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git|g' .gitmodules
+          
+          # 3. Sync the modified .gitmodules to Git's internal engine
+          git submodule sync
+          
+          # 4. Clone the submodule
+          git submodule update --init "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
 
       - name: Copy env file
         run: |
