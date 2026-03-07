@@ -50,7 +50,11 @@ Maps are generated with one of the following symmetries:
 - Horizontal symmetry
 - Rotational symmetry
 
-This ensures that both players start with fair map conditions.
+This ensures that both players start with fair map conditions. Additionally, for every map, the players will always spawn at the same spawn points.
+
+We currently have 7 Maps, the temple, the complex, matrix, maze, spiral, disjoint, big spiral
+
+The Mid Season Tournament will use 7 brand new maps so you should not be optimizing for the currently released maps
 
 ## Cell Types
 
