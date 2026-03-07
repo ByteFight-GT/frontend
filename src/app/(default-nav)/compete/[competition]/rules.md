@@ -169,7 +169,7 @@ Each paint action costs:
 
 ## Hills
 
-Hills are special map regions that provide powerful strategic advantages.
+Hills are special map regions that provide powerful strategic advantages. Any cells denoted with hill ID 0 do not have hills in them.
 
 ### Capturing Hills
 
@@ -178,6 +178,18 @@ To control a hill, a player must:
 - Control more hill cells than the opponent
 
 - Control at least 50% of the hill’s cells
+
+### Hill Control
+
+Players will only lose control of a hill if their opponent manages to paint more of a hill than they do. See below for some scenarios:
+
+- If an opponent erases one square of a 50% controlled 10-square hill and paints once (raising their control percent to 10% compared to the player's 40%), the player will not lose control of a hill
+
+- If an opponent erases one square of a 50% controlled 10-square hill and paints 4 squares (raising their control percent to 40% compared to the player's 40%), the player will lose control of a hill but the opponent will not gain control.
+
+- If an opponent erases one square of a 50% controlled 10-square hill and paints 5 squares (raising their control percent to 50% compared to the player's 40%), the player will lose control of a hill and the opponent will gain control of the hill.
+
+- If a player places a beacon and a 10-square hill they previously controlled as a result is only painted with 2 tiles, the opponent need only paint 2 squares to cause them to lose control, but will need to paint 5 squares to gain control themselves.
 
 ### Hill Benefits
 
@@ -283,9 +295,9 @@ Each additional move costs increasing stamina:
 
 When playing `Action.Paint`:
 
-- Paint a cell at Manhattan distance 1 (you cannot paint on top of yourself!)
+- Paint a cell at distance 1 from yourself either laterally or diagonally (you cannot paint on top of yourself!)
 
-- Max 3 layers
+- Max 4 layers
 
 - Cost: 15 stamina
 
