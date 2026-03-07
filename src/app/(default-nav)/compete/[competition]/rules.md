@@ -147,7 +147,7 @@ Painting territory is one of the core mechanics of the game.
 
 When performing Action.Paint:
 
-- The target cell must be Manhattan distance 1 from the player.
+- The target cell must distance 1 from yourself either laterally or diagonally from the player.
 
 - You cannot paint your current cell.
 
@@ -228,6 +228,8 @@ If a player is standing on one of their own beacons, they may teleport to anothe
 Effects:
 
 - The destination beacon is consumed
+
+- One layer paint is left behind after the beacon is consumed.
 
 - Teleportation replaces normal movement
 
