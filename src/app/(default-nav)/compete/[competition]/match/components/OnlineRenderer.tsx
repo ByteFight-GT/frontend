@@ -48,5 +48,5 @@ export const OnlineRenderer = ({
     return <div className="loading-state">Downloading match history...</div>;
   }
 
-  return <GameRenderer initialData={data} player1Name={metadata !=  null ? metadata.teamAName : "Player 1"} player2Name={metadata !=  null ? metadata.teamAName : "Player 2"}/>;
+  return <GameRenderer initialData={data} player1Name={metadata !=  null ? metadata.teamAName : "Player 1"} player2Name={metadata !=  null ? metadata.teamBName : "Player 2"}/>;
 };
