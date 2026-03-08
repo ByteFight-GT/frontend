@@ -50,11 +50,7 @@ Maps are generated with one of the following symmetries:
 - Horizontal symmetry
 - Rotational symmetry
 
-This ensures that both players start with fair map conditions. Additionally, for every map, the players will always spawn at the same spawn points.
-
-We currently have 7 Maps, the temple, the complex, matrix, maze, spiral, disjoint, big spiral
-
-The Mid Season Tournament will use 7 brand new maps so you should not be optimizing for the currently released maps
+This ensures that both players start with fair map conditions.
 
 ## Cell Types
 
@@ -151,7 +147,7 @@ Painting territory is one of the core mechanics of the game.
 
 When performing Action.Paint:
 
-- The target cell must distance 1 from yourself either laterally or diagonally from the player.
+- The target cell must be manhattan distance 1 away from you.
 
 - You cannot paint your current cell.
 
@@ -308,7 +304,7 @@ Here are a few examples.
 
 When playing `Action.Paint`:
 
-- Paint a cell at distance 1 from yourself either laterally or diagonally (you cannot paint on top of yourself!)
+- Paint a cell at manhattan distance 1 (you cannot paint on top of yourself!)
 
 - Max 4 layers
 
