@@ -20,9 +20,6 @@ export default function LandingPageInfo() {
 
   return (
     <div className="flex flex-col items-center gap-8 lg:gap-16 px-6 lg:px-12 text-center xl:text-left mt-12 lg:mt-16 xl:mt-20 w-full pb-16 lg:pb-0 overflow-hidden">
-      <hr />
-
-      <MillenniumInfoSection />
 
       <hr />
 

@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
@@ -32,6 +33,7 @@ export default async function RootLayout({
           <main className="relative">
             {children}
           </main>
+          <Footer />
           <Toaster />
         </ThemeProvider>
       </body>
