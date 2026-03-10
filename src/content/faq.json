@@ -1,6 +1,10 @@
 {
   "faqs": [
     {
+      "question": "Till when can I register for the competition?",
+      "answer": "You can register until the submissions for the Final Tournament are locked which is April 2nd. Although registering that late would not be useful since since you wouldn't have enough time and you would miss the Mid-season tournament"
+    },
+    {
       "question": "Can people who do not study at Georgia Tech participate?",
       "answer": "Undergrad and Graduate students from any college can participate in the competition. If a team is made only of students who are not from Georgia Tech, the team would only be eligible for the Mid-Season Tournament and not the Final Tournament. If a team has one Georgia Tech student, the team is eligible to participate in both tournaments."
     },
@@ -10,7 +14,7 @@
     },
     {
       "question": "How do I register for the competition?",
-      "answer": "You can register by creating an account on our website and joining or creating a team. Make sure to check the competition schedule for registration deadlines."
+      "answer": "You can register by creating an account on our website and joining or creating a team."
     },
     {
       "question": "What programming languages are supported?",
