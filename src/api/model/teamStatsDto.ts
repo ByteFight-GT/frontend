@@ -7,13 +7,13 @@
 
 export interface TeamStatsDto {
   competitionSlug: string;
-  draws?: number;
+  draws: number;
   glickoRating?: number;
   glickoRd?: number;
   glickoVolatility?: number;
-  ladder: string;
-  losses?: number;
-  matchesPlayed?: number;
+  ladder?: string;
+  losses: number;
+  matchesPlayed: number;
   teamUuid: string;
-  wins?: number;
+  wins: number;
 }
