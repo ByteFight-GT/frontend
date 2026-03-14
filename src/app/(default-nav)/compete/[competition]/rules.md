@@ -1,3 +1,5 @@
+![Top banner](/compete-images/top_banner.png)
+
 # ByteFight 2026: Paint
 
 In the distant digital future, a mysterious virus has wiped out the primordial cyber-serpents, leaving behind only the algorithmic energy upon which they feasted.
