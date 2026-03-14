@@ -27,8 +27,13 @@ import { MATCH_STATUS_COLORS, timeAgo } from "@/app/util/util";
 import { TeamPageCard } from "./Card";
 
 import useSWR from "swr";
-import { searchGameMatches } from "@/api/bytefight";
-import { GameMatchDto, GameMatchDtoReason } from "@/api/model";
+import { getAllSubmissionsByTeam, searchGameMatches } from "@/api/bytefight";
+import {
+  GameMatchDto,
+  GameMatchDtoReason,
+  GameMatchDtoStatus,
+  SubmissionDto,
+} from "@/api/model";
 import { LoadingBlock } from "@/components/loading-block";
 import { ErrorBlock } from "@/components/error-block";
 import { useCompetition } from "../../components/CompetitionProvider";
@@ -50,6 +55,14 @@ import { useCompetition } from "../../components/CompetitionProvider";
 // }
 
 const PAGE_SIZE = 20;
+type MatchStatusFilter_t = "all" | (typeof GameMatchDtoStatus)[keyof typeof GameMatchDtoStatus];
+type InitiatorFilter_t = "all" | "initiated_by_team" | "not_initiated_by_team";
+
+function formatFilterLabel(value: string): string {
+  return value
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
 
 interface MatchHistoryProps {
   teamUuid: string;
@@ -76,31 +89,81 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
   const [filterMatchType, setFilterMatchType] =
     React.useState<MatchType_t>("all");
   const [filterMap, setFilterMap] = React.useState<Map_t | "">("");
+  const [filterMatchStatus, setFilterMatchStatus] =
+    React.useState<MatchStatusFilter_t>("all");
+  const [filterSubmissionUuid, setFilterSubmissionUuid] =
+    React.useState<string>("all");
+  const [filterInitiator, setFilterInitiator] =
+    React.useState<InitiatorFilter_t>("all");
+
+  const { data: teamSubmissions } = useSWR(
+    isMyTeam ? `matchHistorySubmissions-${teamUuid}` : null,
+    () => getAllSubmissionsByTeam(teamUuid),
+  );
+  const sortedTeamSubmissions = React.useMemo(() => {
+    // return [...(teamSubmissions ?? [])].sort((a, b) =>
+    //   a.name.localeCompare(b.name),
+    // );
+    // keep backend order (already sorted by time)
+    return teamSubmissions ?? [];
+  }, [teamSubmissions]);
 
   const computeSwrKey = React.useCallback(() => {
-    return `matchHistory-${teamUuid}-${filterOtherTeam}-${filterMap}-${filterMatchType}-p${pageIndex}`;
-  }, [teamUuid, filterOtherTeam, filterMap, filterMatchType, pageIndex]);
+    return `matchHistory-${teamUuid}-${filterOtherTeam}-${filterMap}-${filterMatchType}-${filterMatchStatus}-${filterSubmissionUuid}-${filterInitiator}-p${pageIndex}`;
+  }, [
+    teamUuid,
+    filterOtherTeam,
+    filterMap,
+    filterMatchType,
+    filterMatchStatus,
+    filterSubmissionUuid,
+    filterInitiator,
+    pageIndex,
+  ]);
 
   const [swrKey, setSwrKey] = React.useState<string>(computeSwrKey());
   React.useEffect(
     () => setSwrKey(computeSwrKey()),
-    [filterMatchType, filterMap, filterOtherTeam, teamUuid, computeSwrKey],
+    [
+      filterMatchType,
+      filterMap,
+      filterOtherTeam,
+      filterMatchStatus,
+      filterSubmissionUuid,
+      filterInitiator,
+      teamUuid,
+      computeSwrKey,
+    ],
   );
-
-
 
   const {
     data: matchData,
     isLoading,
     error,
-  } = useSWR(swrKey, () =>
-    searchGameMatches({
+  } = useSWR(swrKey, () => {
+    const resolvedMatchReason =
+      filterMatchType === "all" ? undefined : filterMatchType;
+    const resolvedMatchStatus =
+      filterMatchStatus === "all" ? undefined : filterMatchStatus;
+    const resolvedSubmissionUuid =
+      filterSubmissionUuid === "all" ? undefined : filterSubmissionUuid;
+    const resolvedInitiatingTeamUuid =
+      filterInitiator === "initiated_by_team" ? teamUuid : undefined;
+    const resolvedNotInitiatingTeamUuid =
+      filterInitiator === "not_initiated_by_team" ? teamUuid : undefined;
+
+    return searchGameMatches({
       competitionSlug,
       teamUuid,
       page: pageIndex,
       size: PAGE_SIZE,
-    }),
-  );
+      matchReason: resolvedMatchReason,
+      matchStatus: resolvedMatchStatus,
+      submissionUuid: resolvedSubmissionUuid,
+      initiatingTeamUuid: resolvedInitiatingTeamUuid,
+      notInitiatingTeamUuid: resolvedNotInitiatingTeamUuid,
+    });
+  });
   React.useEffect(() => {
     setTotalPages((prev) => matchData?.page?.totalPages ?? prev);
     if (tableContainerRef.current) {
@@ -110,26 +173,31 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
 
   // filter matchdata client-side for now until we develop the necessary stuff on webserver
   const filteredMatches = React.useMemo(() => {
-  if (!matchData?.content) return [];
+    if (!matchData?.content) return [];
 
-  return matchData.content.filter((match: GameMatchDto) => {
-    const typeMatch = filterMatchType === "all" || match.reason === filterMatchType;
+    return matchData.content.filter((match: GameMatchDto) => {
+      // const typeMatch =
+      //   filterMatchType === "all" || match.reason === filterMatchType;
 
-    const opponentTeamName =
-      match.teamAUuid === teamUuid ? match.teamBName : match.teamAName;
-    
-    const teamMatch =
-      filterOtherTeam === "" ||
-      opponentTeamName.toLowerCase().includes(filterOtherTeam.toLowerCase());
+      const opponentTeamName =
+        match.teamAUuid === teamUuid ? match.teamBName : match.teamAName;
 
-    return typeMatch && teamMatch;
-  });
-}, [matchData, filterMatchType, filterOtherTeam, teamUuid]);
+      const teamMatch =
+        filterOtherTeam === "" ||
+        opponentTeamName.toLowerCase().includes(filterOtherTeam.toLowerCase());
+
+      // return typeMatch && teamMatch;
+      return teamMatch;
+    });
+  }, [matchData, filterOtherTeam, teamUuid]);
   function handleClearFilters(): void {
     if (
       !filterOtherTeam &&
       (!filterMatchType || filterMatchType === "all") &&
-      !filterMap
+      !filterMap &&
+      (!filterMatchStatus || filterMatchStatus === "all") &&
+      (!filterSubmissionUuid || filterSubmissionUuid === "all") &&
+      (!filterInitiator || filterInitiator === "all")
     ) {
       // alr cleared
       return;
@@ -139,6 +207,10 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     _setFilterOtherTeamInputValue("");
     setFilterMatchType("all");
     setFilterMap("");
+    setFilterMatchStatus("all");
+    setFilterSubmissionUuid("all");
+    setFilterInitiator("all");
+    setPageIndex(0);
   }
 
   return (
@@ -212,6 +284,75 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             </SelectContent>
           </Select>
 
+          {/* <Select
+            value={filterMatchStatus}
+            onValueChange={(value: MatchStatusFilter_t) => {
+              setPageIndex(0); // reset to first page on filter change
+              setFilterMatchStatus(value);
+            }}
+          >
+            <SelectTrigger className="md:w-44 overflow-x-hidden text-ellipsis text-nowrap">
+              <SelectValue
+                placeholder={
+                  filterMatchStatus === "all"
+                    ? "Status..."
+                    : formatFilterLabel(filterMatchStatus)
+                }
+              />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">all</SelectItem>
+              {Object.values(GameMatchDtoStatus).map((status) => (
+                <SelectItem key={status} value={status}>
+                  {formatFilterLabel(status)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select> */}
+
+          {isMyTeam && (
+            <Select
+              value={filterSubmissionUuid}
+              onValueChange={(value: string) => {
+                setPageIndex(0); // reset to first page on filter change
+                setFilterSubmissionUuid(value);
+              }}
+            >
+              <SelectTrigger className="md:w-44 overflow-x-hidden text-ellipsis text-nowrap">
+                <SelectValue placeholder="Submission..." />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Submissions</SelectItem>
+                {sortedTeamSubmissions.map((submission: SubmissionDto) => (
+                  <SelectItem key={submission.uuid} value={submission.uuid}>
+                    {submission.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+
+          {/* <Select
+            value={filterInitiator}
+            onValueChange={(value: InitiatorFilter_t) => {
+              setPageIndex(0); // reset to first page on filter change
+              setFilterInitiator(value);
+            }}
+          >
+            <SelectTrigger className="md:w-44 overflow-x-hidden text-ellipsis text-nowrap">
+              <SelectValue placeholder="Initiated by..." />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Any initiator</SelectItem>
+              <SelectItem value="initiated_by_team">
+                Initiated by this team
+              </SelectItem>
+              <SelectItem value="not_initiated_by_team">
+                Initiated by opponent
+              </SelectItem>
+            </SelectContent>
+          </Select> */}
+
           <div>
             {" "}
             {/* no div here = button shrinks. idfk lol */}
@@ -242,31 +383,32 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
         /* else */ <div
           ref={tableContainerRef}
           className="w-full overflow-x-auto"
-        > 
+        >
           {
             // switch to using filteredmatches instead of matchdata.content
-          //matchData?.content && matchData.content.length > 0 ? (
-          filteredMatches.length > 0 ? (
-            <table className="match-history-table">
-              <tbody>
-                {filteredMatches.map((match: GameMatchDto) => (
-                  <MatchHistoryCard
-                    key={match.uuid}
-                    match={match}
-                    thisTeamUuid={teamUuid}
-                    isMyTeam={isMyTeam}
-                  />
-                ))}
-              </tbody>
-            </table>
-          ) : (
-            <div className="flex flex-col justify-center gap-2 py-4">
-              <CitrusIcon className="text-4xl mx-auto text-primary" />
-              <p className="text-muted-foreground text-center">
-                No Matches Found!
-              </p>
-            </div>
-          )}
+            //matchData?.content && matchData.content.length > 0 ? (
+            filteredMatches.length > 0 ? (
+              <table className="match-history-table">
+                <tbody>
+                  {filteredMatches.map((match: GameMatchDto) => (
+                    <MatchHistoryCard
+                      key={match.uuid}
+                      match={match}
+                      thisTeamUuid={teamUuid}
+                      isMyTeam={isMyTeam}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <div className="flex flex-col justify-center gap-2 py-4">
+                <CitrusIcon className="text-4xl mx-auto text-primary" />
+                <p className="text-muted-foreground text-center">
+                  No Matches Found!
+                </p>
+              </div>
+            )
+          }
         </div>
       )}
 
@@ -332,19 +474,13 @@ export function MatchHistoryCard({
     // using doubleeq for these two cuz for some reason thisTeamUuid is `object`??
     // ^ it originates from page.tsx for /team/[...uuid] but im too scared to cast in case it stringifies `undefined` lol.
     case "team_a_win":
-      thisTeamResult =
-        match.teamAUuid == thisTeamUuid
-          ? "WON"
-          : "LOST";
+      thisTeamResult = match.teamAUuid == thisTeamUuid ? "WON" : "LOST";
       break;
     case "team_b_win":
-      thisTeamResult =
-        match.teamBUuid == thisTeamUuid
-          ? "WON"
-          : "LOST";
+      thisTeamResult = match.teamBUuid == thisTeamUuid ? "WON" : "LOST";
       break;
     case "submission_valid":
-      thisTeamResult = "WON"
+      thisTeamResult = "WON";
       break;
     case "submission_invalid":
       thisTeamResult = "LOST";
