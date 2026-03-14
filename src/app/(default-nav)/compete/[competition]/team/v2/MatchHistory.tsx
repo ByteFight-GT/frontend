@@ -284,7 +284,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             </SelectContent>
           </Select>
 
-          <Select
+          {/* <Select
             value={filterMatchStatus}
             onValueChange={(value: MatchStatusFilter_t) => {
               setPageIndex(0); // reset to first page on filter change
@@ -308,7 +308,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
                 </SelectItem>
               ))}
             </SelectContent>
-          </Select>
+          </Select> */}
 
           {isMyTeam && (
             <Select
@@ -332,7 +332,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             </Select>
           )}
 
-          <Select
+          {/* <Select
             value={filterInitiator}
             onValueChange={(value: InitiatorFilter_t) => {
               setPageIndex(0); // reset to first page on filter change
@@ -351,7 +351,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
                 Initiated by opponent
               </SelectItem>
             </SelectContent>
-          </Select>
+          </Select> */}
 
           <div>
             {" "}
