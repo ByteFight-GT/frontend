@@ -71,8 +71,23 @@ export default function TurnstileWidget({
 }: TurnstileWidgetProps) {
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const widgetIdRef = React.useRef<string | null>(null);
+  const onVerifyRef = React.useRef<typeof onVerify>(onVerify);
+  const onExpireRef = React.useRef<typeof onExpire>(onExpire);
+  const onErrorRef = React.useRef<typeof onError>(onError);
   const [isReady, setIsReady] = React.useState(false);
   const [loadError, setLoadError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    onVerifyRef.current = onVerify;
+  }, [onVerify]);
+
+  React.useEffect(() => {
+    onExpireRef.current = onExpire;
+  }, [onExpire]);
+
+  React.useEffect(() => {
+    onErrorRef.current = onError;
+  }, [onError]);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -111,9 +126,9 @@ export default function TurnstileWidget({
       cData,
       theme,
       size,
-      callback: (token: string) => onVerify?.(token),
-      "expired-callback": () => onExpire?.(),
-      "error-callback": () => onError?.(),
+      callback: (token: string) => onVerifyRef.current?.(token),
+      "expired-callback": () => onExpireRef.current?.(),
+      "error-callback": () => onErrorRef.current?.(),
     });
 
     widgetIdRef.current = widgetId;
@@ -124,17 +139,7 @@ export default function TurnstileWidget({
         widgetIdRef.current = null;
       }
     };
-  }, [
-    action,
-    cData,
-    isReady,
-    onError,
-    onExpire,
-    onVerify,
-    siteKey,
-    size,
-    theme,
-  ]);
+  }, [action, cData, isReady, siteKey, size, theme]);
 
   if (loadError) {
     return (
