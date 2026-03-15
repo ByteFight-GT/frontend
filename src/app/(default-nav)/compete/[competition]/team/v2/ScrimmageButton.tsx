@@ -128,25 +128,30 @@ export function ScrimmageButton({
       },
     };
 
-    const matchPromise = createGameMatch(
-      data,
-      turnstileToken
-        ? { headers: { "CF-Turnstile-Response": turnstileToken } }
-        : undefined,
-    );
-
-    toast.promise(matchPromise, {
-      success: () => {
-        setIsDialogOpen(false);
-        return `Successfully submitted ${numScrimmages} scrimmage${
-          numScrimmages === 1 ? "" : "s"
-        }`;
-      },
-      error: (e) => getErrorMessage(e, 0),
-    });
-
     try {
-      await matchPromise;
+      const result = await createGameMatch(
+        data,
+        turnstileToken
+          ? { headers: { "CF-Turnstile-Response": turnstileToken } }
+          : undefined,
+      );
+
+      setIsDialogOpen(false);
+
+      const scheduledCount = Array.isArray(result) ? result.length : 1;
+      if (scheduledCount < numScrimmages) {
+        toast.warning(
+          `Scheduled ${scheduledCount} of ${numScrimmages} scrimmage${
+            numScrimmages === 1 ? "" : "s"
+          } (rate limited)`,
+        );
+      } else {
+        toast.success(
+          `Successfully submitted ${numScrimmages} scrimmage${
+            numScrimmages === 1 ? "" : "s"
+          }`,
+        );
+      }
     } catch (e) {
       setError(getErrorMessage(e, 0));
     }
