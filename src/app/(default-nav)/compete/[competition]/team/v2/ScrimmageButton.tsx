@@ -42,7 +42,7 @@ interface ScrimmageButtonProps {
   className?: string;
 }
 
-type SideSelection = "A" | "B" | "ALTERNATING";
+type SideSelection = "A" | "B";
 
 export function ScrimmageButton({
   teamUuid,
@@ -112,59 +112,48 @@ export function ScrimmageButton({
 
     const myTeamUuid = teamStore.teams[competitionSlug].uuid?.toString();
 
-    for (let i = 0; i < numScrimmages; i++) {
-      // 1. Evaluate the map for this specific match
-      let matchMap = selectedMap;
-      if (selectedMap === "RANDOM" && MAPS && MAPS.length > 0) {
-        const randomIndex = Math.floor(Math.random() * MAPS.length);
-        matchMap = MAPS[randomIndex];
-      }
+    const playAsTeamA = sideSelection === "A";
 
-      // 2. Evaluate the side for this specific match
-      let playAsTeamAForThisMatch = true;
-      if (sideSelection === "A") {
-        playAsTeamAForThisMatch = true;
-      } else if (sideSelection === "B") {
-        playAsTeamAForThisMatch = false;
-      } else if (sideSelection === "ALTERNATING") {
-        // Even index plays as A, odd index plays as B
-        playAsTeamAForThisMatch = i % 2 === 0;
-      }
+    const finalTeamAUuid = playAsTeamA ? myTeamUuid : teamUuid;
+    const finalTeamBUuid = playAsTeamA ? teamUuid : myTeamUuid;
 
-      const finalTeamAUuid = playAsTeamAForThisMatch ? myTeamUuid : teamUuid;
-      const finalTeamBUuid = playAsTeamAForThisMatch ? teamUuid : myTeamUuid;
+    const data: CreateMatchDto = {
+      competitionSlug: competition.slug,
+      ladder: "scrimmage",
+      teamAUuid: finalTeamAUuid,
+      teamBUuid: finalTeamBUuid,
+      count: numScrimmages,
+      matchSettings: {
+        map: selectedMap === "RANDOM" ? null : selectedMap,
+      },
+    };
 
-      const data: CreateMatchDto = {
-        competitionSlug: competition.slug,
-        ladder: "scrimmage",
-        teamAUuid: finalTeamAUuid,
-        teamBUuid: finalTeamBUuid,
-        matchSettings: {
-          map: matchMap,
-        },
-      };
-
-      const matchPromise = createGameMatch(
+    try {
+      const result = await createGameMatch(
         data,
         turnstileToken
           ? { headers: { "CF-Turnstile-Response": turnstileToken } }
           : undefined,
       );
 
-      toast.promise(matchPromise, {
-        success: () => {
-          setIsDialogOpen(false);
-          return `Successfully submitted scrimmage ${i + 1}/${numScrimmages}`;
-        },
-        error: (e) => getErrorMessage(e, i),
-      });
+      setIsDialogOpen(false);
 
-      try {
-        await matchPromise;
-      } catch (e) {
-        setError(getErrorMessage(e, i));
-        break;
+      const scheduledCount = Array.isArray(result) ? result.length : 1;
+      if (scheduledCount < numScrimmages) {
+        toast.warning(
+          `Scheduled ${scheduledCount} of ${numScrimmages} scrimmage${
+            numScrimmages === 1 ? "" : "s"
+          } (rate limited)`,
+        );
+      } else {
+        toast.success(
+          `Successfully submitted ${numScrimmages} scrimmage${
+            numScrimmages === 1 ? "" : "s"
+          }`,
+        );
       }
+    } catch (e) {
+      setError(getErrorMessage(e, 0));
     }
 
     setIsUploading(false);
@@ -224,15 +213,6 @@ export function ScrimmageButton({
                     className="flex-1"
                   >
                     Team B
-                  </Button>
-                  <Button
-                    variant={
-                      sideSelection === "ALTERNATING" ? "default" : "outline"
-                    }
-                    onClick={() => setSideSelection("ALTERNATING")}
-                    className="flex-1"
-                  >
-                    Alternating
                   </Button>
                 </div>
               </div>
