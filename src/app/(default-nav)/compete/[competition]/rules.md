@@ -1,3 +1,5 @@
+![Top banner](/compete-images/top_banner.png)
+
 # ByteFight 2026: Paint
 
 In the distant digital future, a mysterious virus has wiped out the primordial cyber-serpents, leaving behind only the algorithmic energy upon which they feasted.
@@ -147,7 +149,7 @@ Painting territory is one of the core mechanics of the game.
 
 When performing Action.Paint:
 
-- The target cell must distance 1 from yourself either laterally or diagonally from the player.
+- The target cell must be manhattan distance 1 away from you.
 
 - You cannot paint your current cell.
 
@@ -304,7 +306,7 @@ Here are a few examples.
 
 When playing `Action.Paint`:
 
-- Paint a cell at distance 1 from yourself either laterally or diagonally (you cannot paint on top of yourself!)
+- Paint a cell at manhattan distance 1 (you cannot paint on top of yourself!)
 
 - Max 4 layers
 

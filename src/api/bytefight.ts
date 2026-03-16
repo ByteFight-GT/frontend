@@ -25,7 +25,6 @@ import type {
   AdminUpdateCompetitionDto,
   AdminUpdateLadderDto,
   AdminUpdateTeamDto,
-  AggregateTeamStatsDto,
   CheckPublicUsernameAvailability200,
   CompetitionDto,
   CompetitionPlayerCountDto,
@@ -711,8 +710,8 @@ export const getCreateGameMatchUrl = () => {
 export const createGameMatch = async (
   createMatchDto: CreateMatchDto,
   options?: RequestInit,
-): Promise<GameMatchDto> => {
-  return orvalServerMutator<GameMatchDto>(getCreateGameMatchUrl(), {
+): Promise<GameMatchDto[]> => {
+  return orvalServerMutator<GameMatchDto[]>(getCreateGameMatchUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
@@ -1152,8 +1151,8 @@ export const getGetAggregateTeamStatsByUuidUrl = (teamUuid: string) => {
 export const getAggregateTeamStatsByUuid = async (
   teamUuid: string,
   options?: RequestInit,
-): Promise<AggregateTeamStatsDto> => {
-  return orvalServerMutator<AggregateTeamStatsDto>(
+): Promise<TeamStatsDto> => {
+  return orvalServerMutator<TeamStatsDto>(
     getGetAggregateTeamStatsByUuidUrl(teamUuid),
     {
       ...options,

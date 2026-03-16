@@ -23,6 +23,7 @@ import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { MAPS } from "../types";
 import { ApiError } from "@/app/types/api-error";
 import { useCompetition } from "../../components/CompetitionProvider";
+import TurnstileWidget from "@/components/turnstile-widget";
 import {
   Select,
   SelectContent,
@@ -41,7 +42,7 @@ interface ScrimmageButtonProps {
   className?: string;
 }
 
-type SideSelection = "A" | "B" | "ALTERNATING";
+type SideSelection = "A" | "B";
 
 export function ScrimmageButton({
   teamUuid,
@@ -60,6 +61,9 @@ export function ScrimmageButton({
   const [selectedMap, setSelectedMap] = React.useState<string | null>(null);
   const [numScrimmages, setNumScrimmages] = React.useState<number>(1);
   const [sideSelection, setSideSelection] = React.useState<SideSelection>("A");
+  const [turnstileToken, setTurnstileToken] = React.useState<string | null>(
+    null,
+  );
 
   const teamStore = useTeamStore();
 
@@ -73,6 +77,7 @@ export function ScrimmageButton({
     setSelectedMap(null);
     setSideSelection("A");
     setNumScrimmages(1);
+    setTurnstileToken(null);
   };
 
   const handleSubmit = async () => {
@@ -107,54 +112,48 @@ export function ScrimmageButton({
 
     const myTeamUuid = teamStore.teams[competitionSlug].uuid?.toString();
 
-    for (let i = 0; i < numScrimmages; i++) {
-      // 1. Evaluate the map for this specific match
-      let matchMap = selectedMap;
-      if (selectedMap === "RANDOM" && MAPS && MAPS.length > 0) {
-        const randomIndex = Math.floor(Math.random() * MAPS.length);
-        matchMap = MAPS[randomIndex];
+    const playAsTeamA = sideSelection === "A";
+
+    const finalTeamAUuid = playAsTeamA ? myTeamUuid : teamUuid;
+    const finalTeamBUuid = playAsTeamA ? teamUuid : myTeamUuid;
+
+    const data: CreateMatchDto = {
+      competitionSlug: competition.slug,
+      ladder: "scrimmage",
+      teamAUuid: finalTeamAUuid,
+      teamBUuid: finalTeamBUuid,
+      count: numScrimmages,
+      matchSettings: {
+        map: selectedMap === "RANDOM" ? null : selectedMap,
+      },
+    };
+
+    try {
+      const result = await createGameMatch(
+        data,
+        turnstileToken
+          ? { headers: { "CF-Turnstile-Response": turnstileToken } }
+          : undefined,
+      );
+
+      setIsDialogOpen(false);
+
+      const scheduledCount = Array.isArray(result) ? result.length : 1;
+      if (scheduledCount < numScrimmages) {
+        toast.warning(
+          `Scheduled ${scheduledCount} of ${numScrimmages} scrimmage${
+            numScrimmages === 1 ? "" : "s"
+          } (rate limited)`,
+        );
+      } else {
+        toast.success(
+          `Successfully submitted ${numScrimmages} scrimmage${
+            numScrimmages === 1 ? "" : "s"
+          }`,
+        );
       }
-
-      // 2. Evaluate the side for this specific match
-      let playAsTeamAForThisMatch = true;
-      if (sideSelection === "A") {
-        playAsTeamAForThisMatch = true;
-      } else if (sideSelection === "B") {
-        playAsTeamAForThisMatch = false;
-      } else if (sideSelection === "ALTERNATING") {
-        // Even index plays as A, odd index plays as B
-        playAsTeamAForThisMatch = i % 2 === 0;
-      }
-
-      const finalTeamAUuid = playAsTeamAForThisMatch ? myTeamUuid : teamUuid;
-      const finalTeamBUuid = playAsTeamAForThisMatch ? teamUuid : myTeamUuid;
-
-      const data: CreateMatchDto = {
-        competitionSlug: competition.slug,
-        ladder: "scrimmage",
-        teamAUuid: finalTeamAUuid,
-        teamBUuid: finalTeamBUuid,
-        matchSettings: {
-          map: matchMap,
-        },
-      };
-
-      const matchPromise = createGameMatch(data);
-
-      toast.promise(matchPromise, {
-        success: () => {
-          setIsDialogOpen(false);
-          return `Successfully submitted scrimmage ${i + 1}/${numScrimmages}`;
-        },
-        error: (e) => getErrorMessage(e, i),
-      });
-
-      try {
-        await matchPromise;
-      } catch (e) {
-        setError(getErrorMessage(e, i));
-        break;
-      }
+    } catch (e) {
+      setError(getErrorMessage(e, 0));
     }
 
     setIsUploading(false);
@@ -163,7 +162,16 @@ export function ScrimmageButton({
   return (
     <>
       {teamStore.teams[competitionSlug] && !teamStore.error && (
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <Dialog
+          open={isDialogOpen}
+          onOpenChange={(open) => {
+            setIsDialogOpen(open);
+            if (open) {
+              setError(null);
+              setTurnstileToken(null);
+            }
+          }}
+        >
           <DialogTrigger asChild>
             <Button
               variant={variant}
@@ -206,15 +214,6 @@ export function ScrimmageButton({
                   >
                     Team B
                   </Button>
-                  <Button
-                    variant={
-                      sideSelection === "ALTERNATING" ? "default" : "outline"
-                    }
-                    onClick={() => setSideSelection("ALTERNATING")}
-                    className="flex-1"
-                  >
-                    Alternating
-                  </Button>
                 </div>
               </div>
             )}
@@ -254,14 +253,33 @@ export function ScrimmageButton({
               />
             </div>
 
+            <div className="flex flex-col gap-2">
+              <TurnstileWidget
+                action="scrimmage"
+                className="min-h-[65px]"
+                onVerify={(token) => {
+                  setTurnstileToken(token);
+                }}
+                onExpire={() => {
+                  setTurnstileToken(null);
+                }}
+                onError={() => {
+                  setTurnstileToken(null);
+                }}
+              />
+            </div>
+
             {error && <p className="text-red-500 text-sm">{error}</p>}
 
             <DialogFooter>
-              <div className="flex flex-row gap-4 justify-end mt-4">
+              <div className="flex flex-row gap-4 justify-end">
                 <Button variant={"outline"} onClick={handleCancel}>
                   Cancel
                 </Button>
-                <Button disabled={isUploading} onClick={handleSubmit}>
+                <Button
+                  disabled={isUploading || !turnstileToken}
+                  onClick={handleSubmit}
+                >
                   {isUploading ? "Submitting..." : "Submit"}
                 </Button>
               </div>

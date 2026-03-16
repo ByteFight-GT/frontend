@@ -8,6 +8,7 @@ import type { CreateMatchDtoMatchSettings } from "./createMatchDtoMatchSettings"
 
 export interface CreateMatchDto {
   competitionSlug: string;
+  count?: number;
   ladder: string;
   matchSettings?: CreateMatchDtoMatchSettings;
   teamAUuid: string;

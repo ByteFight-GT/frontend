@@ -1,7 +1,8 @@
-import { getPublicGameMatchFile } from "@/api/bytefight";
+import { getPublicGameMatchFile, getGameMatchByUuid } from "@/api/bytefight";
 import { useEffect, useState } from "react";
 import { GameRenderer } from "../renderer_bf2026/GameRenderer";
 import "../renderer_bf2026/style.css";
+import { GameMatchDto } from "@/api/model";
 
 export const OnlineRenderer = ({
   matchUuid,
@@ -12,10 +13,13 @@ export const OnlineRenderer = ({
 }) => {
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
+  const [metadata, setMetadata] = useState<GameMatchDto | null>(null);
 
   useEffect(() => {
     const fetchMatchData = async () => {
       try {
+        const matchMetadata = await getGameMatchByUuid(matchUuid);
+        setMetadata(matchMetadata);
         const record = await getPublicGameMatchFile(matchUuid, slug);
         const fileUrl = record?.downloadLink?.uri;
 
@@ -44,5 +48,5 @@ export const OnlineRenderer = ({
     return <div className="loading-state">Downloading match history...</div>;
   }
 
-  return <GameRenderer initialData={data} />;
+  return <GameRenderer initialData={data} player1Name={metadata !=  null ? metadata.teamAName : "Player 1"} player2Name={metadata !=  null ? metadata.teamBName : "Player 2"}/>;
 };

@@ -85,6 +85,8 @@ export * from "./publicTeamDtoType";
 export * from "./registerUserDto";
 export * from "./restPageRequest";
 export * from "./restPageRequestFilter";
+export * from "./searchGameMatchesMatchReason";
+export * from "./searchGameMatchesMatchStatus";
 export * from "./searchGameMatchesParams";
 export * from "./searchTeamParams";
 export * from "./selfPlayerDto";

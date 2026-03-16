@@ -4,11 +4,18 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
+import type { SearchGameMatchesMatchReason } from "./searchGameMatchesMatchReason";
+import type { SearchGameMatchesMatchStatus } from "./searchGameMatchesMatchStatus";
 
 export type SearchGameMatchesParams = {
   competitionSlug: string;
   teamUuid?: string;
+  initiatingTeamUuid?: string;
+  notInitiatingTeamUuid?: string;
+  submissionUuid?: string;
   ladder?: string;
+  matchReason?: SearchGameMatchesMatchReason;
+  matchStatus?: SearchGameMatchesMatchStatus;
   page?: number;
   size?: number;
 };
