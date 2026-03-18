@@ -48,5 +48,26 @@ export const OnlineRenderer = ({
     return <div className="loading-state">Downloading match history...</div>;
   }
 
-  return <GameRenderer initialData={data} player1Name={metadata !=  null ? metadata.teamAName : "Player 1"} player2Name={metadata !=  null ? metadata.teamBName : "Player 2"}/>;
+  const downloadMatchJson = () => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: "application/json",
+    });
+    const downloadLink = document.createElement("a");
+    const downloadUrl = URL.createObjectURL(blob);
+    downloadLink.href = downloadUrl;
+    downloadLink.download = `match-${matchUuid}.json`;
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+    URL.revokeObjectURL(downloadUrl);
+  };
+
+  return (
+    <GameRenderer
+      initialData={data}
+      player1Name={metadata != null ? metadata.teamAName : "Player 1"}
+      player2Name={metadata != null ? metadata.teamBName : "Player 2"}
+      onDownloadMatchJson={downloadMatchJson}
+    />
+  );
 };
