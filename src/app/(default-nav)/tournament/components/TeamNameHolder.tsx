@@ -2,15 +2,15 @@
 
 import TeamName from '@/components/team-name';
 import React from 'react';
-import { useBracket } from '../hooks';
+import { useBracket } from '../useBracket';
 
 type TeamNameHolderProps = {
-  type: "assigned"
+  type: "matched"
   teamName: string;
   teamUuid: string;
 } | {
   type: "bye" | "tbd"
-}; // empty = bye/unassigned
+};
 
 export const TeamNameHolder = (props: TeamNameHolderProps) => {
 
@@ -18,7 +18,7 @@ export const TeamNameHolder = (props: TeamNameHolderProps) => {
 
   return (
     <div className='tournament-team-name-holder'>
-      {props.type === "assigned"?
+      {props.type === "matched"?
         <TeamName
         competitionSlug={tournament.competitionSlug}
         teamUuid={props.teamUuid}

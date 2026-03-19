@@ -1,4 +1,4 @@
-import { useBracket } from "../hooks";
+import { useBracket } from "../useBracket";
 import { type TournamentMatch } from "../types";
 
 type ConnectorProps = {
@@ -23,11 +23,11 @@ export default function ConnectorLine(props: ConnectorProps) {
   const shouldLightUp = (
     ( 
       // team 1 won
-      props.originMatch.teamOne?.teamUuid === hoveringTeamId
+      props.originMatch.teams[0]?.teamUuid === hoveringTeamId
       && props.originMatch.winnerEntryId === props.originMatch.teamOneEntryId
     ) || ( 
       // team 2 won
-      props.originMatch.teamOne?.teamUuid === hoveringTeamId
+      props.originMatch.teams[1]?.teamUuid === hoveringTeamId
       && props.originMatch.winnerEntryId === props.originMatch.teamTwoEntryId
     )
   );

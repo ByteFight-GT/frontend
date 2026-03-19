@@ -1,4 +1,4 @@
-import { TournamentProvider } from "./hooks";
+import { TournamentProvider } from "./useBracket";
 
 export default function TournamentPage() {
   return (
