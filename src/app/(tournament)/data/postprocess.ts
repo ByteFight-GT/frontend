@@ -14,8 +14,12 @@ export function getPostProcessed(raw: TournamentData): TournamentData {
   };
 }
 
-// run with bun or ts-node smth
-const FILE_TO_CONVERT = "20mar2026_10teamtest.json";
+// run with bun or ts-node smth like `bun postprocess.ts <path>`
+const FILE_TO_CONVERT = process.argv[2];
+if (!FILE_TO_CONVERT) {
+  console.error("Please provide a file to convert as an argument.");
+  process.exit(1);
+}
 
 import fs from "fs";
 
