@@ -15,11 +15,19 @@ export const TournamentMenubar = () => {
   } = useBracket();
 
   const handleShowAll = React.useCallback(() => {
-    setUncoveredMatchIds(new Set(matches.map((match) => match.matchId)));
+    const fullyUncovered: Record<number, number> = {};
+
+    for (const match of matches) {
+      const team1Wins = match.teamWins[0] ?? 0;
+      const team2Wins = match.teamWins[1] ?? 0;
+      fullyUncovered[match.matchId] = team1Wins + team2Wins;
+    }
+
+    setUncoveredMatchIds(fullyUncovered);
   }, [matches, setUncoveredMatchIds]);
 
   const handleHideAll = React.useCallback(() => {
-    setUncoveredMatchIds(new Set<number>());
+    setUncoveredMatchIds({});
   }, [setUncoveredMatchIds]);
 
   return (

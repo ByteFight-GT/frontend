@@ -7,6 +7,7 @@ import { UpperBracketBoard } from './BracketBoardUpper';
 import { LowerBracketBoard } from './BracketBoardLower';
 import { useBracket } from '../useBracket';
 import { TournamentMenubar } from './TournamentMenubar';
+import { MatchDetailsIsland } from './MatchDetailsIsland';
 
 /**
  * Wraps BracketBoard with zoom/pan functionality
@@ -33,6 +34,8 @@ export const BracketContainer = () => {
           }
         </TransformComponent>
       </TransformWrapper>
+
+      <MatchDetailsIsland />
     </div>
 
   );

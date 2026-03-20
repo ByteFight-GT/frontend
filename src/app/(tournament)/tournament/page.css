@@ -38,7 +38,24 @@ body {
   height: 120px; /* TEMP, should be dynamic based on content and padding */
 
   box-shadow: 0 0.25rem 2rem -0.75rem hsl(var(--complementary)/0.5);
+
+  cursor: pointer;
+  transition: border-color 0.1s;
 }
+.tournament-match-card:hover {
+  border-color: hsl(var(--muted-foreground));
+}
+
+.tournament-match-card.nonactual {
+  cursor: default;
+}
+.tournament-match-card.nonactual:hover {
+  border-color: hsl(var(--border));
+}
+.tournament-match-card.nonactual > * {
+  opacity: 0.5;
+}
+
 .tournament-team-name-holder {
   font-size: 1.3rem;
 }
@@ -64,6 +81,101 @@ body {
   border: 1px solid hsl(var(--border));
   background: hsl(var(--themecolor) / 0.6);
   backdrop-filter: blur(2px);
+}
+
+.mdi-shell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  padding: 0 2rem 1rem;
+  pointer-events: none;
+}
+
+.mdi-island {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+  padding: 1rem;
+  pointer-events: auto;
+  box-shadow: 0 -0.5rem 4rem -1rem hsl(var(--complementary)/0.5);
+}
+
+.mdi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.mdi-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius2);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.mdi-chevron {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.15s ease;
+  transform: rotate(0deg);
+}
+.mdi-chevron.is-expanded {
+  transform: rotate(180deg);
+}
+.mdi-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mdi-score-row {
+  font-size: 2.5rem;
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.mdi-score-value {
+  background-color: hsl(var(--primary));
+  padding: 0 0.75rem;
+  font-weight: 700;
+  color: hsl(var(--primary-foreground));
+  border-radius: var(--radius2);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  margin: 0 2rem;
+}
+
+.mdi-team-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.mdi-team-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.mdi-game-slot {
+  width: 100%;
+  background-color: hsl(var(--background));
+  border-radius: var(--radius2);
+  border: 1px solid hsl(var(--border));
+  padding: 0.75rem;
 }
 
 .tournament-menubar-info {

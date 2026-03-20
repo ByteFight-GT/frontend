@@ -38,7 +38,7 @@ export type MatchGame = {
 	gameMatchStatus: string;
 };
 
-export type TeamSlot = TournamentTeam | 'tbd' | null;
+export type TeamSlot = TournamentTeam | null;
 
 export type TournamentMatch = {
 	matchId: number;

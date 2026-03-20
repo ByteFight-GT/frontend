@@ -1,41 +1,55 @@
 const UNCOVERED_MATCH_IDS_STORAGE_PREFIX = "bytefight:tournament:uncoveredMatchIds";
 
+export type UncoveredMatchProgress = Record<number, number>;
+
 export function getUncoveredMatchIdsStorageKey(tournamentUuid: string): string {
 	return `${UNCOVERED_MATCH_IDS_STORAGE_PREFIX}:${tournamentUuid}`;
 }
 
-export function readPersistedUncoveredMatchIds(storageKey: string): Set<number> {
+export function readPersistedUncoveredMatchIds(storageKey: string): UncoveredMatchProgress {
 	if (typeof window === "undefined") {
-		return new Set<number>();
+		return {};
 	}
 
 	try {
 		const raw = window.localStorage.getItem(storageKey);
 		if (!raw) {
-			return new Set<number>();
+			return {};
 		}
 
 		const parsed: unknown = JSON.parse(raw);
-		if (!Array.isArray(parsed)) {
-			return new Set<number>();
+
+		if (typeof parsed !== "object" || parsed === null) {
+			return {};
 		}
 
-		const validMatchIds = parsed
-			.filter((value): value is number => Number.isInteger(value) && value >= 0);
+		const progress: UncoveredMatchProgress = {};
+		for (const [matchIdKey, unveiledCount] of Object.entries(parsed)) {
+			const matchId = Number(matchIdKey);
+			if (!Number.isInteger(matchId) || matchId < 0) {
+				continue;
+			}
 
-		return new Set<number>(validMatchIds);
+			if (typeof unveiledCount !== "number" || !Number.isFinite(unveiledCount) || unveiledCount < 0) {
+				continue;
+			}
+
+			progress[matchId] = Math.floor(unveiledCount);
+		}
+
+		return progress;
 	} catch {
-		return new Set<number>();
+		return {};
 	}
 }
 
-export function persistUncoveredMatchIds(storageKey: string, uncoveredMatchIds: Set<number>): void {
+export function persistUncoveredMatchIds(storageKey: string, uncoveredMatchIds: UncoveredMatchProgress): void {
 	if (typeof window === "undefined") {
 		return;
 	}
 
 	try {
-		window.localStorage.setItem(storageKey, JSON.stringify(Array.from(uncoveredMatchIds)));
+		window.localStorage.setItem(storageKey, JSON.stringify(uncoveredMatchIds));
 	} catch {
 		// Ignore storage write failures (e.g. blocked storage mode).
 	}

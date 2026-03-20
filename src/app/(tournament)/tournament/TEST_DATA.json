@@ -18,12 +18,12 @@
       "teams": [
         {
           "teamUuid": "f0a0f730-2f23-4a62-8a10-92fef5ef3b11",
-          "teamName": "team1",
+          "teamName": "jmc",
           "seed": 12
         },
         {
           "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
-          "teamName": "team2",
+          "teamName": "French Fries",
           "seed": 3
         }
       ],
@@ -54,7 +54,7 @@
         null,
         {
           "teamUuid": "c3617f7a-5314-42ce-9304-86e4b2ae51c1",
-          "teamName": "team6",
+          "teamName": "AlphaPaint",
           "seed": 6
         }
       ],
@@ -72,12 +72,12 @@
       "teams": [
         {
           "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
-          "teamName": "team7",
+          "teamName": "Pantheon",
           "seed": 14
         },
         {
           "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
-          "teamName": "team8",
+          "teamName": "VanGogh",
           "seed": 1
         }
       ],
@@ -95,12 +95,12 @@
       "teams": [
         {
           "teamUuid": "d4f65207-5a20-4a65-8bf4-429f2a6f5450",
-          "teamName": "team9",
+          "teamName": "claude monet",
           "seed": 8
         },
         {
           "teamUuid": "6d34ae58-3a80-42fa-aaf5-b40d2cf6768f",
-          "teamName": "team10",
+          "teamName": "jmc",
           "seed": 11
         }
       ],
@@ -118,12 +118,12 @@
       "teams": [
         {
           "teamUuid": "bb8f8618-40a8-4fb5-b14e-b58876a4bc4d",
-          "teamName": "team11",
+          "teamName": "minimax munchers",
           "seed": 2
         },
         {
           "teamUuid": "4ac1ef2d-f728-4bf5-873c-f53b6476f2e6",
-          "teamName": "team12",
+          "teamName": "cryptominer",
           "seed": 13
         }
       ],
@@ -141,12 +141,12 @@
       "teams": [
         {
           "teamUuid": "1dc047d5-ab3d-4828-8585-e6bf9de57ce3",
-          "teamName": "team13",
+          "teamName": "StockPainter",
           "seed": 5
         },
         {
           "teamUuid": "802f48e2-af81-455f-b7c2-59c8247d5d0b",
-          "teamName": "team14",
+          "teamName": "I Need an Internship @Millennium",
           "seed": 16
         }
       ],
@@ -164,12 +164,12 @@
       "teams": [
         {
           "teamUuid": "f3e6d4e3-8a45-4cf8-9ce2-bce38f4f5326",
-          "teamName": "team15",
+          "teamName": "bihar",
           "seed": 9
         },
         {
           "teamUuid": "95255196-f9b0-4ac8-a6f8-56f0064ec4ce",
-          "teamName": "team16",
+          "teamName": "Herta's Yes-Bot #1 #2",
           "seed": 4
         }
       ],
@@ -187,12 +187,12 @@
       "teams": [
         {
           "teamUuid": "bb8f8618-40a8-4fb5-b14e-b58876a4bc4d",
-          "teamName": "team11",
+          "teamName": "minimax munchers",
           "seed": 2
         },
         {
           "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
-          "teamName": "team8",
+          "teamName": "VanGogh",
           "seed": 1
         }
       ],
@@ -210,12 +210,12 @@
       "teams": [
         {
           "teamUuid": "1dc047d5-ab3d-4828-8585-e6bf9de57ce3",
-          "teamName": "team13",
+          "teamName": "StockPainter",
           "seed": 5
         },
         {
           "teamUuid": "c3617f7a-5314-42ce-9304-86e4b2ae51c1",
-          "teamName": "team6",
+          "teamName": "AlphaPaint",
           "seed": 6
         }
       ],
@@ -233,12 +233,12 @@
       "teams": [
         {
           "teamUuid": "d4f65207-5a20-4a65-8bf4-429f2a6f5450",
-          "teamName": "team9",
+          "teamName": "claude monet",
           "seed": 8
         },
         {
           "teamUuid": "95255196-f9b0-4ac8-a6f8-56f0064ec4ce",
-          "teamName": "team16",
+          "teamName": "Herta's Yes-Bot #1 #2",
           "seed": 4
         }
       ],
@@ -256,7 +256,7 @@
       "teams": [
         {
           "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
-          "teamName": "team2",
+          "teamName": "French Fries",
           "seed": 3
         },
         null
@@ -275,12 +275,12 @@
       "teams": [
         {
           "teamUuid": "bb8f8618-40a8-4fb5-b14e-b58876a4bc4d",
-          "teamName": "team11",
+          "teamName": "minimax munchers",
           "seed": 2
         },
         {
           "teamUuid": "d4f65207-5a20-4a65-8bf4-429f2a6f5450",
-          "teamName": "team9",
+          "teamName": "claude monet",
           "seed": 8
         }
       ],
@@ -298,12 +298,12 @@
       "teams": [
         {
           "teamUuid": "c3617f7a-5314-42ce-9304-86e4b2ae51c1",
-          "teamName": "team6",
+          "teamName": "AlphaPaint",
           "seed": 6
         },
         {
           "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
-          "teamName": "team2",
+          "teamName": "French Fries",
           "seed": 3
         }
       ],
@@ -321,12 +321,12 @@
       "teams": [
         {
           "teamUuid": "bb8f8618-40a8-4fb5-b14e-b58876a4bc4d",
-          "teamName": "team11",
+          "teamName": "minimax munchers",
           "seed": 2
         },
         {
           "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
-          "teamName": "team2",
+          "teamName": "French Fries",
           "seed": 3
         }
       ],
@@ -343,12 +343,12 @@
       "teams": [
         {
           "teamUuid": "4ac1ef2d-f728-4bf5-873c-f53b6476f2e6",
-          "teamName": "team12",
+          "teamName": "cryptominer",
           "seed": 13
         },
         {
           "teamUuid": "802f48e2-af81-455f-b7c2-59c8247d5d0b",
-          "teamName": "team14",
+          "teamName": "I Need an Internship @Millennium",
           "seed": 16
         }
       ],
@@ -366,7 +366,7 @@
         null,
         {
           "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
-          "teamName": "team7",
+          "teamName": "Pantheon",
           "seed": 14
         }
       ],
@@ -384,7 +384,7 @@
         null,
         {
           "teamUuid": "6d34ae58-3a80-42fa-aaf5-b40d2cf6768f",
-          "teamName": "team10",
+          "teamName": "jmc",
           "seed": 11
         }
       ],
@@ -401,12 +401,12 @@
       "teams": [
         {
           "teamUuid": "f0a0f730-2f23-4a62-8a10-92fef5ef3b11",
-          "teamName": "team1",
+          "teamName": "jmc",
           "seed": 12
         },
         {
           "teamUuid": "f3e6d4e3-8a45-4cf8-9ce2-bce38f4f5326",
-          "teamName": "team15",
+          "teamName": "bihar",
           "seed": 9
         }
       ],
@@ -423,12 +423,12 @@
       "teams": [
         {
           "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
-          "teamName": "team8",
+          "teamName": "VanGogh",
           "seed": 1
         },
         {
           "teamUuid": "f3e6d4e3-8a45-4cf8-9ce2-bce38f4f5326",
-          "teamName": "team15",
+          "teamName": "bihar",
           "seed": 9
         }
       ],
@@ -445,12 +445,12 @@
       "teams": [
         {
           "teamUuid": "1dc047d5-ab3d-4828-8585-e6bf9de57ce3",
-          "teamName": "team13",
+          "teamName": "StockPainter",
           "seed": 5
         },
         {
           "teamUuid": "6d34ae58-3a80-42fa-aaf5-b40d2cf6768f",
-          "teamName": "team10",
+          "teamName": "jmc",
           "seed": 11
         }
       ],
@@ -467,12 +467,12 @@
       "teams": [
         {
           "teamUuid": "95255196-f9b0-4ac8-a6f8-56f0064ec4ce",
-          "teamName": "team16",
+          "teamName": "Herta's Yes-Bot #1 #2",
           "seed": 4
         },
         {
           "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
-          "teamName": "team7",
+          "teamName": "Pantheon",
           "seed": 14
         }
       ],
@@ -490,7 +490,7 @@
         null,
         {
           "teamUuid": "4ac1ef2d-f728-4bf5-873c-f53b6476f2e6",
-          "teamName": "team12",
+          "teamName": "cryptominer",
           "seed": 13
         }
       ],
@@ -507,12 +507,12 @@
       "teams": [
         {
           "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
-          "teamName": "team8",
+          "teamName": "VanGogh",
           "seed": 1
         },
         {
           "teamUuid": "1dc047d5-ab3d-4828-8585-e6bf9de57ce3",
-          "teamName": "team13",
+          "teamName": "StockPainter",
           "seed": 5
         }
       ],
@@ -529,12 +529,12 @@
       "teams": [
         {
           "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
-          "teamName": "team7",
+          "teamName": "Pantheon",
           "seed": 14
         },
         {
           "teamUuid": "4ac1ef2d-f728-4bf5-873c-f53b6476f2e6",
-          "teamName": "team12",
+          "teamName": "cryptominer",
           "seed": 13
         }
       ],
@@ -551,12 +551,12 @@
       "teams": [
         {
           "teamUuid": "d4f65207-5a20-4a65-8bf4-429f2a6f5450",
-          "teamName": "team9",
+          "teamName": "claude monet",
           "seed": 8
         },
         {
           "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
-          "teamName": "team8",
+          "teamName": "VanGogh",
           "seed": 1
         }
       ],
@@ -573,12 +573,12 @@
       "teams": [
         {
           "teamUuid": "c3617f7a-5314-42ce-9304-86e4b2ae51c1",
-          "teamName": "team6",
+          "teamName": "AlphaPaint",
           "seed": 6
         },
         {
           "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
-          "teamName": "team7",
+          "teamName": "Pantheon",
           "seed": 14
         }
       ],
@@ -595,12 +595,12 @@
       "teams": [
         {
           "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
-          "teamName": "team8",
+          "teamName": "VanGogh",
           "seed": 1
         },
         {
           "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
-          "teamName": "team7",
+          "teamName": "Pantheon",
           "seed": 14
         }
       ],
@@ -617,12 +617,12 @@
       "teams": [
         {
           "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
-          "teamName": "team2",
+          "teamName": "French Fries",
           "seed": 3
         },
         {
           "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
-          "teamName": "team8",
+          "teamName": "VanGogh",
           "seed": 1
         }
       ],

@@ -1,6 +1,5 @@
 "use client";
 
-import { EloDisplay } from '@/components/elo-display';
 import TeamName from '@/components/team-name';
 import React from 'react';
 
@@ -9,7 +8,7 @@ type TeamNameHolderProps = {
   teamName: string;
   teamUuid: string;
 } | {
-  type: "bye" | "tbd"
+  type: "bye"
 };
 
 type TeamNameHolderWithScoreProps = TeamNameHolderProps & {
@@ -22,25 +21,17 @@ export const TeamNameHolder = (props: TeamNameHolderWithScoreProps) => {
   return (
     <div className='tournament-team-name-holder'>
       {props.type === "matched"?
-        <>
-          <div className='flex w-full items-center gap-2'>
-            <TeamName
-            competitionSlug={'bf2026' /*tournament.competitionSlug*/}
-            teamUuid={props.teamUuid}
-            teamName={props.teamName}
-            teamType="regular" />
-            <div className='flex-shrink-0'>
-              <EloDisplay value={777} />
-            </div>
-            <span className="ml-auto flex-shrink-0 font-semibold tabular-nums">{scoreText}</span>
-          </div>
-        </>
-  
-      :props.type === "bye"?
+        <div className='flex w-full items-center gap-2'>
+          <TeamName
+          competitionSlug={'bf2026' /*tournament.competitionSlug*/}
+          teamUuid={props.teamUuid}
+          teamName={props.teamName}
+          teamType="regular" />
+          <span className="ml-auto flex-shrink-0 font-semibold tabular-nums">&emsp;{scoreText}</span>
+        </div>
+
+      :
         <span className="text-muted-foreground">BYE</span>
-  
-      :// else:
-        <span className="text-muted-foreground">TBD</span>
       }
     </div>
   );

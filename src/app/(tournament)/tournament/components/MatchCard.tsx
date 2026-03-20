@@ -10,7 +10,7 @@ type MatchCardProps = {
 };
 
 export default function MatchCard(props: MatchCardProps) {
-  const { isMatchUncovered } = useBracket();
+  const { isMatchUncovered, setCurrentlyViewedMatch } = useBracket();
   const matchIsUncovered = isMatchUncovered(props.data.matchId);
 
   const team1 = props.data.teams[0];
@@ -18,17 +18,30 @@ export default function MatchCard(props: MatchCardProps) {
   const team1Score = props.data.teamWins[0] ?? null;
   const team2Score = props.data.teamWins[1] ?? null;
 
-  const teamSlot1Type = team1 === "tbd" ? "tbd" : team1 === null ? "bye" : "matched";
-  const teamSlot2Type = team2 === "tbd" ? "tbd" : team2 === null ? "bye" : "matched";
+  const teamSlot1Type = team1 === null ? "bye" : "matched";
+  const teamSlot2Type = team2 === null ? "bye" : "matched";
+
+  const isActualMatch = teamSlot1Type === "matched" && teamSlot2Type === "matched";
 
   const handleOpenDetails = () => {
+    if (!isActualMatch) {
+      // if not an actual match (both sides defined), no popup
+      return;
+    }
+
+    setCurrentlyViewedMatch(props.data);
+
     props.onClick?.(props.data);
   };
 
   // TEMP 2
   return (
     <div
-      className="tournament-match-card cursor-pointer"
+      className={isActualMatch?
+        'tournament-match-card'
+      :
+        'tournament-match-card nonactual'
+      }
       role="button"
       tabIndex={0}
       onClick={handleOpenDetails}

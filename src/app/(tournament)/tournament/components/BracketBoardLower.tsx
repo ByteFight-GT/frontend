@@ -4,8 +4,6 @@ import React from 'react';
 import { useBracket } from '../useBracket';
 import { LoadingBlock } from '@/components/loading-block';
 import MatchCard from './MatchCard';
-import { MatchDetailsPopup } from './MatchDetailsPopup';
-import type { TournamentMatch } from '../types';
 
 
 /**
@@ -13,8 +11,6 @@ import type { TournamentMatch } from '../types';
  * Should be placed in a zoom-pan-pinch to allow for moving around
  */
 export const LowerBracketBoard = () => {
-  const [selectedMatch, setSelectedMatch] = React.useState<TournamentMatch | null>(null);
-
   const {
     bracketManagerRef,
     lowerBracketCardPositions,
@@ -52,19 +48,11 @@ export const LowerBracketBoard = () => {
               top: pos.y,
               left: pos.x,
             }}>
-              <MatchCard data={match} onClick={setSelectedMatch} />
+              <MatchCard data={match} />
             </div>
           )
         })
       }
-
-      <MatchDetailsPopup
-        open={selectedMatch !== null}
-        onOpenChange={(open) => {
-          if (!open) setSelectedMatch(null);
-        }}
-        match={selectedMatch}
-      />
     </div>
   );
 };

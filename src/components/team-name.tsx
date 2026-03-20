@@ -25,17 +25,17 @@ export default function TeamName({
   const badgeExists = teamType && teamType !== 'regular';
 
   return (
-    <span className='inline-flex items-center max-w-full'>
+    <span className='inline-flex min-w-0 items-center max-w-full'>
       {asLink && teamUuid? (
         <Link 
         onClick={e => e.stopPropagation()}
         href={`/compete/${competitionSlug}/team/${teamUuid}`} 
-        className='hover:underline ellipsis text-[hsl(var(--complementary))] font-semibold'>
+        className='block max-w-full truncate hover:underline text-[hsl(var(--complementary))] font-semibold'>
           {teamName}
         </Link>
       ) : (
         <span 
-          className='font-semibold'>
+          className='block max-w-full truncate font-semibold'>
           {teamName}
         </span>
       )}
