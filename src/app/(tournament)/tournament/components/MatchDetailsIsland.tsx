@@ -37,6 +37,10 @@ export const MatchDetailsIsland = () => {
   const numGameSlotsToShow = React.useMemo(() => {
     if (!currentlyViewedMatch) return 0;
 
+    if (currentlyViewedMatch.games.length === currentProgress) {
+      // if we've unveiled all the games, just show all and not any more
+      return currentlyViewedMatch.games.length;
+    }
     if (currentlyViewedMatch.seriesLength < currentlyViewedMatch.games.length) {
       return Math.max(currentlyViewedMatch.seriesLength, currentProgress + 1);
     } else {
