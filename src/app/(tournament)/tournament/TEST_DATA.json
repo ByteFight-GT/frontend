@@ -1,0 +1,635 @@
+{
+  "tournament": {
+    "uuid": "TOURNAMENT_UUID_PLACEHOLDER",
+    "competitionSlug": "competition-slug-placeholder",
+    "name": "Test Tournament",
+    "status": "PENDING",
+    "maxTeams": 16,
+    "bracketSize": 16,
+    "firstPlaceTeamName": null,
+    "secondPlaceTeamName": null
+  },
+  "entries": [],
+  "matches": [
+    {
+      "matchId": 0,
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "teams": [
+        {
+          "teamUuid": "f0a0f730-2f23-4a62-8a10-92fef5ef3b11",
+          "teamName": "team1",
+          "seed": 12
+        },
+        {
+          "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
+          "teamName": "team2",
+          "seed": 3
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 2],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 13,
+      "nextLoserMatchId": 103
+    },
+    {
+      "matchId": 1,
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "teams": [null, null],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 0],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 13,
+      "nextLoserMatchId": 101
+    },
+    {
+      "matchId": 2,
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "teams": [
+        null,
+        {
+          "teamUuid": "c3617f7a-5314-42ce-9304-86e4b2ae51c1",
+          "teamName": "team6",
+          "seed": 6
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 0],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 11,
+      "nextLoserMatchId": 102
+    },
+    {
+      "matchId": 3,
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "teams": [
+        {
+          "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
+          "teamName": "team7",
+          "seed": 14
+        },
+        {
+          "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
+          "teamName": "team8",
+          "seed": 1
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 2],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 10,
+      "nextLoserMatchId": 101
+    },
+    {
+      "matchId": 4,
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "teams": [
+        {
+          "teamUuid": "d4f65207-5a20-4a65-8bf4-429f2a6f5450",
+          "teamName": "team9",
+          "seed": 8
+        },
+        {
+          "teamUuid": "6d34ae58-3a80-42fa-aaf5-b40d2cf6768f",
+          "teamName": "team10",
+          "seed": 11
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 0],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 12,
+      "nextLoserMatchId": 102
+    },
+    {
+      "matchId": 5,
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "teams": [
+        {
+          "teamUuid": "bb8f8618-40a8-4fb5-b14e-b58876a4bc4d",
+          "teamName": "team11",
+          "seed": 2
+        },
+        {
+          "teamUuid": "4ac1ef2d-f728-4bf5-873c-f53b6476f2e6",
+          "teamName": "team12",
+          "seed": 13
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 0],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 10,
+      "nextLoserMatchId": 100
+    },
+    {
+      "matchId": 6,
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "teams": [
+        {
+          "teamUuid": "1dc047d5-ab3d-4828-8585-e6bf9de57ce3",
+          "teamName": "team13",
+          "seed": 5
+        },
+        {
+          "teamUuid": "802f48e2-af81-455f-b7c2-59c8247d5d0b",
+          "teamName": "team14",
+          "seed": 16
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 0],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 11,
+      "nextLoserMatchId": 100
+    },
+    {
+      "matchId": 7,
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "teams": [
+        {
+          "teamUuid": "f3e6d4e3-8a45-4cf8-9ce2-bce38f4f5326",
+          "teamName": "team15",
+          "seed": 9
+        },
+        {
+          "teamUuid": "95255196-f9b0-4ac8-a6f8-56f0064ec4ce",
+          "teamName": "team16",
+          "seed": 4
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 2],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 12,
+      "nextLoserMatchId": 103
+    },
+    {
+      "matchId": 10,
+      "bracketType": "WINNERS",
+      "roundNumber": 1,
+      "teams": [
+        {
+          "teamUuid": "bb8f8618-40a8-4fb5-b14e-b58876a4bc4d",
+          "teamName": "team11",
+          "seed": 2
+        },
+        {
+          "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
+          "teamName": "team8",
+          "seed": 1
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 1],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 20,
+      "nextLoserMatchId": 110
+    },
+    {
+      "matchId": 11,
+      "bracketType": "WINNERS",
+      "roundNumber": 1,
+      "teams": [
+        {
+          "teamUuid": "1dc047d5-ab3d-4828-8585-e6bf9de57ce3",
+          "teamName": "team13",
+          "seed": 5
+        },
+        {
+          "teamUuid": "c3617f7a-5314-42ce-9304-86e4b2ae51c1",
+          "teamName": "team6",
+          "seed": 6
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [1, 2],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 21,
+      "nextLoserMatchId": 111
+    },
+    {
+      "matchId": 12,
+      "bracketType": "WINNERS",
+      "roundNumber": 1,
+      "teams": [
+        {
+          "teamUuid": "d4f65207-5a20-4a65-8bf4-429f2a6f5450",
+          "teamName": "team9",
+          "seed": 8
+        },
+        {
+          "teamUuid": "95255196-f9b0-4ac8-a6f8-56f0064ec4ce",
+          "teamName": "team16",
+          "seed": 4
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 0],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 20,
+      "nextLoserMatchId": 112
+    },
+    {
+      "matchId": 13,
+      "bracketType": "WINNERS",
+      "roundNumber": 1,
+      "teams": [
+        {
+          "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
+          "teamName": "team2",
+          "seed": 3
+        },
+        null
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 0],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 21,
+      "nextLoserMatchId": 113
+    },
+    {
+      "matchId": 20,
+      "bracketType": "WINNERS",
+      "roundNumber": 2,
+      "teams": [
+        {
+          "teamUuid": "bb8f8618-40a8-4fb5-b14e-b58876a4bc4d",
+          "teamName": "team11",
+          "seed": 2
+        },
+        {
+          "teamUuid": "d4f65207-5a20-4a65-8bf4-429f2a6f5450",
+          "teamName": "team9",
+          "seed": 8
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 1],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 30,
+      "nextLoserMatchId": 130
+    },
+    {
+      "matchId": 21,
+      "bracketType": "WINNERS",
+      "roundNumber": 2,
+      "teams": [
+        {
+          "teamUuid": "c3617f7a-5314-42ce-9304-86e4b2ae51c1",
+          "teamName": "team6",
+          "seed": 6
+        },
+        {
+          "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
+          "teamName": "team2",
+          "seed": 3
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [1, 2],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 30,
+      "nextLoserMatchId": 131
+    },
+    {
+      "matchId": 30,
+      "bracketType": "WINNERS",
+      "roundNumber": 3,
+      "teams": [
+        {
+          "teamUuid": "bb8f8618-40a8-4fb5-b14e-b58876a4bc4d",
+          "teamName": "team11",
+          "seed": 2
+        },
+        {
+          "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
+          "teamName": "team2",
+          "seed": 3
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 0],
+      "winnerTeam": 1,
+      "nextLoserMatchId": 150
+    },
+    {
+      "matchId": 100,
+      "bracketType": "LOSERS",
+      "roundNumber": 0,
+      "teams": [
+        {
+          "teamUuid": "4ac1ef2d-f728-4bf5-873c-f53b6476f2e6",
+          "teamName": "team12",
+          "seed": 13
+        },
+        {
+          "teamUuid": "802f48e2-af81-455f-b7c2-59c8247d5d0b",
+          "teamName": "team14",
+          "seed": 16
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 1],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 113
+    },
+    {
+      "matchId": 101,
+      "bracketType": "LOSERS",
+      "roundNumber": 0,
+      "teams": [
+        null,
+        {
+          "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
+          "teamName": "team7",
+          "seed": 14
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 0],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 112
+    },
+    {
+      "matchId": 102,
+      "bracketType": "LOSERS",
+      "roundNumber": 0,
+      "teams": [
+        null,
+        {
+          "teamUuid": "6d34ae58-3a80-42fa-aaf5-b40d2cf6768f",
+          "teamName": "team10",
+          "seed": 11
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 0],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 111
+    },
+    {
+      "matchId": 103,
+      "bracketType": "LOSERS",
+      "roundNumber": 0,
+      "teams": [
+        {
+          "teamUuid": "f0a0f730-2f23-4a62-8a10-92fef5ef3b11",
+          "teamName": "team1",
+          "seed": 12
+        },
+        {
+          "teamUuid": "f3e6d4e3-8a45-4cf8-9ce2-bce38f4f5326",
+          "teamName": "team15",
+          "seed": 9
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [1, 2],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 110
+    },
+    {
+      "matchId": 110,
+      "bracketType": "LOSERS",
+      "roundNumber": 1,
+      "teams": [
+        {
+          "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
+          "teamName": "team8",
+          "seed": 1
+        },
+        {
+          "teamUuid": "f3e6d4e3-8a45-4cf8-9ce2-bce38f4f5326",
+          "teamName": "team15",
+          "seed": 9
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 0],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 120
+    },
+    {
+      "matchId": 111,
+      "bracketType": "LOSERS",
+      "roundNumber": 1,
+      "teams": [
+        {
+          "teamUuid": "1dc047d5-ab3d-4828-8585-e6bf9de57ce3",
+          "teamName": "team13",
+          "seed": 5
+        },
+        {
+          "teamUuid": "6d34ae58-3a80-42fa-aaf5-b40d2cf6768f",
+          "teamName": "team10",
+          "seed": 11
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 1],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 120
+    },
+    {
+      "matchId": 112,
+      "bracketType": "LOSERS",
+      "roundNumber": 1,
+      "teams": [
+        {
+          "teamUuid": "95255196-f9b0-4ac8-a6f8-56f0064ec4ce",
+          "teamName": "team16",
+          "seed": 4
+        },
+        {
+          "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
+          "teamName": "team7",
+          "seed": 14
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [1, 2],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 121
+    },
+    {
+      "matchId": 113,
+      "bracketType": "LOSERS",
+      "roundNumber": 1,
+      "teams": [
+        null,
+        {
+          "teamUuid": "4ac1ef2d-f728-4bf5-873c-f53b6476f2e6",
+          "teamName": "team12",
+          "seed": 13
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 0],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 121
+    },
+    {
+      "matchId": 120,
+      "bracketType": "LOSERS",
+      "roundNumber": 2,
+      "teams": [
+        {
+          "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
+          "teamName": "team8",
+          "seed": 1
+        },
+        {
+          "teamUuid": "1dc047d5-ab3d-4828-8585-e6bf9de57ce3",
+          "teamName": "team13",
+          "seed": 5
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 1],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 130
+    },
+    {
+      "matchId": 121,
+      "bracketType": "LOSERS",
+      "roundNumber": 2,
+      "teams": [
+        {
+          "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
+          "teamName": "team7",
+          "seed": 14
+        },
+        {
+          "teamUuid": "4ac1ef2d-f728-4bf5-873c-f53b6476f2e6",
+          "teamName": "team12",
+          "seed": 13
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 0],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 131
+    },
+    {
+      "matchId": 130,
+      "bracketType": "LOSERS",
+      "roundNumber": 3,
+      "teams": [
+        {
+          "teamUuid": "d4f65207-5a20-4a65-8bf4-429f2a6f5450",
+          "teamName": "team9",
+          "seed": 8
+        },
+        {
+          "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
+          "teamName": "team8",
+          "seed": 1
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [1, 2],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 140
+    },
+    {
+      "matchId": 131,
+      "bracketType": "LOSERS",
+      "roundNumber": 3,
+      "teams": [
+        {
+          "teamUuid": "c3617f7a-5314-42ce-9304-86e4b2ae51c1",
+          "teamName": "team6",
+          "seed": 6
+        },
+        {
+          "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
+          "teamName": "team7",
+          "seed": 14
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [0, 2],
+      "winnerTeam": 2,
+      "nextWinnerMatchId": 140
+    },
+    {
+      "matchId": 140,
+      "bracketType": "LOSERS",
+      "roundNumber": 4,
+      "teams": [
+        {
+          "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
+          "teamName": "team8",
+          "seed": 1
+        },
+        {
+          "teamUuid": "a27e203d-d5b2-47ba-9f0f-0d2ac2feafda",
+          "teamName": "team7",
+          "seed": 14
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [2, 0],
+      "winnerTeam": 1,
+      "nextWinnerMatchId": 150
+    },
+    {
+      "matchId": 150,
+      "bracketType": "LOSERS",
+      "roundNumber": 5,
+      "teams": [
+        {
+          "teamUuid": "5bb2f75b-4db6-4f1e-a277-fb0eb56ee9c7",
+          "teamName": "team2",
+          "seed": 3
+        },
+        {
+          "teamUuid": "ee32b0c5-a847-4f90-97c9-e4dce6f8fc9f",
+          "teamName": "team8",
+          "seed": 1
+        }
+      ],
+      "state": "PENDING",
+      "bestOf": 3,
+      "teamWins": [1, 2],
+      "winnerTeam": 2
+    }
+  ]
+}

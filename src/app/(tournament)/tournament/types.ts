@@ -1,3 +1,8 @@
+export type XY = {
+	x: number;
+	y: number;
+};
+
 export type TournamentStatus = "PENDING" | "ACTIVE" | "COMPLETE";
 export type MatchState = "PENDING" | "ACTIVE" | "COMPLETE" | "SKIPPED";
 export type BracketType = "WINNERS" | "LOSERS";
@@ -62,8 +67,6 @@ export type TournamentMatch = {
  * Byes will be treated as phantom rounds, and are represented as null
  */
 export type BracketStructure = Array<Array<TournamentMatch | null>>; 
-
-export type BracketYPositions = Array<Array<number>>;
 
 export type TournamentData = {
 	tournament: Tournament;

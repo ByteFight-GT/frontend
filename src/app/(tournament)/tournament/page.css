@@ -1,0 +1,39 @@
+body {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-image: url('/gamerenderer-bg.webp');
+  background-size: cover;
+}
+.tournament-window-container {
+  background-color: hsl(var(--themecolor));
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 10; /* should be under the navbar still */
+}
+
+.tournament-navbar-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.tournament-match-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius2);
+  background-color: hsl(var(--secondary));
+  padding: 0.5rem;
+
+  width: 300px; /* TEMP: this is hardcoded in BracketManager.ts as well, should be unified */
+  height: 90px; /* TEMP, should be dynamic based on content and padding */
+}

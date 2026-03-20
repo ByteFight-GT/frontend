@@ -1,10 +1,10 @@
-import { BracketStructure, BracketYPositions, MatchState, TournamentMatch } from "./types";
+import { BracketStructure, TournamentMatch, XY } from "./types";
 
-export const MATCH_CARD_HEIGHT = 80; // px height of match card, we might have to get this dynamically
+export const MATCH_CARD_HEIGHT = 90; // px height of match card, we might have to get this dynamically
 export const MIN_VERTICAL_GAP = 20; // min px vertical spacing between MatchCards in the same round
 
-export const MATCH_CARD_WIDTH = 200; // px width of match cards, excluding vertical padding between rounds
-export const ROUND_GAP = 50; // px horizontal gap between rounds
+export const MATCH_CARD_WIDTH = 300; // px width of match cards, excluding vertical padding between rounds
+export const ROUND_GAP = 20; // px horizontal gap between rounds
 
 /**
  * Returns the (topleft) y-positions of the first round of matches, given the number of matches in that round.
@@ -21,8 +21,16 @@ export function getRound0YPositions(numMatches: number): number[] {
 }
 
 /**
- * Returns the (topleft) y-positions of the next round of matches,
- * assuming we place one between each pair of matches in the previous round.
+ * get (topleft) x-position of where the MatchCards will be placed in a given round, 
+ * given 0-indexed round number (remember round 0 is the first one with all the teams)
+ */
+export function getRoundXPosition(roundNumber: number): number {
+  return roundNumber * (MATCH_CARD_WIDTH + 2*ROUND_GAP);
+}
+
+/**
+ * Returns pairwise averages (incl. padding) of the elements of prevYPositions, these will be
+ * the y-coords of where the children of these should be placed. 
  * 
  * For now plz make sure `prevYPositions` has even # of elements, and we do
  * consistent spacing between all matches in a round. Also we will just consider
@@ -30,9 +38,9 @@ export function getRound0YPositions(numMatches: number): number[] {
  * 
  * Returns an array of y-positions. Will be half the length of `prevYPositions`
  */
-export function getRoundYPositions(prevYPositions: number[]): number[] {
+export function getYMidpoints(prevYPositions: number[]): number[] {
   if (prevYPositions.length % 2 !== 0) {
-    throw new Error(`prevYPositions should have even number of elements (got ${prevYPositions.length}), since we assume matches are in pairs`);
+    throw new Error(`prevYPositions should have even len (got ${prevYPositions.length}), since we assume pairs of matches are adjacent`);
   }
 
   const newYPositions: number[] = [];
@@ -40,61 +48,14 @@ export function getRoundYPositions(prevYPositions: number[]): number[] {
   for (let i = 0; i < prevYPositions.length; i += 2) {
     const y1 = prevYPositions[i];
     const y2 = prevYPositions[i + 1];
-    const midY = (y1 + y2) / 2;
+    const midY = (y1 + y2 + MIN_VERTICAL_GAP) / 2;
     newYPositions.push(midY);
   }
   return newYPositions;
 }
 
 /**
- * get (topleft) x-position of where the MatchCards will be placed in a given round, 
- * given 0-indexed round number (remember round 0 is the first one with all the teams)
- */
-export function getRoundCardXPositions(roundNumber: number): number {
-  return roundNumber * (MATCH_CARD_WIDTH + 2*ROUND_GAP);
-}
-
-/**
- * returns the index of a child in its round given its first parent's index
- * (parent 2 index is assumed to be parent1Index+1)
- * 
- * Child indices are chosen so that the child would be spatially placed between
- * the parents, e.g. 0,1 -> 0, 2,3 -> 1, 10,11 -> 5
- *
- * ## do not provide odd number. THANK YOU FOR YOUR ATTENTION TO THIS MATTER. - President Donald J Trup
- */
-export function getChildMatchIndex(parent1Index: number): number {
-  if (parent1Index % 2 !== 0) {
-    throw new Error(`parent1Index should be even (got ${parent1Index}), since we assume parent pairs are adjacent`);
-  }
-
-  return Math.floor(parent1Index / 2);
-}
-
-/**
- * Returns the three endpoint coordinates needed to draw a ConnectorLine for a 3-match "family",
- * consisting of two parent matches pointing to a child match in the next round.
- * 
- * `parent1Index` is the index of first parent match in its round, parent2 is assumed to be the
- * one right after that (index+1). Similarly the child round is assumed to be parentRound+1
- */
-export function getConnectorEndpoints(
-  bracketYPositions: BracketYPositions,
-  parentRound: number, 
-  parent1Index: number,
-) {
-  return {
-    startX: getRoundCardXPositions(parentRound),
-    startY1: bracketYPositions[parentRound][parent1Index],
-    startY2: bracketYPositions[parentRound][parent1Index + 1],
-    endX: getRoundCardXPositions(parentRound + 1),
-    endY: bracketYPositions[parentRound + 1][getChildMatchIndex(parent1Index)],
-  }
-}
-
-/**
- * This is only made into a class so i dont have to fkin pass like 
- * 3498372 common vars between different helper functions lmao
+ * Upon construction all fields will be calculated and available for use
  */
 export class BracketManager {
 
@@ -106,10 +67,13 @@ export class BracketManager {
   }>> = {};
 
   /** number of rounds between (inclusive) the first round (0) and the upper final */
-  nUpperBracketRounds: number = 0;
+  nUpperBracketRounds: number;
 
   /** number of rounds between (inclusive) the first round (0) and the lower final */
-  nLowerBracketRounds: number = 0;
+  nLowerBracketRounds: number;
+
+  upperBracket: BracketStructure;
+  lowerBracket: BracketStructure;
 
   constructor(unsortedMatches: TournamentMatch[]) {
     this.unsortedMatches = unsortedMatches;
@@ -146,6 +110,8 @@ export class BracketManager {
         });
       }
     });
+
+    [this.upperBracket, this.lowerBracket] = this.organizeMatches()
   }
 
   /**
@@ -155,7 +121,7 @@ export class BracketManager {
    * 
    * Returns two BracketStructures, one is winners bracket, one is losers.
    */
-  organizeMatches(): [BracketStructure, BracketStructure] {
+  private organizeMatches(): [BracketStructure, BracketStructure] {
     // step backward from the grand final, getting parents recursively as we go
     // upper final is the match with type WINNERS and round number nUpperBracketRounds-1
     // same with lower but vice versa.
@@ -270,70 +236,69 @@ export class BracketManager {
 }
 
 
+/**
+ * Given a bracket, returns a mapping of matchId to the (topleft) coordinate of where that match's 
+ * MatchCard should be placed, relative to the top left of the topleft-most match card (round 0, index 0).
+ * 
+ * The general contract of this is that child matches should be vertically centered between their parents from 
+ * the previous round, so this should be agnostic of whether we are doing losers or winners bracket i think.
+ */
+export function getMatchCardPositions(bracket: BracketStructure): Record<number, XY> {
+  // start from the leftmost round. at the beginning we wanna sandwich matches as close
+  // together as possible since the # of matches never decreases as the rounds go up,
+  // so the match cards will only spread out as we go up the rounds.
 
+  const matchIdToPosition: Record<number, XY> = {};
 
+  function saveRoundPositions(round: number, yPositions: number[]) {
+    for (let i = 0; i < bracket[round].length; i++) {
+      const match = bracket[round][i];
+      if (match) {
+        matchIdToPosition[match.matchId] = {
+          x: getRoundXPosition(round),
+          y: yPositions[i],
+        }
+      }
+    }
+  }
 
-// TEST
-// filler data that goes in every test match cuz we dont care about these in our test
-const FILLER_MATCH_DATA = {
-  teams: [null, null],
-  state: "PENDING" as MatchState,
-  bestOf: 3,
-  teamWins: [0, 0],
-  winnerTeam: 1 as const,
-};
-const TEST_MATCHES: TournamentMatch[] = [
-  { ...FILLER_MATCH_DATA, matchId: 0, bracketType: "WINNERS", roundNumber: 0, nextWinnerMatchId: 13, nextLoserMatchId: 103 },
-  { ...FILLER_MATCH_DATA, matchId: 1, bracketType: "WINNERS", roundNumber: 0, nextWinnerMatchId: 13, nextLoserMatchId: 101 },
-  { ...FILLER_MATCH_DATA, matchId: 2, bracketType: "WINNERS", roundNumber: 0, nextWinnerMatchId: 11, nextLoserMatchId: 102 },
-  { ...FILLER_MATCH_DATA, matchId: 3, bracketType: "WINNERS", roundNumber: 0, nextWinnerMatchId: 10, nextLoserMatchId: 101 },
-  { ...FILLER_MATCH_DATA, matchId: 4, bracketType: "WINNERS", roundNumber: 0, nextWinnerMatchId: 12, nextLoserMatchId: 102 },
-  { ...FILLER_MATCH_DATA, matchId: 5, bracketType: "WINNERS", roundNumber: 0, nextWinnerMatchId: 10, nextLoserMatchId: 100 },
-  { ...FILLER_MATCH_DATA, matchId: 6, bracketType: "WINNERS", roundNumber: 0, nextWinnerMatchId: 11, nextLoserMatchId: 100 },
-  { ...FILLER_MATCH_DATA, matchId: 7, bracketType: "WINNERS", roundNumber: 0, nextWinnerMatchId: 12, nextLoserMatchId: 103 },
+  // special case handling of r0
+  let currRoundYPositions = getRound0YPositions(bracket[0].length);
+  saveRoundPositions(0, currRoundYPositions);
 
-  { ...FILLER_MATCH_DATA, matchId: 10, bracketType: "WINNERS", roundNumber: 1, nextWinnerMatchId: 20, nextLoserMatchId: 110 },
-  { ...FILLER_MATCH_DATA, matchId: 11, bracketType: "WINNERS", roundNumber: 1, nextWinnerMatchId: 21, nextLoserMatchId: 111 },
-  { ...FILLER_MATCH_DATA, matchId: 12, bracketType: "WINNERS", roundNumber: 1, nextWinnerMatchId: 20, nextLoserMatchId: 112 },
-  { ...FILLER_MATCH_DATA, matchId: 13, bracketType: "WINNERS", roundNumber: 1, nextWinnerMatchId: 21, nextLoserMatchId: 113 },
+  /*
+    for every next round: in a correct bracket, there should either be half the number of matches 
+    as the prev round (upper bracket round, or a lower bracket consolidation round), 
+    or the same number of matches (lower bracket dropin round).
 
-  { ...FILLER_MATCH_DATA, matchId: 20, bracketType: "WINNERS", roundNumber: 2, nextWinnerMatchId: 30, nextLoserMatchId: 130 },
-  { ...FILLER_MATCH_DATA, matchId: 21, bracketType: "WINNERS", roundNumber: 2, nextWinnerMatchId: 30, nextLoserMatchId: 131 },
+    If same number, thats easy, just steal the y-positions and use the new x-pos for that round.
 
-  { ...FILLER_MATCH_DATA, matchId: 30, bracketType: "WINNERS", roundNumber: 3, nextWinnerMatchId: undefined, nextLoserMatchId: 150 },
+    If half then we recalculate using getYMidpoints and then continue.
+  */
+  for (let round = 1; round < bracket.length; round++) {
+    const isHalfOfPrevRound = bracket[round].length * 2 === bracket[round - 1].length;
+    currRoundYPositions = isHalfOfPrevRound? getYMidpoints(currRoundYPositions) : currRoundYPositions;
+    saveRoundPositions(round, currRoundYPositions); 
+  }
 
-  // lower
-  { ...FILLER_MATCH_DATA, matchId: 100, bracketType: "LOSERS", roundNumber: 0, nextWinnerMatchId: 113 },
-  { ...FILLER_MATCH_DATA, matchId: 101, bracketType: "LOSERS", roundNumber: 0, nextWinnerMatchId: 112 },
-  { ...FILLER_MATCH_DATA, matchId: 102, bracketType: "LOSERS", roundNumber: 0, nextWinnerMatchId: 111 },
-  { ...FILLER_MATCH_DATA, matchId: 103, bracketType: "LOSERS", roundNumber: 0, nextWinnerMatchId: 110 },
-
-  { ...FILLER_MATCH_DATA, matchId: 110, bracketType: "LOSERS", roundNumber: 1, nextWinnerMatchId: 120 },
-  { ...FILLER_MATCH_DATA, matchId: 111, bracketType: "LOSERS", roundNumber: 1, nextWinnerMatchId: 120 },
-  { ...FILLER_MATCH_DATA, matchId: 112, bracketType: "LOSERS", roundNumber: 1, nextWinnerMatchId: 121 },
-  { ...FILLER_MATCH_DATA, matchId: 113, bracketType: "LOSERS", roundNumber: 1, nextWinnerMatchId: 121 },
-
-  { ...FILLER_MATCH_DATA, matchId: 120, bracketType: "LOSERS", roundNumber: 2, nextWinnerMatchId: 130 },
-  { ...FILLER_MATCH_DATA, matchId: 121, bracketType: "LOSERS", roundNumber: 2, nextWinnerMatchId: 131 },
-
-  { ...FILLER_MATCH_DATA, matchId: 130, bracketType: "LOSERS", roundNumber: 3, nextWinnerMatchId: 140 },
-  { ...FILLER_MATCH_DATA, matchId: 131, bracketType: "LOSERS", roundNumber: 3, nextWinnerMatchId: 140 },
-
-  { ...FILLER_MATCH_DATA, matchId: 140, bracketType: "LOSERS", roundNumber: 4, nextWinnerMatchId: 150 },
-
-  { ...FILLER_MATCH_DATA, matchId: 150, bracketType: "LOSERS", roundNumber: 5, nextWinnerMatchId: undefined },
-];
-
-
-
-
-const testBracket = new BracketManager(TEST_MATCHES);
-const [upperBracket, lowerBracket] = testBracket.organizeMatches();
-
-for (let upperRound = 0; upperRound < upperBracket.length; upperRound++) {
-  console.log(`Upper Round ${upperRound}: ${upperBracket[upperRound].map(m => m?.matchId ?? 'null').join(', ')}`);
+  return matchIdToPosition;
 }
-console.log('------------------');
-for (let lowerRound = 0; lowerRound < lowerBracket.length; lowerRound++) {
-  console.log(`Lower Round ${lowerRound}: ${lowerBracket[lowerRound].map(m => m?.matchId ?? 'null').join(', ')}`);
+
+/**
+ * returns the size of a bounding rectangle that would encompass all the match cards snugly with 0 padding.
+ * Basically just finds the max x and y coordinates of match cards (taking into account their width/height) 
+ */
+export function getMatchCardsBoundingBox(positions: Record<number, XY>): XY {
+  let maxX = 0;
+  let maxY = 0;
+
+  for (const matchId in positions) {
+    const pos = positions[matchId];
+
+    maxX = Math.max(maxX, pos.x);
+    maxY = Math.max(maxY, pos.y);
+  }
+
+  return { x: maxX + MATCH_CARD_WIDTH, y: maxY + MATCH_CARD_HEIGHT };
+
 }

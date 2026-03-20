@@ -2,7 +2,6 @@
 
 import TeamName from '@/components/team-name';
 import React from 'react';
-import { useBracket } from '../useBracket';
 
 type TeamNameHolderProps = {
   type: "matched"
@@ -14,13 +13,11 @@ type TeamNameHolderProps = {
 
 export const TeamNameHolder = (props: TeamNameHolderProps) => {
 
-  const {tournament} = useBracket();
-
   return (
     <div className='tournament-team-name-holder'>
       {props.type === "matched"?
         <TeamName
-        competitionSlug={tournament.competitionSlug}
+        competitionSlug={'bf2026' /*tournament.competitionSlug*/}
         teamUuid={props.teamUuid}
         teamName={props.teamName}
         teamType="regular" />
