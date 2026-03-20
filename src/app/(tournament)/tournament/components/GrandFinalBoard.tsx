@@ -24,23 +24,20 @@ export const GrandFinalBoard = () => {
   return (
     <div className='relative'>
       {/* first one, always at least guaranteed */}
-      <div 
-      style={{
-        position: 'absolute',
-        top: 0,
-        left: 0
-      }}>
+      <div className='absolute top-0 left-0'>
         <MatchCard data={grandFinalMatches[0]} />
       </div>
 
-      {/* show round 2 if it exists and the previous grand finals is fully completed */}
-      {grandFinalMatches?.[1] && isMatchFullyUnveiled(grandFinalMatches[1].matchId) && (
-        <div 
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: MATCH_CARD_WIDTH + ROUND_GAP,
-        }}>
+      {/* show round 2 if it exists, 
+      the previous grand finals is fully completed,
+      AND we even need to show it in the first place
+      (this one wasnt SKIPPED) */}
+      {(
+        grandFinalMatches?.[1] && 
+        isMatchFullyUnveiled(grandFinalMatches[1].matchId) &&
+        grandFinalMatches[1].state !== "SKIPPED"
+       ) && (
+        <div className='absolute top-0' style={{ left: MATCH_CARD_WIDTH + ROUND_GAP }}>
           <MatchCard data={grandFinalMatches[1]} />
         </div>
       )}
