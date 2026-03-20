@@ -8,90 +8,118 @@ import { getDisplayedWins } from "../utils";
 
 type MatchCardProps = {
   data: TournamentMatch;
-  onClick?: (match: TournamentMatch) => void;
 };
 
 
-
-function MatchCardComponent(props: MatchCardProps) {
-  const { isMatchUncovered, uncoveredMatchIds } = useBracketGameState();
+function MatchCardComponent({ data }: MatchCardProps) {
+  const { isMatchFullyUnveiled, getUnveiledGameCount, setUnveiledGameCount } = useBracketGameState();
   const { bracketManagerRef } = useBracketLayout();
-  const { setCurrentlyViewedMatch } = useBracketUI();
-  const matchHasVisibleTeams = Object.prototype.hasOwnProperty.call(uncoveredMatchIds, props.data.matchId);
-  const unveiledGameCount = uncoveredMatchIds[props.data.matchId] ?? 0;
-  const [displayedTeam1Wins, displayedTeam2Wins] = getDisplayedWins(props.data, unveiledGameCount);
+  const { currentlyViewedMatch, setCurrentlyViewedMatch } = useBracketUI();
 
-  const isActualMatch = props.data.teamOneUuid !== null && props.data.teamTwoUuid !== null;
+  const [displayedTeam1Wins, displayedTeam2Wins] = getDisplayedWins(data, getUnveiledGameCount(data.matchId));
+
+  const isActualMatch = data.teamOneUuid !== null && data.teamTwoUuid !== null;
+  const isSelected = currentlyViewedMatch?.matchId === data.matchId;
+
+  const parent1Match = bracketManagerRef.current?.matchIdToParents[data.matchId]?.[1]?.match;
+  const parent2Match = bracketManagerRef.current?.matchIdToParents[data.matchId]?.[2]?.match;
+  console.log(`match card for match ${data.matchId}: parent1=${parent1Match?.matchId}, parent2=${parent2Match?.matchId}, displayedTeam1Wins=${displayedTeam1Wins}, displayedTeam2Wins=${displayedTeam2Wins}`);
+
+  const allParentsFullyUnveiled = React.useMemo(() => 
+    (!parent1Match || isMatchFullyUnveiled(parent1Match.matchId)) &&
+    (!parent2Match || isMatchFullyUnveiled(parent2Match.matchId))
+  , [isMatchFullyUnveiled, parent1Match, parent2Match]);
 
   const handleOpenDetails = React.useCallback(() => {
     if (!isActualMatch) {
       return;
     }
 
-    const parentRefs = bracketManagerRef.current?.matchIdToParents[props.data.matchId] ?? [];
-    const allParentsUncovered = parentRefs.every((parentRef) => {
-      // we dont gaf about whether it comes from upper bracket or anything,
-      // as long as its parents arent viewed then we disallow viewing this
-      return isMatchUncovered(parentRef.match.matchId);
-    });
-
-    if (!allParentsUncovered) {
+    if (!allParentsFullyUnveiled) {
       toast.error("Match Results Unknown", {
         description: "All parent matches must be fully determined before viewing this match!",
       });
       return;
     }
 
-    setCurrentlyViewedMatch(props.data);
-    props.onClick?.(props.data);
-  }, [bracketManagerRef, isActualMatch, isMatchUncovered, props, setCurrentlyViewedMatch]);
+    setCurrentlyViewedMatch(data);
+
+    if (getUnveiledGameCount(data.matchId) === -1) {
+      setUnveiledGameCount(data.matchId, 0);
+    }
+  }, [allParentsFullyUnveiled, data, getUnveiledGameCount, isActualMatch, setCurrentlyViewedMatch, setUnveiledGameCount]);
 
   return (
-    <div
-      className={isActualMatch?
-        'tournament-match-card'
-      :
-        'tournament-match-card nonactual'
+    <div className={[
+      "tournament-match-card",
+      isActualMatch ? "" : "nonactual",
+      isSelected ? "is-selected" : "",
+    ].filter(Boolean).join(" ")}
+    role="button"
+    tabIndex={0}
+    onClick={handleOpenDetails}
+    onKeyDown={(e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleOpenDetails();
       }
-      role="button"
-      tabIndex={0}
-      onClick={handleOpenDetails}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleOpenDetails();
-        }
-      }}
-      aria-label={`Open details for match ${props.data.matchId}`}
-    >
-      {matchHasVisibleTeams ? (
-        <>
-          {props.data.teamOneUuid !== null ?
-            <TeamNameHolder type="matched" teamName={props.data.teamOneName!} teamUuid={props.data.teamOneUuid} score={displayedTeam1Wins} />
+    }}
+    aria-label={`Open details for match ${data.matchId}`}>
+      {!parent1Match? (
+        data.teamOneUuid !== null?
+          <TeamNameHolder 
+          type="matched" 
+          teamName={data.teamOneName!} 
+          teamUuid={data.teamOneUuid} 
+          score={isActualMatch? displayedTeam1Wins : null} />
+        :
+          <TeamNameHolder type="bye" score={displayedTeam2Wins} />
+      ) : (
+        isMatchFullyUnveiled(parent1Match.matchId)? (
+          data.teamOneUuid !== null ?
+            <TeamNameHolder 
+            type="matched" 
+            teamName={data.teamOneName!} 
+            teamUuid={data.teamOneUuid} 
+            score={isActualMatch? displayedTeam1Wins : null} />
           : 
             <TeamNameHolder type="bye" score={displayedTeam1Wins} />
-          }
+        ) : (
+          <div className="tournament-team-name-holder text-muted-foreground">
+            ?
+          </div>
+        )
+      )}
 
-          {props.data.teamTwoUuid !== null ?
-            <TeamNameHolder type="matched" teamName={props.data.teamTwoName!} teamUuid={props.data.teamTwoUuid} score={displayedTeam2Wins} />
-          : 
-            <TeamNameHolder type="bye" score={displayedTeam2Wins} />
-          }
-        </>
+      {!parent2Match? (
+        data.teamTwoUuid !== null?
+          <TeamNameHolder
+          type="matched"
+          teamName={data.teamTwoName!}
+          teamUuid={data.teamTwoUuid}
+          score={isActualMatch? displayedTeam2Wins : null} />
+        :
+          <TeamNameHolder type="bye" score={displayedTeam2Wins} />
       ) : (
-        <>
-          <div className="tournament-team-name-holder">
-            <span className="text-muted-foreground">?</span>
+        isMatchFullyUnveiled(parent2Match.matchId)? (
+          data.teamTwoUuid !== null ?
+            <TeamNameHolder
+            type="matched"
+            teamName={data.teamTwoName!}
+            teamUuid={data.teamTwoUuid}
+            score={isActualMatch? displayedTeam2Wins : null} />
+          :
+            <TeamNameHolder type="bye" score={displayedTeam2Wins} />
+        ) : (
+          <div className="tournament-team-name-holder text-muted-foreground">
+            ?
           </div>
-          <div className="tournament-team-name-holder">
-            <span className="text-muted-foreground">?</span>
-          </div>
-        </>
+        )
       )}
 
       <hr className="my-2" />
 
-      <MatchCardExtra {...props.data} />
+      <MatchCardExtra {...data} />
     </div>
   );
 }

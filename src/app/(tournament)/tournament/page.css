@@ -46,15 +46,18 @@ body {
   border-color: hsl(var(--muted-foreground));
 }
 
+.tournament-match-card.is-selected,
+.tournament-match-card.is-selected:hover {
+  border-color: hsl(var(--primary));
+}
+
 .tournament-match-card.nonactual {
   cursor: default;
 }
 .tournament-match-card.nonactual:hover {
   border-color: hsl(var(--border));
 }
-.tournament-match-card.nonactual > * {
-  opacity: 0.5;
-}
+
 
 .tournament-team-name-holder {
   font-size: 1.3rem;
@@ -166,11 +169,16 @@ body {
 }
 
 .mdi-game-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   background-color: hsl(var(--background));
   border-radius: var(--radius2);
   border: 1px solid hsl(var(--border));
   padding: 0.75rem;
+  font-size: 2rem;
+  font-weight: bold;
   text-align: left;
   transition: border-color 0.1s, background-color 0.1s, opacity 0.1s;
 }
@@ -189,10 +197,6 @@ body {
   background-color: hsl(var(--team-green-color) / 0.1);
 }
 
-.mdi-game-slot.is-locked {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
 
 .tournament-menubar-info {
   display: flex;

@@ -6,7 +6,7 @@ import { TournamentMatch } from "../types";
 export default function MatchCardExtra(props: TournamentMatch) {
   return (
     <p className="text-sm text-muted-foreground">
-      Round {props.roundNumber} - BO{props.seriesLength}
+      <b>Match {props.matchId}</b> &middot; Round {props.roundNumber+1} &middot; BO{props.seriesLength}
     </p>
   );
 }

@@ -61,16 +61,14 @@ export class BracketManager {
 
   unsortedMatches: TournamentMatch[];
   matchIdToMatch: Record<number, TournamentMatch> = {};
+
+  /**
+   * mapping of matchId -> [ALWAYS_UNSET, slot1_parent, slot2_parent]
+   */
   matchIdToParents: Record<number, Array<{
     parentType: 'fromsame' | 'fromupper';
     match: TournamentMatch
   }>> = {};
-
-  /** number of rounds between (inclusive) the first round (0) and the upper final */
-  nUpperBracketRounds: number;
-
-  /** number of rounds between (inclusive) the first round (0) and the lower final */
-  nLowerBracketRounds: number;
 
   upperBracket: BracketStructure;
   lowerBracket: BracketStructure;
@@ -78,36 +76,26 @@ export class BracketManager {
   constructor(unsortedMatches: TournamentMatch[]) {
     this.unsortedMatches = unsortedMatches;
 
-    let nRound0Matches = 0;
-
     this.unsortedMatches.forEach(match => {
       this.matchIdToMatch[match.matchId] = match;
-
-      // all matches in round 0 of the winners bracket are upper leaf nodes
-      if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
-        nRound0Matches++;
-      }
     });
-
-    this.nUpperBracketRounds = 1+Math.ceil(Math.log2(nRound0Matches));
-    this.nLowerBracketRounds = 2 * (this.nUpperBracketRounds - 1);
 
     this.unsortedMatches.forEach(match => {
       if (match.nextWinnerMatchId !== null) {
         if (!this.matchIdToParents[match.nextWinnerMatchId]) {
           this.matchIdToParents[match.nextWinnerMatchId] = [];
         }
-        this.matchIdToParents[match.nextWinnerMatchId].push({
+        this.matchIdToParents[match.nextWinnerMatchId][match.nextWinnerSlot!] = {
           parentType: 'fromsame', match
-        });
+        };
       }
       if (match.nextLoserMatchId !== null) {
         if (!this.matchIdToParents[match.nextLoserMatchId]) {
           this.matchIdToParents[match.nextLoserMatchId] = [];
         }
-        this.matchIdToParents[match.nextLoserMatchId].push({
+        this.matchIdToParents[match.nextLoserMatchId][match.nextLoserSlot!] = {
           parentType: 'fromupper', match
-        });
+        };
       }
     });
 
@@ -126,21 +114,25 @@ export class BracketManager {
     // upper final is the match with type WINNERS and round number nUpperBracketRounds-1
     // same with lower but vice versa.
     // in valid data, these should ALWAYS exist.
-    let lowerFinal: TournamentMatch;
-    let upperFinal: TournamentMatch;
+    let lowerFinal: TournamentMatch | null = null;
+    let upperFinal: TournamentMatch | null = null;
     for (const match of this.unsortedMatches) {
-      if (match.bracketType === "WINNERS" && match.roundNumber === this.nUpperBracketRounds - 1) {
+      if (match.bracketType === "WINNERS" && match.roundNumber > (upperFinal?.roundNumber ?? 0)) {
         upperFinal = match;
-      } else if (match.bracketType === "LOSERS" && match.roundNumber === this.nLowerBracketRounds - 1) {
+      } else if (match.bracketType === "LOSERS" && match.roundNumber > (lowerFinal?.roundNumber ?? 0)) {
         lowerFinal = match;
       }
     }
-  
-    const upperBracket: BracketStructure = Array.from({ length: this.nUpperBracketRounds }, () => []);
-    const lowerBracket: BracketStructure = Array.from({ length: this.nLowerBracketRounds }, () => []);
 
-    this.recursivePopulateSubtreeUpper(upperBracket, this.nUpperBracketRounds - 1, upperFinal!);
-    this.recursivePopulateSubtreeLower(lowerBracket, this.nLowerBracketRounds - 1, lowerFinal!);
+    if (!upperFinal || !lowerFinal) {
+      throw new Error(`Invalid tournament data: failed to resolve finals matches, probably means len unsortedMatches is 0!: ${this.unsortedMatches.length}`);
+    }
+  
+    const upperBracket: BracketStructure = Array.from({ length: upperFinal.roundNumber+1 }, () => []);
+    const lowerBracket: BracketStructure = Array.from({ length: lowerFinal.roundNumber+1 }, () => []);
+
+    this.recursivePopulateSubtreeUpper(upperBracket, upperFinal.roundNumber, upperFinal!);
+    this.recursivePopulateSubtreeLower(lowerBracket, lowerFinal.roundNumber, lowerFinal!);
 
     return [upperBracket, lowerBracket];
   }
@@ -177,8 +169,8 @@ export class BracketManager {
       // basecase of round 0 got handled already, so we SHOULD be safe to assume
       // that theres AT LEAST 1 parent. if not then... undefined behavior
       const parents = this.matchIdToParents[matchData.matchId];
-      this.recursivePopulateSubtreeUpper(bracket, upperRound - 1, parents[0]?.match ?? null);
       this.recursivePopulateSubtreeUpper(bracket, upperRound - 1, parents[1]?.match ?? null);
+      this.recursivePopulateSubtreeUpper(bracket, upperRound - 1, parents[2]?.match ?? null);
     }
   }
 
@@ -222,12 +214,12 @@ export class BracketManager {
     const parents = this.matchIdToParents[matchData.matchId];
     if (lowerRound % 2 === 1) {
       // one-parent cases - find the 'fromsame' parent type (the parent from lower bracket) and recurse down.
-      const lbParent = parents?.find(p => p.parentType === 'fromsame');
+      const lbParent = parents?.find(p => p?.parentType === 'fromsame');
       this.recursivePopulateSubtreeLower(bracket, lowerRound - 1, lbParent?.match ?? null);
     } else {
       // two-parent cases - find both parent types, and recurse down both
-      this.recursivePopulateSubtreeLower(bracket, lowerRound - 1, parents?.[0]?.match ?? null);
       this.recursivePopulateSubtreeLower(bracket, lowerRound - 1, parents?.[1]?.match ?? null);
+      this.recursivePopulateSubtreeLower(bracket, lowerRound - 1, parents?.[2]?.match ?? null);
     }
   }
 }

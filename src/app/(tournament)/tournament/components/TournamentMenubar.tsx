@@ -24,7 +24,7 @@ export const TournamentMenubar = () => {
     const baselineVisible: Record<number, number> = {};
 
     for (const match of matches) {
-      if (match.bracketType === "WINNERS" && match.roundNumber === 1) {
+      if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
         baselineVisible[match.matchId] = 0;
       }
     }

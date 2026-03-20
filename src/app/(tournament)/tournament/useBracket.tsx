@@ -17,7 +17,7 @@ const TOURNAMENT_DATA = _TOURNAMENT_DATA as TournamentData;
 
 // all r0 matches in upper bracket start off with teams visible
 const DEFAULT_VISIBLE_MATCHES: UncoveredMatchProgress = TOURNAMENT_DATA.matches.reduce((acc, match) => {
-  if (match.bracketType === "WINNERS" && match.roundNumber === 1) {
+  if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
     acc[match.matchId] = 0;
   }
   return acc;
@@ -44,7 +44,7 @@ export type BracketGameStateContextValue = {
   setUnveiledGameCount: (matchId: number, unveiledGameCount: number) => void;
   incrementUnveiledGameCount: (matchId: number) => void;
   decrementUnveiledGameCount: (matchId: number) => void;
-  isMatchUncovered: (matchId: number) => boolean;
+  isMatchFullyUnveiled: (matchId: number) => boolean;
 };
 
 // UI state for hover/selection
@@ -182,7 +182,7 @@ export function BracketProvider(props: {children: React.ReactNode}) {
   }, [matchesById]);
 
   const getUnveiledGameCount = React.useCallback((matchId: number) => {
-    return uncoveredMatchIds[matchId] ?? 0;
+    return uncoveredMatchIds[matchId] ?? -1;
   }, [uncoveredMatchIds]);
 
   const setUnveiledGameCount = React.useCallback((matchId: number, unveiledGameCount: number) => {
@@ -212,26 +212,19 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     setUnveiledGameCount(matchId, getUnveiledGameCount(matchId) - 1);
   }, [getUnveiledGameCount, setUnveiledGameCount]);
 
-  const isMatchUncovered = React.useCallback((matchId: number) => {
+  const isMatchFullyUnveiled = React.useCallback((matchId: number) => {
     const match = matchesById[matchId];
     if (!match) {
       return false;
     }
 
-    // TODO - we need the sequence of which team won which game#'s to fully determine this
-
-    const team1Wins = match.teamOneSeriesWins ?? 0;
-    const team2Wins = match.teamTwoSeriesWins ?? 0;
-
-    // A match result can be revealed once enough games are unveiled to determine the winner.
-    const decidingGameCount = team1Wins + team2Wins;
-    if (decidingGameCount <= 0) {
-      return false;
+    if (match.state === "SKIPPED") {
+      return true; // bye matches
     }
-
-    const unveiledGameCount = uncoveredMatchIds[matchId] ?? 0;
-    return unveiledGameCount >= decidingGameCount;
-  }, [matchesById, uncoveredMatchIds]);
+  
+    const unveiledGameCount = getUnveiledGameCount(matchId);
+    return unveiledGameCount >= match.games.length;
+  }, [getUnveiledGameCount, matchesById]);
 
   const gameStateValue = React.useMemo<BracketGameStateContextValue>(() => ({
     uncoveredMatchIds,
@@ -240,14 +233,14 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     setUnveiledGameCount,
     incrementUnveiledGameCount,
     decrementUnveiledGameCount,
-    isMatchUncovered,
+    isMatchFullyUnveiled,
   }), [
     uncoveredMatchIds,
     getUnveiledGameCount,
     setUnveiledGameCount,
     incrementUnveiledGameCount,
     decrementUnveiledGameCount,
-    isMatchUncovered,
+    isMatchFullyUnveiled,
   ]);
 
 	return (

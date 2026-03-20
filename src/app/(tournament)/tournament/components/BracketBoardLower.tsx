@@ -13,6 +13,7 @@ import MatchCard from './MatchCard';
 export const LowerBracketBoard = () => {
   const {
     bracketManagerRef,
+    ready,
     lowerBracketCardPositions,
     lowerBracketBoundingBox,
   } = useBracketLayout();
@@ -21,7 +22,7 @@ export const LowerBracketBoard = () => {
   const lowerBracket = React.useMemo(() => {
     if (!bracketManagerRef.current) return null;
     return bracketManagerRef.current.unsortedMatches.filter(match => match.bracketType === "LOSERS");
-  }, []);
+  }, [ready]);
 
   if (!lowerBracket || !lowerBracketBoundingBox) {
     return (
