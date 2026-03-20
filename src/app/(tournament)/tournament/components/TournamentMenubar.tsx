@@ -14,7 +14,7 @@ export const TournamentMenubar = () => {
     const fullyUncovered: Record<number, number> = {};
 
     for (const match of matches) {
-      fullyUncovered[match.matchId] = match.teamOneSeriesWins + match.teamTwoSeriesWins;
+      fullyUncovered[match.matchId] = match.games.length;
     }
 
     setUncoveredMatchIds(fullyUncovered);
