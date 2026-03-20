@@ -9,7 +9,7 @@ import { useBracketLayout } from '../useBracket';
 
 /* delay because if it updates instantly then users can see 
 the result flashing in before the redirect happens lol */
-const REVEAL_GAME_RESULT_DELAY_MS = 1; // LOW FOR TESTING.
+const REVEAL_GAME_RESULT_DELAY_MS = 2000; // LOW FOR TESTING.
 
 
 interface MatchGameSlotProps {
@@ -50,7 +50,7 @@ function MatchGameSlotComponent({
 
   const correspondingGameId = match.games[gameNumber - 1]?.gameMatchUuid;
 
-  console.log(`slot ${gameNumber} for match ${match.matchId}: isCompleted=${isCompleted}, isNext=${isNext}, isLocked=${isLocked}, correspondingGameId=${correspondingGameId}`);
+  // console.log(`slot ${gameNumber} for match ${match.matchId}: isCompleted=${isCompleted}, isNext=${isNext}, isLocked=${isLocked}, correspondingGameId=${correspondingGameId}`);
 
 
   // case where we CAN go to a game (link enabled)
