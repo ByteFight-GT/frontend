@@ -17,11 +17,7 @@ export function calcScores(match: TournamentMatch, upToProgress?: number): [numb
       team1Wins++;
     } else if (game?.gameMatchStatus === "team_b_win") {
       team2Wins++;
-    } else {
-      // draw????
-      team1Wins += 0.5;
-      team2Wins += 0.5;
-    }
+    } // draws count for 0 for both sides
   }
   return [team1Wins, team2Wins];
 }
