@@ -10,15 +10,19 @@ import {
   persistUncoveredMatchIds,
   readPersistedUncoveredMatchIds,
 } from "./TournamentViewState";
-import _TOURNAMENT_SAMPLE_DATA from "./TEST_DATA.json";
-const TOURNAMENT_SAMPLE_DATA = _TOURNAMENT_SAMPLE_DATA as TournamentData;
 
-const DEFAULT_VISIBLE_MATCHES: UncoveredMatchProgress = TOURNAMENT_SAMPLE_DATA.matches.reduce<UncoveredMatchProgress>((acc, match) => {
-  if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
+import _TOURNAMENT_DATA from "../data/postprocessed_20mar2026_10teamtest.json";
+const TOURNAMENT_DATA = _TOURNAMENT_DATA as TournamentData;
+
+
+// all r0 matches in upper bracket start off with teams visible
+const DEFAULT_VISIBLE_MATCHES: UncoveredMatchProgress = TOURNAMENT_DATA.matches.reduce((acc, match) => {
+  if (match.bracketType === "WINNERS" && match.roundNumber === 1) {
     acc[match.matchId] = 0;
   }
   return acc;
 }, {});
+
 
 // Static bracket layout data - rarely changes
 export type BracketLayoutContextValue = {
@@ -62,11 +66,11 @@ const BracketUIContext = React.createContext<BracketUIContextValue | undefined>(
 
 export function BracketProvider(props: {children: React.ReactNode}) {
   const uncoveredMatchIdsStorageKey = React.useMemo(
-    () => getUncoveredMatchIdsStorageKey(TOURNAMENT_SAMPLE_DATA.tournament.uuid),
+    () => getUncoveredMatchIdsStorageKey(TOURNAMENT_DATA.tournament.uuid),
     []
   );
 
-  const bracketManagerRef = React.useRef<BracketManager | null>(null);
+  const bracketManagerRef = React.useRef<BracketManager>(null);
 
   // ===== Layout state (static, set once) =====
   const [upperBracketCardPositions, setUpperBracketCardPositions] = React.useState<Record<number, XY>>({});
@@ -89,12 +93,11 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     lowerBracketBoundingBox
   ]);
 
-  // fetch tournament data and compute brackets
+  // midseason 2026: for now we are just gonna statically put the tournament
+  // data directly on the frontend lol.
   React.useEffect(() => {
-    // TEMP: using test data for now, in the future pull from backend
-    const tournamentData = TOURNAMENT_SAMPLE_DATA;
 
-    bracketManagerRef.current = new BracketManager(tournamentData.matches);
+    bracketManagerRef.current = new BracketManager(TOURNAMENT_DATA.matches);
 
     const upperPositions = getMatchCardPositions(bracketManagerRef.current.upperBracket);
     setUpperBracketCardPositions(upperPositions);
@@ -111,8 +114,8 @@ export function BracketProvider(props: {children: React.ReactNode}) {
   const layoutValue = React.useMemo<BracketLayoutContextValue>(() => ({
     bracketManagerRef,
     ready,
-    tournament: TOURNAMENT_SAMPLE_DATA.tournament,
-    matches: TOURNAMENT_SAMPLE_DATA.matches,
+    tournament: TOURNAMENT_DATA.tournament,
+    matches: TOURNAMENT_DATA.matches,
     upperBracketCardPositions,
     lowerBracketCardPositions,
     upperBracketBoundingBox,
@@ -154,7 +157,7 @@ export function BracketProvider(props: {children: React.ReactNode}) {
 
   const matchesById = React.useMemo(() => {
     const byId: Record<number, TournamentMatch> = {};
-    for (const match of TOURNAMENT_SAMPLE_DATA.matches) {
+    for (const match of TOURNAMENT_DATA.matches) {
       byId[match.matchId] = match;
     }
     return byId;
@@ -170,12 +173,12 @@ export function BracketProvider(props: {children: React.ReactNode}) {
       return match.games.length;
     }
 
-    const decidingGameCount = (match.teamWins[0] ?? 0) + (match.teamWins[1] ?? 0);
+    const decidingGameCount = (match.teamOneSeriesWins ?? 0) + (match.teamTwoSeriesWins ?? 0);
     if (decidingGameCount > 0) {
       return decidingGameCount;
     }
 
-    return Math.max(0, match.bestOf ?? 0);
+    return Math.max(0, match.seriesLength ?? 0);
   }, [matchesById]);
 
   const getUnveiledGameCount = React.useCallback((matchId: number) => {
@@ -217,8 +220,8 @@ export function BracketProvider(props: {children: React.ReactNode}) {
 
     // TODO - we need the sequence of which team won which game#'s to fully determine this
 
-    const team1Wins = match.teamWins[0] ?? 0;
-    const team2Wins = match.teamWins[1] ?? 0;
+    const team1Wins = match.teamOneSeriesWins ?? 0;
+    const team2Wins = match.teamTwoSeriesWins ?? 0;
 
     // A match result can be revealed once enough games are unveiled to determine the winner.
     const decidingGameCount = team1Wins + team2Wins;
@@ -313,4 +316,4 @@ export function useBracketUI(): BracketUIContextValue {
 	return context;
 }
 
-export { TOURNAMENT_SAMPLE_DATA as tournament_sample_data };
+export { TOURNAMENT_DATA as tournament_sample_data };

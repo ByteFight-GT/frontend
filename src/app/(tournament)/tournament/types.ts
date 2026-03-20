@@ -5,55 +5,70 @@ export type XY = {
 
 export type TournamentStatus = "PENDING" | "ACTIVE" | "COMPLETE";
 export type MatchState = "PENDING" | "ACTIVE" | "COMPLETE" | "SKIPPED";
-export type BracketType = "WINNERS" | "LOSERS";
+export type BracketType = "WINNERS" | "LOSERS" | "GRAND_FINAL" | "GRAND_FINAL_RESET";
+
 
 export type Tournament = {
 	uuid: string;
 	competitionSlug: string;
 	name: string;
 	status: TournamentStatus;
-	maxTeams: number;
 	bracketSize: number;
+	createdAt: string;
+	startedAt: string | null;
+	finishedAt: string | null;
+	firstPlaceEntryId: number | null;
+	firstPlaceTeamUuid: string | null;
 	firstPlaceTeamName?: string | null;
+	secondPlaceEntryId: number | null;
+	secondPlaceTeamUuid: string | null;
 	secondPlaceTeamName?: string | null;
 };
 
-export type TournamentTeam = {
+export type TournamentEntry = {
+	entryId: number;
 	teamUuid: string;
 	teamName: string;
 	seed: number;
-};
-
-
-export type TournamentEntry = {
-	entryId: number;
-	team: TournamentTeam;
 	losses: number;
 	status: "ACTIVE" | "ELIMINATED";
 };
 
+export type MatchGameStatus = 'team_a_win' | 'team_b_win' | 'draw';
 export type MatchGame = {
 	gameNumber: number;
 	gameMatchUuid: string;
-	gameMatchStatus: string;
+	gameMatchStatus: MatchGameStatus;
 };
-
-export type TeamSlot = TournamentTeam | null;
 
 export type TournamentMatch = {
 	matchId: number;
+	uuid: string;
 	bracketType: BracketType; // winner or loser
-	roundNumber: number;
-	teams: TeamSlot[];
 	state: MatchState;
-	bestOf: number;
-	teamWins: number[]; // parallel array to teams, indicating number of wins each team has in this match
-	winnerTeam: 1 | 2;
-	nextWinnerMatchId?: number;
-	nextWinnerSlot?: number;
-	nextLoserMatchId?: number;
-	nextLoserSlot?: number;
-	games?: MatchGame[];
+	roundNumber: number;
+	matchIndex: number;
+
+	teamOneEntryId: number | null;
+	teamOneUuid: string | null;
+	teamOneName: string | null;
+	
+	teamTwoEntryId: number | null;
+	teamTwoUuid: string | null;
+	teamTwoName: string | null;
+
+	winnerEntryId: number | null;
+	loserEntryId: number | null;
+	
+	seriesLength: number;
+	teamOneSeriesWins: number;
+	teamTwoSeriesWins: number;
+	games: MatchGame[];
+	
+	nextWinnerMatchId: number | null;
+	nextWinnerSlot: number | null;
+	nextLoserMatchId: number | null;
+	nextLoserSlot: number | null;
 };
 
 /** 

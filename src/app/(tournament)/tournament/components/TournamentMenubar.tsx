@@ -14,9 +14,7 @@ export const TournamentMenubar = () => {
     const fullyUncovered: Record<number, number> = {};
 
     for (const match of matches) {
-      const team1Wins = match.teamWins[0] ?? 0;
-      const team2Wins = match.teamWins[1] ?? 0;
-      fullyUncovered[match.matchId] = team1Wins + team2Wins;
+      fullyUncovered[match.matchId] = match.teamOneSeriesWins + match.teamTwoSeriesWins;
     }
 
     setUncoveredMatchIds(fullyUncovered);
@@ -26,7 +24,7 @@ export const TournamentMenubar = () => {
     const baselineVisible: Record<number, number> = {};
 
     for (const match of matches) {
-      if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
+      if (match.bracketType === "WINNERS" && match.roundNumber === 1) {
         baselineVisible[match.matchId] = 0;
       }
     }
@@ -38,7 +36,7 @@ export const TournamentMenubar = () => {
     <div className='tournament-menubar'>
       <div className='tournament-menubar-info'>
         <span className='tournament-title mr-2'>{tournament.name}</span>
-        <span className='tournament-pill'>Teams: {tournament.maxTeams}</span>
+        <span className='tournament-pill'>Teams: {tournament.bracketSize}</span>
         <span className='tournament-pill'>Matches: {matches.length}</span>
       </div>
 

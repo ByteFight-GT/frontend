@@ -93,7 +93,7 @@ export class BracketManager {
     this.nLowerBracketRounds = 2 * (this.nUpperBracketRounds - 1);
 
     this.unsortedMatches.forEach(match => {
-      if (match.nextWinnerMatchId !== undefined) {
+      if (match.nextWinnerMatchId !== null) {
         if (!this.matchIdToParents[match.nextWinnerMatchId]) {
           this.matchIdToParents[match.nextWinnerMatchId] = [];
         }
@@ -101,7 +101,7 @@ export class BracketManager {
           parentType: 'fromsame', match
         });
       }
-      if (match.nextLoserMatchId !== undefined) {
+      if (match.nextLoserMatchId !== null) {
         if (!this.matchIdToParents[match.nextLoserMatchId]) {
           this.matchIdToParents[match.nextLoserMatchId] = [];
         }

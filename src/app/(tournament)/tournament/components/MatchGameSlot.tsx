@@ -27,7 +27,7 @@ function MatchGameSlotComponent({
   const isLocked = gameNumber > currentProgress + 1;
   
   const slotClassName = isCompleted
-    ? match.teamWins[gameNumber] === 1
+    ? match.games[gameNumber-1].gameMatchStatus === "team_a_win"
     ? "blue-win"
     : "green-win"
     : isNext
@@ -40,7 +40,7 @@ function MatchGameSlotComponent({
     }
   }, [isNext, onClickNext]);
 
-  const correspondingGameId = match.games?.[gameNumber - 1].gameMatchUuid;
+  const correspondingGameId = match.games[gameNumber - 1].gameMatchUuid;
 
   return (
     <button
@@ -56,7 +56,7 @@ function MatchGameSlotComponent({
       ) : (
         correspondingGameId?
           <Link 
-          href={`/compete/${tournament.competitionSlug}/${correspondingGameId}`}
+          href={`/compete/${tournament.competitionSlug}/match/${correspondingGameId}`}
           className="flex items-center justify-center w-full h-full text-2xl font-semibold text-[hsl(var(--complementary))] hover:underline">
             {isCompleted && <CheckIcon className='mr-2' />}
             Game {gameNumber}

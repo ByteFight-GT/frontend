@@ -4,37 +4,9 @@ import React from 'react';
 import { useCollapse } from 'react-collapsed';
 import { ChevronDownIcon } from 'lucide-react';
 import { useBracket } from '../useBracket';
-import type { TournamentMatch } from '../types';
-import { EloDisplay } from '@/components/elo-display';
 import { MatchGameSlot } from './MatchGameSlot';
+import { getDisplayedWins } from '../utils';
 
-function getDisplayedWins(match: TournamentMatch, progress: number): [number, number] {
-  const finalTeam1Wins = Math.max(0, Math.floor(match.teamWins[0] ?? 0));
-  const finalTeam2Wins = Math.max(0, Math.floor(match.teamWins[1] ?? 0));
-  const totalPlayedGames = finalTeam1Wins + finalTeam2Wins;
-
-  if (totalPlayedGames <= 0 || progress <= 0) {
-    return [0, 0];
-  }
-
-  const clampedProgress = Math.min(Math.floor(progress), totalPlayedGames);
-
-  const capTeam1 = clampedProgress < totalPlayedGames && match.winnerTeam === 1
-    ? Math.max(0, finalTeam1Wins - 1)
-    : finalTeam1Wins;
-  const capTeam2 = clampedProgress < totalPlayedGames && match.winnerTeam === 2
-    ? Math.max(0, finalTeam2Wins - 1)
-    : finalTeam2Wins;
-
-  const minTeam1 = Math.max(0, clampedProgress - capTeam2);
-  const maxTeam1 = Math.min(capTeam1, clampedProgress);
-
-  const proportionalTeam1 = Math.round((clampedProgress * finalTeam1Wins) / totalPlayedGames);
-  const displayedTeam1Wins = Math.min(maxTeam1, Math.max(minTeam1, proportionalTeam1));
-  const displayedTeam2Wins = clampedProgress - displayedTeam1Wins;
-
-  return [displayedTeam1Wins, displayedTeam2Wins];
-}
 
 export const MatchDetailsIsland = () => {
   const {
@@ -52,20 +24,21 @@ export const MatchDetailsIsland = () => {
     ? getUnveiledGameCount(currentlyViewedMatch.matchId)
     : 0;
 
-  const [displayedTeam1Wins, displayedTeam2Wins] = currentlyViewedMatch
-    ? getDisplayedWins(currentlyViewedMatch, currentProgress)
-    : [0, 0];
+  const [displayedTeam1Wins, displayedTeam2Wins] = currentlyViewedMatch? 
+    getDisplayedWins(currentlyViewedMatch, currentProgress)
+  : // else:
+    [0, 0];
 
   // Memoize game slot callbacks to prevent re-rendering slots unnecessarily
   const gameSlotCallbacks = React.useMemo(() => {
     if (!currentlyViewedMatch) return {};
     
     const callbacks: Record<number, () => void> = {};
-    for (let i = 1; i <= (currentlyViewedMatch.bestOf ?? 0); i++) {
+    for (let i = 1; i <= (currentlyViewedMatch.seriesLength ?? 0); i++) {
       callbacks[i] = () => setUnveiledGameCount(currentlyViewedMatch.matchId, i);
     }
     return callbacks;
-  }, [currentlyViewedMatch?.matchId, currentlyViewedMatch?.bestOf, setUnveiledGameCount]);
+  }, [currentlyViewedMatch, setUnveiledGameCount]);
 
   return (
     <div className="mdi-shell">
@@ -88,28 +61,22 @@ export const MatchDetailsIsland = () => {
           {currentlyViewedMatch ? (
             <>
               <div className="mdi-score-row">
-                <div className='mdi-team-title'>
-                  <EloDisplay value={777} />
-                  <span className="ellipsis font-bold text-[hsl(var(--team-blue-color))]">
-                    {currentlyViewedMatch.teams[0]?.teamName ?? "BYE"}
-                  </span>
-                </div>
+                <span className="ellipsis font-bold text-[hsl(var(--team-blue-color))]">
+                  {currentlyViewedMatch.teamOneName ?? "BYE"}
+                </span>
 
                 <span className="mdi-score-value">
                   {displayedTeam1Wins} - {displayedTeam2Wins}
                 </span>
 
-                <div className='mdi-team-title justify-end'>
-                  <span className="ellipsis font-bold text-[hsl(var(--team-green-color))]">
-                    {currentlyViewedMatch.teams[1]?.teamName ?? "BYE"}
-                  </span>
-                  <EloDisplay value={777} />
-                </div>
+                <span className="ellipsis font-bold text-right text-[hsl(var(--team-green-color))]">
+                  {currentlyViewedMatch.teamTwoName ?? "BYE"}
+                </span>
               </div>
 
 
               <div className="flex gap-4 mt-4">
-                {Array.from({ length: Math.max(0, currentlyViewedMatch.bestOf ?? 0) }, (_, i) => (
+                {Array.from({ length: Math.max(0, currentlyViewedMatch.seriesLength ?? 0) }, (_, i) => (
                   <MatchGameSlot
                     key={i + 1}
                     gameNumber={i + 1}

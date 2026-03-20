@@ -157,11 +157,6 @@ body {
   margin: 0 2rem;
 }
 
-.mdi-team-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
 .mdi-team-name {
   min-width: 0;
   overflow: hidden;
