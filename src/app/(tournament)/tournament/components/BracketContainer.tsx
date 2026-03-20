@@ -25,9 +25,11 @@ export const BracketContainer = () => {
       minScale={0.1} 
       maxScale={10}
       initialScale={0.5}
-      limitToBounds={false}
+      limitToBounds
       doubleClick={{ disabled: true }}>
-        <TransformComponent wrapperStyle={{ width: "100%", height: "100%" }}>
+        <TransformComponent
+        contentStyle={{ padding: 1000 }}
+        wrapperStyle={{ width: "100%", height: "100%" }}>
           {whichBracket === "upper"? 
             <UpperBracketBoard /> 
           : whichBracket === "lower"?
