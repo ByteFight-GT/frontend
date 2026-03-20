@@ -5,7 +5,7 @@ import React from 'react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { UpperBracketBoard } from './BracketBoardUpper';
 import { LowerBracketBoard } from './BracketBoardLower';
-import { useBracket } from '../useBracket';
+import { useBracketUI } from '../useBracket';
 import { TournamentMenubar } from './TournamentMenubar';
 import { MatchDetailsIsland } from './MatchDetailsIsland';
 
@@ -13,7 +13,7 @@ import { MatchDetailsIsland } from './MatchDetailsIsland';
  * Wraps BracketBoard with zoom/pan functionality
  */
 export const BracketContainer = () => {
-  const { whichBracket } = useBracket();
+  const { whichBracket } = useBracketUI();
 
   return (
     <div className="w-screen h-screen backdrop-brightness-50">

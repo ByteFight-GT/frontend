@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import type { TournamentData, TournamentMatch, XY } from "./types";
+import type { Tournament, TournamentData, TournamentMatch, XY } from "./types";
 
 import { BracketManager, getMatchCardPositions, getMatchCardsBoundingBox } from "./BracketManager";
 import {
@@ -13,28 +13,20 @@ import {
 import _TOURNAMENT_SAMPLE_DATA from "./TEST_DATA.json";
 const TOURNAMENT_SAMPLE_DATA = _TOURNAMENT_SAMPLE_DATA as TournamentData;
 
-export type UseBracketValue = {
+// Static bracket layout data - rarely changes
+export type BracketLayoutContextValue = {
   bracketManagerRef: React.RefObject<BracketManager | null>;
-
-  ready: boolean; // whether the bracket data is ready to be rendered (after fetching and processing)
-  whichBracket: "upper" | "lower";
-  setWhichBracket: React.Dispatch<React.SetStateAction<"upper" | "lower">>;
-
-  tournament: TournamentData["tournament"];
-  matches: TournamentData["matches"];
+  ready: boolean;
+  tournament: Tournament,
+  matches: TournamentMatch[];
   upperBracketCardPositions: Record<number, XY>;
   lowerBracketCardPositions: Record<number, XY>;
   upperBracketBoundingBox: XY | null;
   lowerBracketBoundingBox: XY | null;
+};
 
-  hoveringTeamId: string | null;
-  setHoveringTeamId: React.Dispatch<React.SetStateAction<string | null>>;
-
-  currentlyViewedMatch: TournamentData["matches"][number] | null;
-  setCurrentlyViewedMatch: React.Dispatch<React.SetStateAction<TournamentData["matches"][number] | null>>;
-
-  // Matches in this set are "uncovered" and can show full details/scores.
-  // Value is the number of games unveiled to the audience for each match.
+// Game state that changes frequently - only needed by specific components
+export type BracketGameStateContextValue = {
   uncoveredMatchIds: UncoveredMatchProgress;
   setUncoveredMatchIds: React.Dispatch<React.SetStateAction<UncoveredMatchProgress>>;
   getUnveiledGameCount: (matchId: number) => number;
@@ -44,7 +36,23 @@ export type UseBracketValue = {
   isMatchUncovered: (matchId: number) => boolean;
 };
 
-const BracketContext = React.createContext<UseBracketValue | undefined>(undefined);
+// UI state for hover/selection
+export type BracketUIContextValue = {
+  whichBracket: "upper" | "lower";
+  setWhichBracket: React.Dispatch<React.SetStateAction<"upper" | "lower">>;
+  hoveringTeamId: string | null;
+  setHoveringTeamId: React.Dispatch<React.SetStateAction<string | null>>;
+  currentlyViewedMatch: TournamentMatch[][number] | null;
+  setCurrentlyViewedMatch: React.Dispatch<React.SetStateAction<TournamentMatch[][number] | null>>;
+};
+
+// Backward-compatible composite type
+export type UseBracketValue = BracketLayoutContextValue & BracketGameStateContextValue & BracketUIContextValue;
+
+const BracketLayoutContext = React.createContext<BracketLayoutContextValue | undefined>(undefined);
+const BracketGameStateContext = React.createContext<BracketGameStateContextValue | undefined>(undefined);
+const BracketUIContext = React.createContext<BracketUIContextValue | undefined>(undefined);
+
 export function BracketProvider(props: {children: React.ReactNode}) {
   const uncoveredMatchIdsStorageKey = React.useMemo(
     () => getUncoveredMatchIdsStorageKey(TOURNAMENT_SAMPLE_DATA.tournament.uuid),
@@ -53,14 +61,11 @@ export function BracketProvider(props: {children: React.ReactNode}) {
 
   const bracketManagerRef = React.useRef<BracketManager | null>(null);
 
-  const [whichBracket, setWhichBracket] = React.useState<"upper" | "lower">("upper");
-
+  // ===== Layout state (static, set once) =====
   const [upperBracketCardPositions, setUpperBracketCardPositions] = React.useState<Record<number, XY>>({});
   const [lowerBracketCardPositions, setLowerBracketCardPositions] = React.useState<Record<number, XY>>({});
-
   const [upperBracketBoundingBox, setUpperBracketBoundingBox] = React.useState<XY | null>(null);
   const [lowerBracketBoundingBox, setLowerBracketBoundingBox] = React.useState<XY | null>(null);
-
 
   const ready = React.useMemo(() => {
     return (
@@ -76,7 +81,6 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     upperBracketBoundingBox, 
     lowerBracketBoundingBox
   ]);
-
 
   // fetch tournament data and compute brackets
   React.useEffect(() => {
@@ -96,8 +100,39 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     )
   }, []);
 
+  // Memoize layout context - changes rarely, so components subscribed to this won't re-render often
+  const layoutValue = React.useMemo<BracketLayoutContextValue>(() => ({
+    bracketManagerRef,
+    ready,
+    tournament: TOURNAMENT_SAMPLE_DATA.tournament,
+    matches: TOURNAMENT_SAMPLE_DATA.matches,
+    upperBracketCardPositions,
+    lowerBracketCardPositions,
+    upperBracketBoundingBox,
+    lowerBracketBoundingBox,
+  }), [
+    ready,
+    upperBracketCardPositions,
+    lowerBracketCardPositions,
+    upperBracketBoundingBox,
+    lowerBracketBoundingBox,
+  ]);
+
+  // ===== UI state (hover, current selection) =====
+  const [whichBracket, setWhichBracket] = React.useState<"upper" | "lower">("upper");
   const [hoveringTeamId, setHoveringTeamId] = React.useState<string | null>(null);
   const [currentlyViewedMatch, setCurrentlyViewedMatch] = React.useState<TournamentMatch | null>(null);
+
+  const uiValue = React.useMemo<BracketUIContextValue>(() => ({
+    whichBracket,
+    setWhichBracket,
+    hoveringTeamId,
+    setHoveringTeamId,
+    currentlyViewedMatch,
+    setCurrentlyViewedMatch,
+  }), [whichBracket, hoveringTeamId, currentlyViewedMatch]);
+
+  // ===== Game state (progress, uncovered matches) =====
   const [uncoveredMatchIds, setUncoveredMatchIds] = React.useState<UncoveredMatchProgress>(() =>
     readPersistedUncoveredMatchIds(uncoveredMatchIdsStorageKey)
   );
@@ -179,6 +214,8 @@ export function BracketProvider(props: {children: React.ReactNode}) {
       return false;
     }
 
+    // TODO - we need the sequence of which team won which game#'s to fully determine this
+
     const team1Wins = match.teamWins[0] ?? 0;
     const team2Wins = match.teamWins[1] ?? 0;
 
@@ -192,21 +229,7 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     return unveiledGameCount >= decidingGameCount;
   }, [matchesById, uncoveredMatchIds]);
 
-	const value = React.useMemo(() => ({
-    bracketManagerRef,
-    ready,
-  whichBracket,
-  setWhichBracket,
-  tournament: TOURNAMENT_SAMPLE_DATA.tournament,
-  matches: TOURNAMENT_SAMPLE_DATA.matches,
-    upperBracketCardPositions,
-    lowerBracketCardPositions,
-    upperBracketBoundingBox,
-    lowerBracketBoundingBox,
-    hoveringTeamId,
-    setHoveringTeamId,
-    currentlyViewedMatch,
-    setCurrentlyViewedMatch,
+  const gameStateValue = React.useMemo<BracketGameStateContextValue>(() => ({
     uncoveredMatchIds,
     setUncoveredMatchIds,
     getUnveiledGameCount,
@@ -214,45 +237,79 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     incrementUnveiledGameCount,
     decrementUnveiledGameCount,
     isMatchUncovered,
-  } satisfies UseBracketValue), [
-    ready,
-    whichBracket,
-    upperBracketCardPositions,
-    lowerBracketCardPositions,
-    upperBracketBoundingBox,
-    lowerBracketBoundingBox,
-    hoveringTeamId,
-    currentlyViewedMatch,
+  }), [
     uncoveredMatchIds,
     getUnveiledGameCount,
     setUnveiledGameCount,
     incrementUnveiledGameCount,
     decrementUnveiledGameCount,
-    isMatchUncovered
+    isMatchUncovered,
   ]);
 
 	return (
-		<BracketContext.Provider value={value}>
-			{props.children}
-		</BracketContext.Provider>
+		<BracketLayoutContext.Provider value={layoutValue}>
+      <BracketGameStateContext.Provider value={gameStateValue}>
+        <BracketUIContext.Provider value={uiValue}>
+          {props.children}
+        </BracketUIContext.Provider>
+      </BracketGameStateContext.Provider>
+		</BracketLayoutContext.Provider>
 	);
 }
 
-// ---------------
-
-
 /**
  * Hook for all state/data related to the bracket and tournament.
- * Stores things like the tournament data itself (metadata, matches, teams)
- * as well as ui stuff like hover state, etc.
+ * Combines all three contexts for backward compatibility.
  */
 export function useBracket(): UseBracketValue {
-	const context = React.useContext(BracketContext);
-	if (!context) {
-		throw new Error("useBracket must be used in a child of a BracketProvider! (to get bracket data)");
+	const layout = React.useContext(BracketLayoutContext);
+	const gameState = React.useContext(BracketGameStateContext);
+	const ui = React.useContext(BracketUIContext);
+
+	if (!layout) {
+		throw new Error("useBracket must be used in a child of a BracketProvider! (missing layout context)");
+	}
+	if (!gameState) {
+		throw new Error("useBracket must be used in a child of a BracketProvider! (missing game state context)");
+	}
+	if (!ui) {
+		throw new Error("useBracket must be used in a child of a BracketProvider! (missing ui context)");
 	}
 
-  return context;
+  return { ...layout, ...gameState, ...ui };
+}
+
+/**
+ * Hook for game state only - use this in MatchCard to only re-render when match progress changes
+ */
+export function useBracketGameState(): BracketGameStateContextValue {
+	const context = React.useContext(BracketGameStateContext);
+	if (!context) {
+		throw new Error("useBracketGameState must be used in a child of a BracketProvider!");
+	}
+	return context;
+}
+
+/**
+ * Hook for layout data only - use in BracketBoard components for stable positional data
+ */
+export function useBracketLayout(): BracketLayoutContextValue {
+	const context = React.useContext(BracketLayoutContext);
+	if (!context) {
+		throw new Error("useBracketLayout must be used in a child of a BracketProvider!");
+	}
+	return context;
+}
+
+/**
+ * Hook for UI state only - use for hover/selection state
+ */
+export function useBracketUI(): BracketUIContextValue {
+	const context = React.useContext(BracketUIContext);
+	if (!context) {
+		throw new Error("useBracketUI must be used in a child of a BracketProvider!");
+	}
+	return context;
 }
 
 export { TOURNAMENT_SAMPLE_DATA as tournament_sample_data };

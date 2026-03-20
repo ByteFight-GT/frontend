@@ -2,15 +2,18 @@ import type { TournamentMatch, TournamentTeam } from "../types";
 import MatchCardExtra from "./MatchCardExtra";
 import { TeamNameHolder } from "./TeamNameHolder";
 import React from "react";
-import { useBracket } from "../useBracket";
+import { toast } from "sonner";
+import { useBracketGameState, useBracketLayout, useBracketUI } from "../useBracket";
 
 type MatchCardProps = {
   data: TournamentMatch;
   onClick?: (match: TournamentMatch) => void;
 };
 
-export default function MatchCard(props: MatchCardProps) {
-  const { isMatchUncovered, setCurrentlyViewedMatch } = useBracket();
+function MatchCardComponent(props: MatchCardProps) {
+  const { isMatchUncovered } = useBracketGameState();
+  const { bracketManagerRef } = useBracketLayout();
+  const { setCurrentlyViewedMatch } = useBracketUI();
   const matchIsUncovered = isMatchUncovered(props.data.matchId);
 
   const team1 = props.data.teams[0];
@@ -23,18 +26,29 @@ export default function MatchCard(props: MatchCardProps) {
 
   const isActualMatch = teamSlot1Type === "matched" && teamSlot2Type === "matched";
 
-  const handleOpenDetails = () => {
+  const handleOpenDetails = React.useCallback(() => {
     if (!isActualMatch) {
-      // if not an actual match (both sides defined), no popup
+      return;
+    }
+
+    const parentRefs = bracketManagerRef.current?.matchIdToParents[props.data.matchId] ?? [];
+    const allParentsUncovered = parentRefs.every((parentRef) => {
+      // we dont gaf about whether it comes from upper bracket or anything,
+      // as long as its parents arent viewed then we disallow viewing this
+      return isMatchUncovered(parentRef.match.matchId);
+    });
+
+    if (!allParentsUncovered) {
+      toast.error("Match Results Unknown", {
+        description: "All parent matches must be fully determined before viewing this match!",
+      });
       return;
     }
 
     setCurrentlyViewedMatch(props.data);
-
     props.onClick?.(props.data);
-  };
+  }, [bracketManagerRef, isActualMatch, isMatchUncovered, props, setCurrentlyViewedMatch]);
 
-  // TEMP 2
   return (
     <div
       className={isActualMatch?
@@ -84,3 +98,12 @@ export default function MatchCard(props: MatchCardProps) {
     </div>
   );
 }
+
+const MatchCard = React.memo(MatchCardComponent, (prevProps, nextProps) => {
+  // Only re-render if matchId changes (static match data doesn't change)
+  return prevProps.data.matchId === nextProps.data.matchId;
+});
+
+MatchCard.displayName = 'MatchCard';
+
+export default MatchCard;

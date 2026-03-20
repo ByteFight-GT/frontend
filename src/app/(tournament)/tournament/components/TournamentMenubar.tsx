@@ -1,18 +1,14 @@
 "use client";
 
 import React from 'react';
-import { useBracket } from '../useBracket';
+import { useBracket, useBracketUI, useBracketGameState } from '../useBracket';
 import { EyeClosedIcon, EyeIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export const TournamentMenubar = () => {
-  const {
-    whichBracket,
-    setWhichBracket,
-    tournament,
-    matches,
-    setUncoveredMatchIds,
-  } = useBracket();
+  const { tournament, matches } = useBracket();
+  const { whichBracket, setWhichBracket } = useBracketUI();
+  const { setUncoveredMatchIds } = useBracketGameState();
 
   const handleShowAll = React.useCallback(() => {
     const fullyUncovered: Record<number, number> = {};

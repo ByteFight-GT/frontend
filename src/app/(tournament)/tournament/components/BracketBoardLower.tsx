@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useBracket } from '../useBracket';
+import { useBracketLayout } from '../useBracket';
 import { LoadingBlock } from '@/components/loading-block';
 import MatchCard from './MatchCard';
 
@@ -15,13 +15,13 @@ export const LowerBracketBoard = () => {
     bracketManagerRef,
     lowerBracketCardPositions,
     lowerBracketBoundingBox,
-  } = useBracket();
+  } = useBracketLayout();
 
   
   const lowerBracket = React.useMemo(() => {
     if (!bracketManagerRef.current) return null;
     return bracketManagerRef.current.unsortedMatches.filter(match => match.bracketType === "LOSERS");
-  }, [bracketManagerRef]);
+  }, []);
 
   if (!lowerBracket || !lowerBracketBoundingBox) {
     return (

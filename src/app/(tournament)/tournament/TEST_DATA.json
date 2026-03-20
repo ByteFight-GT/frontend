@@ -1,7 +1,7 @@
 {
   "tournament": {
     "uuid": "TOURNAMENT_UUID_PLACEHOLDER",
-    "competitionSlug": "competition-slug-placeholder",
+    "competitionSlug": "bf2026",
     "name": "ByteFight 2026 Midseason Tournament",
     "status": "PENDING",
     "maxTeams": 16,

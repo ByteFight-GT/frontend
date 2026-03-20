@@ -139,9 +139,6 @@ export class BracketManager {
     const upperBracket: BracketStructure = Array.from({ length: this.nUpperBracketRounds }, () => []);
     const lowerBracket: BracketStructure = Array.from({ length: this.nLowerBracketRounds }, () => []);
 
-    console.log(`nUpperBracketRounds: ${this.nUpperBracketRounds}, nLowerBracketRounds: ${this.nLowerBracketRounds}`);
-    console.log(`upperFinal id: ${upperFinal!.matchId}, lowerFinal id: ${lowerFinal!.matchId}`);
-
     this.recursivePopulateSubtreeUpper(upperBracket, this.nUpperBracketRounds - 1, upperFinal!);
     this.recursivePopulateSubtreeLower(lowerBracket, this.nLowerBracketRounds - 1, lowerFinal!);
 
