@@ -11,7 +11,7 @@ import {
   readPersistedUncoveredMatchIds,
 } from "./TournamentViewState";
 
-import _TOURNAMENT_DATA from "../data/postprocessed_20mar2026_64teamtest.json";
+import _TOURNAMENT_DATA from "../data/postprocessed_bf2026_midseason_tournament_full.json";
 const TOURNAMENT_DATA = _TOURNAMENT_DATA as TournamentData;
 
 
