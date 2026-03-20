@@ -5,7 +5,7 @@ import { useCollapse } from 'react-collapsed';
 import { ChevronDownIcon } from 'lucide-react';
 import { useBracket } from '../useBracket';
 import { MatchGameSlot } from './MatchGameSlot';
-import { getDisplayedWins } from '../utils';
+import { calcScores } from '../utils';
 
 
 export const MatchDetailsIsland = () => {
@@ -25,20 +25,36 @@ export const MatchDetailsIsland = () => {
     : 0;
 
   const [displayedTeam1Wins, displayedTeam2Wins] = currentlyViewedMatch? 
-    getDisplayedWins(currentlyViewedMatch, currentProgress)
+    calcScores(currentlyViewedMatch, currentProgress)
   : // else:
     [0, 0];
+
+
+  // normally we just show .seriesLength, but in the rare case of draws,
+  // there will be more games than the original seriesLength, BUT we dont
+  // wanna spoil that theres more matches until we're done with the original
+  // seriesLength - in that case, show 1 more than the current progress (until we're out of games)
+  const numGameSlotsToShow = React.useMemo(() => {
+    if (!currentlyViewedMatch) return 0;
+
+    if (currentlyViewedMatch.seriesLength < currentlyViewedMatch.games.length) {
+      return Math.max(currentlyViewedMatch.seriesLength, currentProgress + 1);
+    } else {
+      return currentlyViewedMatch.seriesLength;
+    }
+  }, [currentlyViewedMatch, currentProgress]);
 
   // Memoize game slot callbacks to prevent re-rendering slots unnecessarily
   const gameSlotCallbacks = React.useMemo(() => {
     if (!currentlyViewedMatch) return {};
     
     const callbacks: Record<number, () => void> = {};
-    for (let i = 1; i <= (currentlyViewedMatch.seriesLength ?? 0); i++) {
+    for (let i = 1; i <= numGameSlotsToShow; i++) {
       callbacks[i] = () => setUnveiledGameCount(currentlyViewedMatch.matchId, i);
     }
     return callbacks;
-  }, [currentlyViewedMatch, setUnveiledGameCount]);
+  }, [numGameSlotsToShow, currentlyViewedMatch, setUnveiledGameCount]);
+
 
   return (
     <div className="mdi-shell">
@@ -76,7 +92,7 @@ export const MatchDetailsIsland = () => {
 
 
               <div className="flex gap-4 mt-4">
-                {Array.from({ length: Math.max(0, currentlyViewedMatch.seriesLength ?? 0) }, (_, i) => (
+                {Array.from({ length: numGameSlotsToShow }, (_, i) => (
                   <MatchGameSlot
                     key={i + 1}
                     gameNumber={i + 1}

@@ -178,7 +178,7 @@ export function BracketProvider(props: {children: React.ReactNode}) {
       return decidingGameCount;
     }
 
-    return Math.max(0, match.seriesLength ?? 0);
+    return match.seriesLength;
   }, [matchesById]);
 
   const getUnveiledGameCount = React.useCallback((matchId: number) => {

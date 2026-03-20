@@ -4,7 +4,7 @@ import { TeamNameHolder } from "./TeamNameHolder";
 import React from "react";
 import { toast } from "sonner";
 import { useBracketGameState, useBracketLayout, useBracketUI } from "../useBracket";
-import { getDisplayedWins } from "../utils";
+import { calcScores } from "../utils";
 
 type MatchCardProps = {
   data: TournamentMatch;
@@ -16,9 +16,9 @@ function MatchCardComponent({ data }: MatchCardProps) {
   const { bracketManagerRef } = useBracketLayout();
   const { currentlyViewedMatch, setCurrentlyViewedMatch } = useBracketUI();
 
-  const [displayedTeam1Wins, displayedTeam2Wins] = getDisplayedWins(data, getUnveiledGameCount(data.matchId));
+  const [displayedTeam1Wins, displayedTeam2Wins] = calcScores(data, getUnveiledGameCount(data.matchId));
 
-  const isActualMatch = data.teamOneUuid !== null && data.teamTwoUuid !== null;
+  const hasByes = data.teamOneUuid !== null && data.teamTwoUuid !== null;
   const isSelected = currentlyViewedMatch?.matchId === data.matchId;
 
   const parent1Match = bracketManagerRef.current?.matchIdToParents[data.matchId]?.[1]?.match;
@@ -31,7 +31,7 @@ function MatchCardComponent({ data }: MatchCardProps) {
   }, [isMatchFullyUnveiled, parent1Match, parent2Match]);
 
   const handleOpenDetails = React.useCallback(() => {
-    if (!isActualMatch) {
+    if (!hasByes) {
       return;
     }
 
@@ -47,13 +47,13 @@ function MatchCardComponent({ data }: MatchCardProps) {
     if (getUnveiledGameCount(data.matchId) === -1) {
       setUnveiledGameCount(data.matchId, 0);
     }
-  }, [allParentsFullyUnveiled, data, getUnveiledGameCount, isActualMatch, setCurrentlyViewedMatch, setUnveiledGameCount]);
+  }, [allParentsFullyUnveiled, data, getUnveiledGameCount, hasByes, setCurrentlyViewedMatch, setUnveiledGameCount]);
 
   return (
     <div className={[
       "tournament-match-card",
       allParentsFullyUnveiled? "" : "not-ready",
-      isActualMatch ? "" : "nonactual",
+      hasByes ? "" : "has-byes",
       isSelected ? "is-selected" : "",
     ].filter(Boolean).join(" ")}
     role="button"
@@ -72,7 +72,7 @@ function MatchCardComponent({ data }: MatchCardProps) {
           type="matched" 
           teamName={data.teamOneName!} 
           teamUuid={data.teamOneUuid} 
-          score={isActualMatch? displayedTeam1Wins : null} />
+          score={hasByes? displayedTeam1Wins : null} />
         :
           <TeamNameHolder type="bye" score={displayedTeam2Wins} />
       ) : (
@@ -82,7 +82,7 @@ function MatchCardComponent({ data }: MatchCardProps) {
             type="matched" 
             teamName={data.teamOneName!} 
             teamUuid={data.teamOneUuid} 
-            score={isActualMatch? displayedTeam1Wins : null} />
+            score={hasByes? displayedTeam1Wins : null} />
           : 
             <TeamNameHolder type="bye" score={displayedTeam1Wins} />
         ) : (
@@ -98,7 +98,7 @@ function MatchCardComponent({ data }: MatchCardProps) {
           type="matched"
           teamName={data.teamTwoName!}
           teamUuid={data.teamTwoUuid}
-          score={isActualMatch? displayedTeam2Wins : null} />
+          score={hasByes? displayedTeam2Wins : null} />
         :
           <TeamNameHolder type="bye" score={displayedTeam2Wins} />
       ) : (
@@ -108,7 +108,7 @@ function MatchCardComponent({ data }: MatchCardProps) {
             type="matched"
             teamName={data.teamTwoName!}
             teamUuid={data.teamTwoUuid}
-            score={isActualMatch? displayedTeam2Wins : null} />
+            score={hasByes? displayedTeam2Wins : null} />
           :
             <TeamNameHolder type="bye" score={displayedTeam2Wins} />
         ) : (

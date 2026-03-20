@@ -52,14 +52,14 @@ body {
   border-width: 2px;
 }
 
-.tournament-match-card.nonactual {
+.tournament-match-card.has-byes {
   border: 1px solid transparent;
   cursor: default;
 }
-.tournament-match-card.nonactual > * {
+.tournament-match-card.has-byes > * {
   opacity: 0.75;
 }
-.tournament-match-card.nonactual:hover {
+.tournament-match-card.has-byes:hover {
   border-color: hsl(var(--border));
 }
 
@@ -212,6 +212,11 @@ body {
   color: hsl(var(--team-green-color));
   border-color: hsl(var(--team-green-color));
   background-color: hsl(var(--team-green-color) / 0.1);
+}
+.mdi-game-slot.draw {
+  color: hsl(var(--secondary-foreground));
+  border-color: hsl(var(--muted-foreground));
+  background-color: hsl(var(--muted) / 0.1);
 }
 
 

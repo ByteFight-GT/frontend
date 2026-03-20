@@ -33,13 +33,18 @@ function MatchGameSlotComponent({
   const isLocked = gameNumber > currentProgress + 1;
   const isMatchFullyUnveiled = currentProgress >= match.games.length;
   
-  const slotClassName = isCompleted
-    ? match.games[gameNumber-1].gameMatchStatus === "team_a_win"
-    ? "blue-win"
-    : "green-win"
-    : isNext
-      ? "is-next"
-      : "is-locked";
+  const slotClassName = 
+    isCompleted? (
+      match.games[gameNumber-1].gameMatchStatus === "team_a_win"? 
+        "blue-win"
+      : match.games[gameNumber-1].gameMatchStatus === "team_b_win"?
+        "green-win"
+      :
+        "draw"
+    ) : isNext?  
+      "is-next"
+    : 
+      "is-locked";
       
   const handleClick = React.useCallback(() => {
     if (isNext) {
