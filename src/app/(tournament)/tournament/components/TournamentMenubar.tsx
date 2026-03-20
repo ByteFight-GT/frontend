@@ -53,7 +53,7 @@ export const TournamentMenubar = () => {
         size='sm'
         variant={whichBracket === "lower"? "default" : "outline"}
         onClick={() => setWhichBracket("lower")}>
-          Lower Bracket
+          Lower
         </Button>
         <Button
         size='sm'

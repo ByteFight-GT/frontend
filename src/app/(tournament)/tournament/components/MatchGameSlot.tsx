@@ -9,7 +9,7 @@ import { useBracketLayout } from '../useBracket';
 
 /* delay because if it updates instantly then users can see 
 the result flashing in before the redirect happens lol */
-const REVEAL_GAME_RESULT_DELAY_MS = 2000;
+const REVEAL_GAME_RESULT_DELAY_MS = 1; // LOW FOR TESTING.
 
 
 interface MatchGameSlotProps {
@@ -63,7 +63,7 @@ function MatchGameSlotComponent({
       className={`mdi-game-slot ${slotClassName}`}
       href={`https://bytefight.org/compete/${tournament.competitionSlug}/match/${correspondingGameId}`}>
         {isCompleted && <CheckIcon className='mr-2' />}
-        Game {gameNumber}
+        {gameNumber}
       </Link>
     );
   }
