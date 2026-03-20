@@ -13,6 +13,13 @@ import {
 import _TOURNAMENT_SAMPLE_DATA from "./TEST_DATA.json";
 const TOURNAMENT_SAMPLE_DATA = _TOURNAMENT_SAMPLE_DATA as TournamentData;
 
+const DEFAULT_VISIBLE_MATCHES: UncoveredMatchProgress = TOURNAMENT_SAMPLE_DATA.matches.reduce<UncoveredMatchProgress>((acc, match) => {
+  if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
+    acc[match.matchId] = 0;
+  }
+  return acc;
+}, {});
+
 // Static bracket layout data - rarely changes
 export type BracketLayoutContextValue = {
   bracketManagerRef: React.RefObject<BracketManager | null>;
@@ -133,9 +140,13 @@ export function BracketProvider(props: {children: React.ReactNode}) {
   }), [whichBracket, hoveringTeamId, currentlyViewedMatch]);
 
   // ===== Game state (progress, uncovered matches) =====
-  const [uncoveredMatchIds, setUncoveredMatchIds] = React.useState<UncoveredMatchProgress>(() =>
-    readPersistedUncoveredMatchIds(uncoveredMatchIdsStorageKey)
-  );
+  const [uncoveredMatchIds, setUncoveredMatchIds] = React.useState<UncoveredMatchProgress>(() => {
+    const persisted = readPersistedUncoveredMatchIds(uncoveredMatchIdsStorageKey);
+    return {
+      ...DEFAULT_VISIBLE_MATCHES,
+      ...persisted,
+    };
+  });
 
   React.useEffect(() => {
     persistUncoveredMatchIds(uncoveredMatchIdsStorageKey, uncoveredMatchIds);
@@ -179,16 +190,6 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     );
 
     setUncoveredMatchIds((prev) => {
-      if (clampedUnveiledGameCount === 0) {
-        if (!(matchId in prev)) {
-          return prev;
-        }
-
-        const next = { ...prev };
-        delete next[matchId];
-        return next;
-      }
-
       if (prev[matchId] === clampedUnveiledGameCount) {
         return prev;
       }

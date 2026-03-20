@@ -100,7 +100,7 @@ body {
   background: hsl(var(--secondary));
   padding: 1rem;
   pointer-events: auto;
-  box-shadow: 0 -0.5rem 4rem -1rem hsl(var(--complementary)/0.5);
+  box-shadow: 0 -0.5rem 3rem -1.5rem hsl(var(--complementary)/0.5);
 }
 
 .mdi-header {

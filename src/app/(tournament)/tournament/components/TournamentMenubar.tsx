@@ -23,8 +23,16 @@ export const TournamentMenubar = () => {
   }, [matches, setUncoveredMatchIds]);
 
   const handleHideAll = React.useCallback(() => {
-    setUncoveredMatchIds({});
-  }, [setUncoveredMatchIds]);
+    const baselineVisible: Record<number, number> = {};
+
+    for (const match of matches) {
+      if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
+        baselineVisible[match.matchId] = 0;
+      }
+    }
+
+    setUncoveredMatchIds(baselineVisible);
+  }, [matches, setUncoveredMatchIds]);
 
   return (
     <div className='tournament-menubar'>
