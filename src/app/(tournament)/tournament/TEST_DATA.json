@@ -2,7 +2,7 @@
   "tournament": {
     "uuid": "TOURNAMENT_UUID_PLACEHOLDER",
     "competitionSlug": "competition-slug-placeholder",
-    "name": "Test Tournament",
+    "name": "ByteFight 2026 Midseason Tournament",
     "status": "PENDING",
     "maxTeams": 16,
     "bracketSize": 16,

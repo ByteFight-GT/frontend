@@ -27,9 +27,9 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <div className="tournament-navbar-container">
-            <Navbar />
+            <Navbar noBottomMargin />
           </div>
-          <main className="flex-1">
+          <main className="font-mono">
             {children}
           </main>
           <Toaster richColors />

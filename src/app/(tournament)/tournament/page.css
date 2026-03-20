@@ -31,9 +31,76 @@ body {
 
   border: 1px solid hsl(var(--border));
   border-radius: var(--radius2);
-  background-color: hsl(var(--secondary));
-  padding: 0.5rem;
+  background-color: hsl(var(--background));
+  padding: 0 0.75rem;
 
   width: 300px; /* TEMP: this is hardcoded in BracketManager.ts as well, should be unified */
-  height: 90px; /* TEMP, should be dynamic based on content and padding */
+  height: 120px; /* TEMP, should be dynamic based on content and padding */
+
+  box-shadow: 0 0.25rem 2rem -0.75rem hsl(var(--complementary)/0.5);
+}
+.tournament-team-name-holder {
+  font-size: 1.3rem;
+}
+
+
+.tournament-menubar {
+  position: absolute;
+  top: calc(var(--navbar-topMargin) + 5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 11;
+
+  max-width: min(80%, calc(100vw - 2rem));
+  width: max-content;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 0.5rem 1rem;
+  padding-right: 0.5rem; /* buttons over there */
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--themecolor) / 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.tournament-menubar-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tournament-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+.tournament-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius2);
+  font-size: 0.75rem;
+  color: hsl(var(--secondary-foreground));
+  white-space: nowrap;
+}
+
+
+/* the thing that lets us switch between viewing upper/lower bracket */
+.bracket-tabs-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.tournament-team-name-holder {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }

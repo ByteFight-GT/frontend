@@ -4,6 +4,11 @@ import React from "react";
 import type { TournamentData, XY } from "./types";
 
 import { BracketManager, getMatchCardPositions, getMatchCardsBoundingBox } from "./BracketManager";
+import {
+  getUncoveredMatchIdsStorageKey,
+  persistUncoveredMatchIds,
+  readPersistedUncoveredMatchIds,
+} from "./TournamentViewState";
 import _TOURNAMENT_SAMPLE_DATA from "./TEST_DATA.json";
 const TOURNAMENT_SAMPLE_DATA = _TOURNAMENT_SAMPLE_DATA as TournamentData;
 
@@ -11,6 +16,11 @@ export type UseBracketValue = {
   bracketManagerRef: React.RefObject<BracketManager | null>;
 
   ready: boolean; // whether the bracket data is ready to be rendered (after fetching and processing)
+  whichBracket: "upper" | "lower";
+  setWhichBracket: React.Dispatch<React.SetStateAction<"upper" | "lower">>;
+
+  tournament: TournamentData["tournament"];
+  matches: TournamentData["matches"];
   upperBracketCardPositions: Record<number, XY>;
   lowerBracketCardPositions: Record<number, XY>;
   upperBracketBoundingBox: XY | null;
@@ -18,12 +28,23 @@ export type UseBracketValue = {
 
   hoveringTeamId: string | null;
   setHoveringTeamId: React.Dispatch<React.SetStateAction<string | null>>;
+
+  // Matches in this set are "uncovered" and can show full details/scores.
+  uncoveredMatchIds: Set<number>;
+  setUncoveredMatchIds: React.Dispatch<React.SetStateAction<Set<number>>>;
+  isMatchUncovered: (matchId: number) => boolean;
 };
 
 const BracketContext = React.createContext<UseBracketValue | undefined>(undefined);
 export function BracketProvider(props: {children: React.ReactNode}) {
+  const uncoveredMatchIdsStorageKey = React.useMemo(
+    () => getUncoveredMatchIdsStorageKey(TOURNAMENT_SAMPLE_DATA.tournament.uuid),
+    []
+  );
 
   const bracketManagerRef = React.useRef<BracketManager | null>(null);
+
+  const [whichBracket, setWhichBracket] = React.useState<"upper" | "lower">("upper");
 
   const [upperBracketCardPositions, setUpperBracketCardPositions] = React.useState<Record<number, XY>>({});
   const [lowerBracketCardPositions, setLowerBracketCardPositions] = React.useState<Record<number, XY>>({});
@@ -67,23 +88,44 @@ export function BracketProvider(props: {children: React.ReactNode}) {
   }, []);
 
   const [hoveringTeamId, setHoveringTeamId] = React.useState<string | null>(null);
+  const [uncoveredMatchIds, setUncoveredMatchIds] = React.useState<Set<number>>(() =>
+    readPersistedUncoveredMatchIds(uncoveredMatchIdsStorageKey)
+  );
+
+  React.useEffect(() => {
+    persistUncoveredMatchIds(uncoveredMatchIdsStorageKey, uncoveredMatchIds);
+  }, [uncoveredMatchIdsStorageKey, uncoveredMatchIds]);
+
+  const isMatchUncovered = React.useCallback((matchId: number) => {
+    return uncoveredMatchIds.has(matchId);
+  }, [uncoveredMatchIds]);
 
 	const value = React.useMemo(() => ({
     bracketManagerRef,
     ready,
+  whichBracket,
+  setWhichBracket,
+  tournament: TOURNAMENT_SAMPLE_DATA.tournament,
+  matches: TOURNAMENT_SAMPLE_DATA.matches,
     upperBracketCardPositions,
     lowerBracketCardPositions,
     upperBracketBoundingBox,
     lowerBracketBoundingBox,
     hoveringTeamId,
     setHoveringTeamId,
+    uncoveredMatchIds,
+    setUncoveredMatchIds,
+    isMatchUncovered,
   } satisfies UseBracketValue), [
     ready,
+    whichBracket,
     upperBracketCardPositions,
     lowerBracketCardPositions,
     upperBracketBoundingBox,
     lowerBracketBoundingBox,
-    hoveringTeamId
+    hoveringTeamId,
+    uncoveredMatchIds,
+    isMatchUncovered
   ]);
 
 	return (

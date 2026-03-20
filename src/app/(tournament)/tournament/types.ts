@@ -38,7 +38,7 @@ export type MatchGame = {
 	gameMatchStatus: string;
 };
 
-export type TeamSlot = TournamentTeam | 'bye' | null; // null means TBD, 'bye' means a bye slot
+export type TeamSlot = TournamentTeam | 'tbd' | null;
 
 export type TournamentMatch = {
 	matchId: number;

@@ -5,8 +5,8 @@ import { TournamentMatch } from "../types";
 
 export default function MatchCardExtra(props: TournamentMatch) {
   return (
-    <p className="tournament-match">
-      match card extra
+    <p className="text-sm text-muted-foreground">
+      Round {props.roundNumber} - BO{props.bestOf}
     </p>
   );
 }

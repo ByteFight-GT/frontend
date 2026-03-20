@@ -1,7 +1,7 @@
 import { BracketStructure, TournamentMatch, XY } from "./types";
 
-export const MATCH_CARD_HEIGHT = 90; // px height of match card, we might have to get this dynamically
-export const MIN_VERTICAL_GAP = 20; // min px vertical spacing between MatchCards in the same round
+export const MATCH_CARD_HEIGHT = 120; // px height of match card, we might have to get this dynamically
+export const MIN_VERTICAL_GAP = 40; // min px vertical spacing between MatchCards in the same round
 
 export const MATCH_CARD_WIDTH = 300; // px width of match cards, excluding vertical padding between rounds
 export const ROUND_GAP = 20; // px horizontal gap between rounds

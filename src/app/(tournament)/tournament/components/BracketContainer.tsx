@@ -4,30 +4,36 @@ import React from 'react';
 
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { UpperBracketBoard } from './BracketBoardUpper';
-
-
-type BracketContainerProps = {
-  disablePanning?: boolean;
-  transformWrapperProps?: React.ComponentProps<typeof TransformWrapper>;
-  transformComponentProps?: Omit<React.ComponentProps<typeof TransformComponent>, 'children'>;
-}
+import { LowerBracketBoard } from './BracketBoardLower';
+import { useBracket } from '../useBracket';
+import { TournamentMenubar } from './TournamentMenubar';
 
 /**
  * Wraps BracketBoard with zoom/pan functionality
  */
-export const BracketContainer = (props: BracketContainerProps) => {
+export const BracketContainer = () => {
+  const { whichBracket } = useBracket();
+
   return (
-    <TransformWrapper 
-    centerOnInit
-    minScale={0.1} 
-    maxScale={10}
-    limitToBounds={false}
-    doubleClick={{ disabled: true }}
-    panning={{ disabled: props.disablePanning }}
-    {...props.transformWrapperProps}>
-      <TransformComponent {...props.transformComponentProps}>
-        <UpperBracketBoard />
-      </TransformComponent>
-    </TransformWrapper>
+    <div className="w-screen h-screen backdrop-brightness-50">
+      <TournamentMenubar />
+
+      <TransformWrapper 
+      centerOnInit
+      minScale={0.1} 
+      maxScale={10}
+      initialScale={0.5}
+      limitToBounds={false}
+      doubleClick={{ disabled: true }}>
+        <TransformComponent wrapperStyle={{ width: "100%", height: "100%" }}>
+          {whichBracket === "upper"? 
+            <UpperBracketBoard /> 
+          : // else
+            <LowerBracketBoard />
+          }
+        </TransformComponent>
+      </TransformWrapper>
+    </div>
+
   );
 };

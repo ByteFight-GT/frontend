@@ -4,6 +4,8 @@ import React from 'react';
 import { useBracket } from '../useBracket';
 import { LoadingBlock } from '@/components/loading-block';
 import MatchCard from './MatchCard';
+import { MatchDetailsPopup } from './MatchDetailsPopup';
+import type { TournamentMatch } from '../types';
 
 
 /**
@@ -11,6 +13,7 @@ import MatchCard from './MatchCard';
  * Should be placed in a zoom-pan-pinch to allow for moving around
  */
 export const UpperBracketBoard = () => {
+  const [selectedMatch, setSelectedMatch] = React.useState<TournamentMatch | null>(null);
 
   const {
     bracketManagerRef,
@@ -26,7 +29,11 @@ export const UpperBracketBoard = () => {
   }, [ready, bracketManagerRef]);
 
   if (!upperBracket || !upperBracketBoundingBox) {
-    return <LoadingBlock />;
+    return (
+      <div className='w-screen h-screen flex items-center justify-center'>
+        <LoadingBlock />
+      </div>
+    );
   }
 
   return (
@@ -46,11 +53,19 @@ export const UpperBracketBoard = () => {
               top: pos.y,
               left: pos.x,
             }}>
-              <MatchCard data={match} />
+              <MatchCard data={match} onClick={setSelectedMatch} />
             </div>
           )
         })
       }
+
+      <MatchDetailsPopup
+        open={selectedMatch !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedMatch(null);
+        }}
+        match={selectedMatch}
+      />
     </div>
   );
 };

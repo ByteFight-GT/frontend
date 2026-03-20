@@ -20,12 +20,19 @@ const navItems = [
   { label: "Feature Request", href: "https://discord.gg/QCndpT7tjv" },
 ];
 
+type NavbarProps = {
+  noBottomMargin?: boolean;
+}
+
 /** sitewide top navbar. specify onLandingPage for stronger colors/styling that look better on the front page. */
-export default async function Navbar() {
+export default async function Navbar({ noBottomMargin }: NavbarProps) {
   const userSession = await getSession();
 
   return (
-    <div className="mb-[var(--navbar-bottomMargin)] pt-[var(--navbar-topMargin)]">
+    <div className={`
+      ${noBottomMargin ? "" : "mb-[var(--navbar-bottomMargin)]"}
+      pt-[var(--navbar-topMargin)]
+    `}>
       <header
       className={`
         bg-background/90 landing-navbar-shadow

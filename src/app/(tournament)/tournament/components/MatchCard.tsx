@@ -2,77 +2,72 @@ import type { TournamentMatch, TournamentTeam } from "../types";
 import MatchCardExtra from "./MatchCardExtra";
 import { TeamNameHolder } from "./TeamNameHolder";
 import React from "react";
+import { useBracket } from "../useBracket";
 
 type MatchCardProps = {
   data: TournamentMatch;
+  onClick?: (match: TournamentMatch) => void;
 };
 
 export default function MatchCard(props: MatchCardProps) {
+  const { isMatchUncovered } = useBracket();
+  const matchIsUncovered = isMatchUncovered(props.data.matchId);
 
   const team1 = props.data.teams[0];
   const team2 = props.data.teams[1];
+  const team1Score = props.data.teamWins[0] ?? null;
+  const team2Score = props.data.teamWins[1] ?? null;
 
-  console.log("Rendering MatchCard for matchId", props.data.matchId, "with teams", team1, team2);
+  const teamSlot1Type = team1 === "tbd" ? "tbd" : team1 === null ? "bye" : "matched";
+  const teamSlot2Type = team2 === "tbd" ? "tbd" : team2 === null ? "bye" : "matched";
 
-  const teamSlot1Type = team1 === "bye" ? "bye" : team1 === null ? "tbd" : "matched";
-  const teamSlot2Type = team2 === "bye" ? "bye" : team2 === null ? "tbd" : "matched";
-
-  // TEMP: testing bracket layout
-  /*
-  return (
-    <div style={{
-      border: "2px solid yellow",
-      backgroundColor: "red",
-      width: MATCH_CARD_WIDTH,
-      height: MATCH_CARD_HEIGHT,
-      fontSize: 20,
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-    }}>
-      {props.data.matchId}
-    </div>
-  )
-  */
+  const handleOpenDetails = () => {
+    props.onClick?.(props.data);
+  };
 
   // TEMP 2
   return (
-    <div className="tournament-match-card">
-      
-      {teamSlot1Type === "matched"?
-        <TeamNameHolder type="matched" teamName={(team1 as TournamentTeam).teamName} teamUuid={(team1 as TournamentTeam).teamUuid} />
-      : 
-        <TeamNameHolder type={teamSlot1Type} />
-      }
+    <div
+      className="tournament-match-card cursor-pointer"
+      role="button"
+      tabIndex={0}
+      onClick={handleOpenDetails}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleOpenDetails();
+        }
+      }}
+      aria-label={`Open details for match ${props.data.matchId}`}
+    >
+      {matchIsUncovered ? (
+        <>
+          {teamSlot1Type === "matched"?
+            <TeamNameHolder type="matched" teamName={(team1 as TournamentTeam).teamName} teamUuid={(team1 as TournamentTeam).teamUuid} score={team1Score} />
+          : 
+            <TeamNameHolder type={teamSlot1Type} score={team1Score} />
+          }
 
-      {teamSlot2Type === "matched"?
-        <TeamNameHolder type="matched" teamName={(team2 as TournamentTeam).teamName} teamUuid={(team2 as TournamentTeam).teamUuid} />
-      : 
-        <TeamNameHolder type={teamSlot2Type} />
-      }
+          {teamSlot2Type === "matched"?
+            <TeamNameHolder type="matched" teamName={(team2 as TournamentTeam).teamName} teamUuid={(team2 as TournamentTeam).teamUuid} score={team2Score} />
+          : 
+            <TeamNameHolder type={teamSlot2Type} score={team2Score} />
+          }
+        </>
+      ) : (
+        <>
+          <div className="tournament-team-name-holder">
+            <span className="text-muted-foreground">?</span>
+          </div>
+          <div className="tournament-team-name-holder">
+            <span className="text-muted-foreground">?</span>
+          </div>
+        </>
+      )}
+
+      <hr className="my-2" />
 
       <MatchCardExtra {...props.data} />
     </div>
   );
-
-  /*
-  return (
-    <div className="tournament-match-card">
-      
-      {teamSlot1Type === "matched"?
-        <TeamNameHolder type="matched" teamName={(team1 as TournamentTeam).teamName} teamUuid={(team1 as TournamentTeam).teamUuid} />
-      : 
-        <TeamNameHolder type={teamSlot1Type} />
-      }
-
-      {teamSlot2Type === "matched"?
-        <TeamNameHolder type="matched" teamName={(team2 as TournamentTeam).teamName} teamUuid={(team2 as TournamentTeam).teamUuid} />
-      : 
-        <TeamNameHolder type={teamSlot2Type} />
-      }
-
-      <MatchCardExtra {...props.data} />
-    </div>
-  );
-  */
 }
