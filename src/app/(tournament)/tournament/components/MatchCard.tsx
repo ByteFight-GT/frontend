@@ -23,7 +23,7 @@ function MatchCardComponent({ data }: MatchCardProps) {
 
   const parent1Match = bracketManagerRef.current?.matchIdToParents[data.matchId]?.[1]?.match;
   const parent2Match = bracketManagerRef.current?.matchIdToParents[data.matchId]?.[2]?.match;
-  console.log(`match card for match ${data.matchId}: parent1=${parent1Match?.matchId}, parent2=${parent2Match?.matchId}, displayedTeam1Wins=${displayedTeam1Wins}, displayedTeam2Wins=${displayedTeam2Wins}`);
+  console.log(`MatchCard ${data.matchId}: parent1=${parent1Match?.matchId} (unveiled=${isMatchFullyUnveiled(parent1Match?.matchId)}), parent2=${parent2Match?.matchId} (unveiled=${isMatchFullyUnveiled(parent2Match?.matchId)}), displayedTeam1Wins=${displayedTeam1Wins}, displayedTeam2Wins=${displayedTeam2Wins}`);
 
   const allParentsFullyUnveiled = React.useMemo(() => {
     return (!parent1Match || isMatchFullyUnveiled(parent1Match.matchId)) &&

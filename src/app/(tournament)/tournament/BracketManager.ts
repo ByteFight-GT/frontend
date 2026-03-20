@@ -73,8 +73,13 @@ export class BracketManager {
   upperBracket: BracketStructure;
   lowerBracket: BracketStructure;
 
+  /** stores either 1 or two, depending on if there was a grand final reset or not */
+  grandFinalMatches: TournamentMatch[] = [];
+
   constructor(unsortedMatches: TournamentMatch[]) {
     this.unsortedMatches = unsortedMatches;
+
+    this.findGrandFinals();
 
     this.unsortedMatches.forEach(match => {
       this.matchIdToMatch[match.matchId] = match;
@@ -220,6 +225,25 @@ export class BracketManager {
       // two-parent cases - find both parent types, and recurse down both
       this.recursivePopulateSubtreeLower(bracket, lowerRound - 1, parents?.[1]?.match ?? null);
       this.recursivePopulateSubtreeLower(bracket, lowerRound - 1, parents?.[2]?.match ?? null);
+    }
+  }
+
+  /** looks for the matches in unsprtedMatches that have grand final bracket type */
+  private findGrandFinals() {
+    const grandFinal1 = this.unsortedMatches.find(
+      m => m.bracketType === "GRAND_FINAL"
+    )
+    const grandFinal2 = this.unsortedMatches.find(
+      m => m.bracketType === "GRAND_FINAL_RESET"
+    )
+
+    if (!grandFinal1) {
+      throw new Error(`Invalid bracket! No grand final matche found.`)
+    }
+
+    this.grandFinalMatches.push(grandFinal1);
+    if (grandFinal2) {
+      this.grandFinalMatches.push(grandFinal2);
     }
   }
 }

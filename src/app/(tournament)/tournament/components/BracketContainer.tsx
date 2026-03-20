@@ -8,6 +8,7 @@ import { LowerBracketBoard } from './BracketBoardLower';
 import { useBracketUI } from '../useBracket';
 import { TournamentMenubar } from './TournamentMenubar';
 import { MatchDetailsIsland } from './MatchDetailsIsland';
+import { GrandFinalBoard } from './GrandFinalBoard';
 
 /**
  * Wraps BracketBoard with zoom/pan functionality
@@ -29,8 +30,10 @@ export const BracketContainer = () => {
         <TransformComponent wrapperStyle={{ width: "100%", height: "100%" }}>
           {whichBracket === "upper"? 
             <UpperBracketBoard /> 
-          : // else
+          : whichBracket === "lower"?
             <LowerBracketBoard />
+          : // else:
+            <GrandFinalBoard />
           }
         </TransformComponent>
       </TransformWrapper>

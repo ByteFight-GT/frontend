@@ -47,13 +47,19 @@ export const TournamentMenubar = () => {
         size='sm'
         variant={whichBracket === "upper"? "default" : "outline"}
         onClick={() => setWhichBracket("upper")}>
-          Upper Bracket
+          Upper
         </Button>
         <Button
         size='sm'
         variant={whichBracket === "lower"? "default" : "outline"}
         onClick={() => setWhichBracket("lower")}>
           Lower Bracket
+        </Button>
+        <Button
+        size='sm'
+        variant={whichBracket === "grandfinals"? "default" : "outline"}
+        onClick={() => setWhichBracket("grandfinals")}>
+          Grands
         </Button>
         <Button variant="outline" size="iconsm" onClick={handleShowAll}>
           <EyeIcon />

@@ -49,8 +49,8 @@ export type BracketGameStateContextValue = {
 
 // UI state for hover/selection
 export type BracketUIContextValue = {
-  whichBracket: "upper" | "lower";
-  setWhichBracket: React.Dispatch<React.SetStateAction<"upper" | "lower">>;
+  whichBracket: "upper" | "lower" | "grandfinals" ;
+  setWhichBracket: React.Dispatch<React.SetStateAction<"upper" | "lower" | "grandfinals">>;
   hoveringTeamId: string | null;
   setHoveringTeamId: React.Dispatch<React.SetStateAction<string | null>>;
   currentlyViewedMatch: TournamentMatch[][number] | null;
@@ -129,7 +129,7 @@ export function BracketProvider(props: {children: React.ReactNode}) {
   ]);
 
   // ===== UI state (hover, current selection) =====
-  const [whichBracket, setWhichBracket] = React.useState<"upper" | "lower">("upper");
+  const [whichBracket, setWhichBracket] = React.useState<BracketUIContextValue["whichBracket"]>("upper");
   const [hoveringTeamId, setHoveringTeamId] = React.useState<string | null>(null);
   const [currentlyViewedMatch, setCurrentlyViewedMatch] = React.useState<TournamentMatch | null>(null);
 
@@ -216,6 +216,17 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     const match = matchesById[matchId];
     if (!match) {
       return false;
+    }
+
+    // this is kinda recursive but... hopefully just log(n):
+    // if any parent of this match is not fully unveiled, then this match can't be fully unveiled either
+    for (const parentInfo of bracketManagerRef.current?.matchIdToParents[matchId] ?? []) {
+      if (parentInfo) { // first ele of that arr might be undefined
+        const parentMatchId = parentInfo.match.matchId;
+        if (!isMatchFullyUnveiled(parentMatchId)) {
+          return false;
+        }
+      }
     }
 
     if (match.state === "SKIPPED") {
