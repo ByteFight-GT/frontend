@@ -243,10 +243,11 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
 
   return (
     <TeamPageCard title="Match History">
-      <div className="flex md:flex-row flex-col items-center gap-2">
-        <div className="md:flex-1 md:w-fit w-full flex-grow flex items-center gap-2">
+      <div className="flex md:flex-row flex-col items-center gap-1.5">
+        <div className="md:flex-1 md:w-fit w-full flex-grow flex items-center gap-1.5">
           <Input
             placeholder="Opponent..."
+            className="h-8 min-w-[10rem] md:min-w-[12rem] text-xs"
             value={_filterOtherTeamInputValue}
             onChange={(e) => _setFilterOtherTeamInputValue(e.target.value)}
             onKeyDown={(e) => {
@@ -263,6 +264,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             <Button
               variant="default"
               size="iconsm"
+              className="h-8 w-8"
               onClick={() => {
                 setPageIndex(0); // reset to first page on filter change
                 setFilterOtherTeam(_filterOtherTeamInputValue.trim());
@@ -273,7 +275,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 md:w-fit w-full">
+        <div className="flex items-center gap-1.5 md:w-fit w-full">
           {/* <Select
             value={filterMap}
             onValueChange={(value: Map_t) => {
@@ -300,12 +302,12 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
               setFilterMatchType(value);
             }}
           >
-            <SelectTrigger className="md:w-36 overflow-x-hidden text-ellipsis text-nowrap">
+            <SelectTrigger className="h-8 md:w-28 overflow-x-hidden text-ellipsis text-nowrap text-xs">
               <SelectValue placeholder={filterMatchType || "Type..."} />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="text-xs">
               {Object.entries(MATCH_TYPES).map(([key, value]) => (
-                <SelectItem key={key} value={key}>
+                <SelectItem key={key} value={key} className="text-xs">
                   {key}
                 </SelectItem>
               ))}
@@ -319,12 +321,16 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
               setFilterMatchStatus(value);
             }}
           >
-            <SelectTrigger className="md:w-44 overflow-x-hidden text-ellipsis text-nowrap">
+            <SelectTrigger className="h-8 md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
               <SelectValue placeholder="Status..." />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="text-xs">
               {MATCH_STATUS_FILTER_OPTIONS.map((status) => (
-                <SelectItem key={status.value} value={status.value}>
+                <SelectItem
+                  key={status.value}
+                  value={status.value}
+                  className="text-xs"
+                >
                   {status.label}
                 </SelectItem>
               ))}
@@ -339,13 +345,19 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
                 setFilterSubmissionUuid(value);
               }}
             >
-              <SelectTrigger className="md:w-44 overflow-x-hidden text-ellipsis text-nowrap">
+              <SelectTrigger className="h-8 md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
                 <SelectValue placeholder="Submission..." />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Submissions</SelectItem>
+              <SelectContent className="text-xs">
+                <SelectItem value="all" className="text-xs">
+                  All Submissions
+                </SelectItem>
                 {sortedTeamSubmissions.map((submission: SubmissionDto) => (
-                  <SelectItem key={submission.uuid} value={submission.uuid}>
+                  <SelectItem
+                    key={submission.uuid}
+                    value={submission.uuid}
+                    className="text-xs"
+                  >
                     {submission.name}
                   </SelectItem>
                 ))}
@@ -360,13 +372,17 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
               setFilterInitiator(value);
             }}
           >
-            <SelectTrigger className="md:w-44 overflow-x-hidden text-ellipsis text-nowrap">
+            <SelectTrigger className="h-8 md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
               <SelectValue placeholder="Initiated by..." />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Any</SelectItem>
-              <SelectItem value="initiated_by_team">Initiated by</SelectItem>
-              <SelectItem value="not_initiated_by_team">
+            <SelectContent className="text-xs">
+              <SelectItem value="all" className="text-xs">
+                Any
+              </SelectItem>
+              <SelectItem value="initiated_by_team" className="text-xs">
+                Initiated by
+              </SelectItem>
+              <SelectItem value="not_initiated_by_team" className="text-xs">
                 Not initiated by
               </SelectItem>
             </SelectContent>
@@ -378,6 +394,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             <Button
               variant="outline"
               size="iconsm"
+              className="h-8 w-8"
               onClick={handleClearFilters}
             >
               <BanIcon />
