@@ -211,7 +211,7 @@ A beacon can only be deployed if:
 
 - At least 2/3 (rounded up) of the non-wall cells in a 3×3 grid centered on the player are controlled by that player
 
-- The tile where the beacon is created is already painted by that player
+- The tile where the beacon is created is already painted by that player or is neutral
 
 Beacon deployment can target your current tile, including a tile containing an opponent beacon.
 
@@ -233,7 +233,6 @@ Effects:
 
 - Teleportation replaces normal movement
 
-- Beacon travel does not immediately consume the destination beacon
 
 - Every time a beacon is used, paint underneath that beacon is decremented by 1
 
