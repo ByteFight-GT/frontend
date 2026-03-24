@@ -245,8 +245,9 @@ Effects:
 
 ### Destroying Beacons
 Beacons can be destroyed by:
-- painting 2/3 of the squared in a 3x3 box (just like when placing a beacon) and then placing a beacon on top of the opponent beacon. This destroys both beacons (your beacon is not placed there)
-- paint under a beacon goes to 0 and the opponent teleports to the beacon, destroying it. Every time an opponent transports to a beacon, the paint underneath is decreased by 1. So if this paint was at 1, teleporting once would lead to 0 and teleporting another time would destroy the beacon. The opponent can erase the paint underneath the beacon forcing the beacon to be destroyed after one teleport
+- painting 2/3 of the squares in a 3x3 box (just like when placing a beacon) and then placing a beacon on top of the opponent beacon. This destroys both beacons (your beacon is not placed there)
+- paint under a beacon goes to 1 and the opponent teleports to the beacon, destroying it. Every time an opponent transports to a beacon, the paint underneath is decreased by 1. So if this paint was at 2, teleporting once would lead to 1 and teleporting another time would destroy the beacon. 
+- The opponent can erase the paint underneath the beacon forcing the beacon to be destroyed after one teleport
 
 ## Actions
 
