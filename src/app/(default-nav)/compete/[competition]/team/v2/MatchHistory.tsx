@@ -31,7 +31,7 @@ import { getAllSubmissionsByTeam, searchGameMatches } from "@/api/bytefight";
 import {
   GameMatchDto,
   GameMatchDtoReason,
-  GameMatchDtoStatus,
+  SearchGameMatchesMatchStatus,
   SubmissionDto,
 } from "@/api/model";
 import { LoadingBlock } from "@/components/loading-block";
@@ -55,14 +55,34 @@ import { useCompetition } from "../../components/CompetitionProvider";
 // }
 
 const PAGE_SIZE = 20;
-type MatchStatusFilter_t = "all" | (typeof GameMatchDtoStatus)[keyof typeof GameMatchDtoStatus];
+type MatchStatusFilter_t =
+  | "all"
+  | "draw"
+  | "waiting"
+  | "failed"
+  | "running"
+  | "resched"
+  | "submission_valid"
+  | "submission_invalid"
+  | "won"
+  | "lose";
 type InitiatorFilter_t = "all" | "initiated_by_team" | "not_initiated_by_team";
 
-function formatFilterLabel(value: string): string {
-  return value
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-}
+const MATCH_STATUS_FILTER_OPTIONS: ReadonlyArray<{
+  value: MatchStatusFilter_t;
+  label: string;
+}> = [
+  { value: "all", label: "Any Status" },
+  { value: "draw", label: "Draw" },
+  { value: "waiting", label: "Waiting" },
+  { value: "failed", label: "Failed" },
+  { value: "running", label: "Running" },
+  { value: "resched", label: "Resched" },
+  { value: "submission_valid", label: "submission_valid" },
+  { value: "submission_invalid", label: "submission_invalid" },
+  { value: "won", label: "Won" },
+  { value: "lose", label: "Lose" },
+];
 
 interface MatchHistoryProps {
   teamUuid: string;
@@ -143,18 +163,45 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
   } = useSWR(swrKey, () => {
     const resolvedMatchReason =
       filterMatchType === "all" ? undefined : filterMatchType;
-    const resolvedMatchStatus =
-      filterMatchStatus === "all" ? undefined : filterMatchStatus;
+    let resolvedMatchStatus: SearchGameMatchesMatchStatus | undefined;
+    let resolvedTeamWin: string | undefined;
+    switch (filterMatchStatus) {
+      case "draw":
+      case "waiting":
+      case "failed":
+      case "submission_valid":
+      case "submission_invalid":
+        resolvedMatchStatus = filterMatchStatus;
+        break;
+      case "running":
+        resolvedMatchStatus = "in_progress";
+        break;
+      case "resched":
+        resolvedMatchStatus = "scheduling";
+        break;
+      case "won":
+        resolvedTeamWin = "win";
+        break;
+      case "lose":
+        resolvedTeamWin = "lose";
+        break;
+      default:
+        break;
+    }
     const resolvedSubmissionUuid =
       filterSubmissionUuid === "all" ? undefined : filterSubmissionUuid;
     const resolvedInitiatingTeamUuid =
       filterInitiator === "initiated_by_team" ? teamUuid : undefined;
     const resolvedNotInitiatingTeamUuid =
       filterInitiator === "not_initiated_by_team" ? teamUuid : undefined;
+    const resolvedOpponentTeamName =
+      filterOtherTeam.trim() === "" ? undefined : filterOtherTeam.trim();
 
     return searchGameMatches({
       competitionSlug,
       teamUuid,
+      opponentTeamName: resolvedOpponentTeamName,
+      teamWin: resolvedTeamWin,
       page: pageIndex,
       size: PAGE_SIZE,
       matchReason: resolvedMatchReason,
@@ -171,25 +218,6 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     }
   }, [matchData]);
 
-  // filter matchdata client-side for now until we develop the necessary stuff on webserver
-  const filteredMatches = React.useMemo(() => {
-    if (!matchData?.content) return [];
-
-    return matchData.content.filter((match: GameMatchDto) => {
-      // const typeMatch =
-      //   filterMatchType === "all" || match.reason === filterMatchType;
-
-      const opponentTeamName =
-        match.teamAUuid === teamUuid ? match.teamBName : match.teamAName;
-
-      const teamMatch =
-        filterOtherTeam === "" ||
-        opponentTeamName.toLowerCase().includes(filterOtherTeam.toLowerCase());
-
-      // return typeMatch && teamMatch;
-      return teamMatch;
-    });
-  }, [matchData, filterOtherTeam, teamUuid]);
   function handleClearFilters(): void {
     if (
       !filterOtherTeam &&
@@ -224,7 +252,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 setPageIndex(0); // reset to first page on filter change
-                setFilterOtherTeam(_filterOtherTeamInputValue);
+                setFilterOtherTeam(_filterOtherTeamInputValue.trim());
               }
             }}
           />
@@ -237,7 +265,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
               size="iconsm"
               onClick={() => {
                 setPageIndex(0); // reset to first page on filter change
-                setFilterOtherTeam(_filterOtherTeamInputValue);
+                setFilterOtherTeam(_filterOtherTeamInputValue.trim());
               }}
             >
               <ArrowRightIcon />
@@ -284,7 +312,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             </SelectContent>
           </Select>
 
-          {/* <Select
+          <Select
             value={filterMatchStatus}
             onValueChange={(value: MatchStatusFilter_t) => {
               setPageIndex(0); // reset to first page on filter change
@@ -292,23 +320,16 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             }}
           >
             <SelectTrigger className="md:w-44 overflow-x-hidden text-ellipsis text-nowrap">
-              <SelectValue
-                placeholder={
-                  filterMatchStatus === "all"
-                    ? "Status..."
-                    : formatFilterLabel(filterMatchStatus)
-                }
-              />
+              <SelectValue placeholder="Status..." />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">all</SelectItem>
-              {Object.values(GameMatchDtoStatus).map((status) => (
-                <SelectItem key={status} value={status}>
-                  {formatFilterLabel(status)}
+              {MATCH_STATUS_FILTER_OPTIONS.map((status) => (
+                <SelectItem key={status.value} value={status.value}>
+                  {status.label}
                 </SelectItem>
               ))}
             </SelectContent>
-          </Select> */}
+          </Select>
 
           {isMyTeam && (
             <Select
@@ -332,7 +353,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             </Select>
           )}
 
-          {/* <Select
+          <Select
             value={filterInitiator}
             onValueChange={(value: InitiatorFilter_t) => {
               setPageIndex(0); // reset to first page on filter change
@@ -343,15 +364,13 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
               <SelectValue placeholder="Initiated by..." />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Any initiator</SelectItem>
-              <SelectItem value="initiated_by_team">
-                Initiated by this team
-              </SelectItem>
+              <SelectItem value="all">Any</SelectItem>
+              <SelectItem value="initiated_by_team">Initiated by</SelectItem>
               <SelectItem value="not_initiated_by_team">
-                Initiated by opponent
+                Not initiated by
               </SelectItem>
             </SelectContent>
-          </Select> */}
+          </Select>
 
           <div>
             {" "}
@@ -384,31 +403,27 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
           ref={tableContainerRef}
           className="w-full overflow-x-auto"
         >
-          {
-            // switch to using filteredmatches instead of matchdata.content
-            //matchData?.content && matchData.content.length > 0 ? (
-            filteredMatches.length > 0 ? (
-              <table className="match-history-table">
-                <tbody>
-                  {filteredMatches.map((match: GameMatchDto) => (
-                    <MatchHistoryCard
-                      key={match.uuid}
-                      match={match}
-                      thisTeamUuid={teamUuid}
-                      isMyTeam={isMyTeam}
-                    />
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <div className="flex flex-col justify-center gap-2 py-4">
-                <CitrusIcon className="text-4xl mx-auto text-primary" />
-                <p className="text-muted-foreground text-center">
-                  No Matches Found!
-                </p>
-              </div>
-            )
-          }
+          {matchData?.content && matchData.content.length > 0 ? (
+            <table className="match-history-table">
+              <tbody>
+                {matchData.content.map((match: GameMatchDto) => (
+                  <MatchHistoryCard
+                    key={match.uuid}
+                    match={match}
+                    thisTeamUuid={teamUuid}
+                    isMyTeam={isMyTeam}
+                  />
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <div className="flex flex-col justify-center gap-2 py-4">
+              <CitrusIcon className="text-4xl mx-auto text-primary" />
+              <p className="text-muted-foreground text-center">
+                No Matches Found!
+              </p>
+            </div>
+          )}
         </div>
       )}
 

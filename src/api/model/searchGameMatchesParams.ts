@@ -10,7 +10,7 @@ import type { SearchGameMatchesMatchStatus } from "./searchGameMatchesMatchStatu
 export type SearchGameMatchesParams = {
   competitionSlug: string;
   teamUuid?: string;
-  opponentTeamUUID?: string;
+  opponentTeamName?: string;
   teamWin?: string;
   initiatingTeamUuid?: string;
   notInitiatingTeamUuid?: string;
