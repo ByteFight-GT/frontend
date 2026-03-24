@@ -16,7 +16,7 @@ A match can be won in any of the following ways:
 
 2. **Collision Resolution**: If both agents attempt to occupy the same cell and a collision occurs, the game resolves the interaction according to the collision rules described later. If you win the collision resolution, your opponent’s agent is destroyed and you win the match.
 
-3. **Hill Dominance**: If you control more than 75% of all Hills on the map, your agent synchronizes the region with your home universe, forcing all opposing signals out of the domain. You win the match.
+3. **Hill Dominance**: If you control equal to or more than 75% of all Hills on the map, your agent synchronizes the region with your home universe, forcing all opposing signals out of the domain. You win the match.
 
 ## Game Overview
 
