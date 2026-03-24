@@ -16,7 +16,7 @@ A match can be won in any of the following ways:
 
 2. **Collision Resolution**: If both agents attempt to occupy the same cell and a collision occurs, the game resolves the interaction according to the collision rules described later. If you win the collision resolution, your opponent’s agent is destroyed and you win the match.
 
-3. **Hill Dominance**: If you control more than 75% of all Hills on the map, your agent synchronizes the region with your home universe, forcing all opposing signals out of the domain. You win the match.
+3. **Hill Dominance**: If you control equal to or more than 75% of all Hills on the map, your agent synchronizes the region with your home universe, forcing all opposing signals out of the domain. You win the match.
 
 ## Game Overview
 
@@ -74,7 +74,7 @@ Paint can stack up to 4 layers.
 ### Beacons
 
 A cell may contain one beacon.
-Beacons act as teleport anchors and count as controlled cells.
+Beacons act as teleport anchors.
 Only one player's beacon may occupy a cell.
 
 ![Blue beacon example](/compete-images/blue_beacon.png)
@@ -103,8 +103,6 @@ Powerups:
 
 A cell is controlled by a player if:
 The cell contains paint from that player
-OR
-The cell contains a beacon placed by that player
 Control is used for:
 
 - Hill capture
@@ -155,7 +153,9 @@ When performing Action.Paint:
 
 - You cannot paint a cell that contains opponent paint.
 
-- You cannot paint a cell containing a beacon.
+- You cannot paint on top of your own beacon.
+
+- You may paint on top of an opponent beacon.
 
 ### Paint Layers
 
@@ -203,37 +203,50 @@ Each controlled hill increases:
 
 ## Beacons
 
-Beacons act as control anchors and teleportation points.
+Beacons act as teleportation points.
 
 ### Deploying Beacons
 
 A beacon can only be deployed if:
 
-- 7 of the 9 cells in a 3×3 grid centered on the player are painted by that player
+- At least 2/3 (rounded up) of the non-wall cells in a 3×3 grid centered on the player are controlled by that player
 
-- Beacons do not count as painted cells
+- The tile where the beacon is created is already painted by that player or is neutral
 
-Beacons can not be destroyed in any other way then teleporting from another beacon to that beacon.
+Beacon deployment can target your current tile, including a tile containing an opponent beacon.
 
 When deploying a beacon:
 
-- The 1 layer of the player's paint in the entire 3×3 paint region is consumed
+- One layer of your paint in the entire 3×3 area is consumed from your controlled tiles used for beacon construction
 
-- The beacon is placed at the player's position
+- If no opponent beacon exists on your tile, your beacon is placed at your position
 
-- Any opponent paint in the 3x3 region is increased by 1
+- The tile underneath a newly created beacon is painted to 0.5 times the number of tiles used to construct that beacon
+
+- If an opponent beacon is already on your tile, both beacons are removed (your beacon is not placed)
 
 ### Beacon Teleportation
 
-If a player is standing on one of their own beacons, they may teleport to another beacon they own.
+If a player is standing on one of their own beacons, they may teleport to any beacon they own, including the one they are currently standing on.
 
 Effects:
 
-- The destination beacon is consumed
-
-- One layer paint is left behind after the beacon is consumed.
-
 - Teleportation replaces normal movement
+
+
+- Every time a beacon is used, paint underneath that beacon is decremented by 1
+
+- If a beacon is used while the paint underneath it is neutral or opponent-colored, that beacon collapses
+
+- After beacon travel, move-cost scaling resets as though you just took your first move (your next move costs 10 stamina)
+
+- Beacons do not contribute to cell control
+
+### Destroying Beacons
+Beacons can be destroyed by:
+- painting 2/3 of the squares in a 3x3 box (just like when placing a beacon) and then placing a beacon on top of the opponent beacon. This destroys both beacons (your beacon is not placed there)
+- paint under a beacon goes to 1 and the opponent teleports to the beacon, destroying it. Every time an opponent transports to a beacon, the paint underneath is decreased by 1. So if this paint was at 2, teleporting once would lead to 1 and teleporting another time would destroy the beacon. 
+- The opponent can erase the paint underneath the beacon forcing the beacon to be destroyed after one teleport
 
 ## Actions
 
@@ -267,7 +280,7 @@ You may spend additional stamina to erase paint.
 
 Cost:
 
-50 stamina
+40 stamina
 
 Effect:
 
@@ -277,11 +290,13 @@ Effect:
 
 If standing on your own beacon:
 
-You may teleport to another beacon you own.
+You may teleport to any beacon you own, including the one you are currently standing on.
 
 Effects:
 
-- The destination beacon is destroyed as mentioned before.
+- Teleportation follows the beacon durability and collapse rules described in Beacon Teleportation.
+
+- After beacon travel, move-cost scaling resets as though you just took your first move (your next move costs 10 stamina).
 
 #### Multiple Moves
 
@@ -298,15 +313,18 @@ Each additional move costs increasing stamina:
 - etc.
 
 Here are a few examples. 
-- If you use Beacon Step in your first step and teleport and then use Erase, Erase would cost 60 stamina.
-- If you use an Erase Step (using 50 stamina) and then use another Erase Step, the second Erase Step would cost 60 stamina, in total costing 110 stamina.
-- If you use a Regular Step and then another Regular step and then a Beacon Step, the first Regular Step would cost 0 stamina, the second would cost 10 stamina, and the Beacons step would cost 20 stamina for a total of 30 stamina used.
+- If you use Beacon Step in your first step and teleport and then use Erase, Erase would cost 50 stamina (40 erase + 10 second-move cost).
+- If you use an Erase Step (using 40 stamina) and then use another Erase Step, the second Erase Step would cost 50 stamina, in total costing 90 stamina.
+- If you use a Regular Step and then another Regular Step and then a Beacon Step, the first Regular Step would cost 0 stamina, the second would cost 10 stamina, and the Beacon Step would cost 20 stamina for a total of 30 stamina used.
+- If you use a Regular Step, then a second Regular Step, then a third Regular Step, then a Beacon Step, then another Regular Step, costs are 0 + 10 + 20 + 30 + 10 = 70 stamina.
 
 ### Paint Action
 
 When playing `Action.Paint`:
 
 - Paint a cell at manhattan distance 1 (you cannot paint on top of yourself!)
+
+- You cannot paint on top of your own beacon, but you can paint on top of an opponent beacon
 
 - Max 4 layers
 
@@ -370,7 +388,7 @@ After 1000 turns (500 rounds) the game enters Sudden Death.
 
 During sudden death:
 
-Every 100 moves, the base stamina regeneration decreases by 1. This can cause base stamina regeneration to become negative, but cannot cause overall stamina regeneration to become negative (overall stamina regeneration is constrained to be at least 0.)
+Every 100 rounds, the base stamina regeneration decreases by 3. This can cause base stamina regeneration to become negative, but cannot cause overall stamina regeneration to become negative (overall stamina regeneration is constrained to be at least 0.)
 
 ## Tiebreakers
 
@@ -383,3 +401,32 @@ The winner is determined using the following metrics, in order:
 2. Number of Cells Controlled
 
 3. Remaining Compute Time
+
+
+# Mid-Season Balance Changes
+## Beacon rework:
+- Beacons require 2/3rds (rounded up) of the non-wall cells  available surrounding a player in a 3x3 area to be controlled, not a flat 7 cells. The tile on which you create a beacon still needs to be of your own color or neutral. All controlled tiles in a 3x3 will still be sacrificed.
+- When creating (not destroying) a beacon,  the tile underneath is painted 0.5 times the number of tiles used to construct the beacon.
+- Placing beacons no longer increments opponent paint.
+- Moving through beacons resets your move total to as if you had just taken your first move (after moving through a beacon, your next move will cost 10 stamina). So if you played move -> move (10 stamina) -> move (20) -> beacon step (30) -> move (10). Hence 70 stamina for 5 moves 
+- Beacons no longer contribute to controlling squares.
+- Beacons no longer immediately collapse when used. Instead, every single time you use a beacon, the paint value underneath it decrements by 1. If you ever use a beacon and the paint underneath it is neutral or colored by an opponent, it will collapse.
+- Opponent beacons can be destroyed by placing another beacon on top of it, canceling out both. Same rules apply as beacon creation. Placing your own beacon only removes the opponent beacon and does not place your own beacon there. To place your own beacon, you need to paint again and place the beacon again.
+- You cannot paint on top of your own beacons, only erase on top of it. Your opponent can erase and paint on top of your beacon.
+- You can teleport to the beacon you are currently standing on.
+
+## Constant changes
+- Stamina regen decay increment 1 per 100 rounds -> 3 per 100 rounds
+- Erase step cost (50 -> 40)
+
+## Functions changes to look at:
+- CellState.owner_parity (no longer checks for beacon)
+- CellState.clear_beacon (no longer leaves behind paint when cleared)
+- CellState.paint (no checks for beacon)
+- CellState.weaken_opponent (no longer checks for beacon)
+- CellState.erase (no longer checks)
+- Board (moves_this_turn is now the class variable self.moves_this_turn instead of being scoped to execute_move. It is still used in _execute_move to calculate extra turn cost, but is now reset in end_turn to 0, and at the end of beacon_travel to 1. It is also copied in get_copy).
+- Board._place_beacon (implements all balance changes from above)
+- Board._execute_move (implementing beacon travel mechanics)
+- GameConstants
+- Note: PlayerBoard may no longer be up to date given the above changes
