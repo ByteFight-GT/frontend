@@ -247,7 +247,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
         <div className="md:flex-1 md:w-fit w-full flex-grow flex items-center gap-1.5">
           <Input
             placeholder="Opponent..."
-            className="h-8 min-w-[10rem] md:min-w-[12rem] text-xs"
+            className="h-8 min-w-[9rem] text-xs"
             value={_filterOtherTeamInputValue}
             onChange={(e) => _setFilterOtherTeamInputValue(e.target.value)}
             onKeyDown={(e) => {
