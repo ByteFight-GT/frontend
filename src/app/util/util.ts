@@ -153,3 +153,18 @@ export function getQueueStatusKey(
       return "UNKNOWN";
   }
 }
+
+
+export function downloadStringData(data: string, filename: string) {
+  const blob = new Blob([data], {
+    type: "application/json",
+  });
+  const downloadLink = document.createElement("a");
+  const downloadUrl = URL.createObjectURL(blob);
+  downloadLink.href = downloadUrl;
+  downloadLink.download = filename;
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  document.body.removeChild(downloadLink);
+  URL.revokeObjectURL(downloadUrl);
+};
