@@ -1,9 +1,12 @@
+import React from 'react';
 import { getGameMatchByUuid, getPublicGameMatchFile } from '@/api/bytefight';
 import { ApiError } from '@/app/types/api-error';
 import { notFound } from 'next/navigation';
-import React from 'react';
 import { MatchPageWrapper } from './components/MatchPageWrapper';
 import { GameMatchDto } from '@/api/model';
+import './page.css';
+import { GamePGN } from '@/gamerenderer/types';
+import { buildMapInfoFromPGN } from '@/app/util/util';
 
 type MatchPageProps = {
   params: Promise<{
@@ -41,10 +44,21 @@ export default async function MatchPage({ params }: MatchPageProps) {
     throw err; // should go to error.tsx
   }
 
+  // try parsing and error if the pgn is invalid
+  let gamePGNParsed: GamePGN;
+  try {
+    gamePGNParsed = JSON.parse(gamePGN);
+  } catch {
+    throw new Error("Invalid game PGN format!");
+  }
+
   return (
     <MatchPageWrapper
-    gamePGN={gamePGN}
+    gamePGN={gamePGNParsed}
+    mapData={buildMapInfoFromPGN(gamePGNParsed)}
     teamBlueName={matchMetadata.teamAName}
-    teamGreenName={matchMetadata.teamBName} />
+    teamBlueUuid={matchMetadata.teamAUuid}
+    teamGreenName={matchMetadata.teamBName}
+    teamGreenUuid={matchMetadata.teamBUuid} />
   )
 }
