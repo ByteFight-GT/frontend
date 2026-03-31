@@ -37,13 +37,17 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
     if (!data) {
       return [];
     }
-    if (props.searchTeamName.trim() === "") {
-      return data;
-    }
-
-    return data.filter((team) =>
+    const filteredData =
+      props.searchTeamName.trim() === ""
+        ? data
+        : data.filter((team) =>
       team.teamName.toLowerCase().includes(props.searchTeamName.toLowerCase()),
-    );
+          );
+
+    return filteredData.map((team) => ({
+      ...team,
+      glicko: -(team.glicko),
+    }));
   }, [data, props.searchTeamName]);
 
   const myTeamIdx = React.useMemo(() => {
