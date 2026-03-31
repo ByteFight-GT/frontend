@@ -4,12 +4,13 @@
   width: 100%;
   gap: 1rem;
   padding: 1rem;
-  background-color: red;
 }
 
-.GameWindow-container {
+.GameWindow {
+  flex-grow: 1;
   display: flex;
   flex-direction: column;
+  position: relative;
   gap: 1rem;
 }
 
@@ -17,10 +18,11 @@
 /* --- DESKTOP (min-width: 1025px) --- */
 @media (min-width: 1025px) {
   .MatchPageMain {
-    flex-direction: row;
+    flex-direction: grid;
+    grid-template-columns: 3fr 2fr;
   }
 
-  .GameWindow-container {
+  .GameWindow {
     flex: 1;
     min-width: 0; /* allow flex child to shrink below content size */
   }
@@ -39,7 +41,7 @@
     min-height: 100vh;
   }
 
-  .GameWindow-container {
+  .GameWindow{
     width: 100%;
     flex: 1;
   }

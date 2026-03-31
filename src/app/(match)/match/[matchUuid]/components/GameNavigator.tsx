@@ -1,4 +1,6 @@
 import React from 'react'
+import './GameNavigator.css';
+
 import { Button } from '@/components/ui/button';
 import { ButtonGroup } from '@/components/ui/button-group';
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from 'lucide-react';
@@ -11,6 +13,7 @@ const speeds = [
 	{ label: "2x", value: 2 },
 	{ label: "4x", value: 4 },
 	{ label: "8x", value: 8 },
+  { label: "16x", value: 16 },
 ];
 
 export const GameNavigator = () => {
