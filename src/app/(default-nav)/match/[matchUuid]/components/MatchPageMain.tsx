@@ -1,21 +1,19 @@
 "use client";
 
 import React from 'react';
-import { SidePanelMain } from './SidePanelMain';
+import { SidePanelMain } from './sidepanel/SidePanelMain';
 import { GameWindow } from './GameWindow';
 import { useVisualizer } from '@/gamerenderer/useVisualizer';
 import { GamePGN, MapDataOptionalSpawnpts } from '@/gamerenderer/types';
+import { GameMatchDto } from '@/api/model';
 
-type MatchPageWrapperProps = {
+type MatchPageMainProps = {
   gamePGN: GamePGN;
+  matchMetadata: GameMatchDto;
   mapData: MapDataOptionalSpawnpts;
-  teamBlueName: string; // team A / 1
-  teamBlueUuid: string;
-  teamGreenName: string; // team B / 2
-  teamGreenUuid: string;
 };
 
-export const MatchPageWrapper = (props: MatchPageWrapperProps) => {
+export const MatchPageMain = (props: MatchPageMainProps) => {
 
   const { setVisualizerState } = useVisualizer();
 
@@ -27,13 +25,9 @@ export const MatchPageWrapper = (props: MatchPageWrapperProps) => {
   }, [props.gamePGN, props.mapData, setVisualizerState]);
 
   return (
-    <div className='MatchPageWrapper'>
+    <div className='MatchPageMain'>
       <GameWindow />
-      <SidePanelMain 
-      teamBlueName={props.teamBlueName} 
-      teamBlueUuid={props.teamBlueUuid}
-      teamGreenName={props.teamGreenName} 
-      teamGreenUuid={props.teamGreenUuid} />
+      <SidePanelMain gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
     </div>
   );
 };

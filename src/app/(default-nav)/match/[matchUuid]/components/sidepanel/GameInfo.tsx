@@ -48,11 +48,17 @@ export const GameInfo = () => {
 	}, [maxTimePerBot, subscribeToGameOrFrameChanges]);
 
 	return (
-		<div className='game-info-container'>
+		<div className='GameInfo'>
+
+			<GameInfoRow
+			label='TERRITORY'
+			icon={<Image src="/sprites/territory.png" alt="territory" width={96} height={96} />}
+			blueVal={renderedState?.p1_territory ?? '-'}
+			greenVal={renderedState?.p2_territory ?? '-'} />
 
 			<GameInfoRow
 			label='STAMINA'
-			icon={<Image src="/sprites/stamina.png" alt="*" width={48} height={48} />}
+			icon={<Image src="/sprites/stamina.png" alt="stamina" width={64} height={64} />}
 			blueVal={renderedState?.p1_stamina ?? '-'}
 			greenVal={renderedState?.p2_stamina ?? '-'}
 			blueFillProportion={
@@ -70,19 +76,13 @@ export const GameInfo = () => {
 
 			<GameInfoRow
 			label='MAX STAMINA'
-			icon={<Image src="/sprites/max_stamina.png" alt="*" width={48} height={48} />}
+			icon={<Image src="/sprites/max_stamina.png" alt="max stamina" width={64} height={64} />}
 			blueVal={renderedState?.p1_max_stamina ?? '-'}
 			greenVal={renderedState?.p2_max_stamina ?? '-'} />
 
 			<GameInfoRow
-			label='TERRITORY'
-			icon={<Image src="/sprites/territory.png" alt="*" width={48} height={48} />}
-			blueVal={renderedState?.p1_territory ?? '-'}
-			greenVal={renderedState?.p2_territory ?? '-'} />
-
-			<GameInfoRow
 			label='TIME'
-			icon={<Image src="/sprites/time.png" alt="*" width={48} height={48} />}
+			icon={<Image src="/sprites/time.png" alt="time" width={64} height={64} />}
 			blueVal={renderedState?.p1_time_left?.toFixed(2) ?? '-'}
 			greenVal={renderedState?.p2_time_left?.toFixed(2) ?? '-'}
 			blueFillProportion={

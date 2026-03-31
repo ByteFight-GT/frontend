@@ -1,0 +1,22 @@
+{
+  "uuid": "f3d49d0b-e1e1-462c-a655-ee079f95b0f6",
+  "competitionSlug": "bf2026",
+  "teamAName": "nosindawoo",
+  "teamBName": "French Fries",
+  "teamAUuid": "7dd30efc-fe7f-4905-bcd6-6811b287259d",
+  "teamBUuid": "80c32467-f6c5-4667-97e6-ba1d69c6e5f2",
+  "submissionAName": "bot_3.zip",
+  "submissionBName": "Silly_Wilted_Cilantro.zip",
+  "matchSettings": {
+    "map": null
+  },
+  "status": "team_b_win",
+  "reason": "scrimmage",
+  "scheduledAt": "2026-03-31T04:13:44.663079Z",
+  "startedAt": "2026-03-31T04:13:45.175579Z",
+  "finishedAt": "2026-03-31T04:13:56.472762Z",
+  "timestampsDto": {
+    "createdAt": "2026-03-31T04:13:44.661846Z",
+    "updatedAt": "2026-03-31T04:13:56.477242Z"
+  }
+}

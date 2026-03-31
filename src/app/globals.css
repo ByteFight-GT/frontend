@@ -72,6 +72,9 @@
     --sponsor-challenger-tier: 343 78% 53%;  
     --sponsor-champion-tier: 316 99% 61%;
     --sponsor-legend-tier: 41 100% 61%;
+
+    --team-green-color: 130 100% 60%;
+    --team-blue-color: 210 100% 60%;
   }
 }
 

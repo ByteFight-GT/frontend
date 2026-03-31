@@ -1,6 +1,50 @@
+.MatchPageMain {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: red;
+}
+
 .GameWindow-container {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  width: 100%;
+  gap: 1rem;
+}
+
+
+/* --- DESKTOP (min-width: 1025px) --- */
+@media (min-width: 1025px) {
+  .MatchPageMain {
+    flex-direction: row;
+  }
+
+  .GameWindow-container {
+    flex: 1;
+    min-width: 0; /* allow flex child to shrink below content size */
+  }
+
+  .SidePanelMain {
+    width: 350px;
+    flex-shrink: 0;
+  }
+}
+
+/* --- TABLET/MOBILE (max-width: 1024px) --- */
+@media (max-width: 1024px) {
+  .MatchPageMain {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .GameWindow-container {
+    width: 100%;
+    flex: 1;
+  }
+
+  .SidePanelMain {
+    width: 100%;
+  }
 }

@@ -2,7 +2,7 @@ import React from 'react';
 import { getGameMatchByUuid, getPublicGameMatchFile } from '@/api/bytefight';
 import { ApiError } from '@/app/types/api-error';
 import { notFound } from 'next/navigation';
-import { MatchPageWrapper } from './components/MatchPageWrapper';
+import { MatchPageMainWithProvider } from './components/MatchPageMainWithProvider';
 import { GameMatchDto } from '@/api/model';
 import './page.css';
 import { GamePGN } from '@/gamerenderer/types';
@@ -23,6 +23,7 @@ const COMPETITION_SLUG = "bf2026";
 
 
 export default async function MatchPage({ params }: MatchPageProps) {
+  /*
   const { matchUuid } = await params;
 
   // fetching match data
@@ -51,14 +52,29 @@ export default async function MatchPage({ params }: MatchPageProps) {
   } catch {
     throw new Error("Invalid game PGN format!");
   }
+  */
+ const { gamePGNParsed, matchMetadata } = await TEMP_getData();
 
   return (
-    <MatchPageWrapper
+    <MatchPageMainWithProvider
     gamePGN={gamePGNParsed}
-    mapData={buildMapInfoFromPGN(gamePGNParsed)}
-    teamBlueName={matchMetadata.teamAName}
-    teamBlueUuid={matchMetadata.teamAUuid}
-    teamGreenName={matchMetadata.teamBName}
-    teamGreenUuid={matchMetadata.teamBUuid} />
-  )
+    matchMetadata={matchMetadata}
+    mapData={buildMapInfoFromPGN(gamePGNParsed)} />
+  );
+}
+
+
+// just for local testing!
+async function TEMP_getData(): Promise<{
+  gamePGNParsed: GamePGN;
+  matchMetadata: GameMatchDto;
+}> {
+  const gamePGNParsed = (await import("./TEMP_GAMEPGN.json")).default as unknown as GamePGN;
+  const matchMetadata = (await import("./TEMP_MATCHMETADATA.json")).default as unknown as GameMatchDto;
+
+  console.log("TEMP DATA LOADED", { gamePGNParsed, matchMetadata });
+  return {
+    gamePGNParsed,
+    matchMetadata
+  }
 }

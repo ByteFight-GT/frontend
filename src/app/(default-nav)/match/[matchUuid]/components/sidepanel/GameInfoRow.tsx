@@ -1,7 +1,7 @@
 "use client";
 
-import { FilledBar } from '@/components';
 import React from 'react';
+import { FilledBar } from '@/components/FilledBar';
 
 type GameInfoRowProps = {
   icon: React.ReactNode;
