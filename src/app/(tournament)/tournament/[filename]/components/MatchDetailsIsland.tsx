@@ -80,7 +80,7 @@ export const MatchDetailsIsland = () => {
         {currentlyViewedMatch ? (
           <>
             <div className="mdi-score-row">
-              <span className="ellipsis font-bold text-[hsl(var(--team-blue-color))]">
+              <span className="ellipsis font-bold text-center lg:text-left text-[hsl(var(--team-blue-color))]">
                 {currentlyViewedMatch.teamOneName ?? "BYE"}
               </span>
 
@@ -88,13 +88,13 @@ export const MatchDetailsIsland = () => {
                 {displayedTeam1Wins} - {displayedTeam2Wins}
               </span>
 
-              <span className="ellipsis font-bold text-right text-[hsl(var(--team-green-color))]">
+              <span className="ellipsis font-bold text-center lg:text-right text-[hsl(var(--team-green-color))]">
                 {currentlyViewedMatch.teamTwoName ?? "BYE"}
               </span>
             </div>
 
 
-            <div className="flex gap-4 mt-4">
+            <div className="flex flex-wrap gap-4 mt-4 w-full">
               {Array.from({ length: numGameSlotsToShow }, (_, i) => (
                 <MatchGameSlot
                   key={i + 1}

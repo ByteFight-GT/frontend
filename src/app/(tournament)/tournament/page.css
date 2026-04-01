@@ -101,6 +101,35 @@ body {
   background: hsl(var(--themecolor) / 0.6);
   backdrop-filter: blur(2px);
 }
+@media (max-width: 768px) {
+  .tournament-menubar {
+    flex-direction: column;
+  }
+  .tournament-title {
+    text-align: center;
+  }
+}
+.tournament-menubar-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tournament-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+/* the thing that lets us switch between viewing upper/lower bracket */
+.bracket-tabs-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
 
 .mdi-island {
   position: absolute;
@@ -159,6 +188,12 @@ body {
   align-items: center;
   gap: 1rem;
 }
+@media (max-width: 1024px) {
+  .mdi-score-row {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+}
 
 .mdi-score-value {
   background-color: hsl(var(--primary));
@@ -189,7 +224,7 @@ body {
   background-color: hsl(var(--background));
   border-radius: var(--radius2);
   border: 1px solid hsl(var(--border));
-  padding: 0 1rem;
+  padding: 0 0.5rem;
   font-size: 2rem;
   font-weight: bold;
   text-align: left;
@@ -215,29 +250,6 @@ body {
   background-color: hsl(var(--muted) / 0.1);
 }
 
-
-.tournament-menubar-info {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.tournament-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: hsl(var(--foreground));
-}
-
-
-/* the thing that lets us switch between viewing upper/lower bracket */
-.bracket-tabs-container {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-}
 
 .tournament-team-name-holder {
   display: flex;

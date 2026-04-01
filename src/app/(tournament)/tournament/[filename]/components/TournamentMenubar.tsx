@@ -41,8 +41,6 @@ export const TournamentMenubar = () => {
         <span className='tournament-title mr-2'>{tournament.name}</span>
       </div>
 
-      <div className='vert-divider' />
-
       <div className="bracket-tabs-container">
         <Button
         size='sm'
