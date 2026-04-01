@@ -13,10 +13,11 @@ export const MatchDetailsIsland = () => {
     currentlyViewedMatch,
     getUnveiledGameCount,
     setUnveiledGameCount,
+    isMatchDetailsExpanded,
+    setIsMatchDetailsExpanded,
   } = useBracket();
-  const [isExpanded, setIsExpanded] = React.useState(true);
   const { getCollapseProps, getToggleProps } = useCollapse({
-    isExpanded,
+    isExpanded: isMatchDetailsExpanded,
     duration: 100,
   });
 
@@ -68,11 +69,11 @@ export const MatchDetailsIsland = () => {
           type="button"
           {...getToggleProps({
             className: "mdi-toggle",
-            onClick: () => setIsExpanded((prev) => !prev),
+            onClick: () => setIsMatchDetailsExpanded((prev) => !prev),
           })}
-          aria-label={isExpanded ? "Collapse match details" : "Expand match details"}
+          aria-label={isMatchDetailsExpanded ? "Collapse match details" : "Expand match details"}
         >
-          <ChevronDownIcon className={`mdi-chevron ${isExpanded ? "is-expanded" : ""}`} />
+          <ChevronDownIcon className={`mdi-chevron ${isMatchDetailsExpanded ? "is-expanded" : ""}`} />
         </button>
       </div>
 
@@ -80,7 +81,7 @@ export const MatchDetailsIsland = () => {
         {currentlyViewedMatch ? (
           <>
             <div className="mdi-score-row">
-              <span className="ellipsis font-bold text-[hsl(var(--team-blue-color))]">
+              <span className="ellipsis font-bold text-center lg:text-left text-[hsl(var(--team-blue-color))]">
                 {currentlyViewedMatch.teamOneName ?? "BYE"}
               </span>
 
@@ -88,13 +89,13 @@ export const MatchDetailsIsland = () => {
                 {displayedTeam1Wins} - {displayedTeam2Wins}
               </span>
 
-              <span className="ellipsis font-bold text-right text-[hsl(var(--team-green-color))]">
+              <span className="ellipsis font-bold text-center lg:text-right text-[hsl(var(--team-green-color))]">
                 {currentlyViewedMatch.teamTwoName ?? "BYE"}
               </span>
             </div>
 
 
-            <div className="flex gap-4 mt-4">
+            <div className="flex flex-wrap md:flex-nowrap gap-4 mt-4 w-full">
               {Array.from({ length: numGameSlotsToShow }, (_, i) => (
                 <MatchGameSlot
                   key={i + 1}
