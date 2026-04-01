@@ -44,10 +44,12 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
       team.teamName.toLowerCase().includes(props.searchTeamName.toLowerCase()),
           );
 
-    return filteredData.map((team) => ({
-      ...team,
-      glicko: -(team.glicko),
-    }));
+    return filteredData
+      .map((team) => ({
+        ...team,
+        glicko: -team.glicko,
+      }))
+      .sort((a, b) => b.glicko - a.glicko);
   }, [data, props.searchTeamName]);
 
   const myTeamIdx = React.useMemo(() => {

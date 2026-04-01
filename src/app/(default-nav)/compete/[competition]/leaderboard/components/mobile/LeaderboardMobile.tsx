@@ -39,13 +39,19 @@ export const LeaderboardMobile = (props: LeaderboardMobileProps) => {
 		if (!data) {
 			return [];
 		}
-		if (props.searchTeamName.trim() === "") {
-			return data;
-		}
+		const filteredData =
+			props.searchTeamName.trim() === ""
+				? data
+				: data.filter((team) =>
+			team.teamName.toLowerCase().includes(props.searchTeamName.toLowerCase()),
+				);
 
-		return data.filter(team =>
-			team.teamName.toLowerCase().includes(props.searchTeamName.toLowerCase())
-		);
+		return filteredData
+			.map((team) => ({
+				...team,
+				glicko: -team.glicko,
+			}))
+			.sort((a, b) => b.glicko - a.glicko);
 	}, [data, props.searchTeamName]);
 
 	const myTeamIdx = React.useMemo(() => {
