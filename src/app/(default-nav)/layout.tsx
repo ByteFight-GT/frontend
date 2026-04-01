@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 import { ConnectionBanner } from "@/components/connection-banner";
 import Footer from "@/components/footer";
+import RickrollLinkRoulette from "@/components/rickroll-link-roulette";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
@@ -21,6 +22,7 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased flex min-h-screen flex-col">
+        <RickrollLinkRoulette />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
