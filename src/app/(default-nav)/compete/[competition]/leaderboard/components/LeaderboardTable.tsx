@@ -49,7 +49,11 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
         ...team,
         glicko: -team.glicko,
       }))
-      .sort((a, b) => b.glicko - a.glicko);
+      .sort((a, b) => b.glicko - a.glicko)
+      .map((team, index) => ({
+        ...team,
+        rank: index + 1,
+      }));
   }, [data, props.searchTeamName]);
 
   const myTeamIdx = React.useMemo(() => {
