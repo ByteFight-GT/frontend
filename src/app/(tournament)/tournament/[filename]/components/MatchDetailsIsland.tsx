@@ -3,9 +3,9 @@
 import React from 'react';
 import { useCollapse } from 'react-collapsed';
 import { ChevronDownIcon } from 'lucide-react';
-import { useBracket } from '../useBracket';
+import { useBracket } from '../../useBracket';
 import { MatchGameSlot } from './MatchGameSlot';
-import { calcScores } from '../utils';
+import { calcScores } from '../../utils';
 
 
 export const MatchDetailsIsland = () => {

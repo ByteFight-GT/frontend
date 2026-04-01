@@ -1,4 +1,4 @@
-import { TournamentData } from "../tournament/types";
+import { TournamentData } from "./tournament/types";
 
 /**
  * crawls all elements of raw.matches, and -1's from every roundIndex

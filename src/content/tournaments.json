@@ -1,0 +1,16 @@
+{
+  "bf2026": [
+    {
+      "name": "Midseason Tournament",
+      "date": "2026-03-20",
+      "prizes": "$100 Total Prizes",
+      "filename": "bf2026_midseason_tournament.json"
+    },
+    {
+      "name": "Final Tournament",
+      "date": "2026-04-03",
+      "prizes": "$2,000 Total Prizes",
+      "filename": null
+    }
+  ]
+}

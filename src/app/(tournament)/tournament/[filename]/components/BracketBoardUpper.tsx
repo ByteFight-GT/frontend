@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useBracketLayout } from '../useBracket';
+import { useBracketLayout } from '../../useBracket';
 import { LoadingBlock } from '@/components/loading-block';
 import MatchCard from './MatchCard';
 

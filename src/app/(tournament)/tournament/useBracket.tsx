@@ -11,18 +11,6 @@ import {
   readPersistedUncoveredMatchIds,
 } from "./TournamentViewState";
 
-import _TOURNAMENT_DATA from "../data/postprocessed_bf2026_midseason_tournament_full.json";
-const TOURNAMENT_DATA = _TOURNAMENT_DATA as TournamentData;
-
-
-// all r0 matches in upper bracket start off with teams visible
-const DEFAULT_VISIBLE_MATCHES: UncoveredMatchProgress = TOURNAMENT_DATA.matches.reduce((acc, match) => {
-  if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
-    acc[match.matchId] = 0;
-  }
-  return acc;
-}, {});
-
 
 // Static bracket layout data - rarely changes
 export type BracketLayoutContextValue = {
@@ -64,10 +52,25 @@ const BracketLayoutContext = React.createContext<BracketLayoutContextValue | und
 const BracketGameStateContext = React.createContext<BracketGameStateContextValue | undefined>(undefined);
 const BracketUIContext = React.createContext<BracketUIContextValue | undefined>(undefined);
 
-export function BracketProvider(props: {children: React.ReactNode}) {
+type BracketProviderProps = {
+  children: React.ReactNode;
+  tournamentData: TournamentData;
+};
+
+export function BracketProvider(props: BracketProviderProps) {
+  const defaultVisibleMatches = React.useMemo<UncoveredMatchProgress>(() => {
+    return props.tournamentData.matches.reduce((acc, match) => {
+      if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
+        acc[match.matchId] = 0;
+      }
+
+      return acc;
+    }, {} as UncoveredMatchProgress);
+  }, [props.tournamentData.matches]);
+
   const uncoveredMatchIdsStorageKey = React.useMemo(
-    () => getUncoveredMatchIdsStorageKey(TOURNAMENT_DATA.tournament.uuid),
-    []
+    () => getUncoveredMatchIdsStorageKey(props.tournamentData.tournament.uuid),
+    [props.tournamentData.tournament.uuid]
   );
 
   const bracketManagerRef = React.useRef<BracketManager>(null);
@@ -93,11 +96,9 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     lowerBracketBoundingBox
   ]);
 
-  // midseason 2026: for now we are just gonna statically put the tournament
-  // data directly on the frontend lol.
   React.useEffect(() => {
 
-    bracketManagerRef.current = new BracketManager(TOURNAMENT_DATA.matches);
+    bracketManagerRef.current = new BracketManager(props.tournamentData.matches);
 
     const upperPositions = getMatchCardPositions(bracketManagerRef.current.upperBracket);
     setUpperBracketCardPositions(upperPositions);
@@ -108,14 +109,14 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     setUpperBracketBoundingBox(getMatchCardsBoundingBox(upperPositions));
     setLowerBracketBoundingBox(getMatchCardsBoundingBox(lowerPositions)
     )
-  }, []);
+  }, [props.tournamentData.matches]);
 
   // Memoize layout context - changes rarely, so components subscribed to this won't re-render often
   const layoutValue = React.useMemo<BracketLayoutContextValue>(() => ({
     bracketManagerRef,
     ready,
-    tournament: TOURNAMENT_DATA.tournament,
-    matches: TOURNAMENT_DATA.matches,
+    tournament: props.tournamentData.tournament,
+    matches: props.tournamentData.matches,
     upperBracketCardPositions,
     lowerBracketCardPositions,
     upperBracketBoundingBox,
@@ -126,6 +127,8 @@ export function BracketProvider(props: {children: React.ReactNode}) {
     lowerBracketCardPositions,
     upperBracketBoundingBox,
     lowerBracketBoundingBox,
+    props.tournamentData.matches,
+    props.tournamentData.tournament,
   ]);
 
   // ===== UI state (hover, current selection) =====
@@ -146,10 +149,18 @@ export function BracketProvider(props: {children: React.ReactNode}) {
   const [uncoveredMatchIds, setUncoveredMatchIds] = React.useState<UncoveredMatchProgress>(() => {
     const persisted = readPersistedUncoveredMatchIds(uncoveredMatchIdsStorageKey);
     return {
-      ...DEFAULT_VISIBLE_MATCHES,
+      ...defaultVisibleMatches,
       ...persisted,
     };
   });
+
+  React.useEffect(() => {
+    const persisted = readPersistedUncoveredMatchIds(uncoveredMatchIdsStorageKey);
+    setUncoveredMatchIds({
+      ...defaultVisibleMatches,
+      ...persisted,
+    });
+  }, [defaultVisibleMatches, uncoveredMatchIdsStorageKey]);
 
   React.useEffect(() => {
     persistUncoveredMatchIds(uncoveredMatchIdsStorageKey, uncoveredMatchIds);
@@ -157,11 +168,11 @@ export function BracketProvider(props: {children: React.ReactNode}) {
 
   const matchesById = React.useMemo(() => {
     const byId: Record<number, TournamentMatch> = {};
-    for (const match of TOURNAMENT_DATA.matches) {
+    for (const match of props.tournamentData.matches) {
       byId[match.matchId] = match;
     }
     return byId;
-  }, []);
+  }, [props.tournamentData.matches]);
 
   const getMaxUnveiledGameCount = React.useCallback((matchId: number) => {
     const match = matchesById[matchId];
@@ -319,5 +330,3 @@ export function useBracketUI(): BracketUIContextValue {
 	}
 	return context;
 }
-
-export { TOURNAMENT_DATA as tournament_sample_data };

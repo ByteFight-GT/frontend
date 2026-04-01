@@ -1,0 +1,11 @@
+.TournamentCard {
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--secondary));
+  border-radius: var(--radius);
+  padding: 1rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
