@@ -43,6 +43,8 @@ export type BracketUIContextValue = {
   setHoveringTeamId: React.Dispatch<React.SetStateAction<string | null>>;
   currentlyViewedMatch: TournamentMatch[][number] | null;
   setCurrentlyViewedMatch: React.Dispatch<React.SetStateAction<TournamentMatch[][number] | null>>;
+  isMatchDetailsExpanded: boolean;
+  setIsMatchDetailsExpanded: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 // Backward-compatible composite type
@@ -135,6 +137,14 @@ export function BracketProvider(props: BracketProviderProps) {
   const [whichBracket, setWhichBracket] = React.useState<BracketUIContextValue["whichBracket"]>("upper");
   const [hoveringTeamId, setHoveringTeamId] = React.useState<string | null>(null);
   const [currentlyViewedMatch, setCurrentlyViewedMatch] = React.useState<TournamentMatch | null>(null);
+  const [isMatchDetailsExpanded, setIsMatchDetailsExpanded] = React.useState(true);
+
+  // Auto-expand match details when a new match is selected
+  React.useEffect(() => {
+    if (currentlyViewedMatch) {
+      setIsMatchDetailsExpanded(true);
+    }
+  }, [currentlyViewedMatch]);
 
   const uiValue = React.useMemo<BracketUIContextValue>(() => ({
     whichBracket,
@@ -143,7 +153,9 @@ export function BracketProvider(props: BracketProviderProps) {
     setHoveringTeamId,
     currentlyViewedMatch,
     setCurrentlyViewedMatch,
-  }), [whichBracket, hoveringTeamId, currentlyViewedMatch]);
+    isMatchDetailsExpanded,
+    setIsMatchDetailsExpanded,
+  }), [whichBracket, hoveringTeamId, currentlyViewedMatch, isMatchDetailsExpanded]);
 
   // ===== Game state (progress, uncovered matches) =====
   const [uncoveredMatchIds, setUncoveredMatchIds] = React.useState<UncoveredMatchProgress>(() => {

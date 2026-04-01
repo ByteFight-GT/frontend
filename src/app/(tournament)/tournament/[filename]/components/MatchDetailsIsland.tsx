@@ -13,10 +13,11 @@ export const MatchDetailsIsland = () => {
     currentlyViewedMatch,
     getUnveiledGameCount,
     setUnveiledGameCount,
+    isMatchDetailsExpanded,
+    setIsMatchDetailsExpanded,
   } = useBracket();
-  const [isExpanded, setIsExpanded] = React.useState(true);
   const { getCollapseProps, getToggleProps } = useCollapse({
-    isExpanded,
+    isExpanded: isMatchDetailsExpanded,
     duration: 100,
   });
 
@@ -68,11 +69,11 @@ export const MatchDetailsIsland = () => {
           type="button"
           {...getToggleProps({
             className: "mdi-toggle",
-            onClick: () => setIsExpanded((prev) => !prev),
+            onClick: () => setIsMatchDetailsExpanded((prev) => !prev),
           })}
-          aria-label={isExpanded ? "Collapse match details" : "Expand match details"}
+          aria-label={isMatchDetailsExpanded ? "Collapse match details" : "Expand match details"}
         >
-          <ChevronDownIcon className={`mdi-chevron ${isExpanded ? "is-expanded" : ""}`} />
+          <ChevronDownIcon className={`mdi-chevron ${isMatchDetailsExpanded ? "is-expanded" : ""}`} />
         </button>
       </div>
 
@@ -94,7 +95,7 @@ export const MatchDetailsIsland = () => {
             </div>
 
 
-            <div className="flex flex-wrap gap-4 mt-4 w-full">
+            <div className="flex flex-wrap md:flex-nowrap gap-4 mt-4 w-full">
               {Array.from({ length: numGameSlotsToShow }, (_, i) => (
                 <MatchGameSlot
                   key={i + 1}
