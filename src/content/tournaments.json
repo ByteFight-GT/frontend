@@ -3,14 +3,14 @@
     {
       "name": "Midseason Tournament",
       "date": "2026-03-20",
-      "fileName": "postprocessed_bf2026_midseason_tournament_full.json",
-      "available": true
+      "prizes": "$100 Total Prizes",
+      "filename": "bf2026_midseason_tournament.json"
     },
     {
       "name": "Final Tournament",
       "date": "2026-04-03",
-      "fileName": null,
-      "available": false
+      "prizes": "$2,000 Total Prizes",
+      "filename": null
     }
   ]
 }

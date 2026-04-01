@@ -1,26 +1,18 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { useCompetition } from "../components/CompetitionProvider";
-import tournamentsData from "@/content/tournaments.json";
 import { TournamentCard } from "./components/TournamentCard";
 
-type TournamentItem = {
-  name: string;
-  date: string;
-  fileName: string | null;
-  available: boolean;
-};
-
-type TournamentMap = Record<string, TournamentItem[]>;
+import TOURNAMENT_INDEX from "@/content/tournaments.json";
+import { CitrusIcon } from "lucide-react";
 
 export default function CompeteResults() {
 
-  //const competition = useCompetition();
-  //const competitionSlug = competition.slug;
-  const competitionSlug = "bf2026"; // TEMP
-  const tournaments = (tournamentsData as TournamentMap)[competitionSlug] ?? [];
+  const competition = useCompetition();
+  const competitionSlug = competition.slug;
+  const tournaments = TOURNAMENT_INDEX[competitionSlug] ?? [];
+
+  const availableTournaments = tournaments.filter(t => t.filename);
 
   return (
     <div>
@@ -30,18 +22,19 @@ export default function CompeteResults() {
         <Link href="../schedule"> schedule</Link> for details on upcoming tournaments.
       </p>
 
-      <div className="mt-6 space-y-4">
-        {tournaments.length === 0 ? (
-          <p className="text-muted-foreground">No tournament results are listed yet.</p>
+      <br />
+
+      <div className="space-y-4">
+        {availableTournaments.length === 0? (
+          <div className="flex flex-col justify-center gap-2 py-4">
+            <CitrusIcon className="text-4xl mx-auto text-primary" />
+            <p className="text-muted-foreground text-center">
+              No tournament results listed yet!
+            </p>
+          </div>
         ) : (
-          tournaments.map((tournament) => (
-            <TournamentCard
-              key={tournament.name}
-              name={tournament.name}
-              dateString={tournament.date}
-              tournamentId={tournament.fileName ?? tournament.name}
-              available={tournament.available}
-            />
+          availableTournaments.map(tournament => (
+            <TournamentCard key={tournament.name} {...tournament} />
           ))
         )}
       </div>

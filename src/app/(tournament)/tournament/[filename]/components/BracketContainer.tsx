@@ -5,7 +5,7 @@ import React from 'react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { UpperBracketBoard } from './BracketBoardUpper';
 import { LowerBracketBoard } from './BracketBoardLower';
-import { useBracketUI } from '../useBracket';
+import { useBracketUI } from '../../useBracket';
 import { TournamentMenubar } from './TournamentMenubar';
 import { MatchDetailsIsland } from './MatchDetailsIsland';
 import { GrandFinalBoard } from './GrandFinalBoard';

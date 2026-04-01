@@ -1,10 +1,10 @@
-import type { TournamentMatch } from "../types";
+import type { TournamentMatch } from "../../types";
 import MatchCardExtra from "./MatchCardExtra";
 import { TeamNameHolder } from "./TeamNameHolder";
 import React from "react";
 import { toast } from "sonner";
-import { useBracketGameState, useBracketLayout, useBracketUI } from "../useBracket";
-import { calcScores } from "../utils";
+import { useBracketGameState, useBracketLayout, useBracketUI } from "../../useBracket";
+import { calcScores } from "../../utils";
 
 type MatchCardProps = {
   data: TournamentMatch;

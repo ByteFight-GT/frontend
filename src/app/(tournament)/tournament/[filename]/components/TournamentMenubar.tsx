@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useBracket, useBracketUI, useBracketGameState } from '../useBracket';
+import { useBracket, useBracketUI, useBracketGameState } from '../../useBracket';
 import { EyeClosedIcon, EyeIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 

@@ -2,31 +2,34 @@
 
 import React from 'react';
 import "./TournamentCard.css";
+import { Button } from '@/components/ui/button';
+import { ArrowRightIcon } from 'lucide-react';
+import Link from 'next/link';
 
 type TournamentCardProps = {
   name: string;
-  dateString: string;
-  tournamentId: string;
-  available: boolean;
-};
+  date: string;
+  prizes: string;
+  filename: string;
+}
 
 export const TournamentCard = (props: TournamentCardProps) => {
-  const formattedDate = new Date(props.dateString).toLocaleDateString();
+  const formattedDate = new Date(props.date).toLocaleDateString();
 
   return (
     <div className='TournamentCard'>
+
       <div>
-        <h2>{props.name}</h2>
-        <p>{formattedDate}</p>
+        <h2 className='text-xl font-bold'>{props.name}</h2>
+        <p className='text-sm font-semibold text-primary'>{props.prizes}</p>
+        <p className='text-sm text-muted-foreground'>{formattedDate}</p>
       </div>
 
-      <button
-        type='button'
-        className='TournamentCard-button'
-        disabled={!props.available}
-      >
-        Tournament Page
-      </button>
+      <Link href={`/tournament/${props.filename}`}>
+        <Button size="iconsm">
+          <ArrowRightIcon />
+        </Button>
+      </Link>
     </div>
   );
 };

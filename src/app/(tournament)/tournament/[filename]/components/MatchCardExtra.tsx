@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { TournamentMatch } from "../types";
+import { TournamentMatch } from "../../types";
 
 export default function MatchCardExtra(props: TournamentMatch) {
   return (

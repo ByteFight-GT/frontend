@@ -1,10 +1,10 @@
 "use client";
 
 import React from 'react';
-import { useBracketGameState, useBracketLayout } from '../useBracket';
-import MatchCard from './MatchCard';
-import { MATCH_CARD_WIDTH, ROUND_GAP } from '../BracketManager';
 import { LoadingBlock } from '@/components/loading-block';
+import { useBracketGameState, useBracketLayout } from '../../useBracket';
+import { MATCH_CARD_WIDTH, ROUND_GAP } from '../../BracketManager';
+import MatchCard from './MatchCard';
 
 export const GrandFinalBoard = () => {
   
