@@ -1,0 +1,260 @@
+body {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-image: url('/gamerenderer-bg.webp');
+  background-size: cover;
+}
+.tournament-window-container {
+  background-color: hsl(var(--themecolor));
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 10; /* should be under the navbar still */
+}
+
+.tournament-navbar-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.tournament-match-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  border: 1px solid hsl(var(--secondary-foreground));
+  border-radius: var(--radius2);
+  background-color: hsl(var(--background));
+  padding: 0 0.75rem;
+
+  width: 300px; /* TEMP: this is hardcoded in BracketManager.ts as well, should be unified */
+  height: 120px; /* TEMP, should be dynamic based on content and padding */
+
+  box-shadow: 0 0.25rem 2.5rem -0.5rem hsl(var(--complementary)/0.5);
+
+  cursor: pointer;
+  transition: border-color 0.1s;
+}
+.tournament-match-card:hover {
+  border-color: hsl(var(--foreground));
+}
+
+.tournament-match-card.is-selected,
+.tournament-match-card.is-selected:hover {
+  border-color: hsl(var(--primary));
+  border-width: 2px;
+}
+
+.tournament-match-card.has-byes {
+  border: 1px solid transparent;
+  cursor: default;
+}
+.tournament-match-card.has-byes > * {
+  opacity: 0.75;
+}
+.tournament-match-card.has-byes:hover {
+  border-color: hsl(var(--border));
+}
+
+.tournament-match-card.not-ready,
+.tournament-match-card.not-ready:hover {
+  border-color: hsl(var(--border));
+  cursor: default;
+}
+.tournament-match-card.not-ready > * {
+  opacity: 0.5;
+}
+
+
+
+
+.tournament-team-name-holder {
+  font-size: 1.3rem;
+}
+
+
+.tournament-menubar {
+  position: absolute;
+  top: calc(var(--navbar-topMargin) + 5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 11;
+
+  max-width: min(80%, calc(100vw - 2rem));
+  width: max-content;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 0.5rem 1rem;
+  padding-right: 0.5rem; /* buttons over there */
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--themecolor) / 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.mdi-shell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  padding: 0 2rem 1rem;
+  pointer-events: none;
+}
+
+.mdi-island {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+  padding: 1rem;
+  pointer-events: auto;
+  box-shadow: 0 -0.5rem 3rem -1.5rem hsl(var(--complementary)/0.5);
+}
+
+.mdi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.mdi-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius2);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.mdi-chevron {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.15s ease;
+  transform: rotate(0deg);
+}
+.mdi-chevron.is-expanded {
+  transform: rotate(180deg);
+}
+.mdi-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mdi-score-row {
+  font-size: 2.5rem;
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.mdi-score-value {
+  background-color: hsl(var(--primary));
+  padding: 0 0.75rem;
+  font-weight: 700;
+  color: hsl(var(--primary-foreground));
+  border-radius: var(--radius2);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  margin: 0 2rem;
+}
+
+.mdi-team-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.mdi-game-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  background-color: hsl(var(--background));
+  border-radius: var(--radius2);
+  border: 1px solid hsl(var(--border));
+  padding: 0.75rem;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: left;
+  transition: border-color 0.1s, background-color 0.1s, opacity 0.1s;
+}
+.mdi-game-slot.is-next {
+  cursor: pointer;
+  border-color: hsl(var(--secondary-foreground));
+}
+.mdi-game-slot.blue-win {
+  color: hsl(var(--team-blue-color));
+  border-color: hsl(var(--team-blue-color));
+  background-color: hsl(var(--team-blue-color) / 0.1);
+}
+.mdi-game-slot.green-win {
+  color: hsl(var(--team-green-color));
+  border-color: hsl(var(--team-green-color));
+  background-color: hsl(var(--team-green-color) / 0.1);
+}
+.mdi-game-slot.draw {
+  color: hsl(var(--secondary-foreground));
+  border-color: hsl(var(--muted-foreground));
+  background-color: hsl(var(--muted) / 0.1);
+}
+
+
+.tournament-menubar-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tournament-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+.tournament-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius2);
+  font-size: 0.75rem;
+  color: hsl(var(--secondary-foreground));
+  white-space: nowrap;
+}
+
+
+/* the thing that lets us switch between viewing upper/lower bracket */
+.bracket-tabs-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.tournament-team-name-holder {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
