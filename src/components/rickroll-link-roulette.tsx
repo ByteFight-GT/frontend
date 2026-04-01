@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 const RICKROLL_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
-const RICKROLL_PROBABILITY = 0.2;
+const RICKROLL_PROBABILITY = 0.9;
 
 function isSpecialHref(href: string): boolean {
   return (
