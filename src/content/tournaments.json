@@ -1,0 +1,16 @@
+{
+  "bf2026": [
+    {
+      "name": "Midseason Tournament",
+      "date": "2026-03-20",
+      "fileName": "postprocessed_bf2026_midseason_tournament_full.json",
+      "available": true
+    },
+    {
+      "name": "Final Tournament",
+      "date": "2026-04-03",
+      "fileName": null,
+      "available": false
+    }
+  ]
+}
