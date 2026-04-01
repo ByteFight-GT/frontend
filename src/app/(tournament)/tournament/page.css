@@ -49,7 +49,7 @@ body {
 .tournament-match-card.is-selected,
 .tournament-match-card.is-selected:hover {
   border-color: hsl(var(--primary));
-  border-width: 2px;
+  box-shadow: 0 0.25rem 2.5rem -0.5rem hsl(var(--primary) / 0.5);
 }
 
 .tournament-match-card.has-byes {
@@ -82,7 +82,7 @@ body {
 
 .tournament-menubar {
   position: absolute;
-  top: calc(var(--navbar-topMargin) + 5rem);
+  top: calc(var(--navbar-topMargin) + 4.5rem);
   left: 50%;
   transform: translateX(-50%);
   z-index: 11;
@@ -102,24 +102,20 @@ body {
   backdrop-filter: blur(2px);
 }
 
-.mdi-shell {
+.mdi-island {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 21;
-  padding: 0 2rem 1rem;
-  pointer-events: none;
-}
 
-.mdi-island {
   width: 100%;
-  border-radius: var(--radius);
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--secondary));
+  background: hsl(var(--background) / 0.5);
+  backdrop-filter: blur(4px);
+  border-top: 1px solid hsl(var(--border));
   padding: 1rem;
   pointer-events: auto;
-  box-shadow: 0 -0.5rem 3rem -1.5rem hsl(var(--complementary)/0.5);
+  box-shadow: 0 -0.5rem 3rem -1rem hsl(var(--complementary)/0.5);
 }
 
 .mdi-header {
@@ -193,7 +189,7 @@ body {
   background-color: hsl(var(--background));
   border-radius: var(--radius2);
   border: 1px solid hsl(var(--border));
-  padding: 0.75rem;
+  padding: 0 1rem;
   font-size: 2rem;
   font-weight: bold;
   text-align: left;
@@ -232,16 +228,6 @@ body {
   font-size: 1.25rem;
   font-weight: 600;
   color: hsl(var(--foreground));
-}
-.tournament-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.5rem;
-  border: 1px solid hsl(var(--border));
-  border-radius: var(--radius2);
-  font-size: 0.75rem;
-  color: hsl(var(--secondary-foreground));
-  white-space: nowrap;
 }
 
 

@@ -61,59 +61,57 @@ export const MatchDetailsIsland = () => {
 
 
   return (
-    <div className="mdi-shell">
-      <section className="mdi-island">
-        <div className="mdi-header">
-          <h3 className="text-base font-semibold">Match Details</h3>
-          <button
-            type="button"
-            {...getToggleProps({
-              className: "mdi-toggle",
-              onClick: () => setIsExpanded((prev) => !prev),
-            })}
-            aria-label={isExpanded ? "Collapse match details" : "Expand match details"}
-          >
-            <ChevronDownIcon className={`mdi-chevron ${isExpanded ? "is-expanded" : ""}`} />
-          </button>
-        </div>
+    <section className="mdi-island">
+      <div className="mdi-header">
+        <h3 className="text-base font-semibold">Match Details</h3>
+        <button
+          type="button"
+          {...getToggleProps({
+            className: "mdi-toggle",
+            onClick: () => setIsExpanded((prev) => !prev),
+          })}
+          aria-label={isExpanded ? "Collapse match details" : "Expand match details"}
+        >
+          <ChevronDownIcon className={`mdi-chevron ${isExpanded ? "is-expanded" : ""}`} />
+        </button>
+      </div>
 
-        <div {...getCollapseProps({ className: "overflow-hidden" })}>
-          {currentlyViewedMatch ? (
-            <>
-              <div className="mdi-score-row">
-                <span className="ellipsis font-bold text-[hsl(var(--team-blue-color))]">
-                  {currentlyViewedMatch.teamOneName ?? "BYE"}
-                </span>
+      <div {...getCollapseProps({ className: "overflow-hidden" })}>
+        {currentlyViewedMatch ? (
+          <>
+            <div className="mdi-score-row">
+              <span className="ellipsis font-bold text-[hsl(var(--team-blue-color))]">
+                {currentlyViewedMatch.teamOneName ?? "BYE"}
+              </span>
 
-                <span className="mdi-score-value">
-                  {displayedTeam1Wins} - {displayedTeam2Wins}
-                </span>
+              <span className="mdi-score-value">
+                {displayedTeam1Wins} - {displayedTeam2Wins}
+              </span>
 
-                <span className="ellipsis font-bold text-right text-[hsl(var(--team-green-color))]">
-                  {currentlyViewedMatch.teamTwoName ?? "BYE"}
-                </span>
-              </div>
-
-
-              <div className="flex gap-4 mt-4">
-                {Array.from({ length: numGameSlotsToShow }, (_, i) => (
-                  <MatchGameSlot
-                    key={i + 1}
-                    gameNumber={i + 1}
-                    currentProgress={currentProgress}
-                    match={currentlyViewedMatch}
-                    onClickNext={gameSlotCallbacks[i + 1] || (() => {})}
-                  />
-                ))}
-              </div>
-            </>
-          ) : (
-            <div className="flex flex-col gap-2 mt-2">
-              <p className="text-sm text-muted-foreground text-center">No match in progress.</p>
+              <span className="ellipsis font-bold text-right text-[hsl(var(--team-green-color))]">
+                {currentlyViewedMatch.teamTwoName ?? "BYE"}
+              </span>
             </div>
-          )}
-        </div>
-      </section>
-    </div>
+
+
+            <div className="flex gap-4 mt-4">
+              {Array.from({ length: numGameSlotsToShow }, (_, i) => (
+                <MatchGameSlot
+                  key={i + 1}
+                  gameNumber={i + 1}
+                  currentProgress={currentProgress}
+                  match={currentlyViewedMatch}
+                  onClickNext={gameSlotCallbacks[i + 1] || (() => {})}
+                />
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-col gap-2 mt-2">
+            <p className="text-sm text-muted-foreground text-center">No match in progress.</p>
+          </div>
+        )}
+      </div>
+    </section>
   );
 };

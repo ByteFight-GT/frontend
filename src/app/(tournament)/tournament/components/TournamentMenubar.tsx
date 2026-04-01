@@ -36,8 +36,6 @@ export const TournamentMenubar = () => {
     <div className='tournament-menubar'>
       <div className='tournament-menubar-info'>
         <span className='tournament-title mr-2'>{tournament.name}</span>
-        <span className='tournament-pill'>Teams: {tournament.bracketSize}</span>
-        <span className='tournament-pill'>Matches: {matches.length}</span>
       </div>
 
       <div className='vert-divider' />
