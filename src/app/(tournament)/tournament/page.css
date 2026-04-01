@@ -87,7 +87,7 @@ body {
   transform: translateX(-50%);
   z-index: 11;
 
-  max-width: min(80%, calc(100vw - 2rem));
+  max-width: min(90%, calc(100vw - 2rem));
   width: max-content;
   display: flex;
   align-items: center;
@@ -126,6 +126,9 @@ body {
 /* the thing that lets us switch between viewing upper/lower bracket */
 .bracket-tabs-container {
   display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  justify-content: center;
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
