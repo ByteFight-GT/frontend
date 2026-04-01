@@ -32,6 +32,9 @@ export const TournamentMenubar = () => {
     setUncoveredMatchIds(baselineVisible);
   }, [matches, setUncoveredMatchIds]);
 
+  // now released - show all on init since no more spoilers
+  React.useEffect(handleShowAll, [handleShowAll]);
+
   return (
     <div className='tournament-menubar'>
       <div className='tournament-menubar-info'>
