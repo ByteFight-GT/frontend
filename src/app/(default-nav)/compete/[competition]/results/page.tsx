@@ -18,8 +18,8 @@ export default function CompeteResults() {
 
   return (
     <div>
-      <h1>Competition Results</h1>
-      <p>
+      <h1 className="text-xl font-bold">Competition Results</h1>
+      <p className="text-secondary-foreground">
         Result brackets from official tournaments for this competition! See the full
         <Link href="../schedule"> schedule</Link> for details on upcoming tournaments.
       </p>
