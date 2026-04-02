@@ -4,7 +4,6 @@ import { ApiError } from '@/app/types/api-error';
 import { notFound } from 'next/navigation';
 import { MatchPageMainWithProvider } from './components/MatchPageMainWithProvider';
 import { GameMatchDto } from '@/api/model';
-import './page.css';
 import { GamePGN } from '@/gamerenderer/types';
 import { buildMapInfoFromPGN } from '@/app/util/util';
 
@@ -72,7 +71,6 @@ async function TEMP_getData(): Promise<{
   const gamePGNParsed = (await import("./TEMP_GAMEPGN.json")).default as unknown as GamePGN;
   const matchMetadata = (await import("./TEMP_MATCHMETADATA.json")).default as unknown as GameMatchDto;
 
-  console.log("TEMP DATA LOADED", { gamePGNParsed, matchMetadata });
   return {
     gamePGNParsed,
     matchMetadata

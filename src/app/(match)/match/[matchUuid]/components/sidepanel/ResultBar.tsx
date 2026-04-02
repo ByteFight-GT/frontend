@@ -1,8 +1,12 @@
 "use client";
 
 import { GameMatchDto } from '@/api/model';
+import { word } from '@/app/util/util';
+import { Button } from '@/components/ui/button';
 import { GamePGN } from '@/gamerenderer/types';
+import { DownloadIcon, EyeIcon, EyeOffIcon } from 'lucide-react';
 import React from 'react';
+import { useState } from 'react';
 
 type GameResultPanelProps = {
   gamePGN: GamePGN;
@@ -10,24 +14,57 @@ type GameResultPanelProps = {
 };
 
 export const GameResultPanel = (props: GameResultPanelProps) => {
+  const [isResultHidden, setIsResultHidden] = useState(true);
+
+  const winnerText = props.gamePGN.result === 'PLAYER_1'?
+    props.matchMetadata.teamAName 
+  :props.gamePGN.result === 'PLAYER_2'?
+    props.matchMetadata.teamBName
+  :// else:
+    'Draw';
+
   return (
-    <div className='GameResultPanel'>
-      <h3>
-        {props.gamePGN.result === "PLAYER_1"?
-          `${props.matchMetadata.teamAName} won` :
-        props.gamePGN.result === "PLAYER_2"?
-          `${props.matchMetadata.teamBName} won` 
-        : // else
-          "Draw"
-        }
-      </h3>
-      <div className='flex items-center flex-wrap gap-1'>
+    <div className='SidePanel-card'>
+      <div>
+        <div className='flex items-center justify-center gap-2'>
+          <p className='text-center text-muted-foreground text-base leading-none'>GAME RESULT</p>
+          <Button
+          variant="ghost"
+          size="iconsm"
+          onClick={() => setIsResultHidden((prev) => !prev)}
+          aria-label={isResultHidden ? 'Show game result' : 'Hide game result'}
+          title={isResultHidden ? 'Show game result' : 'Hide game result'}>
+            {isResultHidden? <EyeOffIcon /> : <EyeIcon />}
+          </Button>
+        </div>
+        
+        <div>
+          <h3 className='text-center text-primary font-bold text-3xl'>
+            {isResultHidden ? "<hidden>" : winnerText}
+          </h3>
+          <p className='text-center'>
+            <span className='text-muted-foreground'>by </span>
+            <span className='text-foreground'>{isResultHidden ? '???' : props.gamePGN.reason}</span>
+            <span className='text-muted-foreground'> in </span>
+            <span className='text-foreground'>{isResultHidden ? '???' : word(props.gamePGN.turn_count, 'turn', 'turns')}</span>
+          </p>
+        </div>
+      </div>
+
+      <hr className='my-4' />
+
+
+      <div>
         <ResultPanelDetail label='id' value={props.matchMetadata.uuid} />
         <ResultPanelDetail label='type' value={props.matchMetadata.reason} />
-        <ResultPanelDetail label='finished' value={props.matchMetadata.finishedAt} />
+        <ResultPanelDetail label='finished at' value={new Date(props.matchMetadata.finishedAt).toLocaleString()} />
         <ResultPanelDetail label='competition' value={props.matchMetadata.competitionSlug} />
-        <ResultPanelDetail label='cpu' value={props.gamePGN.cpu} />
+        <ResultPanelDetail label='engine ver' value={props.gamePGN.engine_version} />
       </div>
+
+      <Button className='w-full mt-4' variant="outline">
+        <DownloadIcon /> Download PGN
+      </Button>
     </div>
   );
 };
@@ -38,9 +75,13 @@ type ResultPanelDetailProps = {
 };
 const ResultPanelDetail = (props: ResultPanelDetailProps) => {
   return (
-    <div>
-      <span className='text-sm text-muted-foreground'>{props.label}{' '}</span>
-      <span className='text-sm text-foreground'>{props.value}</span>
+    <div className='flex gap-8 items-center justify-between'>
+      <span className='flex-shrink-0 text-sm truncate text-muted-foreground'>{props.label}</span>
+      <span 
+      title={typeof props.value === 'string'? props.value : undefined} 
+      className='flex-grow truncate text-right text-sm text-secondary-foreground'>
+        {props.value}
+      </span>
     </div>
   );
 };

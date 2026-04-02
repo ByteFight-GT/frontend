@@ -1,8 +1,14 @@
 "use client";
 
 import React from 'react';
-import { SidePanelMain } from './sidepanel/SidePanelMain';
+import '../page.css';
+import './sidepanel/sidepanel.css';
+
+import VerticalFadeScroll from '@/components/vertical-fade-scroll';
+import { GameInfo } from './sidepanel/GameInfo';
+import { GameResultPanel } from './sidepanel/ResultBar';
 import { GameWindow } from './GameWindow';
+import { TopSection } from './TopSection';
 import { useVisualizer } from '@/gamerenderer/useVisualizer';
 import { GamePGN, MapDataOptionalSpawnpts } from '@/gamerenderer/types';
 import { GameMatchDto } from '@/api/model';
@@ -26,8 +32,21 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
 
   return (
     <div className='MatchPageMain'>
-      <GameWindow />
-      <SidePanelMain gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
+      <TopSection matchMetadata={props.matchMetadata} />
+
+      <div className='MatchPageDesktop'>
+        <VerticalFadeScroll fadeSize={64} className='MatchSideColumnScroller'>
+          <GameInfo />
+          <GameResultPanel gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
+        </VerticalFadeScroll>
+        <GameWindow />
+      </div>
+
+      <div className='MatchPageMobile'>
+        <GameInfo />
+        <GameWindow />
+        <GameResultPanel gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
+      </div>
     </div>
   );
 };

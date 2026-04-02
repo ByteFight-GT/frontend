@@ -1,9 +1,30 @@
 .MatchPageMain {
+  font-family: var(--font-mono);
   display: flex;
-  height: 100vh;
+  flex-direction: column;
   width: 100%;
   gap: 1rem;
-  padding: 1rem;
+  padding: 2rem;
+  padding-top: 0; /* provided by navbar on this layout */
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.MatchPageDesktop {
+  display: none;
+}
+
+.MatchPageMobile {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.MatchSideColumnScroller {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .GameWindow {
@@ -17,36 +38,40 @@
 
 /* --- DESKTOP (min-width: 1025px) --- */
 @media (min-width: 1025px) {
-  .MatchPageMain {
-    flex-direction: grid;
-    grid-template-columns: 3fr 2fr;
+  .MatchPageDesktop {
+    display: grid;
+    grid-template-columns: min(500px, 35%) 1fr;
+    gap: 1rem;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .MatchPageMobile {
+    display: none;
+  }
+
+  .MatchSideColumnScroller {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
   }
 
   .GameWindow {
-    flex: 1;
+    height: 100%;
     min-width: 0; /* allow flex child to shrink below content size */
-  }
-
-  .SidePanelMain {
-    width: 350px;
-    flex-shrink: 0;
+    min-height: 0;
   }
 }
 
 /* --- TABLET/MOBILE (max-width: 1024px) --- */
 @media (max-width: 1024px) {
-  .MatchPageMain {
-    flex-direction: column;
-    height: auto;
-    min-height: 100vh;
+  .MatchPageDesktop {
+    display: none;
   }
 
   .GameWindow{
     width: 100%;
     flex: 1;
-  }
-
-  .SidePanelMain {
-    width: 100%;
   }
 }

@@ -13,7 +13,6 @@ export const GameWindow = () => {
           height: '100%',
           width: '100%', 
           border: '1px solid hsl(var(--border))',
-          borderRadius: 'var(--radius)',
           backgroundImage: `url(/gamerenderer-bg.webp)`,
           backgroundSize: 'cover',
         }

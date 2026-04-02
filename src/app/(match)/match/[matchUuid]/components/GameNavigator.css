@@ -26,11 +26,9 @@
 	grid-area: gamenav-area-3;
 	width: fit-content;
 }
-@container (max-width: 42rem) {
+@media screen and (max-width: 640px) {
 	.gamenav-container {
 		display: grid !important;
-		width: fit-content !important;
-		max-width: 90% !important;
 		grid-template-areas: 
 			"gamenav-area-2 gamenav-area-2"
 			"gamenav-area-1 gamenav-area-3" !important;

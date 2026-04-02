@@ -4,29 +4,13 @@ import React from 'react';
 import './sidepanel.css';
 
 import { GameInfo } from './GameInfo';
-import { GameMatchDto } from '@/api/model';
-import { GameResultPanel } from './ResultBar';
-import { GamePGN } from '@/gamerenderer/types';
+import VerticalFadeScroll from '@/components/vertical-fade-scroll';
 
-type SidePanelMainProps = {
-  gamePGN: GamePGN;
-  matchMetadata: GameMatchDto;
-};
-
-export const SidePanelMain = (props: SidePanelMainProps) => {
+export const SidePanelMain = () => {
 
   return (
-    <div className='SidePanelMain'>
-
-      <div className='flex items-center justify-between gap-2'>
-        <h2 className='SidePanelMain-blue-team-name'>{props.matchMetadata.teamAName}</h2>
-        <h2 className='SidePanelMain-green-team-name'>{props.matchMetadata.teamBName}</h2>
-      </div>
-
+    <VerticalFadeScroll fadeSize={64} className='SidePanelMain'>
       <GameInfo />
-
-      <GameResultPanel gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
-
-    </div>
+    </VerticalFadeScroll>
   );
 };

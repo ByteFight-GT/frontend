@@ -17,8 +17,8 @@ export default async function MatchLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body>
+    <html lang="en">
+      <body className="flex flex-col lg:h-screen lg:overflow-hidden">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -26,9 +26,9 @@ export default async function MatchLayout({
           disableTransitionOnChange
         >
           <div className="match-navbar-container">
-            <Navbar className="pt-[var(--navbar-topMargin)]" />
+            <Navbar className="pt-[var(--navbar-topMargin)] pb-[var(--navbar-topMargin)]" />
           </div>
-          <main className="font-mono">
+          <main className="flex-grow min-h-0 lg:overflow-hidden">
             {children}
           </main>
           <Toaster richColors />

@@ -240,3 +240,8 @@ export function buildMapInfoFromPGN(match: GamePGN): MapDataOptionalSpawnpts {
     powerupSpawnNum: 1, // TODO - figure out how to get this
   } satisfies MapDataOptionalSpawnpts;
 }
+
+/** returns `{count} {plural}` if count != 1 otherwise `{count} {singular}` */
+export function word(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1? singular : plural}`;
+}

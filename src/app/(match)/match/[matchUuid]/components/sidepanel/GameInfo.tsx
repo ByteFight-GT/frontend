@@ -52,15 +52,25 @@ export const GameInfo = () => {
 
 			<GameInfoRow
 			label='TERRITORY'
-			icon={<Image src="/sprites/territory.png" alt="territory" width={96} height={96} />}
+			icon={<Image src="/sprites/territory.png" alt="territory" width={64} height={64} />}
 			blueVal={renderedState?.p1_territory ?? '-'}
 			greenVal={renderedState?.p2_territory ?? '-'} />
 
 			<GameInfoRow
 			label='STAMINA'
 			icon={<Image src="/sprites/stamina.png" alt="stamina" width={64} height={64} />}
-			blueVal={renderedState?.p1_stamina ?? '-'}
-			greenVal={renderedState?.p2_stamina ?? '-'}
+			blueVal={
+				<p className='flex items-baseline justify-between gap-2 mb-2'>
+					<span className='text-[0.75em] leading-none text-muted-foreground'>({renderedState?.p1_max_stamina ?? '-'})</span>
+					<span className='leading-none'>{renderedState?.p1_stamina ?? '-'}</span>
+				</p>
+			}
+			greenVal={
+				<p className='flex items-baseline justify-between gap-2 mb-2'>
+					<span className='leading-none'>{renderedState?.p2_stamina ?? '-'}</span>
+					<span className='text-[0.75em] leading-none text-muted-foreground'>({renderedState?.p2_max_stamina ?? '-'})</span>
+				</p>
+			}
 			blueFillProportion={
 				(renderedState?.p1_stamina != null && renderedState.p1_max_stamina)? 
 					renderedState.p1_stamina / Math.max(renderedState.p1_max_stamina, 1)
@@ -73,12 +83,6 @@ export const GameInfo = () => {
 				: 
 					0
 			} />
-
-			<GameInfoRow
-			label='MAX STAMINA'
-			icon={<Image src="/sprites/max_stamina.png" alt="max stamina" width={64} height={64} />}
-			blueVal={renderedState?.p1_max_stamina ?? '-'}
-			greenVal={renderedState?.p2_max_stamina ?? '-'} />
 
 			<GameInfoRow
 			label='TIME'
