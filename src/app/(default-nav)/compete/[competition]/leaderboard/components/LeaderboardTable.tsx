@@ -37,17 +37,13 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
     if (!data) {
       return [];
     }
-    const filteredData =
-      props.searchTeamName.trim() === ""
-        ? data
-        : data.filter((team) =>
-      team.teamName.toLowerCase().includes(props.searchTeamName.toLowerCase()),
-          );
+    if (props.searchTeamName.trim() === "") {
+      return data;
+    }
 
-    return filteredData.map((team) => ({
-      ...team,
-      glicko: -(team.glicko),
-    }));
+    return data.filter((team) =>
+      team.teamName.toLowerCase().includes(props.searchTeamName.toLowerCase()),
+    );
   }, [data, props.searchTeamName]);
 
   const myTeamIdx = React.useMemo(() => {
@@ -155,4 +151,3 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
     </>
   );
 }
-
