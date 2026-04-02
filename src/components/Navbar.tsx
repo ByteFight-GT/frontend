@@ -8,6 +8,8 @@ import {
 import MobileMenu from "@/components/mobile-menu";
 import ProfileDropdown from "./profile-dropdown";
 import { getSession } from "@/api/get";
+import { cn } from "@/lib/utils";
+import type { ComponentPropsWithoutRef } from "react";
 
 const navItems = [
   { label: "Home", href: "/home" },
@@ -20,19 +22,14 @@ const navItems = [
   { label: "Feature Request", href: "https://discord.gg/QCndpT7tjv" },
 ];
 
-type NavbarProps = {
-  noBottomMargin?: boolean;
-}
+type NavbarProps = ComponentPropsWithoutRef<"div">;
 
 /** sitewide top navbar. specify onLandingPage for stronger colors/styling that look better on the front page. */
-export default async function Navbar({ noBottomMargin }: NavbarProps) {
+export default async function Navbar({ className, ...props }: NavbarProps) {
   const userSession = await getSession();
 
   return (
-    <div className={`
-      ${noBottomMargin ? "" : "mb-[var(--navbar-bottomMargin)]"}
-      pt-[var(--navbar-topMargin)]
-    `}>
+    <div className={cn(className)} {...props}>
       <header
       className={`
         bg-background/90 landing-navbar-shadow

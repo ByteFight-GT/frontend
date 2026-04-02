@@ -26,7 +26,7 @@ export default async function MatchLayout({
           disableTransitionOnChange
         >
           <div className="match-navbar-container">
-            <Navbar noBottomMargin />
+            <Navbar className="pt-[var(--navbar-topMargin)]" />
           </div>
           <main className="font-mono">
             {children}

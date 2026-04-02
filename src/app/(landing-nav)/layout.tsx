@@ -29,7 +29,7 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <div className="sticky top-0 left-0 z-50">
-            <Navbar />
+            <Navbar className="pt-[var(--navbar-topMargin)] mb-[var(--navbar-bottomMargin)]" />
           </div>
           <main className="relative">
             {children}

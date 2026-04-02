@@ -30,7 +30,7 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <ConnectionBanner />
-          <Navbar />
+          <Navbar className="pt-[var(--navbar-topMargin)] mb-[var(--navbar-bottomMargin)]" />
           <main className="flex-1">
             {children}
           </main>

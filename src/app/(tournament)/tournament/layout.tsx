@@ -29,7 +29,7 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <div className="tournament-navbar-container">
-            <Navbar noBottomMargin />
+            <Navbar className="pt-[var(--navbar-topMargin)]" />
           </div>
           <main className="font-mono">
             {children}
