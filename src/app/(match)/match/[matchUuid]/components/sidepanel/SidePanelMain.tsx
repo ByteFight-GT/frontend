@@ -8,7 +8,7 @@ import VerticalFadeScroll from '@/components/vertical-fade-scroll';
 export const SidePanelMain = () => {
 
   return (
-    <VerticalFadeScroll fadeSize={64} className='SidePanelMain'>
+    <VerticalFadeScroll fadeSize={32} className='SidePanelMain'>
       <GameInfo />
     </VerticalFadeScroll>
   );
