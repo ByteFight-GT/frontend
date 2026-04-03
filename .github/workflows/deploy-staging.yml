@@ -20,8 +20,8 @@ jobs:
         run: |
           # 1. Clean the broken runner state
           git submodule deinit -f . || true
-          rm -rf .git/modules/src/app/\(default-nav\)/compete/\[competition\]/match/renderer_bf2026
-          rm -rf "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
+          rm -rf .git/modules/src/gamerenderer
+          rm -rf "src/gamerenderer"
           
           # 2. Hard-replace the SSH URL in the .gitmodules file with our Token URL
           # This ensures Git has literally no other option but to use this token
@@ -31,7 +31,7 @@ jobs:
           git submodule sync
           
           # 4. Clone the submodule
-          git submodule update --init "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
+          git submodule update --init "src/gamerenderer"
 
       - name: Copy env file
         run: |
