@@ -374,7 +374,7 @@ Each match allows a maximum of:
 
 Ranked matches run on:
 
-**ACEMAGIC M1 AMD Ryzen™ 7 6800H / 7735HS Mini PC**
+**ACEMAGIC M1 AMD Ryzen™ 7 6800H / 7735HS Mini PC** or better
 
 Each agent receives:
 

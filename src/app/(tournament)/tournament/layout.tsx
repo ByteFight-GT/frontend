@@ -5,7 +5,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
-import RickrollLinkRoulette from "@/components/rickroll-link-roulette";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
@@ -21,7 +20,6 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <RickrollLinkRoulette />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
