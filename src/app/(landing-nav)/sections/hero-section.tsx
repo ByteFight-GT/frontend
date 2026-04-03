@@ -3,6 +3,7 @@
 import React from 'react';
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDaysIcon } from 'lucide-react';
+import Link from 'next/link';
 
 const fadeUpContainer = {
 	hidden: { opacity: 1 },
@@ -97,7 +98,10 @@ export default function Hero() {
 			<motion.p
 			className="text-xl sm:text-2xl text-zinc-400 flex items-center mt-12"
 			variants={fadeUpVariants}>
-				<CalendarDaysIcon />&ensp;2026 Coming Soon!
+				<Link href="/compete/bf2026" className="flex items-center gap-2 group-hover:text-primary transition">
+					<CalendarDaysIcon />
+					<span>2026 Finals on Apr. 3!</span>
+				</Link>
 			</motion.p>
 
 			{/* action buttons */}

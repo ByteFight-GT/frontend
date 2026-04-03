@@ -53,7 +53,11 @@ export default async function MatchPage({ params }: MatchPageProps) {
       notFound();
     }
 
-    throw err; // should go to error.tsx
+    if (err instanceof Error) {
+      throw new Error(`Error fetching game/match data: ${err.message}`);
+    } else {
+      throw new Error(`Unknown error while fetching game/match data: ${err}`,);
+    }
   }
 
   // try parsing and error if the pgn is invalid
@@ -61,7 +65,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
   try {
     gamePGNParsed = JSON.parse(gamePGN);
   } catch {
-    throw new Error("Invalid game PGN format!");
+    throw new Error("Invalid game PGN format detected!");
   }
 
   // wanna get team elos/ranks but we have to fetch the entire leaderboard for that... bruh

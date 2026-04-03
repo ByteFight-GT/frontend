@@ -6,7 +6,7 @@ import { useBracketGameState, useBracketLayout } from '../../useBracket';
 import { MATCH_CARD_WIDTH, ROUND_GAP } from '../../BracketManager';
 import MatchCard from './MatchCard';
 
-export const GrandFinalBoard = () => {
+export const BracketBoardGrand = () => {
   
   const { bracketManagerRef } = useBracketLayout();
   const { isMatchFullyUnveiled } = useBracketGameState();

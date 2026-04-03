@@ -122,7 +122,7 @@ function QueueMatchRow({
 }) {
   const statusKey = getQueueStatusKey(match.status);
   const queuedAt = match.timestampsDto?.createdAt;
-  const replayLink = `/compete/${competitionSlug}/match/${match.uuid}`;
+  const replayLink = `/match/${match.uuid}`;
 
   return (
     <tr
