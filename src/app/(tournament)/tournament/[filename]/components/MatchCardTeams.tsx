@@ -24,7 +24,11 @@ export const MatchCardTeams = ({
   parent2Match,
 }: MatchCardTeamsProps) => {
 
-  const { isMatchAndParentsFullyUnveiled, getUnveiledGameCount } = useBracket();
+  const { 
+    isMatchAndParentsFullyUnveiled, 
+    getUnveiledGameCount,
+    setHoveringTeamId
+  } = useBracket();
   
   const winnerDisplay: Team_t | null = React.useMemo(() => {
   const fullyUnveiled = getUnveiledGameCount(data.matchId) >= data.games.length;
@@ -41,7 +45,10 @@ export const MatchCardTeams = ({
   return (
     <>
 
-      <div className={winnerDisplay === "blue"? "bg-[hsl(var(--team-blue-color)/0.25)] px-3" : "px-3"}>
+      <div 
+      onMouseEnter={() => setHoveringTeamId(data.teamOneUuid)}
+      onMouseLeave={() => setHoveringTeamId(null)}
+      className={winnerDisplay === "blue"? "bg-[hsl(var(--team-blue-color)/0.25)] px-3" : "px-3"}>
         {!parent1Match ? (
           data.teamOneUuid !== null ? (
             <TeamNameHolder
@@ -71,7 +78,10 @@ export const MatchCardTeams = ({
         )}
       </div>
 
-      <div className={winnerDisplay === "green"? "bg-[hsl(var(--team-green-color)/0.25)] px-3" : "px-3"}>
+      <div 
+      onMouseEnter={() => setHoveringTeamId(data.teamTwoUuid)}
+      onMouseLeave={() => setHoveringTeamId(null)}
+      className={winnerDisplay === "green"? "bg-[hsl(var(--team-green-color)/0.25)] px-3" : "px-3"}>
         {!parent2Match ? (
           data.teamTwoUuid !== null ? (
             <TeamNameHolder

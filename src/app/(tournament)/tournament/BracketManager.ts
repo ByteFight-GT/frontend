@@ -1,4 +1,4 @@
-import { BracketStructure, TournamentMatch, XY } from "./types";
+import { BracketStructure, ParentMatch, TournamentMatch, XY } from "./types";
 
 export const MATCH_CARD_HEIGHT = 120; // px height of match card, we might have to get this dynamically
 export const MIN_VERTICAL_GAP = 40; // min px vertical spacing between MatchCards in the same round
@@ -65,10 +65,7 @@ export class BracketManager {
   /**
    * mapping of matchId -> [ALWAYS_UNSET, slot1_parent, slot2_parent]
    */
-  matchIdToParents: Record<number, Array<{
-    parentType: 'fromsame' | 'fromupper';
-    match: TournamentMatch
-  }>> = {};
+  matchIdToParents: Record<number, Array<ParentMatch>> = {};
 
   upperBracket: BracketStructure;
   lowerBracket: BracketStructure;
@@ -298,6 +295,52 @@ export function getMatchCardPositions(bracket: BracketStructure): Record<number,
 }
 
 /**
+ * returns an unordered list of all the connector lines to draw, given the bracket
+ */
+export function getConnectorLineEndpoints(
+  bracket: BracketStructure, 
+  matchIdToParents: Record<number, Array<ParentMatch>>,
+  matchIdToPosition: Record<number, XY>
+): Array<{ src: XY, dest: XY }> {
+
+  const connectors: Array<{ src: XY, dest: XY }> = [];
+
+  // for each non-root match, make lines to their "fromsame" parent types
+  for (let round = 1; round < bracket.length; round++) {
+    for (const match of bracket[round]) {
+      if (!match) continue;
+
+      const parents = matchIdToParents[match.matchId];
+      for (const parent of parents ?? []) {
+        if (parent?.parentType === 'fromsame') {
+          const parentPos = matchIdToPosition[parent.match.matchId];
+          const childPos = matchIdToPosition[match.matchId];
+          connectors.push({
+            src: getMatchCardAnchorPoint(parentPos, 'centerright'),
+            dest: getMatchCardAnchorPoint(childPos, 'centerleft'),
+          });
+        }
+      }
+    }
+  }
+
+  return connectors;
+
+}
+
+/**
+ * Just add the options you need as they come up lMOA
+ */
+function getMatchCardAnchorPoint(pos: XY, anchor: 'centerleft' | 'centerright'): XY {
+  switch (anchor) {
+    case 'centerleft':
+      return { x: pos.x, y: pos.y + MATCH_CARD_HEIGHT / 2 };
+    case 'centerright':
+      return { x: pos.x + MATCH_CARD_WIDTH, y: pos.y + MATCH_CARD_HEIGHT / 2 };
+  }
+}
+
+/**
  * returns the size of a bounding rectangle that would encompass all the match cards snugly with 0 padding.
  * Basically just finds the max x and y coordinates of match cards (taking into account their width/height) 
  */
@@ -315,4 +358,3 @@ export function getMatchCardsBoundingBox(positions: Record<number, XY>): XY {
   return { x: maxX + MATCH_CARD_WIDTH, y: maxY + MATCH_CARD_HEIGHT };
 
 }
-
