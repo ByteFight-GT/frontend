@@ -1,16 +1,12 @@
-const UNCOVERED_MATCH_IDS_STORAGE_PREFIX = "bytefight:tournament:uncoveredMatchIds";
+const UNCOVERED_MATCH_IDS_STORAGE_PREFIX = "bytefight:tournament:unveiledMapping";
 
-export type UncoveredMatchProgress = Record<number, number>;
+export type IntramatchProgressMapping = Record<number, number>;
 
-export function getUncoveredMatchIdsStorageKey(tournamentUuid: string): string {
-	return `${UNCOVERED_MATCH_IDS_STORAGE_PREFIX}:${tournamentUuid}`;
+export function getIntramatchProgressStorageKey(tournamentUuid: string): string {
+	return `BYTEFIGHTTOURNAMENT_${UNCOVERED_MATCH_IDS_STORAGE_PREFIX}:${tournamentUuid}`;
 }
 
-export function readPersistedUncoveredMatchIds(storageKey: string): UncoveredMatchProgress {
-	if (typeof window === "undefined") {
-		return {};
-	}
-
+export function readIntramatchProgress(storageKey: string): IntramatchProgressMapping {
 	try {
 		const raw = window.localStorage.getItem(storageKey);
 		if (!raw) {
@@ -23,18 +19,9 @@ export function readPersistedUncoveredMatchIds(storageKey: string): UncoveredMat
 			return {};
 		}
 
-		const progress: UncoveredMatchProgress = {};
+		const progress: IntramatchProgressMapping = {};
 		for (const [matchIdKey, unveiledCount] of Object.entries(parsed)) {
-			const matchId = Number(matchIdKey);
-			if (!Number.isInteger(matchId) || matchId < 0) {
-				continue;
-			}
-
-			if (typeof unveiledCount !== "number" || !Number.isFinite(unveiledCount) || unveiledCount < 0) {
-				continue;
-			}
-
-			progress[matchId] = Math.floor(unveiledCount);
+			progress[Number(matchIdKey)] = Math.floor(unveiledCount);
 		}
 
 		return progress;
@@ -43,13 +30,9 @@ export function readPersistedUncoveredMatchIds(storageKey: string): UncoveredMat
 	}
 }
 
-export function persistUncoveredMatchIds(storageKey: string, uncoveredMatchIds: UncoveredMatchProgress): void {
-	if (typeof window === "undefined") {
-		return;
-	}
-
+export function saveIntramatchProgress(storageKey: string, unveiledMapping: IntramatchProgressMapping): void {
 	try {
-		window.localStorage.setItem(storageKey, JSON.stringify(uncoveredMatchIds));
+		window.localStorage.setItem(storageKey, JSON.stringify(unveiledMapping));
 	} catch {
 		// Ignore storage write failures (e.g. blocked storage mode).
 	}
