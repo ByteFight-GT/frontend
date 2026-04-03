@@ -11,22 +11,6 @@
 	padding: 1rem;
 }
 
-.SidePanel-blue-team-name {
-  font-size: 3rem;
-  font-weight: 700;
-  color: hsl(var(--team-blue-color));
-}
-.SidePanel-green-team-name {
-  font-size: 3rem;
-  font-weight: 700;
-  color: hsl(var(--team-green-color));
-}
-.SidePanel-team-elo-rank {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	font-size: 2rem;
-}
 
 .game-info-row {
 	display: flex;

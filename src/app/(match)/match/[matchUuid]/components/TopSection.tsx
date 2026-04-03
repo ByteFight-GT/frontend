@@ -43,13 +43,11 @@ export const TopSection = (props: TopSectionProps) => {
         width={48} 
         height={48} 
         alt="^" />
-        <div className='truncate'>
-          <h2 
-          className='SidePanel-blue-team-name truncate' 
-          style={{ fontSize: blueFontSize }}>
+        <div className='TopSection-blue-team-name truncate'>
+          <h2 className='truncate' style={{ fontSize: blueFontSize }}>
             {props.matchMetadata.teamAName}
           </h2>
-          <div className='SidePanel-team-elo-rank'>
+          <div className='TopSection-team-elo-rank'>
             <EloDisplay value={777} />
             <RankDisplay rank={23} />
           </div>
@@ -57,13 +55,11 @@ export const TopSection = (props: TopSectionProps) => {
       </div>
 
       <div className='TopSectionTeam TopSectionTeamGreen'>
-        <div className='truncate'>
-          <h2 
-          className='SidePanel-green-team-name truncate' 
-          style={{ fontSize: greenFontSize }}>
+        <div className='TopSection-green-team-name truncate'>
+          <h2 className='truncate' style={{ fontSize: greenFontSize }}>
             {props.matchMetadata.teamBName}
           </h2>
-          <div className='SidePanel-team-elo-rank justify-end'>
+          <div className='TopSection-team-elo-rank justify-end'>
             <EloDisplay value={777} />
             <RankDisplay rank={23} />
           </div>
