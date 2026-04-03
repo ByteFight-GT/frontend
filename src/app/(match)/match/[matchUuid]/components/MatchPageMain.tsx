@@ -34,6 +34,9 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
     <div className='MatchPageMain'>
       <TopSection matchMetadata={props.matchMetadata} />
 
+      <hr className='my-4' />
+
+      { /* desktop only */ }
       <div className='MatchPageDesktop'>
         <VerticalFadeScroll fadeSize={64} className='MatchSideColumnScroller'>
           <GameInfo />
@@ -42,6 +45,9 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
         <GameWindow />
       </div>
 
+
+
+      { /* mobile only - stacked */ }
       <div className='MatchPageMobile'>
         <GameInfo />
         <GameWindow />

@@ -32,21 +32,21 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
           variant="ghost"
           size="iconsm"
           onClick={() => setIsResultHidden((prev) => !prev)}
-          aria-label={isResultHidden ? 'Show game result' : 'Hide game result'}
-          title={isResultHidden ? 'Show game result' : 'Hide game result'}>
+          aria-label={isResultHidden? 'Show game result' : 'Hide game result'}
+          title={isResultHidden? 'Show game result' : 'Hide game result'}>
             {isResultHidden? <EyeOffIcon /> : <EyeIcon />}
           </Button>
         </div>
         
         <div>
-          <h3 className='text-center text-primary font-bold text-3xl'>
-            {isResultHidden ? "<hidden>" : winnerText}
+          <h3 className={`text-center font-bold text-3xl ${isResultHidden? 'text-muted-foreground' : 'text-primary'}`}>
+            {isResultHidden? "<hidden>" : winnerText}
           </h3>
           <p className='text-center'>
             <span className='text-muted-foreground'>by </span>
-            <span className='text-foreground'>{isResultHidden ? '???' : props.gamePGN.reason}</span>
+            <span className='text-foreground'>{isResultHidden? '???' : props.gamePGN.reason}</span>
             <span className='text-muted-foreground'> in </span>
-            <span className='text-foreground'>{isResultHidden ? '???' : word(props.gamePGN.turn_count, 'turn', 'turns')}</span>
+            <span className='text-foreground'>{isResultHidden? '???' : word(props.gamePGN.turn_count, 'turn', 'turns')}</span>
           </p>
         </div>
       </div>

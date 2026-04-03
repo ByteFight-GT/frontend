@@ -38,8 +38,8 @@ export const TopSection = (props: TopSectionProps) => {
         <Image 
         src="/blue_team_icon.svg"
         className="mr-4" 
-        width={24} 
-        height={24} 
+        width={48} 
+        height={48} 
         alt="^" />
         <h2 
         className='SidePanel-blue-team-name truncate' 
@@ -57,8 +57,8 @@ export const TopSection = (props: TopSectionProps) => {
         <Image 
         src="/green_team_icon.svg" 
         className="ml-4"
-        width={24} 
-        height={24}
+        width={48} 
+        height={48}
         alt="*" />
       </div>
     </div>

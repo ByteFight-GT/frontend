@@ -1,24 +1,11 @@
 .MatchPageMain {
-  font-family: var(--font-mono);
   display: flex;
   flex-direction: column;
+  font-family: var(--font-mono);
   width: 100%;
-  gap: 1rem;
-  padding: 2rem;
-  padding-top: 0; /* provided by navbar on this layout */
   height: 100%;
   min-height: 0;
   box-sizing: border-box;
-}
-
-.MatchPageDesktop {
-  display: none;
-}
-
-.MatchPageMobile {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }
 
 .MatchSideColumnScroller {
@@ -38,6 +25,9 @@
 
 /* --- DESKTOP (min-width: 1025px) --- */
 @media (min-width: 1025px) {
+  .MatchPageMain {
+    padding: 3rem;
+  }
   .MatchPageDesktop {
     display: grid;
     grid-template-columns: min(500px, 35%) 1fr;
@@ -46,7 +36,6 @@
     min-height: 0;
     overflow: hidden;
   }
-
   .MatchPageMobile {
     display: none;
   }
@@ -66,8 +55,16 @@
 
 /* --- TABLET/MOBILE (max-width: 1024px) --- */
 @media (max-width: 1024px) {
+  .MatchPageMain {
+    padding: 1rem;
+  }
   .MatchPageDesktop {
     display: none;
+  }
+  .MatchPageMobile {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
 
   .GameWindow{

@@ -10,6 +10,7 @@
 	grid-template-columns: 1fr 1fr;
 	align-items: center;
 	gap: 1rem;
+	line-height: 1;
 	width: 100%;
 }
 
@@ -38,7 +39,7 @@
 }
 
 .SidePanel-card {
-	background-color: hsl(var(--secondary));
+	background-color: hsl(var(--background));
 	border: 1px solid hsl(var(--border));
 	padding: 1rem;
 }
@@ -82,11 +83,13 @@
 	width: 100%;
 	text-align: right;
 	color: hsl(var(--team-blue-color));
+	text-shadow: 0.04em 0.04em hsl(var(--team-blue-color) / 0.25);
 }
 .game-info-row img {
 	flex-shrink: 0;
 	width: 2em;
 	image-rendering: pixelated;
+	filter: drop-shadow(0 6px 6px hsl(var(--complementary) / 0.5));
 }
 .game-info-row > :last-child {
 	display: flex;
@@ -95,6 +98,7 @@
 	width: 100%;
 	text-align: left;
 	color: hsl(var(--team-green-color));
+	text-shadow: 0.04em 0.04em hsl(var(--team-green-color) / 0.25);
 }
 
 .game-info-header-blue {
