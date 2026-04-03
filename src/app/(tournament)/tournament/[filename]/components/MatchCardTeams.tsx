@@ -24,7 +24,10 @@ export const MatchCardTeams = ({
   parent2Match,
 }: MatchCardTeamsProps) => {
 
-  const { isMatchAndParentsFullyUnveiled, getUnveiledGameCount } = useBracket();
+  const { 
+    isMatchAndParentsFullyUnveiled, 
+    getUnveiledGameCount
+  } = useBracket();
   
   const winnerDisplay: Team_t | null = React.useMemo(() => {
   const fullyUnveiled = getUnveiledGameCount(data.matchId) >= data.games.length;

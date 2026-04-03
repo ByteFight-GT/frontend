@@ -1,7 +1,7 @@
-import _TOURNAMENT_DATA from "../data/postprocessed_20mar2026_10teamtest.json";
+import _TOURNAMENT_DATA from "../../../content/tournaments/bf2026_final_test.json";
 const TOURNAMENT_DATA = _TOURNAMENT_DATA as TournamentData;
 
-import { BracketManager, getMatchCardPositions } from "./BracketManager";
+import { BracketManager, getConnectorLines, getMatchCardPositions } from "./BracketManager";
 import { TournamentData } from "./types";
 
 const testBracket = new BracketManager(TOURNAMENT_DATA.matches);
@@ -27,4 +27,15 @@ console.log('------------------');
 for (const matchId in lowerPositions) {
   const pos = lowerPositions[matchId];
   console.log(`lower ${matchId}: (${pos.x}, ${pos.y})`);
+}
+
+console.log("------------------\n");
+
+const upperConnectors = getConnectorLines(testBracket.upperBracket, testBracket.matchIdToParents, upperPositions);
+const lowerConnectors = getConnectorLines(testBracket.lowerBracket, testBracket.matchIdToParents, lowerPositions);
+for (const connector of upperConnectors) {
+  console.log(`upper conn: (${connector.src.x}, ${connector.src.y}) -> (${connector.dest.x}, ${connector.dest.y})`);
+}
+for (const connector of lowerConnectors) {
+  console.log(`lower conn: (${connector.src.x}, ${connector.src.y}) -> (${connector.dest.x}, ${connector.dest.y})`);
 }
