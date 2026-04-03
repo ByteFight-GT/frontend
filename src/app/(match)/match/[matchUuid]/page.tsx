@@ -1,5 +1,5 @@
 import React from 'react';
-import { getGameMatchByUuid, getPublicGameMatchFile } from '@/api/bytefight';
+import { getGameMatchByUuid, getLadderLeaderboardByCompetition, getPublicGameMatchFile } from '@/api/bytefight';
 import { ApiError } from '@/app/types/api-error';
 import { notFound } from 'next/navigation';
 import { MatchPageMainWithProvider } from './components/MatchPageMainWithProvider';
@@ -19,10 +19,10 @@ type MatchPageProps = {
  * the competition config when we fetch the game data so we can know what renderer to use
  */
 const COMPETITION_SLUG = "bf2026";
+const RANKED_LADDER = "ranked";
 
 
 export default async function MatchPage({ params }: MatchPageProps) {
-  /*
   const { matchUuid } = await params;
 
   // fetching match data
@@ -51,19 +51,26 @@ export default async function MatchPage({ params }: MatchPageProps) {
   } catch {
     throw new Error("Invalid game PGN format!");
   }
-  */
- const { gamePGNParsed, matchMetadata } = await TEMP_getData();
+  // const { gamePGNParsed, matchMetadata } = await TEMP_getData();
+
+  // wanna get team elos/ranks but we have to fetch the entire leaderboard for that... bruh
+  const leaderboardData = await getLadderLeaderboardByCompetition(COMPETITION_SLUG, RANKED_LADDER);
+  const teamAStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamAUuid);
+  const teamBStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamBUuid);
 
   return (
     <MatchPageMainWithProvider
     gamePGN={gamePGNParsed}
     matchMetadata={matchMetadata}
-    mapData={buildMapInfoFromPGN(gamePGNParsed)} />
+    mapData={buildMapInfoFromPGN(gamePGNParsed)}
+    teamAStats={teamAStats}
+    teamBStats={teamBStats} />
   );
 }
 
 
 // just for local testing!
+/*
 async function TEMP_getData(): Promise<{
   gamePGNParsed: GamePGN;
   matchMetadata: GameMatchDto;
@@ -76,3 +83,4 @@ async function TEMP_getData(): Promise<{
     matchMetadata
   }
 }
+*/

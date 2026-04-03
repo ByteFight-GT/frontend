@@ -1,18 +1,11 @@
 "use client";
 
 import React from 'react';
-import { GameMatchDto } from '@/api/model';
 import { VisualizerProvider } from '@/gamerenderer/useVisualizer';
-import { GamePGN, MapDataOptionalSpawnpts } from '@/gamerenderer/types';
-import { MatchPageMain } from './MatchPageMain';
+import { MatchPageMain, MatchPageMainProps } from './MatchPageMain';
 
-type MatchPageMainWithProviderProps = {
-  gamePGN: GamePGN;
-  matchMetadata: GameMatchDto;
-  mapData: MapDataOptionalSpawnpts;
-};
-
-export const MatchPageMainWithProvider = (props: MatchPageMainWithProviderProps) => {
+// this only exists so we can wrap in VisualizerProvider lol
+export const MatchPageMainWithProvider = (props: MatchPageMainProps) => {
   return (
     <VisualizerProvider>
       <MatchPageMain {...props} />

@@ -1,13 +1,15 @@
 "use client";
 
 import React from 'react';
-import { GameMatchDto } from '@/api/model/gameMatchDto';
 import Image from 'next/image';
 import { EloDisplay } from '@/components/elo-display';
 import { RankDisplay } from '@/components/rank-display';
+import { GameMatchDto, LeaderboardDto } from '@/api/model';
 
 type TopSectionProps = {
   matchMetadata: GameMatchDto;
+  teamAStats?: LeaderboardDto;
+  teamBStats?: LeaderboardDto;
 };
 
 // maps #chars to font size to use
@@ -48,8 +50,8 @@ export const TopSection = (props: TopSectionProps) => {
             {props.matchMetadata.teamAName}
           </h2>
           <div className='TopSection-team-elo-rank'>
-            <EloDisplay value={777} />
-            <RankDisplay rank={23} />
+            <EloDisplay value={props.teamAStats?.glicko ?? null} />
+            <RankDisplay rank={props.teamAStats?.rank} />
           </div>
         </div>
       </div>
@@ -60,8 +62,8 @@ export const TopSection = (props: TopSectionProps) => {
             {props.matchMetadata.teamBName}
           </h2>
           <div className='TopSection-team-elo-rank justify-end'>
-            <EloDisplay value={777} />
-            <RankDisplay rank={23} />
+            <EloDisplay value={props.teamBStats?.glicko ?? null} />
+            <RankDisplay rank={props.teamBStats?.rank} />
           </div>
         </div>
         <Image 

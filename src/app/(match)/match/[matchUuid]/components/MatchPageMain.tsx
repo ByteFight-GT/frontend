@@ -11,13 +11,15 @@ import { GameWindow } from './GameWindow';
 import { TopSection } from './TopSection';
 import { useVisualizer } from '@/gamerenderer/useVisualizer';
 import { GamePGN, MapDataOptionalSpawnpts } from '@/gamerenderer/types';
-import { GameMatchDto } from '@/api/model';
+import { GameMatchDto, LeaderboardDto } from '@/api/model';
 import { useIsMobile } from '@/hooks/use-mobile';
 
-type MatchPageMainProps = {
+export type MatchPageMainProps = {
   gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
   mapData: MapDataOptionalSpawnpts;
+  teamAStats?: LeaderboardDto;
+  teamBStats?: LeaderboardDto;
 };
 
 export const MatchPageMain = (props: MatchPageMainProps) => {
@@ -35,7 +37,10 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
 
   return (
     <div className='MatchPageMain'>
-      <TopSection matchMetadata={props.matchMetadata} />
+      <TopSection 
+      matchMetadata={props.matchMetadata} 
+      teamAStats={props.teamAStats} 
+      teamBStats={props.teamBStats} />
 
       {isMobile?
         <div className='MatchPageMobile'>
