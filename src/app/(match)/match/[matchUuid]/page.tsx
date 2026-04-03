@@ -2,10 +2,13 @@ import React from 'react';
 import { getGameMatchByUuid, getLadderLeaderboardByCompetition, getPublicGameMatchFile } from '@/api/bytefight';
 import { ApiError } from '@/app/types/api-error';
 import { notFound } from 'next/navigation';
-import { MatchPageMainWithProvider } from './components/MatchPageMainWithProvider';
-import { GameMatchDto } from '@/api/model';
-import { GamePGN } from '@/gamerenderer/types';
+import { MatchPageWrapper } from './components/MatchPageWrapper';
+import { GameMatchDto, LeaderboardDto, LeaderboardDtoType } from '@/api/model';
+import { GamePGN, MapDataOptionalSpawnpts } from '@/gamerenderer/types';
 import { buildMapInfoFromPGN } from '@/app/util/util';
+
+import './page.css';
+import './components/sidepanel/sidepanel.css';
 
 type MatchPageProps = {
   params: Promise<{
@@ -21,10 +24,19 @@ type MatchPageProps = {
 const COMPETITION_SLUG = "bf2026";
 const RANKED_LADDER = "ranked";
 
+const USE_TEST_DATA = true;
 
 export default async function MatchPage({ params }: MatchPageProps) {
   const { matchUuid } = await params;
 
+
+  if (USE_TEST_DATA) {
+    return (
+      <MatchPageWrapper {...(await TEMP_getData())} />
+    );
+  }
+
+  
   // fetching match data
   let gamePGN: string;
   let matchMetadata: GameMatchDto;
@@ -51,7 +63,6 @@ export default async function MatchPage({ params }: MatchPageProps) {
   } catch {
     throw new Error("Invalid game PGN format!");
   }
-  // const { gamePGNParsed, matchMetadata } = await TEMP_getData();
 
   // wanna get team elos/ranks but we have to fetch the entire leaderboard for that... bruh
   const leaderboardData = await getLadderLeaderboardByCompetition(COMPETITION_SLUG, RANKED_LADDER);
@@ -59,7 +70,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
   const teamBStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamBUuid);
 
   return (
-    <MatchPageMainWithProvider
+    <MatchPageWrapper
     gamePGN={gamePGNParsed}
     matchMetadata={matchMetadata}
     mapData={buildMapInfoFromPGN(gamePGNParsed)}
@@ -70,17 +81,37 @@ export default async function MatchPage({ params }: MatchPageProps) {
 
 
 // just for local testing!
-/*
 async function TEMP_getData(): Promise<{
-  gamePGNParsed: GamePGN;
+  gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
+  mapData: MapDataOptionalSpawnpts;
+  teamAStats: LeaderboardDto;
+  teamBStats: LeaderboardDto;
 }> {
-  const gamePGNParsed = (await import("./TEMP_GAMEPGN.json")).default as unknown as GamePGN;
+  const gamePGN = (await import("./TEMP_GAMEPGN.json")).default as unknown as GamePGN;
   const matchMetadata = (await import("./TEMP_MATCHMETADATA.json")).default as unknown as GameMatchDto;
+  const teamAStats: LeaderboardDto = {
+    glicko: 777,
+    rank: 23,
+    teamName: "Team A",
+    teamQuote: "Team A Quote",
+    teamUuid: "team-a-uuid",
+    type: "regular" as LeaderboardDtoType,
+  }
+  const teamBStats: LeaderboardDto = {
+    glicko: 666,
+    rank: 42,
+    teamName: "Team B",
+    teamQuote: "Team B Quote",
+    teamUuid: "team-b-uuid",
+    type: "regular" as LeaderboardDtoType,
+  };
 
   return {
-    gamePGNParsed,
-    matchMetadata
+    gamePGN,
+    matchMetadata,
+    mapData: buildMapInfoFromPGN(gamePGN),
+    teamAStats,
+    teamBStats,
   }
 }
-*/

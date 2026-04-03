@@ -3,11 +3,10 @@
 import React from 'react';
 import Link from 'next/link';
 import {
-  CircleHelpIcon,
+  CalendarIcon,
   Code2Icon,
   HomeIcon,
   TrophyIcon,
-  UsersRoundIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
@@ -22,8 +21,7 @@ const MATCH_SIDE_NAV_LINKS: SideNavLink[] = [
   { href: '/home', label: 'Home', icon: <HomeIcon /> },
   { href: '/compete/bf2026', label: 'Compete', icon: <TrophyIcon /> },
   { href: '/devs', label: 'Devs', icon: <Code2Icon /> },
-  { href: '/past_years', label: 'Past Years', icon: <UsersRoundIcon /> },
-  { href: '/faq', label: 'FAQ', icon: <CircleHelpIcon /> },
+  { href: '/past_years', label: 'Past Years', icon: <CalendarIcon /> },
 ];
 
 export const SideNav = () => {

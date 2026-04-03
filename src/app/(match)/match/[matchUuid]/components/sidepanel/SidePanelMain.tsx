@@ -1,7 +1,6 @@
 "use client";
 
 import React from 'react';
-import './sidepanel.css';
 
 import { GameInfo } from './GameInfo';
 import VerticalFadeScroll from '@/components/vertical-fade-scroll';

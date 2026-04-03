@@ -1,9 +1,6 @@
 "use client";
 
 import React from 'react';
-import '../page.css';
-import './sidepanel/sidepanel.css';
-
 import VerticalFadeScroll from '@/components/vertical-fade-scroll';
 import { GameInfo } from './sidepanel/GameInfo';
 import { GameResultPanel } from './sidepanel/ResultBar';
@@ -33,7 +30,7 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
     });
   }, [props.gamePGN, props.mapData, setVisualizerState]);
 
-  const isMobile = useIsMobile({breakpoint: 1024}); // 1024 = tailwind lg
+  const isMobile = useIsMobile(1024); // 1024 = tailwind lg
 
   return (
     <div className='MatchPageMain'>
