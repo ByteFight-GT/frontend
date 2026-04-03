@@ -3,6 +3,8 @@
 import React from 'react';
 import { GameMatchDto } from '@/api/model/gameMatchDto';
 import Image from 'next/image';
+import { EloDisplay } from '@/components/elo-display';
+import { RankDisplay } from '@/components/rank-display';
 
 type TopSectionProps = {
   matchMetadata: GameMatchDto;
@@ -41,19 +43,31 @@ export const TopSection = (props: TopSectionProps) => {
         width={48} 
         height={48} 
         alt="^" />
-        <h2 
-        className='SidePanel-blue-team-name truncate' 
-        style={{ fontSize: blueFontSize }}>
-          {props.matchMetadata.teamAName}
-        </h2>
+        <div>
+          <h2 
+          className='SidePanel-blue-team-name truncate' 
+          style={{ fontSize: blueFontSize }}>
+            {props.matchMetadata.teamAName}
+          </h2>
+          <div className='SidePanel-team-elo-rank'>
+            <EloDisplay value={777} />
+            <RankDisplay rank={23} />
+          </div>
+        </div>
       </div>
 
       <div className='TopSectionTeam TopSectionTeamGreen'>
-        <h2 
-        className='SidePanel-green-team-name truncate' 
-        style={{ fontSize: greenFontSize }}>
-          {props.matchMetadata.teamBName}
-        </h2>
+        <div>
+          <h2 
+          className='SidePanel-green-team-name truncate' 
+          style={{ fontSize: greenFontSize }}>
+            {props.matchMetadata.teamBName}
+          </h2>
+          <div className='SidePanel-team-elo-rank justify-end'>
+            <EloDisplay value={777} />
+            <RankDisplay rank={23} />
+          </div>
+        </div>
         <Image 
         src="/green_team_icon.svg" 
         className="ml-4"

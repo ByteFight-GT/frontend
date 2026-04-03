@@ -3,8 +3,6 @@
 /* @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap'); */
 @import url('https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Chivo+Mono:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -66,7 +64,7 @@
 
     --font-normal: 'Plus Jakarta Sans', system-ui, sans-serif;
     /* --font-cursive: 'Libre Caslon Text', serif; */
-    --font-mono: 'Space Mono', 'Chivo Mono', 'Sometype Mono', 'Cascadia Mono', Consolas, monospace;
+    --font-mono: 'Sometype Mono', 'Cascadia Mono', Consolas, monospace;
     --navbar-bottomMargin: min(12vh, 6rem); /* spacing underneath navbar */
     --navbar-topMargin: min(2vh, 1rem); /* dist from top of viewport */
 

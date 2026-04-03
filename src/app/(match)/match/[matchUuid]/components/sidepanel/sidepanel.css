@@ -6,6 +6,11 @@
 }
 
 .TopSectionBar {
+	background: hsl(var(--themecolor));
+	border: 1px solid hsl(var(--primary));
+	border-top: none;
+	border-radius: 0 0 1rem 1rem;
+	padding: 1rem;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	align-items: center;
@@ -49,11 +54,16 @@
   font-weight: 700;
   color: hsl(var(--team-blue-color));
 }
-
 .SidePanel-green-team-name {
   font-size: 3rem;
   font-weight: 700;
   color: hsl(var(--team-green-color));
+}
+.SidePanel-team-elo-rank {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 1.75rem;
 }
 
 .GameInfo {

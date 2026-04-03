@@ -62,7 +62,7 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
         <ResultPanelDetail label='engine ver' value={props.gamePGN.engine_version} />
       </div>
 
-      <Button className='w-full mt-4' variant="outline">
+      <Button className='w-full mt-4' variant="secondary">
         <DownloadIcon /> Download PGN
       </Button>
     </div>
