@@ -17,7 +17,7 @@ export default async function MatchLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="match-page-bg flex flex-col lg:h-screen lg:overflow-hidden">
         <ThemeProvider
         attribute="class"

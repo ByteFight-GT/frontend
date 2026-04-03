@@ -21,7 +21,7 @@ export const GameInfoRow = (props: GameInfoRowProps) => {
           {props.blueFillProportion !== undefined && (
             <FilledBar
             // hack to make it right-to-left
-            className='h-1 bg-[hsl(var(--team-blue-color))]'
+            className='bg-[hsl(var(--team-blue-color))]'
             background='hsl(var(--muted))'
             filledProportion={1 - props.blueFillProportion} />
           )}
@@ -33,7 +33,6 @@ export const GameInfoRow = (props: GameInfoRowProps) => {
           {props.greenVal}
           {props.greenFillProportion !== undefined && (
             <FilledBar
-            className='h-1'
             background='hsl(var(--team-green-color))'
             filledProportion={props.greenFillProportion} />
           )}

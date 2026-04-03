@@ -7,7 +7,8 @@ import { GameRenderer } from '@/gamerenderer/GameRenderer';
 export const GameWindow = () => {
 	return (
 		<div className='GameWindow'>
-			<GameRenderer transformComponentProps={{
+			<GameRenderer 
+      transformComponentProps={{
         wrapperStyle: {
           flexGrow: 1,
           height: '100%',
@@ -15,7 +16,10 @@ export const GameWindow = () => {
           border: '1px solid hsl(var(--border))',
           backgroundImage: `url(/gamerenderer-bg.webp)`,
           backgroundSize: 'cover',
-        }
+        },
+        contentStyle: {
+          padding: "20rem"
+        },
       }} />
 			<GameNavigator />
 		</div>

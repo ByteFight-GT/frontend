@@ -12,6 +12,7 @@ import { TopSection } from './TopSection';
 import { useVisualizer } from '@/gamerenderer/useVisualizer';
 import { GamePGN, MapDataOptionalSpawnpts } from '@/gamerenderer/types';
 import { GameMatchDto } from '@/api/model';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 type MatchPageMainProps = {
   gamePGN: GamePGN;
@@ -30,27 +31,28 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
     });
   }, [props.gamePGN, props.mapData, setVisualizerState]);
 
+  const isMobile = useIsMobile({breakpoint: 1024}); // 1024 = tailwind lg
+
   return (
     <div className='MatchPageMain'>
       <TopSection matchMetadata={props.matchMetadata} />
 
-      { /* desktop only */ }
-      <div className='MatchPageDesktop'>
-        <VerticalFadeScroll fadeSize={64} className='MatchSideColumnScroller'>
+      {isMobile?
+        <div className='MatchPageMobile'>
           <GameInfo />
+          <GameWindow />
           <GameResultPanel gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
-        </VerticalFadeScroll>
-        <GameWindow />
-      </div>
+        </div>
+      :
+        <div className='MatchPageDesktop'>
+          <VerticalFadeScroll fadeSize={64} className='MatchSideColumnScroller'>
+            <GameInfo />
+            <GameResultPanel gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
+          </VerticalFadeScroll>
+          <GameWindow />
+        </div>        
+      }
 
-
-
-      { /* mobile only - stacked */ }
-      <div className='MatchPageMobile'>
-        <GameInfo />
-        <GameWindow />
-        <GameResultPanel gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
-      </div>
     </div>
   );
 };

@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react'
 import './GameNavigator.css';
 
@@ -19,7 +21,6 @@ const speeds = [
 export const GameNavigator = () => {
 	const { 
 		subscribeToGameOrFrameChanges,
-		currentMatchData,
 		setRenderedGameFrame,
 		incrementRenderedGameFrame,
 		autoAdvance,
@@ -32,12 +33,7 @@ export const GameNavigator = () => {
 	const [maxGameFrame, setMaxGameFrame] = React.useState(0);
 	const [renderedGameFrame, setRenderedGameFrameState] = React.useState<number>(0);
 
-	/** 
-	 * Disabled means user cant control anything except for setting playback speed.
-	 * We disable when theres no game running, or at the very beginning of a game
-	 * when only the  map has been loaded and not any data (turn_count should be -1 then)
-	 */
-	const controlsDisabled = !currentMatchData || maxGameFrame <= 0;
+	const controlsDisabled = maxGameFrame <= 0;
 
 	// get live updates from game managers
 	React.useEffect(() => {

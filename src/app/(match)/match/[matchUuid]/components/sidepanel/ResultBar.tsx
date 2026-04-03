@@ -26,16 +26,14 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
   return (
     <div className='SidePanel-card'>
       <div>
-        <div className='flex items-center justify-center gap-2'>
-          <p className='text-center text-muted-foreground text-base leading-none'>GAME RESULT</p>
-          <Button
-          variant="ghost"
-          size="iconsm"
+        <div className='flex items-center justify-center gap-2 mb-2'>
+          <p className='text-center text-muted-foreground'>GAME RESULT</p>
+          <button
           onClick={() => setIsResultHidden((prev) => !prev)}
           aria-label={isResultHidden? 'Show game result' : 'Hide game result'}
           title={isResultHidden? 'Show game result' : 'Hide game result'}>
             {isResultHidden? <EyeOffIcon /> : <EyeIcon />}
-          </Button>
+          </button>
         </div>
         
         <div>

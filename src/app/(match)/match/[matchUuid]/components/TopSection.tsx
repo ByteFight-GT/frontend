@@ -15,7 +15,7 @@ type TopSectionProps = {
 // keys are upper bound of each size
 const FONT_SIZE_THRESHOLDS = {
   12: "3rem",
-  32: "2rem",
+  32: "2.25rem",
   40: "1.5rem",
 } as const; // everything else uses 1rem
 
@@ -43,7 +43,7 @@ export const TopSection = (props: TopSectionProps) => {
         width={48} 
         height={48} 
         alt="^" />
-        <div>
+        <div className='truncate'>
           <h2 
           className='SidePanel-blue-team-name truncate' 
           style={{ fontSize: blueFontSize }}>
@@ -57,7 +57,7 @@ export const TopSection = (props: TopSectionProps) => {
       </div>
 
       <div className='TopSectionTeam TopSectionTeamGreen'>
-        <div>
+        <div className='truncate'>
           <h2 
           className='SidePanel-green-team-name truncate' 
           style={{ fontSize: greenFontSize }}>
