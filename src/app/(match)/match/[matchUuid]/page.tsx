@@ -38,15 +38,42 @@ export default async function MatchPage({ params }: MatchPageProps) {
 
   
   // fetching match data
-  let gamePGN: string;
+  let pgnDownloadUrl: string;
+  try {
+    pgnDownloadUrl = (await getPublicGameMatchFile(matchUuid, COMPETITION_SLUG)).downloadLink?.uri ?? "";
+    if (!pgnDownloadUrl) {
+      throw new Error("Missing PGN download URL in API response.");
+    }
+  } catch (err: unknown) {
+    if (err instanceof ApiError && err.status === 404) {
+      notFound();
+    }
+
+    if (err instanceof Error) {
+      throw new Error(`Failed to fetch PGN download URL: ${err.message}`);
+    } else {
+      throw new Error(`Unknown error while fetching PGN download URL: ${err}`);
+    }
+  }
+
+  let gamePGN: GamePGN;
+  try {
+    const pgnResponse = await fetch(pgnDownloadUrl);
+    if (!pgnResponse.ok) {
+      throw new Error(`PGN download failed with status ${pgnResponse.status}.`);
+    }
+
+    gamePGN = await pgnResponse.json();
+  } catch (err: unknown) {
+    if (err instanceof Error) {
+      throw new Error(`Failed to download PGN payload: ${err.message}`);
+    } else {
+      throw new Error(`Unknown error while downloading PGN payload: ${err}`);
+    }
+  }
+
   let matchMetadata: GameMatchDto;
   try {
-    const PGNDownloadUrl = (await getPublicGameMatchFile(matchUuid, COMPETITION_SLUG)).downloadLink?.uri;
-    if (!PGNDownloadUrl) {
-      throw new Error("Couldn't find game data for this match!");
-    }
-    
-    gamePGN = await (await fetch(PGNDownloadUrl)).json();
     matchMetadata = await getGameMatchByUuid(matchUuid);
   } catch (err: unknown) {
     if (err instanceof ApiError && err.status === 404) {
@@ -54,30 +81,32 @@ export default async function MatchPage({ params }: MatchPageProps) {
     }
 
     if (err instanceof Error) {
-      throw new Error(`Error fetching game/match data: ${err.message}`);
+      throw new Error(`Failed to fetch match metadata: ${err.message}`);
     } else {
-      throw new Error(`Unknown error while fetching game/match data: ${err}`,);
+      throw new Error(`Unknown error while fetching match metadata: ${err}`);
     }
   }
 
-  // try parsing and error if the pgn is invalid
-  let gamePGNParsed: GamePGN;
+  // wanna get team elos/ranks but we have to fetch the entire leaderboard for that... bruh
+  let leaderboardData: LeaderboardDto[];
   try {
-    gamePGNParsed = JSON.parse(gamePGN);
-  } catch {
-    throw new Error("Invalid game PGN format detected!");
+    leaderboardData = await getLadderLeaderboardByCompetition(COMPETITION_SLUG, RANKED_LADDER);
+  } catch (err: unknown) {
+    if (err instanceof Error) {
+      throw new Error(`Failed to fetch ladder leaderboard: ${err.message}`);
+    } else {
+      throw new Error(`Unknown error while fetching ladder leaderboard: ${err}`);
+    }
   }
 
-  // wanna get team elos/ranks but we have to fetch the entire leaderboard for that... bruh
-  const leaderboardData = await getLadderLeaderboardByCompetition(COMPETITION_SLUG, RANKED_LADDER);
   const teamAStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamAUuid);
   const teamBStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamBUuid);
 
   return (
     <MatchPageWrapper
-    gamePGN={gamePGNParsed}
+    gamePGN={gamePGN}
     matchMetadata={matchMetadata}
-    mapData={buildMapInfoFromPGN(gamePGNParsed)}
+    mapData={buildMapInfoFromPGN(gamePGN)}
     teamAStats={teamAStats}
     teamBStats={teamBStats} />
   );

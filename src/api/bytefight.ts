@@ -1091,7 +1091,7 @@ export const getGetPublicGameMatchFileUrl = (
   matchUuid: string,
   slug: string,
 ) => {
-  return `/api/v1/public/game-match-file/${matchUuid}/${slug}`;
+  return `/api/v1/public/game-match-file/${matchUuid}/game_log`;
 };
 
 export const getPublicGameMatchFile = async (
