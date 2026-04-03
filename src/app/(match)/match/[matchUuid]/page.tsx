@@ -64,6 +64,10 @@ export default async function MatchPage({ params }: MatchPageProps) {
     }
 
     gamePGN = await pgnResponse.json();
+
+    // IMPORTANT: surgery on gamePGN:
+    // for some reason the turn_count is 1 less than it should be
+    gamePGN.turn_count += 1;
   } catch (err: unknown) {
     if (err instanceof Error) {
       throw new Error(`Failed to download PGN payload: ${err.message}`);
