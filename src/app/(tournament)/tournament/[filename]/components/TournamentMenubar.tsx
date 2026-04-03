@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 export const TournamentMenubar = () => {
   const { tournament, matches } = useBracket();
   const { whichBracket, setWhichBracket } = useBracketUI();
-  const { setUncoveredMatchIds } = useBracketGameState();
+  const { setUnveiledMapping } = useBracketGameState();
 
   const handleShowAll = React.useCallback(() => {
     const fullyUncovered: Record<number, number> = {};
@@ -17,8 +17,8 @@ export const TournamentMenubar = () => {
       fullyUncovered[match.matchId] = match.games.length;
     }
 
-    setUncoveredMatchIds(fullyUncovered);
-  }, [matches, setUncoveredMatchIds]);
+    setUnveiledMapping(fullyUncovered);
+  }, [matches, setUnveiledMapping]);
 
   const handleHideAll = React.useCallback(() => {
     const baselineVisible: Record<number, number> = {};
@@ -29,8 +29,8 @@ export const TournamentMenubar = () => {
       }
     }
 
-    setUncoveredMatchIds(baselineVisible);
-  }, [matches, setUncoveredMatchIds]);
+    setUnveiledMapping(baselineVisible);
+  }, [matches, setUnveiledMapping]);
 
   // now released - show all on init since no more spoilers
   React.useEffect(handleShowAll, [handleShowAll]);

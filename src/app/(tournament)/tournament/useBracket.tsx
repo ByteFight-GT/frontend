@@ -5,10 +5,10 @@ import type { Tournament, TournamentData, TournamentMatch, XY } from "./types";
 
 import { BracketManager, getMatchCardPositions, getMatchCardsBoundingBox } from "./BracketManager";
 import {
-  getUncoveredMatchIdsStorageKey,
-  type UncoveredMatchProgress,
-  persistUncoveredMatchIds,
-  readPersistedUncoveredMatchIds,
+  getIntramatchProgressStorageKey,
+  type IntramatchProgressMapping,
+  saveIntramatchProgress as saveUnveiledMapping,
+  readIntramatchProgress as readSavedUnveiledMapping,
 } from "./TournamentViewState";
 
 
@@ -26,13 +26,13 @@ export type BracketLayoutContextValue = {
 
 // Game state that changes frequently - only needed by specific components
 export type BracketGameStateContextValue = {
-  uncoveredMatchIds: UncoveredMatchProgress;
-  setUncoveredMatchIds: React.Dispatch<React.SetStateAction<UncoveredMatchProgress>>;
+  unveiledMapping: IntramatchProgressMapping;
+  setUnveiledMapping: React.Dispatch<React.SetStateAction<IntramatchProgressMapping>>;
   getUnveiledGameCount: (matchId: number) => number;
   setUnveiledGameCount: (matchId: number, unveiledGameCount: number) => void;
   incrementUnveiledGameCount: (matchId: number) => void;
   decrementUnveiledGameCount: (matchId: number) => void;
-  isMatchFullyUnveiled: (matchId: number) => boolean;
+  isMatchAndParentsFullyUnveiled: (matchId: number) => boolean;
 };
 
 // UI state for hover/selection
@@ -60,18 +60,20 @@ type BracketProviderProps = {
 };
 
 export function BracketProvider(props: BracketProviderProps) {
-  const defaultVisibleMatches = React.useMemo<UncoveredMatchProgress>(() => {
+
+  const defaultUnveiledMapping = React.useMemo<IntramatchProgressMapping>(() => {
     return props.tournamentData.matches.reduce((acc, match) => {
       if (match.bracketType === "WINNERS" && match.roundNumber === 0) {
         acc[match.matchId] = 0;
       }
 
       return acc;
-    }, {} as UncoveredMatchProgress);
+    }, {} as IntramatchProgressMapping);
   }, [props.tournamentData.matches]);
 
-  const uncoveredMatchIdsStorageKey = React.useMemo(
-    () => getUncoveredMatchIdsStorageKey(props.tournamentData.tournament.uuid),
+  // key used in localstorage
+  const unveiledMappingStorageKey = React.useMemo(
+    () => getIntramatchProgressStorageKey(props.tournamentData.tournament.uuid),
     [props.tournamentData.tournament.uuid]
   );
 
@@ -157,26 +159,29 @@ export function BracketProvider(props: BracketProviderProps) {
     setIsMatchDetailsExpanded,
   }), [whichBracket, hoveringTeamId, currentlyViewedMatch, isMatchDetailsExpanded]);
 
+
+
+
   // ===== Game state (progress, uncovered matches) =====
-  const [uncoveredMatchIds, setUncoveredMatchIds] = React.useState<UncoveredMatchProgress>(() => {
-    const persisted = readPersistedUncoveredMatchIds(uncoveredMatchIdsStorageKey);
+  const [unveiledMapping, setUnveiledMapping] = React.useState<IntramatchProgressMapping>(() => {
     return {
-      ...defaultVisibleMatches,
-      ...persisted,
+      ...defaultUnveiledMapping,
+      ...readSavedUnveiledMapping(unveiledMappingStorageKey),
     };
   });
-
   React.useEffect(() => {
-    const persisted = readPersistedUncoveredMatchIds(uncoveredMatchIdsStorageKey);
-    setUncoveredMatchIds({
-      ...defaultVisibleMatches,
-      ...persisted,
+    setUnveiledMapping({
+      ...defaultUnveiledMapping,
+      ...readSavedUnveiledMapping(unveiledMappingStorageKey),
     });
-  }, [defaultVisibleMatches, uncoveredMatchIdsStorageKey]);
+  }, [defaultUnveiledMapping, unveiledMappingStorageKey]);
 
   React.useEffect(() => {
-    persistUncoveredMatchIds(uncoveredMatchIdsStorageKey, uncoveredMatchIds);
-  }, [uncoveredMatchIdsStorageKey, uncoveredMatchIds]);
+    saveUnveiledMapping(unveiledMappingStorageKey, unveiledMapping);
+  }, [unveiledMappingStorageKey, unveiledMapping]);
+
+
+
 
   const matchesById = React.useMemo(() => {
     const byId: Record<number, TournamentMatch> = {};
@@ -186,36 +191,22 @@ export function BracketProvider(props: BracketProviderProps) {
     return byId;
   }, [props.tournamentData.matches]);
 
-  const getMaxUnveiledGameCount = React.useCallback((matchId: number) => {
-    const match = matchesById[matchId];
-    if (!match) {
-      return 0;
-    }
-
-    if (Array.isArray(match.games) && match.games.length > 0) {
-      return match.games.length;
-    }
-
-    const decidingGameCount = (match.teamOneSeriesWins ?? 0) + (match.teamTwoSeriesWins ?? 0);
-    if (decidingGameCount > 0) {
-      return decidingGameCount;
-    }
-
-    return match.seriesLength;
+  const getMaxUnveiledGames = React.useCallback((matchId: number) => {
+    return matchesById[matchId]?.games.length ?? 0;
   }, [matchesById]);
 
   const getUnveiledGameCount = React.useCallback((matchId: number) => {
-    return uncoveredMatchIds[matchId] ?? -1;
-  }, [uncoveredMatchIds]);
+    return unveiledMapping[matchId] ?? -1;
+  }, [unveiledMapping]);
 
   const setUnveiledGameCount = React.useCallback((matchId: number, unveiledGameCount: number) => {
-    const maxUnveiledGameCount = getMaxUnveiledGameCount(matchId);
+    const maxUnveiledGameCount = getMaxUnveiledGames(matchId);
     const clampedUnveiledGameCount = Math.min(
       maxUnveiledGameCount,
       Math.max(0, Math.floor(unveiledGameCount))
     );
 
-    setUncoveredMatchIds((prev) => {
+    setUnveiledMapping((prev) => {
       if (prev[matchId] === clampedUnveiledGameCount) {
         return prev;
       }
@@ -225,7 +216,7 @@ export function BracketProvider(props: BracketProviderProps) {
         [matchId]: clampedUnveiledGameCount,
       };
     });
-  }, [getMaxUnveiledGameCount]);
+  }, [getMaxUnveiledGames]);
 
   const incrementUnveiledGameCount = React.useCallback((matchId: number) => {
     setUnveiledGameCount(matchId, getUnveiledGameCount(matchId) + 1);
@@ -235,25 +226,27 @@ export function BracketProvider(props: BracketProviderProps) {
     setUnveiledGameCount(matchId, getUnveiledGameCount(matchId) - 1);
   }, [getUnveiledGameCount, setUnveiledGameCount]);
 
-  const isMatchFullyUnveiled = React.useCallback((matchId: number) => {
+
+  const isMatchAndParentsFullyUnveiled = React.useCallback((matchId: number) => {
     const match = matchesById[matchId];
     if (!match) {
       return false;
     }
 
-    // this is kinda recursive but... hopefully just log(n):
+    // this is kinda recursive but... hopefully just log(n): <- nvm its like o(n) lol
     // if any parent of this match is not fully unveiled, then this match can't be fully unveiled either
     for (const parentInfo of bracketManagerRef.current?.matchIdToParents[matchId] ?? []) {
       if (parentInfo) { // first ele of that arr might be undefined
         const parentMatchId = parentInfo.match.matchId;
-        if (!isMatchFullyUnveiled(parentMatchId)) {
+        if (!isMatchAndParentsFullyUnveiled(parentMatchId)) {
           return false;
         }
       }
     }
 
+    // bye matches, if parents are good, are also automatically unveiled
     if (match.state === "SKIPPED") {
-      return true; // bye matches
+      return true;
     }
   
     const unveiledGameCount = getUnveiledGameCount(matchId);
@@ -261,20 +254,20 @@ export function BracketProvider(props: BracketProviderProps) {
   }, [getUnveiledGameCount, matchesById]);
 
   const gameStateValue = React.useMemo<BracketGameStateContextValue>(() => ({
-    uncoveredMatchIds,
-    setUncoveredMatchIds,
+    unveiledMapping,
+    setUnveiledMapping,
     getUnveiledGameCount,
     setUnveiledGameCount,
     incrementUnveiledGameCount,
     decrementUnveiledGameCount,
-    isMatchFullyUnveiled,
+    isMatchAndParentsFullyUnveiled,
   }), [
-    uncoveredMatchIds,
+    unveiledMapping,
     getUnveiledGameCount,
     setUnveiledGameCount,
     incrementUnveiledGameCount,
     decrementUnveiledGameCount,
-    isMatchFullyUnveiled,
+    isMatchAndParentsFullyUnveiled,
   ]);
 
 	return (

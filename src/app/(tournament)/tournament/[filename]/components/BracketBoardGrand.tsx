@@ -9,7 +9,7 @@ import MatchCard from './MatchCard';
 export const BracketBoardGrand = () => {
   
   const { bracketManagerRef } = useBracketLayout();
-  const { isMatchFullyUnveiled } = useBracketGameState();
+  const { isMatchAndParentsFullyUnveiled } = useBracketGameState();
 
   const grandFinalMatches = bracketManagerRef.current?.grandFinalMatches;
 
@@ -34,7 +34,7 @@ export const BracketBoardGrand = () => {
       (this one wasnt SKIPPED) */}
       {(
         grandFinalMatches?.[1] && 
-        isMatchFullyUnveiled(grandFinalMatches[1].matchId) &&
+        isMatchAndParentsFullyUnveiled(grandFinalMatches[1].matchId) &&
         grandFinalMatches[1].state !== "SKIPPED"
        ) && (
         <div className='absolute top-0' style={{ left: MATCH_CARD_WIDTH + ROUND_GAP }}>

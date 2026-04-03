@@ -32,12 +32,11 @@ body {
   border: 1px solid hsl(var(--secondary-foreground));
   border-radius: var(--radius2);
   background-color: hsl(var(--background));
-  padding: 0 0.75rem;
 
   width: 300px; /* TEMP: this is hardcoded in BracketManager.ts as well, should be unified */
   height: 120px; /* TEMP, should be dynamic based on content and padding */
 
-  box-shadow: 0 0.25rem 2.5rem -0.5rem hsl(var(--complementary)/0.5);
+  box-shadow: 0 0.25rem 2.5rem -0.5rem hsl(var(--complementary)/0.25);
 
   cursor: pointer;
   transition: border-color 0.1s;
@@ -45,13 +44,11 @@ body {
 .tournament-match-card:hover {
   border-color: hsl(var(--foreground));
 }
-
 .tournament-match-card.is-selected,
 .tournament-match-card.is-selected:hover {
   border-color: hsl(var(--primary));
   box-shadow: 0 0.25rem 2.5rem -0.5rem hsl(var(--primary) / 0.5);
 }
-
 .tournament-match-card.has-byes {
   border: 1px solid transparent;
   cursor: default;
@@ -62,7 +59,6 @@ body {
 .tournament-match-card.has-byes:hover {
   border-color: hsl(var(--border));
 }
-
 .tournament-match-card.not-ready,
 .tournament-match-card.not-ready:hover {
   border-color: hsl(var(--border));
@@ -72,11 +68,11 @@ body {
   opacity: 0.5;
 }
 
-
-
-
 .tournament-team-name-holder {
   font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 
@@ -251,11 +247,4 @@ body {
   color: hsl(var(--secondary-foreground));
   border-color: hsl(var(--muted-foreground));
   background-color: hsl(var(--muted) / 0.1);
-}
-
-
-.tournament-team-name-holder {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 }

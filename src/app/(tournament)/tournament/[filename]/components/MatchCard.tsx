@@ -1,6 +1,6 @@
 import type { TournamentMatch } from "../../types";
 import MatchCardExtra from "./MatchCardExtra";
-import { TeamNameHolder } from "./TeamNameHolder";
+import { MatchCardTeams } from "./MatchCardTeams";
 import React from "react";
 import { toast } from "sonner";
 import { useBracketGameState, useBracketLayout, useBracketUI } from "../../useBracket";
@@ -12,7 +12,7 @@ type MatchCardProps = {
 
 
 function MatchCardComponent({ data }: MatchCardProps) {
-  const { isMatchFullyUnveiled, getUnveiledGameCount, setUnveiledGameCount } = useBracketGameState();
+  const { isMatchAndParentsFullyUnveiled, getUnveiledGameCount, setUnveiledGameCount } = useBracketGameState();
   const { bracketManagerRef } = useBracketLayout();
   const { currentlyViewedMatch, setCurrentlyViewedMatch } = useBracketUI();
 
@@ -23,12 +23,12 @@ function MatchCardComponent({ data }: MatchCardProps) {
 
   const parent1Match = bracketManagerRef.current?.matchIdToParents[data.matchId]?.[1]?.match;
   const parent2Match = bracketManagerRef.current?.matchIdToParents[data.matchId]?.[2]?.match;
-  //console.log(`MatchCard ${data.matchId}: parent1=${parent1Match?.matchId} (unveiled=${isMatchFullyUnveiled(parent1Match?.matchId)}), parent2=${parent2Match?.matchId} (unveiled=${isMatchFullyUnveiled(parent2Match?.matchId)}), displayedTeam1Wins=${displayedTeam1Wins}, displayedTeam2Wins=${displayedTeam2Wins}`);
+  //console.log(`MatchCard ${data.matchId}: parent1=${parent1Match?.matchId} (unveiled=${isMatchAndParentsFullyUnveiled(parent1Match?.matchId)}), parent2=${parent2Match?.matchId} (unveiled=${isMatchAndParentsFullyUnveiled(parent2Match?.matchId)}), displayedTeam1Wins=${displayedTeam1Wins}, displayedTeam2Wins=${displayedTeam2Wins}`);
 
   const allParentsFullyUnveiled = React.useMemo(() => {
-    return (!parent1Match || isMatchFullyUnveiled(parent1Match.matchId)) &&
-    (!parent2Match || isMatchFullyUnveiled(parent2Match.matchId));
-  }, [isMatchFullyUnveiled, parent1Match, parent2Match]);
+    return (!parent1Match || isMatchAndParentsFullyUnveiled(parent1Match.matchId)) &&
+    (!parent2Match || isMatchAndParentsFullyUnveiled(parent2Match.matchId));
+  }, [isMatchAndParentsFullyUnveiled, parent1Match, parent2Match]);
 
   const handleOpenDetails = React.useCallback(() => {
     if (!hasByes) {
@@ -36,8 +36,8 @@ function MatchCardComponent({ data }: MatchCardProps) {
     }
 
     if (!allParentsFullyUnveiled) {
-      toast.error("Match Results Unknown", {
-        description: "All parent matches must be fully determined before viewing this match!",
+      toast.error("Match Results Hidden", {
+        description: "All parent matches must be fully unveiled before viewing this match!",
       });
       return;
     }
@@ -49,6 +49,7 @@ function MatchCardComponent({ data }: MatchCardProps) {
     }
   }, [allParentsFullyUnveiled, data, getUnveiledGameCount, hasByes, setCurrentlyViewedMatch, setUnveiledGameCount]);
 
+
   return (
     <div className={[
       "tournament-match-card",
@@ -56,71 +57,22 @@ function MatchCardComponent({ data }: MatchCardProps) {
       hasByes ? "" : "has-byes",
       isSelected ? "is-selected" : "",
     ].filter(Boolean).join(" ")}
-    role="button"
-    tabIndex={0}
-    onClick={handleOpenDetails}
-    onKeyDown={(e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        handleOpenDetails();
-      }
-    }}
-    aria-label={`Open details for match ${data.matchId}`}>
-      {!parent1Match? (
-        data.teamOneUuid !== null?
-          <TeamNameHolder 
-          type="matched" 
-          teamName={data.teamOneName!} 
-          teamUuid={data.teamOneUuid} 
-          score={hasByes? displayedTeam1Wins : null} />
-        :
-          <TeamNameHolder type="bye" score={displayedTeam2Wins} />
-      ) : (
-        isMatchFullyUnveiled(parent1Match.matchId)? (
-          data.teamOneUuid !== null ?
-            <TeamNameHolder 
-            type="matched" 
-            teamName={data.teamOneName!} 
-            teamUuid={data.teamOneUuid} 
-            score={hasByes? displayedTeam1Wins : null} />
-          : 
-            <TeamNameHolder type="bye" score={displayedTeam1Wins} />
-        ) : (
-          <div className="tournament-team-name-holder text-muted-foreground">
-            ?
-          </div>
-        )
-      )}
+    onClick={handleOpenDetails}>
 
-      {!parent2Match? (
-        data.teamTwoUuid !== null?
-          <TeamNameHolder
-          type="matched"
-          teamName={data.teamTwoName!}
-          teamUuid={data.teamTwoUuid}
-          score={hasByes? displayedTeam2Wins : null} />
-        :
-          <TeamNameHolder type="bye" score={displayedTeam2Wins} />
-      ) : (
-        isMatchFullyUnveiled(parent2Match.matchId)? (
-          data.teamTwoUuid !== null ?
-            <TeamNameHolder
-            type="matched"
-            teamName={data.teamTwoName!}
-            teamUuid={data.teamTwoUuid}
-            score={hasByes? displayedTeam2Wins : null} />
-          :
-            <TeamNameHolder type="bye" score={displayedTeam2Wins} />
-        ) : (
-          <div className="tournament-team-name-holder text-muted-foreground">
-            ?
-          </div>
-        )
-      )}
+      <MatchCardTeams
+      data={data}
+      hasByes={hasByes}
+      displayedTeam1Wins={displayedTeam1Wins}
+      displayedTeam2Wins={displayedTeam2Wins}
+      parent1Match={parent1Match}
+      parent2Match={parent2Match} />
 
-      <hr className="my-2" />
+      <div className="px-3">
+        <hr className="my-2" />
 
-      <MatchCardExtra {...data} />
+        <MatchCardExtra allowSkipping={allParentsFullyUnveiled} {...data} />
+      </div>
+
     </div>
   );
 }

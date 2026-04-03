@@ -1,0 +1,372 @@
+{
+  "tournament": {
+    "uuid": "7c5d7a75-02ec-4a42-96fb-1f03424eb396",
+    "competitionSlug": "bf2026",
+    "name": "test-before-final",
+    "status": "COMPLETE",
+    "bracketSize": 4,
+    "createdAt": "2026-04-03T16:06:59.365195Z",
+    "startedAt": "2026-04-03T12:07:10.870404",
+    "finishedAt": "2026-04-03T12:36:51.631183",
+    "firstPlaceEntryId": 126,
+    "firstPlaceTeamUuid": "80c32467-f6c5-4667-97e6-ba1d69c6e5f2",
+    "firstPlaceTeamName": "French Fries",
+    "secondPlaceEntryId": 127,
+    "secondPlaceTeamUuid": "803165fa-ee08-43fa-8e2f-0d2aad2d3f02",
+    "secondPlaceTeamName": "AlphaPaint"
+  },
+  "entries": [
+    {
+      "entryId": 126,
+      "teamUuid": "80c32467-f6c5-4667-97e6-ba1d69c6e5f2",
+      "teamName": "French Fries",
+      "seed": 1,
+      "losses": 0,
+      "status": "ACTIVE"
+    },
+    {
+      "entryId": 127,
+      "teamUuid": "803165fa-ee08-43fa-8e2f-0d2aad2d3f02",
+      "teamName": "AlphaPaint",
+      "seed": 2,
+      "losses": 2,
+      "status": "ELIMINATED"
+    },
+    {
+      "entryId": 128,
+      "teamUuid": "f5800a66-96e6-4211-bdd1-28127faa51ac",
+      "teamName": "jmc",
+      "seed": 3,
+      "losses": 2,
+      "status": "ELIMINATED"
+    },
+    {
+      "entryId": 129,
+      "teamUuid": "fc565be9-8218-43b6-9824-e135e545e1b9",
+      "teamName": "Pantheon",
+      "seed": 4,
+      "losses": 2,
+      "status": "ELIMINATED"
+    }
+  ],
+  "matches": [
+    {
+      "matchId": 329,
+      "uuid": "a1eb1273-6fa5-4b5b-bb19-f8902f2bab1b",
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "matchIndex": 1,
+      "teamOneEntryId": 126,
+      "teamOneUuid": "80c32467-f6c5-4667-97e6-ba1d69c6e5f2",
+      "teamOneName": "French Fries",
+      "teamTwoEntryId": 129,
+      "teamTwoUuid": "fc565be9-8218-43b6-9824-e135e545e1b9",
+      "teamTwoName": "Pantheon",
+      "state": "COMPLETE",
+      "seriesLength": 5,
+      "teamOneSeriesWins": 3,
+      "teamTwoSeriesWins": 0,
+      "games": [
+        {
+          "gameNumber": 1,
+          "gameMatchUuid": "ba493a0a-4b59-40e9-9a09-e224dcf6b8eb",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 2,
+          "gameMatchUuid": "45ac140b-95e5-4d14-b734-6f50e982d0f1",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 3,
+          "gameMatchUuid": "30caf664-a5d9-4473-a49b-e3bcfad6d193",
+          "gameMatchStatus": "team_a_win"
+        }
+      ],
+      "winnerEntryId": 126,
+      "loserEntryId": 129,
+      "nextWinnerMatchId": 331,
+      "nextWinnerSlot": 1,
+      "nextLoserMatchId": 332,
+      "nextLoserSlot": 1
+    },
+    {
+      "matchId": 330,
+      "uuid": "4ae2326f-aa67-4ef4-a5d4-2ae0c541df35",
+      "bracketType": "WINNERS",
+      "roundNumber": 0,
+      "matchIndex": 2,
+      "teamOneEntryId": 127,
+      "teamOneUuid": "803165fa-ee08-43fa-8e2f-0d2aad2d3f02",
+      "teamOneName": "AlphaPaint",
+      "teamTwoEntryId": 128,
+      "teamTwoUuid": "f5800a66-96e6-4211-bdd1-28127faa51ac",
+      "teamTwoName": "jmc",
+      "state": "COMPLETE",
+      "seriesLength": 5,
+      "teamOneSeriesWins": 1,
+      "teamTwoSeriesWins": 3,
+      "games": [
+        {
+          "gameNumber": 1,
+          "gameMatchUuid": "7424f1bb-0209-4a19-b3ff-0c58198ed305",
+          "gameMatchStatus": "team_b_win"
+        },
+        {
+          "gameNumber": 2,
+          "gameMatchUuid": "83952935-3cea-4370-aec5-6362bb238570",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 3,
+          "gameMatchUuid": "86f1103e-834f-49a4-8860-331ca95affbb",
+          "gameMatchStatus": "team_b_win"
+        },
+        {
+          "gameNumber": 4,
+          "gameMatchUuid": "9c52fbb9-1776-471d-ac1c-308aef06ce57",
+          "gameMatchStatus": "team_b_win"
+        }
+      ],
+      "winnerEntryId": 128,
+      "loserEntryId": 127,
+      "nextWinnerMatchId": 331,
+      "nextWinnerSlot": 2,
+      "nextLoserMatchId": 332,
+      "nextLoserSlot": 2
+    },
+    {
+      "matchId": 331,
+      "uuid": "3cc87d93-e309-42c6-8fa3-89eb7b048f3c",
+      "bracketType": "WINNERS",
+      "roundNumber": 1,
+      "matchIndex": 1,
+      "teamOneEntryId": 126,
+      "teamOneUuid": "80c32467-f6c5-4667-97e6-ba1d69c6e5f2",
+      "teamOneName": "French Fries",
+      "teamTwoEntryId": 128,
+      "teamTwoUuid": "f5800a66-96e6-4211-bdd1-28127faa51ac",
+      "teamTwoName": "jmc",
+      "state": "COMPLETE",
+      "seriesLength": 5,
+      "teamOneSeriesWins": 3,
+      "teamTwoSeriesWins": 1,
+      "games": [
+        {
+          "gameNumber": 1,
+          "gameMatchUuid": "f48e1ffb-d7c3-40aa-bb8c-352e6c59668f",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 2,
+          "gameMatchUuid": "d6bc1298-281a-4fb8-9f77-f0848a0bc90b",
+          "gameMatchStatus": "team_b_win"
+        },
+        {
+          "gameNumber": 3,
+          "gameMatchUuid": "195b7336-4699-4050-b3db-6551854b72f6",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 4,
+          "gameMatchUuid": "08f53b7b-8bdb-4eb8-94b9-ea14451ed9a1",
+          "gameMatchStatus": "team_a_win"
+        }
+      ],
+      "winnerEntryId": 126,
+      "loserEntryId": 128,
+      "nextWinnerMatchId": 335,
+      "nextWinnerSlot": 1,
+      "nextLoserMatchId": 333,
+      "nextLoserSlot": 2
+    },
+    {
+      "matchId": 332,
+      "uuid": "a8d7fde2-2f14-4d53-8c8e-c3d36960de4f",
+      "bracketType": "LOSERS",
+      "roundNumber": 0,
+      "matchIndex": 1,
+      "teamOneEntryId": 129,
+      "teamOneUuid": "fc565be9-8218-43b6-9824-e135e545e1b9",
+      "teamOneName": "Pantheon",
+      "teamTwoEntryId": 127,
+      "teamTwoUuid": "803165fa-ee08-43fa-8e2f-0d2aad2d3f02",
+      "teamTwoName": "AlphaPaint",
+      "state": "COMPLETE",
+      "seriesLength": 5,
+      "teamOneSeriesWins": 1,
+      "teamTwoSeriesWins": 3,
+      "games": [
+        {
+          "gameNumber": 1,
+          "gameMatchUuid": "b56e7822-237a-4d05-9ff7-e0b9559b79b7",
+          "gameMatchStatus": "team_b_win"
+        },
+        {
+          "gameNumber": 2,
+          "gameMatchUuid": "2a921dad-8271-4d0e-9654-efe1558dc5a2",
+          "gameMatchStatus": "team_b_win"
+        },
+        {
+          "gameNumber": 3,
+          "gameMatchUuid": "b81c29c8-e31c-4bdf-8dab-4a059b105621",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 4,
+          "gameMatchUuid": "08b5b240-5845-4c60-b76d-2a01a8dca8c3",
+          "gameMatchStatus": "team_b_win"
+        }
+      ],
+      "winnerEntryId": 127,
+      "loserEntryId": 129,
+      "nextWinnerMatchId": 333,
+      "nextWinnerSlot": 1,
+      "nextLoserMatchId": null,
+      "nextLoserSlot": null
+    },
+    {
+      "matchId": 333,
+      "uuid": "3eee48af-a29d-49a0-b147-2bd20f3b4394",
+      "bracketType": "LOSERS",
+      "roundNumber": 1,
+      "matchIndex": 1,
+      "teamOneEntryId": 127,
+      "teamOneUuid": "803165fa-ee08-43fa-8e2f-0d2aad2d3f02",
+      "teamOneName": "AlphaPaint",
+      "teamTwoEntryId": 128,
+      "teamTwoUuid": "f5800a66-96e6-4211-bdd1-28127faa51ac",
+      "teamTwoName": "jmc",
+      "state": "COMPLETE",
+      "seriesLength": 5,
+      "teamOneSeriesWins": 3,
+      "teamTwoSeriesWins": 2,
+      "games": [
+        {
+          "gameNumber": 1,
+          "gameMatchUuid": "4facf186-752f-426e-955f-7c97e208ddea",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 2,
+          "gameMatchUuid": "960d1d9e-dad9-46dc-ba85-fc9cd5a43d78",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 3,
+          "gameMatchUuid": "cff537cc-e42c-42db-b1a2-fe30d7726317",
+          "gameMatchStatus": "team_b_win"
+        },
+        {
+          "gameNumber": 4,
+          "gameMatchUuid": "fe606e17-c53e-4d0f-8c52-7f4e52814101",
+          "gameMatchStatus": "team_b_win"
+        },
+        {
+          "gameNumber": 5,
+          "gameMatchUuid": "ab8f14bd-33b7-4407-86fc-5001114447b0",
+          "gameMatchStatus": "team_a_win"
+        }
+      ],
+      "winnerEntryId": 127,
+      "loserEntryId": 128,
+      "nextWinnerMatchId": 334,
+      "nextWinnerSlot": 1,
+      "nextLoserMatchId": null,
+      "nextLoserSlot": null
+    },
+    {
+      "matchId": 334,
+      "uuid": "832126bc-1c6e-4e87-a856-edaa4ef9af86",
+      "bracketType": "LOSERS",
+      "roundNumber": 2,
+      "matchIndex": 1,
+      "teamOneEntryId": 127,
+      "teamOneUuid": "803165fa-ee08-43fa-8e2f-0d2aad2d3f02",
+      "teamOneName": "AlphaPaint",
+      "teamTwoEntryId": null,
+      "teamTwoUuid": null,
+      "teamTwoName": null,
+      "state": "SKIPPED",
+      "seriesLength": 5,
+      "teamOneSeriesWins": 0,
+      "teamTwoSeriesWins": 0,
+      "games": [],
+      "winnerEntryId": 127,
+      "loserEntryId": null,
+      "nextWinnerMatchId": 335,
+      "nextWinnerSlot": 2,
+      "nextLoserMatchId": null,
+      "nextLoserSlot": null
+    },
+    {
+      "matchId": 335,
+      "uuid": "a53c5d52-81ad-46ad-b2a1-8c81e866ab96",
+      "bracketType": "GRAND_FINAL",
+      "roundNumber": 0,
+      "matchIndex": 1,
+      "teamOneEntryId": 126,
+      "teamOneUuid": "80c32467-f6c5-4667-97e6-ba1d69c6e5f2",
+      "teamOneName": "French Fries",
+      "teamTwoEntryId": 127,
+      "teamTwoUuid": "803165fa-ee08-43fa-8e2f-0d2aad2d3f02",
+      "teamTwoName": "AlphaPaint",
+      "state": "COMPLETE",
+      "seriesLength": 7,
+      "teamOneSeriesWins": 4,
+      "teamTwoSeriesWins": 0,
+      "games": [
+        {
+          "gameNumber": 1,
+          "gameMatchUuid": "c336fccb-a800-4af5-9c31-95fb739c3e6d",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 2,
+          "gameMatchUuid": "18077581-97f4-47d0-b684-a0fb6e57ef6b",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 3,
+          "gameMatchUuid": "28a0b116-20ee-4a74-9814-cba8c62384e7",
+          "gameMatchStatus": "team_a_win"
+        },
+        {
+          "gameNumber": 4,
+          "gameMatchUuid": "eb4b8de7-1bee-4198-8af4-e1382ff9075b",
+          "gameMatchStatus": "team_a_win"
+        }
+      ],
+      "winnerEntryId": 126,
+      "loserEntryId": 127,
+      "nextWinnerMatchId": null,
+      "nextWinnerSlot": null,
+      "nextLoserMatchId": 336,
+      "nextLoserSlot": 1
+    },
+    {
+      "matchId": 336,
+      "uuid": "d4c60b98-5b82-4244-aaba-53ae7c435981",
+      "bracketType": "GRAND_FINAL_RESET",
+      "roundNumber": 0,
+      "matchIndex": 1,
+      "teamOneEntryId": null,
+      "teamOneUuid": null,
+      "teamOneName": null,
+      "teamTwoEntryId": null,
+      "teamTwoUuid": null,
+      "teamTwoName": null,
+      "state": "SKIPPED",
+      "seriesLength": 7,
+      "teamOneSeriesWins": 0,
+      "teamTwoSeriesWins": 0,
+      "games": [],
+      "winnerEntryId": null,
+      "loserEntryId": null,
+      "nextWinnerMatchId": null,
+      "nextWinnerSlot": null,
+      "nextLoserMatchId": null,
+      "nextLoserSlot": null
+    }
+  ]
+}

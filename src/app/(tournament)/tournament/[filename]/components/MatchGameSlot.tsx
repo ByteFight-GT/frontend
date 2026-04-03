@@ -31,7 +31,7 @@ function MatchGameSlotComponent({
   const isCompleted = gameNumber <= currentProgress;
   const isNext = gameNumber === currentProgress + 1;
   const isLocked = gameNumber > currentProgress + 1;
-  const isMatchFullyUnveiled = currentProgress >= match.games.length;
+  const isMatchAndParentsFullyUnveiled = currentProgress >= match.games.length;
   
   const slotClassName = 
     isCompleted? (
@@ -76,7 +76,7 @@ function MatchGameSlotComponent({
   // other cases: locked or skipped
   return (
     <button type="button" className="mdi-game-slot text-muted-foreground" disabled>
-      {isMatchFullyUnveiled? "/" : "?"}
+      {isMatchAndParentsFullyUnveiled? "/" : "?"}
     </button>
   );
 }

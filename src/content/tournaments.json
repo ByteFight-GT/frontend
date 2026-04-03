@@ -7,6 +7,12 @@
       "filename": "bf2026_midseason_tournament"
     },
     {
+      "name": "Final Tournament Test",
+      "date": "2026-04-03",
+      "prizes": "Test tournament for finals",
+      "filename": "bf2026_final_test"
+    },
+    {
       "name": "Final Tournament",
       "date": "2026-04-03",
       "prizes": "$2,000 Total Prizes",
