@@ -521,7 +521,7 @@ export function MatchHistoryCard({
       thisTeamResult = "UNKNOWN";
   }
 
-  const replayLink = `/compete/${competition.slug}/match/${match.uuid}`;
+  const replayLink = `/match/${match.uuid}`;
   const shouldDisplayReplay =
     match.reason != GameMatchDtoReason.validation || isMyTeam;
 
