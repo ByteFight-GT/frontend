@@ -12,6 +12,7 @@ export type MatchResultState = 'blue' | 'green' | 'draw' | null;
 type GameResultPanelProps = {
   gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
+  pgnDownloadUrl: string;
   matchResult: MatchResultState;
   setMatchResult: React.Dispatch<React.SetStateAction<MatchResultState>>;
 };
@@ -69,8 +70,10 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
         <ResultPanelDetail label='engine ver' value={props.gamePGN.engine_version} />
       </div>
 
-      <Button className='w-full mt-4' variant="secondary">
-        <DownloadIcon /> Download PGN
+      <Button asChild className='w-full mt-4' variant="secondary">
+        <a href={props.pgnDownloadUrl} download={`match-${props.matchMetadata.uuid}.json`}>
+          <DownloadIcon /> Download PGN
+        </a>
       </Button>
     </div>
   );

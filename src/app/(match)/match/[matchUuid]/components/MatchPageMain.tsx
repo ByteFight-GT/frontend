@@ -14,6 +14,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 export type MatchPageMainProps = {
   gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
+  pgnDownloadUrl: string;
   mapData: MapDataOptionalSpawnpts;
   teamAStats?: LeaderboardDto;
   teamBStats?: LeaderboardDto;
@@ -53,6 +54,7 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
           <GameResultPanel 
           gamePGN={props.gamePGN} 
           matchMetadata={props.matchMetadata}
+            pgnDownloadUrl={props.pgnDownloadUrl}
           matchResult={matchResult}
           setMatchResult={setMatchResult} />
         </div>
@@ -63,6 +65,7 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
             <GameResultPanel
             gamePGN={props.gamePGN}
             matchMetadata={props.matchMetadata}
+              pgnDownloadUrl={props.pgnDownloadUrl}
             matchResult={matchResult}
             setMatchResult={setMatchResult} />
           </VerticalFadeScroll>

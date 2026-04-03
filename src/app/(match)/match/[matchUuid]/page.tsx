@@ -66,8 +66,8 @@ export default async function MatchPage({ params }: MatchPageProps) {
     gamePGN = await pgnResponse.json();
 
     // IMPORTANT: surgery on gamePGN:
-    // for some reason the turn_count is 1 less than it should be
-    gamePGN.turn_count += 1;
+    // for some reason the turn_count is wrong sometimes
+    gamePGN.turn_count = gamePGN.actions.length - 1;
   } catch (err: unknown) {
     if (err instanceof Error) {
       throw new Error(`Failed to download PGN payload: ${err.message}`);
@@ -110,6 +110,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
     <MatchPageWrapper
     gamePGN={gamePGN}
     matchMetadata={matchMetadata}
+    pgnDownloadUrl={pgnDownloadUrl}
     mapData={buildMapInfoFromPGN(gamePGN)}
     teamAStats={teamAStats}
     teamBStats={teamBStats} />
@@ -121,6 +122,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
 async function TEMP_getData(): Promise<{
   gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
+  pgnDownloadUrl: string;
   mapData: MapDataOptionalSpawnpts;
   teamAStats: LeaderboardDto;
   teamBStats: LeaderboardDto;
@@ -147,6 +149,7 @@ async function TEMP_getData(): Promise<{
   return {
     gamePGN,
     matchMetadata,
+    pgnDownloadUrl: `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(gamePGN, null, 2))}`,
     mapData: buildMapInfoFromPGN(gamePGN),
     teamAStats,
     teamBStats,
