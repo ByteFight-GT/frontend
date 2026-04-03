@@ -3,17 +3,20 @@
 import React from 'react';
 import { VisualizerProvider } from '@/gamerenderer/useVisualizer';
 import { MatchPageMain, MatchPageMainProps } from './MatchPageMain';
-import { SideNav } from '../../../SideNav';
+import { MatchPageNav } from '../../../MatchPageNav';
 
 // this only exists so we can wrap in VisualizerProvider lol
 export const MatchPageWrapper = (props: MatchPageMainProps) => {
   return (
-    <main className="flex min-h-0 flex-grow flex-col lg:h-screen lg:flex-row lg:overflow-hidden">
+    <main className="flex flex-col flex-grow lg:h-screen lg:overflow-hidden">
       <div className="hidden lg:block">
-        <SideNav />
+        <MatchPageNav
+        competitionSlug={props.matchMetadata.competitionSlug}
+        teamAUuid={props.matchMetadata.teamAUuid}
+        teamBUuid={props.matchMetadata.teamBUuid} />
       </div>
 
-      <div className="flex min-w-0 flex-1">
+      <div className="flex-grow min-h-0 flex-1">
         <VisualizerProvider>
           <MatchPageMain {...props} />
         </VisualizerProvider>
