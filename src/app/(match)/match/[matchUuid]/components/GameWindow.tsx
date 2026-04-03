@@ -3,8 +3,13 @@
 import React from 'react';
 import { GameNavigator } from './GameNavigator';
 import { GameRenderer } from '@/gamerenderer/GameRenderer';
+import { MatchResultState } from './sidepanel/ResultBar';
 
-export const GameWindow = () => {
+type GameWindowProps = {
+  setMatchResult: React.Dispatch<React.SetStateAction<MatchResultState>>;
+};
+
+export const GameWindow = ({ setMatchResult }: GameWindowProps) => {
 	return (
 		<div className='GameWindow'>
 			<GameRenderer 
@@ -21,7 +26,7 @@ export const GameWindow = () => {
           padding: "20rem"
         },
       }} />
-			<GameNavigator />
+      <GameNavigator setMatchResult={setMatchResult} />
 		</div>
 	);
 };

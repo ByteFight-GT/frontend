@@ -1,3 +1,41 @@
+.MatchPageMain-bg-neutral {
+  background-color: hsl(var(--themecolor));
+	background-image: 
+  url("/match-page-bg.webp"), 
+  linear-gradient(
+    to right,
+		hsl(var(--team-blue-color) / 0.1),
+    transparent 50%,
+		hsl(var(--team-green-color) /0.1)
+	);
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+.MatchPageMain-bg-blue {
+  background-color: hsl(var(--themecolor));
+	background-image: 
+  url("/match-page-bg.webp"), 
+  linear-gradient(
+    to right,
+		hsl(var(--team-blue-color) / 0.25) 20%,
+    transparent 80%
+	);
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+.MatchPageMain-bg-green {
+  background-color: hsl(var(--themecolor));
+	background-image: 
+  url("/match-page-bg.webp"), 
+  linear-gradient(
+    to left,
+		hsl(var(--team-green-color) / 0.25) 20%,
+    transparent 80%
+	);
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+
 .MatchPageMain {
   display: flex;
   flex-direction: column;

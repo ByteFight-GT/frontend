@@ -8,7 +8,7 @@ import { SideNav } from '../../../SideNav';
 // this only exists so we can wrap in VisualizerProvider lol
 export const MatchPageWrapper = (props: MatchPageMainProps) => {
   return (
-    <main className="flex min-h-0 flex-grow flex-col lg:h-screen lg:flex-row lg:gap-2 lg:overflow-hidden">
+    <main className="flex min-h-0 flex-grow flex-col lg:h-screen lg:flex-row lg:overflow-hidden">
       <div className="hidden lg:block">
         <SideNav />
       </div>

@@ -6,15 +6,24 @@ import { Button } from '@/components/ui/button';
 import { GamePGN } from '@/gamerenderer/types';
 import { DownloadIcon, EyeIcon, EyeOffIcon } from 'lucide-react';
 import React from 'react';
-import { useState } from 'react';
+
+export type MatchResultState = 'blue' | 'green' | 'draw' | null;
 
 type GameResultPanelProps = {
   gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
+  matchResult: MatchResultState;
+  setMatchResult: React.Dispatch<React.SetStateAction<MatchResultState>>;
 };
 
 export const GameResultPanel = (props: GameResultPanelProps) => {
-  const [isResultHidden, setIsResultHidden] = useState(true);
+  const isResultHidden = props.matchResult === null;
+
+  const resolvedMatchResult: Exclude<MatchResultState, null> = props.gamePGN.result === 'PLAYER_1'
+    ? 'blue'
+  : props.gamePGN.result === 'PLAYER_2'
+    ? 'green'
+  : 'draw';
 
   const winnerText = props.gamePGN.result === 'PLAYER_1'?
     props.matchMetadata.teamAName 
@@ -29,7 +38,7 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
         <div className='flex items-center justify-center gap-2 mb-2'>
           <p className='text-center text-muted-foreground'>GAME RESULT</p>
           <button
-          onClick={() => setIsResultHidden((prev) => !prev)}
+          onClick={() => props.setMatchResult((prev) => prev === null ? resolvedMatchResult : null)}
           aria-label={isResultHidden? 'Show game result' : 'Hide game result'}
           title={isResultHidden? 'Show game result' : 'Hide game result'}>
             {isResultHidden? <EyeOffIcon /> : <EyeIcon />}

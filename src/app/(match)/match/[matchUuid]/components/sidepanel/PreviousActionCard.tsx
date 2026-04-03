@@ -28,14 +28,12 @@ export const PreviousActionCard = (props: PreviousActionCardProps) => {
 
   // calculate stuff about the turn
   let nPaintActions = 0;
-  let nMoveActions = 0;
   let nBeaconsPlaced = 0;
   const moveDirs: Dir_t[] = [];
   for (const action of props.actions) {
     if (action.name === "Paint") {
       nPaintActions++;
     } else if (action.name === "Move") {
-      nMoveActions++;
       moveDirs.push(action.direction);
       if (action.place_beacon) {
         nBeaconsPlaced++;
@@ -56,19 +54,9 @@ export const PreviousActionCard = (props: PreviousActionCardProps) => {
 
   return (
     <div className='SidePanel-card' style={{borderColor: accentColor}}>
-      <p className='text-center text-muted-foreground'>LATEST TURN</p>
+      <p className='text-center text-muted-foreground'>LATEST TURN</p>        
 
-      <div className='mt-2 flex flex-col gap-2'>
-        <div className='text-center'>
-          <p className='text-4xl leading-none' style={{ color: accentColor }}>
-            {moveDirsDisplay}
-          </p>
-          <p className='mt-1 text-xs uppercase tracking-wide text-muted-foreground'>
-            Move Dirs
-          </p>
-        </div>
-
-        <div className='grid grid-cols-3 gap-2'>
+      <div className='grid grid-cols-3 items-center'>
         <div className='text-center'>
           <p className='text-5xl leading-none' style={{ color: accentColor }}>
             {nPaintActions}
@@ -79,11 +67,11 @@ export const PreviousActionCard = (props: PreviousActionCardProps) => {
         </div>
 
         <div className='text-center'>
-          <p className='text-5xl leading-none' style={{ color: accentColor }}>
-            {nMoveActions}
+          <p className='text-3xl leading-none' style={{ color: accentColor }}>
+            {moveDirsDisplay}
           </p>
           <p className='mt-1 text-xs uppercase tracking-wide text-muted-foreground'>
-            Moves
+            Move Dirs
           </p>
         </div>
 
@@ -94,7 +82,6 @@ export const PreviousActionCard = (props: PreviousActionCardProps) => {
           <p className='mt-1 text-xs uppercase tracking-wide text-muted-foreground'>
             New Beacons
           </p>
-        </div>
         </div>
       </div>
     </div>

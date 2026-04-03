@@ -3,7 +3,7 @@
 import React from 'react';
 import VerticalFadeScroll from '@/components/vertical-fade-scroll';
 import { GameInfo } from './sidepanel/GameInfo';
-import { GameResultPanel } from './sidepanel/ResultBar';
+import { GameResultPanel, MatchResultState } from './sidepanel/ResultBar';
 import { GameWindow } from './GameWindow';
 import { TopSection } from './TopSection';
 import { useVisualizer } from '@/gamerenderer/useVisualizer';
@@ -31,9 +31,16 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
   }, [props.gamePGN, props.mapData, setVisualizerState]);
 
   const isMobile = useIsMobile(1024); // 1024 = tailwind lg
+  const [matchResult, setMatchResult] = React.useState<MatchResultState>(null);
+
+  const mainBgClass = matchResult === 'blue'
+    ? 'MatchPageMain-bg-blue'
+    : matchResult === 'green'
+      ? 'MatchPageMain-bg-green'
+      : 'MatchPageMain-bg-neutral';
 
   return (
-    <div className='MatchPageMain'>
+    <div className={`MatchPageMain ${mainBgClass}`}>
       <TopSection 
       matchMetadata={props.matchMetadata} 
       teamAStats={props.teamAStats} 
@@ -42,16 +49,24 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
       {isMobile?
         <div className='MatchPageMobile'>
           <GameInfo />
-          <GameWindow />
-          <GameResultPanel gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
+          <GameWindow setMatchResult={setMatchResult} />
+          <GameResultPanel 
+          gamePGN={props.gamePGN} 
+          matchMetadata={props.matchMetadata}
+          matchResult={matchResult}
+          setMatchResult={setMatchResult} />
         </div>
       :
         <div className='MatchPageDesktop'>
           <VerticalFadeScroll fadeSize={64} className='MatchSideColumnScroller'>
             <GameInfo />
-            <GameResultPanel gamePGN={props.gamePGN} matchMetadata={props.matchMetadata} />
+            <GameResultPanel
+            gamePGN={props.gamePGN}
+            matchMetadata={props.matchMetadata}
+            matchResult={matchResult}
+            setMatchResult={setMatchResult} />
           </VerticalFadeScroll>
-          <GameWindow />
+          <GameWindow setMatchResult={setMatchResult} />
         </div>        
       }
 

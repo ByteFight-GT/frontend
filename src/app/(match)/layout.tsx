@@ -17,7 +17,7 @@ export default async function MatchLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="match-page-bg flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col">
         <ThemeProvider
         attribute="class"
         defaultTheme="dark"

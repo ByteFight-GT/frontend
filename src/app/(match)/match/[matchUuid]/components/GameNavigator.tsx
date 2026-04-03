@@ -9,6 +9,7 @@ import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from 'lucide-r
 import { Range } from 'react-range';
 
 import { useVisualizer } from '@/gamerenderer/useVisualizer';
+import { MatchResultState } from './sidepanel/ResultBar';
 
 const speeds = [
 	{ label: "1x", value: 1 },
@@ -18,7 +19,17 @@ const speeds = [
   { label: "16x", value: 16 },
 ];
 
-export const GameNavigator = () => {
+type GameNavigatorProps = {
+	setMatchResult: React.Dispatch<React.SetStateAction<MatchResultState>>;
+};
+
+const resolveMatchResult = (result: string): Exclude<MatchResultState, null> => {
+	if (result === 'PLAYER_1') return 'blue';
+	if (result === 'PLAYER_2') return 'green';
+	return 'draw';
+};
+
+export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 	const { 
 		subscribeToGameOrFrameChanges,
 		setRenderedGameFrame,
@@ -41,9 +52,11 @@ export const GameNavigator = () => {
 			(entirePGN, currentFrame) => {
 				setMaxGameFrame(entirePGN.turn_count);
 				setRenderedGameFrameState(currentFrame);
+				const isAtEndOfGame = currentFrame === entirePGN.turn_count;
+				setMatchResult(isAtEndOfGame ? resolveMatchResult(entirePGN.result) : null);
 			}
 		);
-	}, [subscribeToGameOrFrameChanges]);
+	}, [setMatchResult, subscribeToGameOrFrameChanges]);
 
 
 	// components for the slider
@@ -169,4 +182,4 @@ export const GameNavigator = () => {
 			</ButtonGroup>
 		</div>
 	);
-}
+};
