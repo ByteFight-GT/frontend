@@ -10,7 +10,7 @@
 .MatchPageDesktop {
   display: grid;
   grid-template-columns: min(500px, 35%) 1fr;
-  gap: 1rem;
+  gap: 2rem;
   flex: 1;
   min-height: 0;
   overflow: hidden;
@@ -80,7 +80,7 @@
 @media (min-width: 1025px) {
   .MatchPageMain {
     padding: 3rem;
-    gap: 3rem;
+    gap: 2rem;
   }
 
   .MatchSideColumnScroller {
