@@ -66,7 +66,7 @@ function MatchGameSlotComponent({
       onClick={handleClick}
       rel="noopener noreferrer"
       className={`mdi-game-slot ${slotClassName}`}
-      href={`https://bytefight.org/match/${correspondingGameId}`}>
+      href={`/match/${correspondingGameId}`}>
         {isCompleted && <CheckIcon className='mr-2' />}
         {gameNumber}
       </Link>

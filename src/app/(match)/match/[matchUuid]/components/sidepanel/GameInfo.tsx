@@ -8,7 +8,7 @@ import { GameInfoRow } from './GameInfoRow';
 import { PreviousActionCard } from './PreviousActionCard';
 import { FilledBarDoubleSide } from '@/components/FilledBar';
 
-const FALLBACK_MAX_TIME_PER_BOT = 360; // seconds, used if we cant get a max time from the PGN for some reason
+const FALLBACK_MAX_TIME_PER_BOT = 180; // seconds, used if we cant get a max time from the PGN for some reason
 
 // no hill control data in gamePGN so just calc manually like this.
 // no other way to get max stamina changes, so this should be correct.
