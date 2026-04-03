@@ -16,8 +16,8 @@ type TopSectionProps = {
 // scuffed ik but idc lmao.
 // keys are upper bound of each size
 const FONT_SIZE_THRESHOLDS = {
-  12: "3rem",
-  32: "2.25rem",
+  20: "3rem",
+  30: "2.25rem",
   40: "1.5rem",
 } as const; // everything else uses 1rem
 

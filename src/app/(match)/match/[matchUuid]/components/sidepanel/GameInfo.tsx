@@ -93,14 +93,30 @@ export const GameInfo = () => {
 		);
 	}, [subscribeToGameOrFrameChanges]);
 
+	const totalTerritory = (renderedState?.p1_territory ?? 0) + (renderedState?.p2_territory ?? 0);
+	const blueTerritoryShare = totalTerritory > 0 ? (renderedState?.p1_territory ?? 0) / totalTerritory : 0;
+	const greenTerritoryShare = totalTerritory > 0 ? (renderedState?.p2_territory ?? 0) / totalTerritory : 0;
+
 	return (
 		<div className='flex flex-col gap-4'>
 
-			<GameInfoRow
-			label='TERRITORY'
-			icon={<Image unoptimized src="/sprites/territory.png" alt="territory" width={64} height={64} />}
-			blueVal={renderedState?.p1_territory ?? '-'}
-			greenVal={renderedState?.p2_territory ?? '-'} />
+			<div className='flex flex-col items-center gap-1'>
+				<div className='game-info-row'>
+					<div>{renderedState?.p1_territory ?? '-'}</div>
+					<Image unoptimized src="/sprites/territory.png" alt="territory" width={64} height={64} />
+					<div>{renderedState?.p2_territory ?? '-'}</div>
+				</div>
+
+				<FilledBarDoubleSide
+				className='h-4'
+				leftFilledProportion={blueTerritoryShare}
+				rightFilledProportion={greenTerritoryShare}
+				leftBackground='hsl(var(--team-blue-color))'
+				rightBackground='hsl(var(--team-green-color))'
+				background='hsl(var(--muted))' />
+
+				<span className='text-xs text-muted-foreground'>TERRITORY</span>
+			</div>
 
 			{/* custom gameinforow since we need one FilledBarDoubleSide instad of two normal FilledBars */ }
 			<div className='flex flex-col items-center gap-1'>
@@ -111,7 +127,7 @@ export const GameInfo = () => {
 				</div>
 
 				<FilledBarDoubleSide
-				className='h-2'
+				className='h-4'
 				leftFilledProportion={renderedState?.p1_hills_controlled ?? 0}
 				rightFilledProportion={renderedState?.p2_hills_controlled ?? 0}
 				leftBackground='hsl(var(--team-blue-color))'
