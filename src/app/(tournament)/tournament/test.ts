@@ -1,7 +1,7 @@
 import _TOURNAMENT_DATA from "../../../content/tournaments/bf2026_final_test.json";
 const TOURNAMENT_DATA = _TOURNAMENT_DATA as TournamentData;
 
-import { BracketManager, getConnectorLineEndpoints, getMatchCardPositions } from "./BracketManager";
+import { BracketManager, getConnectorLines, getMatchCardPositions } from "./BracketManager";
 import { TournamentData } from "./types";
 
 const testBracket = new BracketManager(TOURNAMENT_DATA.matches);
@@ -31,8 +31,8 @@ for (const matchId in lowerPositions) {
 
 console.log("------------------\n");
 
-const upperConnectors = getConnectorLineEndpoints(testBracket.upperBracket, testBracket.matchIdToParents, upperPositions);
-const lowerConnectors = getConnectorLineEndpoints(testBracket.lowerBracket, testBracket.matchIdToParents, lowerPositions);
+const upperConnectors = getConnectorLines(testBracket.upperBracket, testBracket.matchIdToParents, upperPositions);
+const lowerConnectors = getConnectorLines(testBracket.lowerBracket, testBracket.matchIdToParents, lowerPositions);
 for (const connector of upperConnectors) {
   console.log(`upper conn: (${connector.src.x}, ${connector.src.y}) -> (${connector.dest.x}, ${connector.dest.y})`);
 }

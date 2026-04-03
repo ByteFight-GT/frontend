@@ -76,6 +76,13 @@ export type ParentMatch = {
 	match: TournamentMatch;
 }
 
+export type ConnectorLineData = { 
+	src: XY, 
+	dest: XY, 
+	srcMatch: TournamentMatch, 
+	destMatch: TournamentMatch
+}
+
 /** 
  * Basically a level-wise traversal of the "tree" that is either the upper or lower bracket.
  * Upper bracket should be a clean binary tree, lower bracket is kinda the same except some of the

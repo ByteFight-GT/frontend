@@ -1,4 +1,4 @@
-import { BracketStructure, ParentMatch, TournamentMatch, XY } from "./types";
+import { BracketStructure, ConnectorLineData, ParentMatch, TournamentMatch, XY } from "./types";
 
 export const MATCH_CARD_HEIGHT = 120; // px height of match card, we might have to get this dynamically
 export const MIN_VERTICAL_GAP = 40; // min px vertical spacing between MatchCards in the same round
@@ -48,7 +48,7 @@ export function getYMidpoints(prevYPositions: number[]): number[] {
   for (let i = 0; i < prevYPositions.length; i += 2) {
     const y1 = prevYPositions[i];
     const y2 = prevYPositions[i + 1];
-    const midY = (y1 + y2 + MIN_VERTICAL_GAP) / 2;
+    const midY = (MATCH_CARD_HEIGHT + y2 - y1) / 2 - (MATCH_CARD_HEIGHT/2) + y1;
     newYPositions.push(midY);
   }
   return newYPositions;
@@ -297,13 +297,13 @@ export function getMatchCardPositions(bracket: BracketStructure): Record<number,
 /**
  * returns an unordered list of all the connector lines to draw, given the bracket
  */
-export function getConnectorLineEndpoints(
+export function getConnectorLines(
   bracket: BracketStructure, 
   matchIdToParents: Record<number, Array<ParentMatch>>,
   matchIdToPosition: Record<number, XY>
-): Array<{ src: XY, dest: XY }> {
+): Array<ConnectorLineData> {
 
-  const connectors: Array<{ src: XY, dest: XY }> = [];
+  const connectors: Array<ConnectorLineData> = [];
 
   // for each non-root match, make lines to their "fromsame" parent types
   for (let round = 1; round < bracket.length; round++) {
@@ -318,6 +318,8 @@ export function getConnectorLineEndpoints(
           connectors.push({
             src: getMatchCardAnchorPoint(parentPos, 'centerright'),
             dest: getMatchCardAnchorPoint(childPos, 'centerleft'),
+            srcMatch: parent.match,
+            destMatch: match,
           });
         }
       }
