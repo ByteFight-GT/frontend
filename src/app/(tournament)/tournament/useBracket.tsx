@@ -39,8 +39,6 @@ export type BracketGameStateContextValue = {
 export type BracketUIContextValue = {
   whichBracket: "upper" | "lower" | "grandfinals" ;
   setWhichBracket: React.Dispatch<React.SetStateAction<"upper" | "lower" | "grandfinals">>;
-  hoveringTeamId: string | null;
-  setHoveringTeamId: React.Dispatch<React.SetStateAction<string | null>>;
   currentlyViewedMatch: TournamentMatch[][number] | null;
   setCurrentlyViewedMatch: React.Dispatch<React.SetStateAction<TournamentMatch[][number] | null>>;
   isMatchDetailsExpanded: boolean;
@@ -137,7 +135,6 @@ export function BracketProvider(props: BracketProviderProps) {
 
   // ===== UI state (hover, current selection) =====
   const [whichBracket, setWhichBracket] = React.useState<BracketUIContextValue["whichBracket"]>("upper");
-  const [hoveringTeamId, setHoveringTeamId] = React.useState<string | null>(null);
   const [currentlyViewedMatch, setCurrentlyViewedMatch] = React.useState<TournamentMatch | null>(null);
   const [isMatchDetailsExpanded, setIsMatchDetailsExpanded] = React.useState(true);
 
@@ -151,13 +148,11 @@ export function BracketProvider(props: BracketProviderProps) {
   const uiValue = React.useMemo<BracketUIContextValue>(() => ({
     whichBracket,
     setWhichBracket,
-    hoveringTeamId,
-    setHoveringTeamId,
     currentlyViewedMatch,
     setCurrentlyViewedMatch,
     isMatchDetailsExpanded,
     setIsMatchDetailsExpanded,
-  }), [whichBracket, hoveringTeamId, currentlyViewedMatch, isMatchDetailsExpanded]);
+  }), [whichBracket, currentlyViewedMatch, isMatchDetailsExpanded]);
 
 
 

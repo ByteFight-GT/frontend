@@ -87,7 +87,17 @@ export const GameInfo = () => {
 					p1_time_left: entirePGN.p1_time_left[frame] ?? null,
 					p2_time_left: entirePGN.p2_time_left[frame] ?? null,
 				});
-				setLatestTurn(entirePGN.actions[frame]);
+
+				// actions[i] can be an OBJECT instead of array if its only one action
+				// in that case, wrap it in an array so that the PreviousActionCard can always expect an array
+				const latestActions = entirePGN.actions[frame];
+				if (latestActions && latestActions !== "NONE") {
+					if (typeof latestActions === "object" && !Array.isArray(latestActions)) {
+						setLatestTurn([latestActions]);
+					} else {
+						setLatestTurn(latestActions);
+					}
+				}
 				setLatestPlayerParity(entirePGN.parity_playing[frame]);
 			}
 		);
