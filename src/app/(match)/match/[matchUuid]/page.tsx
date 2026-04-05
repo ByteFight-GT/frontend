@@ -6,6 +6,7 @@ import { MatchPageWrapper } from './components/MatchPageWrapper';
 import { GameMatchDto, LeaderboardDto, LeaderboardDtoType } from '@/api/model';
 import { GamePGN, MapDataOptionalSpawnpts } from '@/gamerenderer/types';
 import { buildMapInfoFromPGN } from '@/app/util/util';
+import { DEFAULT_COMPETITION_SLUG, DEFAULT_LADDER_SLUG } from '@/utils/competition';
 
 import './page.css';
 import './components/sidepanel/sidepanel.css';
@@ -21,8 +22,8 @@ type MatchPageProps = {
  * for each competition anyway. Maybe we can setup a thing where the backend includes
  * the competition config when we fetch the game data so we can know what renderer to use
  */
-const COMPETITION_SLUG = "bf2026";
-const RANKED_LADDER = "ranked";
+const COMPETITION_SLUG = DEFAULT_COMPETITION_SLUG;
+const RANKED_LADDER = DEFAULT_LADDER_SLUG;
 
 const USE_TEST_DATA = false;
 

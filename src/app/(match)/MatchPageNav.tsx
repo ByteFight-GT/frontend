@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import { DEFAULT_COMPETITION_SLUG } from '@/utils/competition';
 
 type MatchPageNavLink = {
   href: string;
@@ -23,8 +24,6 @@ type MatchPageNavProps = {
   teamBUuid: string;
 };
 
-const DEFAULT_COMPETITION_SLUG = 'cs3600_sp2026';
-
 export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPageNavProps) => {
   const resolvedCompetitionSlug = competitionSlug || DEFAULT_COMPETITION_SLUG;
   const teamALink = `/compete/${resolvedCompetitionSlug}/team/${teamAUuid}`;
@@ -32,13 +31,14 @@ export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPag
 
   const MATCH_SIDE_NAV_LINKS: MatchPageNavLink[] = [
     { href: '/', label: 'Home', icon: <HomeIcon /> },
-    { href: `/compete/${competitionSlug}`, label: 'Compete', icon: <TrophyIcon /> },
-    { href: `/compete/${competitionSlug}/leaderboard`, label: 'Leaderboard', icon: <ChartNoAxesCombinedIcon /> },
-    { href: `/compete/${competitionSlug}/resources`, label: 'Competition Resources', icon: <FileIcon /> },
+    { href: `/compete/${resolvedCompetitionSlug}`, label: 'Compete', icon: <TrophyIcon /> },
+    { href: `/compete/${resolvedCompetitionSlug}/leaderboard`, label: 'Leaderboard', icon: <ChartNoAxesCombinedIcon /> },
+    { href: `/compete/${resolvedCompetitionSlug}/resources`, label: 'Competition Resources', icon: <FileIcon /> },
   ];
 
   return (
     <aside className="MatchPageNav-container">
+
       <div className='flex items-center'>
         {MATCH_SIDE_NAV_LINKS.map(({ href, label, icon }) => 
           <Link
