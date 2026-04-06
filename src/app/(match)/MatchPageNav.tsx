@@ -39,7 +39,6 @@ export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPag
 
   return (
     <aside className="MatchPageNav-container">
-
       <div className='flex items-center'>
         {MATCH_SIDE_NAV_LINKS.map(({ href, label, icon }) => 
           <Link
