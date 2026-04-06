@@ -3,6 +3,7 @@ import { CompeteWindow } from "./components/CompeteWindow";
 import { CompetitionProvider } from "./components/CompetitionProvider";
 import { getCompetitionBySlug, getAllCompetitions } from "@/api/bytefight";
 import { getSession } from "@/api/get";
+import { notFound } from "next/navigation";
 import "./layout.css";
 
 type CompeteLayoutProps = {
@@ -15,19 +16,29 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
   // 1. Await the params first
   const { competition } = await params;
 
-  // 2. Fetch all data in parallel to avoid a waterfall
-  const session = await getSession();
-  const competitions = await getAllCompetitions();
-  const competitionData = await getCompetitionBySlug(competition)
+  // 2. Fetch all data in parallel and gracefully handle backend fetch failures.
+  const [session, competitions, competitionBySlug] = await Promise.all([
+    getSession(),
+    getAllCompetitions().catch(() => []),
+    getCompetitionBySlug(competition).catch(() => null),
+  ]);
+
+  const competitionData =
+    competitionBySlug ?? competitions.find((c) => c.slug === competition);
+
+  if (!competitionData) {
+    notFound();
+  }
 
   const competitionMap = Object.fromEntries(
     competitions.map((c) => [c.slug, c.name]),
   );
+  competitionMap[competitionData.slug] ??= competitionData.name;
 
   return (
     <GenericPage
       variant="wide"
-      titleEle={competitionData?.name ?? "Competition"}
+      titleEle={competitionData.name}
     >
       <CompetitionProvider competition={competitionData}>
         <CompeteWindow competitionMap={competitionMap} session={session}>
