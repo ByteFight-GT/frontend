@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import ReactMarkdown from "react-markdown";
+import { useCompetition } from "./components/CompetitionProvider";
 
 function resolveMarkdownImageSrc(src: string | undefined, competition: string) {
   if (!src) {
@@ -20,15 +21,11 @@ function resolveMarkdownImageSrc(src: string | undefined, competition: string) {
   return src;
 }
 
-export default async function CompeteOverview({
-  params,
-}: {
-  params: Promise<{ competition: string }>;
-}) {
-  const { competition } = await params;
+export default async function CompeteOverview() {
+  const competition = useCompetition();
   const rulesPath = path.join(
     process.cwd(),
-    "src/app/(default-nav)/compete/[competition]/rules.md",
+    `src/app/(default-nav)/compete/[competition]/rules_md/rules_${competition.slug}.md`,
   );
   const rulesMarkdown = await readFile(rulesPath, "utf8");
 
@@ -40,7 +37,7 @@ export default async function CompeteOverview({
             img: ({ alt, src, ...props }) => (
               <img
                 alt={alt ?? ""}
-                src={resolveMarkdownImageSrc(src, competition)}
+                src={resolveMarkdownImageSrc(src, competition.slug)}
                 {...props}
               />
             ),

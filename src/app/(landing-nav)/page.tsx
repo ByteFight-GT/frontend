@@ -9,7 +9,7 @@ export default async function Home() {
     const cookieStore = await cookies();
     const token = cookieStore.get(GOAUTH_JWT_COOKIE)?.value;
     if (token) {
-      return redirect("/compete/bf2026");
+      return redirect("/compete/cs3600_sp2026");
     }
   } else {
     const supabase = await createClient();
@@ -19,7 +19,7 @@ export default async function Home() {
     } = await supabase.auth.getUser();
 
     if (user) {
-      return redirect("/compete/bf2026");
+      return redirect("/compete/cs3600_sp2026");
     }
   }
   return <LandingPage />;

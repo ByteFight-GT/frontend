@@ -21,7 +21,7 @@ type MatchPageProps = {
  * for each competition anyway. Maybe we can setup a thing where the backend includes
  * the competition config when we fetch the game data so we can know what renderer to use
  */
-const COMPETITION_SLUG = "bf2026";
+const COMPETITION_SLUG = "cs3600_sp2026";
 const RANKED_LADDER = "ranked";
 
 const USE_TEST_DATA = false;

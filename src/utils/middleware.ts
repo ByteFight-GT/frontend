@@ -31,10 +31,10 @@ export async function updateSession(request: NextRequest) {
   if (isGoAuth) {
     const token = request.cookies.get(GOAUTH_JWT_COOKIE)?.value;
 
-    // Redirect authenticated users from / to /compete/bf2026
+    // Redirect authenticated users from / to /compete/cs3600_sp2026
     if (token && pathname === "/") {
       const url = request.nextUrl.clone();
-      url.pathname = "/compete/bf2026";
+      url.pathname = "/compete/cs3600_sp2026";
       return NextResponse.redirect(url);
     }
 
@@ -97,7 +97,7 @@ export async function updateSession(request: NextRequest) {
 
   if (user && request.nextUrl.pathname === "/") {
     const url = request.nextUrl.clone();
-    url.pathname = "/compete/bf2026";
+    url.pathname = "/compete/cs3600_sp2026";
     return NextResponse.redirect(url);
   }
 
