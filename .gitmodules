@@ -1,4 +1,4 @@
 [submodule "src/gamerenderer"]
 	path = src/gamerenderer
-	url = git@github.com:ByteFight-GT/gamerenderer.git
+	url = https://github.com/ByteFight-GT/gamerenderer.git
 	branch = 2026_v2_website
