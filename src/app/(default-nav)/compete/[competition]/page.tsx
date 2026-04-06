@@ -34,7 +34,11 @@ export default async function CompeteOverview({ params }: CompeteOverviewProps) 
   let rulesMarkdown: string;
   try {
     rulesMarkdown = await readFile(rulesPath, "utf8");
-  } catch {
+  } catch (error) {
+    console.error(
+      `[compete-overview] failed to load rules markdown for slug ${competition} at ${rulesPath}`,
+      error,
+    );
     notFound();
   }
 
