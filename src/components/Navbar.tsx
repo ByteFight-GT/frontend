@@ -13,7 +13,7 @@ import type { ComponentPropsWithoutRef } from "react";
 
 const navItems = [
   { label: "Home", href: "/home" },
-  { label: "Compete", href: "/compete/bf2026" },
+  { label: "Compete", href: "/compete/cs3600_sp2026" },
   // { label: "Leaderboard", href: "/leaderboard" },
   // { label: "Schedule", href: "/schedule" },
   { label: "Devs", href: "/devs" },

@@ -23,7 +23,7 @@ type MatchPageNavProps = {
   teamBUuid: string;
 };
 
-const DEFAULT_COMPETITION_SLUG = 'bf2026';
+const DEFAULT_COMPETITION_SLUG = 'cs3600_sp2026';
 
 export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPageNavProps) => {
   const resolvedCompetitionSlug = competitionSlug || DEFAULT_COMPETITION_SLUG;
@@ -39,7 +39,6 @@ export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPag
 
   return (
     <aside className="MatchPageNav-container">
-
       <div className='flex items-center'>
         {MATCH_SIDE_NAV_LINKS.map(({ href, label, icon }) => 
           <Link
