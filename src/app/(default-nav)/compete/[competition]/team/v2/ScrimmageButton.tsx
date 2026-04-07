@@ -20,7 +20,6 @@ import { toast } from "sonner";
 import { createGameMatch } from "@/api/bytefight";
 import { CreateMatchDto } from "@/api/model";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
-import { MAPS } from "../types";
 import { ApiError } from "@/app/types/api-error";
 import { useCompetition } from "../../components/CompetitionProvider";
 import TurnstileWidget from "@/components/turnstile-widget";
@@ -31,7 +30,6 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  SelectSeparator,
 } from "@/components/ui/select";
 
 interface ScrimmageButtonProps {
@@ -64,6 +62,21 @@ export function ScrimmageButton({
   const [turnstileToken, setTurnstileToken] = React.useState<string | null>(
     null,
   );
+  const configuredMaps = React.useMemo(() => {
+    if (!competition.settings || typeof competition.settings !== "object") {
+      return [];
+    }
+
+    const maybeMaps = (competition.settings as { maps?: unknown }).maps;
+    if (!Array.isArray(maybeMaps)) {
+      return [];
+    }
+
+    return maybeMaps.filter(
+      (mapName): mapName is string =>
+        typeof mapName === "string" && mapName.length > 0,
+    );
+  }, [competition.settings]);
 
   const teamStore = useTeamStore();
 
@@ -85,7 +98,7 @@ export function ScrimmageButton({
       setError("Please ensure you have a team.");
       return;
     }
-    if (!selectedMap) {
+    if (configuredMaps.length > 0 && !selectedMap) {
       setError("Please select a map.");
       return;
     }
@@ -124,7 +137,12 @@ export function ScrimmageButton({
       teamBUuid: finalTeamBUuid,
       count: numScrimmages,
       matchSettings: {
-        map: selectedMap === "RANDOM" ? null : selectedMap,
+        map:
+          configuredMaps.length > 0
+            ? selectedMap === "RANDOM"
+              ? null
+              : selectedMap
+            : null,
       },
     };
 
@@ -218,25 +236,26 @@ export function ScrimmageButton({
               </div>
             )}
 
-            {/* Map Selection */}
-            <div className="flex flex-col gap-2">
-              <Label>Map</Label>
-              <Select value={selectedMap || ""} onValueChange={setSelectedMap}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select a map" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="RANDOM">🎲 Random</SelectItem>
-                  <SelectGroup>
-                    {MAPS.map((mapName) => (
-                      <SelectItem key={mapName} value={mapName}>
-                        {mapName.replaceAll("_", " ")}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </div>
+            {configuredMaps.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <Label>Map</Label>
+                <Select value={selectedMap || ""} onValueChange={setSelectedMap}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select a map" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="RANDOM">🎲 Random</SelectItem>
+                    <SelectGroup>
+                      {configuredMaps.map((mapName) => (
+                        <SelectItem key={mapName} value={mapName}>
+                          {mapName.replaceAll("_", " ")}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
 
             {/* Number of Scrimmages */}
             <div className="flex flex-col gap-2">

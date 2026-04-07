@@ -4,6 +4,7 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
+import type { CompetitionDtoSettings } from "./competitionDtoSettings";
 import type { TimestampsDto } from "./timestampsDto";
 
 export interface CompetitionDto {
@@ -17,6 +18,7 @@ export interface CompetitionDto {
   allowSetSubmission: boolean;
   description?: string;
   name: string;
+  settings: CompetitionDtoSettings;
   slug: string;
   timestamps: TimestampsDto;
   whitelisted?: boolean;
