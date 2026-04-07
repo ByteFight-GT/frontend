@@ -4,8 +4,7 @@ import { ApiError } from '@/app/types/api-error';
 import { notFound } from 'next/navigation';
 import { MatchPageWrapper } from './components/MatchPageWrapper';
 import { GameMatchDto, LeaderboardDto, LeaderboardDtoType } from '@/api/model';
-import { GamePGN, MapDataOptionalSpawnpts } from '@/gamerenderer/types';
-import { buildMapInfoFromPGN } from '@/app/util/util';
+import { GamePGN } from '@/gamerenderer/types';
 import { DEFAULT_COMPETITION_SLUG, DEFAULT_LADDER_SLUG } from '@/utils/competition';
 
 import './page.css';
@@ -25,7 +24,7 @@ type MatchPageProps = {
 const COMPETITION_SLUG = DEFAULT_COMPETITION_SLUG;
 const RANKED_LADDER = DEFAULT_LADDER_SLUG;
 
-const USE_TEST_DATA = false;
+const USE_TEST_DATA = true;
 
 export default async function MatchPage({ params }: MatchPageProps) {
   const { matchUuid } = await params;
@@ -65,10 +64,6 @@ export default async function MatchPage({ params }: MatchPageProps) {
     }
 
     gamePGN = await pgnResponse.json();
-
-    // IMPORTANT: surgery on gamePGN:
-    // for some reason the turn_count is wrong sometimes
-    gamePGN.turn_count = gamePGN.actions.length - 1;
   } catch (err: unknown) {
     if (err instanceof Error) {
       throw new Error(`Failed to download PGN payload: ${err.message}`);
@@ -112,7 +107,6 @@ export default async function MatchPage({ params }: MatchPageProps) {
     gamePGN={gamePGN}
     matchMetadata={matchMetadata}
     pgnDownloadUrl={pgnDownloadUrl}
-    mapData={buildMapInfoFromPGN(gamePGN)}
     teamAStats={teamAStats}
     teamBStats={teamBStats} />
   );
@@ -124,14 +118,13 @@ async function TEMP_getData(): Promise<{
   gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
   pgnDownloadUrl: string;
-  mapData: MapDataOptionalSpawnpts;
   teamAStats: LeaderboardDto;
   teamBStats: LeaderboardDto;
 }> {
   const gamePGN = (await import("./TEMP_GAMEPGN.json")).default as unknown as GamePGN;
   const matchMetadata = (await import("./TEMP_MATCHMETADATA.json")).default as unknown as GameMatchDto;
   const teamAStats: LeaderboardDto = {
-    glicko: 777,
+    glicko: 1500,
     rank: 23,
     teamName: "Team A",
     teamQuote: "Team A Quote",
@@ -139,7 +132,7 @@ async function TEMP_getData(): Promise<{
     type: "regular" as LeaderboardDtoType,
   }
   const teamBStats: LeaderboardDto = {
-    glicko: 666,
+    glicko: 1400,
     rank: 42,
     teamName: "Team B",
     teamQuote: "Team B Quote",
@@ -151,7 +144,6 @@ async function TEMP_getData(): Promise<{
     gamePGN,
     matchMetadata,
     pgnDownloadUrl: `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(gamePGN, null, 2))}`,
-    mapData: buildMapInfoFromPGN(gamePGN),
     teamAStats,
     teamBStats,
   }

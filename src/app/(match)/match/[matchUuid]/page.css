@@ -8,32 +8,32 @@ body {
   url("/match-page-bg.webp"), 
   linear-gradient(
     to right,
-		hsl(var(--team-blue-color) / 0.1),
+		hsl(var(--team-a-color) / 0.1),
     transparent 50%,
-		hsl(var(--team-green-color) /0.1)
+		hsl(var(--team-b-color) / 0.1)
 	);
   background-repeat: repeat;
   background-attachment: fixed;
 }
-.MatchPageMain-bg-blue {
+.MatchPageMain-bg-a {
   background-color: hsl(var(--themecolor));
 	background-image: 
   url("/match-page-bg.webp"), 
   linear-gradient(
     to right,
-		hsl(var(--team-blue-color) / 0.25) 20%,
+		hsl(var(--team-a-color) / 0.25) 20%,
     transparent 80%
 	);
   background-repeat: repeat;
   background-attachment: fixed;
 }
-.MatchPageMain-bg-green {
+.MatchPageMain-bg-b {
   background-color: hsl(var(--themecolor));
 	background-image: 
   url("/match-page-bg.webp"), 
   linear-gradient(
     to left,
-		hsl(var(--team-green-color) / 0.25) 20%,
+		hsl(var(--team-b-color) / 0.25) 20%,
     transparent 80%
 	);
   background-repeat: repeat;
@@ -67,7 +67,7 @@ body {
 }
 .MatchPageDesktop {
   display: grid;
-  grid-template-columns: min(500px, 35%) 1fr;
+  grid-template-columns: 1fr auto;
   gap: 2rem;
   flex: 1;
   min-height: 0;
@@ -100,24 +100,24 @@ body {
 	align-items: center;
 	min-width: 0;
 }
-.TopSectionTeamBlue {
+.TopSectionTeamA {
 	justify-content: flex-start;
 }
-.TopSectionTeamGreen {
+.TopSectionTeamB {
 	justify-content: flex-end;
 }
-.TopSection-blue-team-name {
+.TopSection-team-a-name {
   font-size: 3rem;
   font-weight: 700;
-  color: hsl(var(--team-blue-color));
-  border-left: 0.2em solid hsl(var(--team-blue-color));
+  color: hsl(var(--team-a-color));
+  border-left: 0.2em solid hsl(var(--team-a-color));
   padding-left: 0.4em;
 }
-.TopSection-green-team-name {
+.TopSection-team-b-name {
   font-size: 3rem;
   font-weight: 700;
-  color: hsl(var(--team-green-color));
-  border-right: 0.2em solid hsl(var(--team-green-color));
+  color: hsl(var(--team-b-color));
+  border-right: 0.2em solid hsl(var(--team-b-color));
   padding-right: 0.4em;
 }
 .TopSection-team-elo-rank {
@@ -131,7 +131,6 @@ body {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  position: relative;
   gap: 1rem;
 }
 
@@ -169,7 +168,7 @@ body {
   .TopSectionBar {
 		grid-template-columns: 1fr;
 	}
-	.TopSectionTeamGreen {
+	.TopSectionTeamB {
 		justify-content: flex-start;
 	}
 }

@@ -3,29 +3,16 @@
 import React from 'react';
 import { GameNavigator } from './GameNavigator';
 import { GameRenderer } from '@/gamerenderer/GameRenderer';
-import { MatchResultState } from './sidepanel/ResultBar';
+import { GameResult } from '@/gamerenderer/types';
 
 type GameWindowProps = {
-  setMatchResult: React.Dispatch<React.SetStateAction<MatchResultState>>;
+  setMatchResult: React.Dispatch<React.SetStateAction<GameResult | null>>;
 };
 
 export const GameWindow = ({ setMatchResult }: GameWindowProps) => {
 	return (
 		<div className='GameWindow'>
-			<GameRenderer 
-      transformComponentProps={{
-        wrapperStyle: {
-          flexGrow: 1,
-          height: '100%',
-          width: '100%', 
-          border: '1px solid hsl(var(--border))',
-          backgroundImage: `url(/gamerenderer-bg.webp)`,
-          backgroundSize: 'cover',
-        },
-        contentStyle: {
-          padding: "20rem"
-        },
-      }} />
+			<GameRenderer wrapperProps={{ className: 'h-full flex justify-center' }} />
       <GameNavigator setMatchResult={setMatchResult} />
 		</div>
 	);

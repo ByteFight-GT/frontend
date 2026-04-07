@@ -38,14 +38,14 @@ export const TopSection = (props: TopSectionProps) => {
 
   return (
     <div className='TopSectionBar'>
-      <div className='TopSectionTeam TopSectionTeamBlue'>
+      <div className='TopSectionTeam TopSectionTeamA'>
         <Image 
         src="/blue_team_icon.svg"
         className="mr-4" 
         width={48} 
         height={48} 
         alt="^" />
-        <div className='TopSection-blue-team-name truncate'>
+        <div className='TopSection-team-a-name truncate'>
           <h2 className='truncate' style={{ fontSize: blueFontSize }}>
             {props.matchMetadata.teamAName}
           </h2>
@@ -56,8 +56,8 @@ export const TopSection = (props: TopSectionProps) => {
         </div>
       </div>
 
-      <div className='TopSectionTeam TopSectionTeamGreen'>
-        <div className='TopSection-green-team-name truncate'>
+      <div className='TopSectionTeam TopSectionTeamB'>
+        <div className='TopSection-team-b-name truncate'>
           <h2 className='truncate' style={{ fontSize: greenFontSize }}>
             {props.matchMetadata.teamBName}
           </h2>
