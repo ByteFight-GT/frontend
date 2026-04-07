@@ -40,7 +40,7 @@ export const GameInfo = () => {
 	return (
 		<div className='flex flex-col gap-4'>
 
-			<div className='flex flex-col items-center gap-1'>
+			<div className='flex flex-col items-center gap-2'>
 				<div className='game-info-row'>
 					<div>{currGameFrame?.aPoints ?? '-'}</div>
 					<Image unoptimized src="/sprites/territory.png" alt="territory" width={64} height={64} />
@@ -48,7 +48,6 @@ export const GameInfo = () => {
 				</div>
 
 				<FilledBarDoubleSide
-				className='h-4'
 				leftFilledProportion={aPointsShare}
 				rightFilledProportion={bPointsShare}
 				leftBackground='hsl(var(--team-a-color))'

@@ -37,7 +37,15 @@ export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPag
   ];
 
   return (
-    <aside className="MatchPageNav-container">
+    <nav className="MatchPageNav-container">
+
+      <div className='w-full flex items-center gap-2'>
+        <Image src="/logo.png" alt="ByteFight Logo" width={32} height={32} className='mr-2' />
+        <h1>
+          <span className='text-primary font-bold'>BYTEFIGHT</span>
+          <span className='text-muted-foreground'> &gt; Viewing Match</span>
+        </h1>      
+      </div>
 
       <div className='flex items-center'>
         {MATCH_SIDE_NAV_LINKS.map(({ href, label, icon }) => 
@@ -76,14 +84,6 @@ export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPag
         </Link>
 
       </div>
-
-      <div className='w-full flex items-center justify-center gap-2'>
-        <Image src="/logo.png" alt="ByteFight Logo" width={32} height={32} className='mr-2' />
-        <h1>
-          <span className='text-primary font-bold'>BYTEFIGHT</span>
-          <span className='text-muted-foreground'> | Viewing Match</span>
-        </h1>      
-      </div>
-    </aside>
+    </nav>
   );
 };

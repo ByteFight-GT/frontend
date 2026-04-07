@@ -12,7 +12,9 @@ type GameWindowProps = {
 export const GameWindow = ({ setMatchResult }: GameWindowProps) => {
 	return (
 		<div className='GameWindow'>
-			<GameRenderer wrapperProps={{ className: 'h-full flex justify-center' }} />
+			<GameRenderer wrapperProps={{
+				className: 'w-full md:h-full flex justify-center'
+			}} />
       <GameNavigator setMatchResult={setMatchResult} />
 		</div>
 	);
