@@ -71,7 +71,7 @@ export function ScrimmageButton({
     if (!Array.isArray(maybeMaps)) {
       return [];
     }
-
+    console.log("maybeMaps", maybeMaps);
     return maybeMaps.filter(
       (mapName): mapName is string =>
         typeof mapName === "string" && mapName.length > 0,
@@ -239,7 +239,10 @@ export function ScrimmageButton({
             {configuredMaps.length > 0 && (
               <div className="flex flex-col gap-2">
                 <Label>Map</Label>
-                <Select value={selectedMap || ""} onValueChange={setSelectedMap}>
+                <Select
+                  value={selectedMap || ""}
+                  onValueChange={setSelectedMap}
+                >
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select a map" />
                   </SelectTrigger>

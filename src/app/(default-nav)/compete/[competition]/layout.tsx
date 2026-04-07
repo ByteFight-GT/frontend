@@ -20,6 +20,7 @@ function buildFallbackCompetition(slug: string): CompetitionDto | null {
 
   const now = new Date().toISOString();
   return {
+    settings: {},
     slug,
     name: fallbackName,
     description: "Competition info temporarily unavailable.",
