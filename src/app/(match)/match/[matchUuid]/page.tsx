@@ -24,7 +24,7 @@ type MatchPageProps = {
 const COMPETITION_SLUG = DEFAULT_COMPETITION_SLUG;
 const RANKED_LADDER = DEFAULT_LADDER_SLUG;
 
-const USE_TEST_DATA = true;
+const USE_TEST_DATA = false;
 
 export default async function MatchPage({ params }: MatchPageProps) {
   const { matchUuid } = await params;
