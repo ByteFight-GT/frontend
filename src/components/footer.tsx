@@ -3,12 +3,13 @@ import {
   IconBrandDiscordFilled,
   IconBrandInstagram,
 } from "@tabler/icons-react";
+import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 
 const email = "tkwok7@gatech.edu";
 
 const footerNavItems = [
   { label: "Home", href: "/home" },
-  { label: "Compete", href: "/compete/cs3600_sp2026" },
+  { label: "Compete", href: DEFAULT_COMPETE_PATH },
   // { label: "Leaderboard", href: "/leaderboard" },
   // { label: "Schedule", href: "/schedule" },
   { label: "Devs", href: "/devs" },

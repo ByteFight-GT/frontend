@@ -2,6 +2,7 @@
 
 import TeamName from '@/components/team-name';
 import React from 'react';
+import { DEFAULT_COMPETITION_SLUG } from '@/utils/competition';
 
 type TeamNameHolderProps = {
   type: "matched"
@@ -23,7 +24,7 @@ export const TeamNameHolder = (props: TeamNameHolderWithScoreProps) => {
       {props.type === "matched"?
         <div className='flex w-full items-center gap-2'>
           <TeamName
-          competitionSlug={'bf2026' /*tournament.competitionSlug*/}
+          competitionSlug={DEFAULT_COMPETITION_SLUG /*tournament.competitionSlug*/}
           teamUuid={props.teamUuid}
           teamName={props.teamName}
           teamType="regular" />

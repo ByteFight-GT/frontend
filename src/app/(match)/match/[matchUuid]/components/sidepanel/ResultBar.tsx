@@ -1,36 +1,29 @@
 "use client";
 
+import React from 'react';
+import { DownloadIcon, EyeIcon, EyeOffIcon } from 'lucide-react';
 import { GameMatchDto } from '@/api/model';
 import { word } from '@/app/util/util';
 import { Button } from '@/components/ui/button';
-import { GamePGN } from '@/gamerenderer/types';
-import { DownloadIcon, EyeIcon, EyeOffIcon } from 'lucide-react';
-import React from 'react';
-
-export type MatchResultState = 'blue' | 'green' | 'draw' | null;
+import { GamePGN, GameResult } from '@/gamerenderer/types';
 
 type GameResultPanelProps = {
   gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
   pgnDownloadUrl: string;
-  matchResult: MatchResultState;
-  setMatchResult: React.Dispatch<React.SetStateAction<MatchResultState>>;
+  matchResult: GameResult | null;
+  setMatchResult: React.Dispatch<React.SetStateAction<GameResult | null>>;
 };
 
 export const GameResultPanel = (props: GameResultPanelProps) => {
   const isResultHidden = props.matchResult === null;
 
-  const resolvedMatchResult: Exclude<MatchResultState, null> = props.gamePGN.result === 'PLAYER_1'
-    ? 'blue'
-  : props.gamePGN.result === 'PLAYER_2'
-    ? 'green'
-  : 'draw';
-
-  const winnerText = props.gamePGN.result === 'PLAYER_1'?
+  const winnerText = 
+  props.gamePGN.result === GameResult.TEAM_A_WIN?
     props.matchMetadata.teamAName 
-  :props.gamePGN.result === 'PLAYER_2'?
+  :props.gamePGN.result === GameResult.TEAM_B_WIN?
     props.matchMetadata.teamBName
-  :// else:
+  :
     'Draw';
 
   return (
@@ -39,7 +32,7 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
         <div className='flex items-center justify-center gap-2 mb-2'>
           <p className='text-center text-muted-foreground'>GAME RESULT</p>
           <button
-          onClick={() => props.setMatchResult((prev) => prev === null ? resolvedMatchResult : null)}
+          onClick={() => props.setMatchResult((prev) => prev === null? props.gamePGN.result : null)}
           aria-label={isResultHidden? 'Show game result' : 'Hide game result'}
           title={isResultHidden? 'Show game result' : 'Hide game result'}>
             {isResultHidden? <EyeOffIcon /> : <EyeIcon />}
@@ -67,7 +60,6 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
         <ResultPanelDetail label='type' value={props.matchMetadata.reason} />
         <ResultPanelDetail label='finished at' value={new Date(props.matchMetadata.finishedAt).toLocaleString()} />
         <ResultPanelDetail label='competition' value={props.matchMetadata.competitionSlug} />
-        <ResultPanelDetail label='engine ver' value={props.gamePGN.engine_version} />
       </div>
 
       <Button asChild className='w-full mt-4' variant="secondary">

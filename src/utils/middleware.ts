@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
+import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 
 // Protected sub-pages under /compete/[competition]/ that require authentication.
 const PROTECTED_COMPETE_SUB_PATHS = ["/submissions", "/join-team", "/queue"];
@@ -31,10 +32,10 @@ export async function updateSession(request: NextRequest) {
   if (isGoAuth) {
     const token = request.cookies.get(GOAUTH_JWT_COOKIE)?.value;
 
-    // Redirect authenticated users from / to /compete/cs3600_sp2026
+    // Redirect authenticated users from / to the default competition page.
     if (token && pathname === "/") {
       const url = request.nextUrl.clone();
-      url.pathname = "/compete/cs3600_sp2026";
+      url.pathname = DEFAULT_COMPETE_PATH;
       return NextResponse.redirect(url);
     }
 
@@ -61,7 +62,7 @@ export async function updateSession(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) =>
+          cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value),
           );
           supabaseResponse = NextResponse.next({
@@ -97,7 +98,7 @@ export async function updateSession(request: NextRequest) {
 
   if (user && request.nextUrl.pathname === "/") {
     const url = request.nextUrl.clone();
-    url.pathname = "/compete/cs3600_sp2026";
+    url.pathname = DEFAULT_COMPETE_PATH;
     return NextResponse.redirect(url);
   }
 

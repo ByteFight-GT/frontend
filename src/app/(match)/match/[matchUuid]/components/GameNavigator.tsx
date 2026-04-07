@@ -9,7 +9,7 @@ import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from 'lucide-r
 import { Range } from 'react-range';
 
 import { useVisualizer } from '@/gamerenderer/useVisualizer';
-import { MatchResultState } from './sidepanel/ResultBar';
+import { GameResult } from '@/gamerenderer/types';
 
 const speeds = [
 	{ label: "1x", value: 1 },
@@ -20,13 +20,7 @@ const speeds = [
 ];
 
 type GameNavigatorProps = {
-	setMatchResult: React.Dispatch<React.SetStateAction<MatchResultState>>;
-};
-
-const resolveMatchResult = (result: string): Exclude<MatchResultState, null> => {
-	if (result === 'PLAYER_1') return 'blue';
-	if (result === 'PLAYER_2') return 'green';
-	return 'draw';
+	setMatchResult: React.Dispatch<React.SetStateAction<GameResult | null>>;
 };
 
 export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
@@ -42,18 +36,24 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 
 	// state to show, received from visualizer subscription
 	const [maxGameFrame, setMaxGameFrame] = React.useState(0);
-	const [renderedGameFrame, setRenderedGameFrameState] = React.useState<number>(0);
+	const [currFrameIdx, setCurrFrameIdx] = React.useState<number>(0);
 
 	const controlsDisabled = maxGameFrame <= 0;
 
 	// get live updates from game managers
 	React.useEffect(() => {
 		return subscribeToGameOrFrameChanges(
-			(entirePGN, currentFrame) => {
+			(entirePGN, currGameFrame, currFrameIdx) => {
+				if (!entirePGN || !currGameFrame) return;
+
 				setMaxGameFrame(entirePGN.turn_count);
-				setRenderedGameFrameState(currentFrame);
-				const isAtEndOfGame = currentFrame === entirePGN.turn_count;
-				setMatchResult(isAtEndOfGame ? resolveMatchResult(entirePGN.result) : null);
+				setCurrFrameIdx(currFrameIdx);
+				const isAtEndOfGame = currFrameIdx === entirePGN.turn_count;
+				setMatchResult(prev => {
+					if (prev !== null) return prev; // keep it if already revealed
+					if (isAtEndOfGame) return entirePGN.result; // surprise!!!!
+					else return null; // still hidden cuz game not over
+				});
 			}
 		);
 	}, [setMatchResult, subscribeToGameOrFrameChanges]);
@@ -111,7 +111,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 			<div className='flex gap-2 items-center gamenav-area-1'>
 				<div className='flex justify-center text-secondary-foreground'>
 					<span className='w-[4ch] text-right tabular-nums text-foreground font-bold'>
-						{controlsDisabled? "-" : renderedGameFrame}
+						{controlsDisabled? "-" : currFrameIdx}
 					</span>
 					/
 					<span className='w-[4ch] text-left tabular-nums'>
@@ -148,7 +148,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 				min={0}
 				max={controlsDisabled? 1 : maxGameFrame} // 1 if disabled just so rendering doesnt break. Shouldnt be usable anyway
 				step={1}
-				values={controlsDisabled? [0] : [Math.min(renderedGameFrame, maxGameFrame)]}
+				values={controlsDisabled? [0] : [Math.min(currFrameIdx, maxGameFrame)]}
 				onChange={(values) => {
 					// blur this element to prevent keybinds from doublecounting (see GameWindow)
 					if (document.activeElement instanceof HTMLElement) {

@@ -1,8 +1,5 @@
 .gamenav-container {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
+	width: 100%;
 	background-color: hsl(var(--background));
 	border: 1px solid hsl(var(--border));
 	display: flex;
@@ -26,7 +23,7 @@
 	grid-area: gamenav-area-3;
 	width: fit-content;
 }
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 768px) {
 	.gamenav-container {
 		display: grid !important;
 		grid-template-areas: 
