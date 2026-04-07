@@ -4,6 +4,7 @@ import React from 'react';
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDaysIcon } from 'lucide-react';
 import Link from 'next/link';
+import { DEFAULT_COMPETE_PATH } from '@/utils/competition';
 
 const fadeUpContainer = {
 	hidden: { opacity: 1 },
@@ -98,9 +99,9 @@ export default function Hero() {
 			<motion.p
 			className="text-xl sm:text-2xl text-zinc-400 flex items-center mt-12"
 			variants={fadeUpVariants}>
-				<Link href="/compete/bf2026" className="flex items-center gap-2 group-hover:text-primary transition">
+				<Link href={DEFAULT_COMPETE_PATH} className="flex items-center gap-2 group-hover:text-primary transition">
 					<CalendarDaysIcon />
-					<span>2026 Finals on Apr. 3!</span>
+					<span>CS3600 Competition on Now!</span>
 				</Link>
 			</motion.p>
 
@@ -109,7 +110,7 @@ export default function Hero() {
 			className="flex gap-4 flex-wrap items-center justify-center mt-8"
 			variants={fadeUpVariants}>
 				<Button text="Register" variant="primary" href="/signup" />
-				<Button text="More Info" variant="secondary" href="/compete/bf2026" />
+				<Button text="More Info" variant="secondary" href={DEFAULT_COMPETE_PATH} />
 			</motion.div>
 		</motion.div>
 	);
