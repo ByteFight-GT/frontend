@@ -118,3 +118,4 @@ export * from "./tournamentRankingDto";
 export * from "./tournamentRankingDtoStatus";
 export * from "./updatePlayerProfileDto";
 export * from "./uploadSubmissionDto";
+export * from "./competitionDtoSettings";

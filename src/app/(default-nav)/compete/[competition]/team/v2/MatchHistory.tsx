@@ -22,7 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { MATCH_TYPES, MatchType_t, Map_t } from "../types";
+import { MATCH_TYPES, MatchType_t } from "../types";
 import { MATCH_STATUS_COLORS, timeAgo } from "@/app/util/util";
 import { TeamPageCard } from "./Card";
 
@@ -108,7 +108,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
 
   const [filterMatchType, setFilterMatchType] =
     React.useState<MatchType_t>("all");
-  const [filterMap, setFilterMap] = React.useState<Map_t | "">("");
+  const [filterMap, setFilterMap] = React.useState<string>("");
   const [filterMatchStatus, setFilterMatchStatus] =
     React.useState<MatchStatusFilter_t>("all");
   const [filterSubmissionUuid, setFilterSubmissionUuid] =
