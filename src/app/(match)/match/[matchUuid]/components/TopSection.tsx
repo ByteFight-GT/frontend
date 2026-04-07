@@ -40,7 +40,7 @@ export const TopSection = (props: TopSectionProps) => {
     <div className='TopSectionBar'>
       <div className='TopSectionTeam TopSectionTeamA'>
         <Image 
-        src="/blue_team_icon.svg"
+        src="/3600/team_a_icon.svg"
         className="mr-4" 
         width={48} 
         height={48} 
@@ -67,7 +67,7 @@ export const TopSection = (props: TopSectionProps) => {
           </div>
         </div>
         <Image 
-        src="/green_team_icon.svg" 
+        src="/3600/team_b_icon.svg" 
         className="ml-4"
         width={48} 
         height={48}
