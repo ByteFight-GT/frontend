@@ -48,7 +48,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 
 				setMaxGameFrame(entirePGN.a_pos.length - 1);
 				setCurrFrameIdx(currFrameIdx);
-				const isAtEndOfGame = currFrameIdx === entirePGN.turn_count;
+				const isAtEndOfGame = currFrameIdx === entirePGN.a_pos.length - 1;
 				setMatchResult(prev => {
 					if (prev !== null) return prev; // keep it if already revealed
 					if (isAtEndOfGame) return entirePGN.result; // surprise!!!!
