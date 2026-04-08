@@ -4,7 +4,6 @@ import React from 'react';
 import type { TournamentMatch } from "../../types";
 import { TeamNameHolder } from "./TeamNameHolder";
 import { useBracket } from '../../useBracket';
-import { type Team_t } from '@/gamerenderer/types';
 
 type MatchCardTeamsProps = {
   data: TournamentMatch;
@@ -29,7 +28,7 @@ export const MatchCardTeams = ({
     getUnveiledGameCount
   } = useBracket();
   
-  const winnerDisplay: Team_t | null = React.useMemo(() => {
+  const winnerDisplay = React.useMemo(() => {
   const fullyUnveiled = getUnveiledGameCount(data.matchId) >= data.games.length;
   if (!fullyUnveiled) {
     return null;

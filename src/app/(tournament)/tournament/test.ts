@@ -1,4 +1,4 @@
-import _TOURNAMENT_DATA from "../../../content/tournaments/bf2026_final_test.json";
+import _TOURNAMENT_DATA from "../../../content/tournaments/bf2026_midseason_tournament.json";
 const TOURNAMENT_DATA = _TOURNAMENT_DATA as TournamentData;
 
 import { BracketManager, getConnectorLines, getMatchCardPositions } from "./BracketManager";
