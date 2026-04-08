@@ -70,6 +70,8 @@ export default async function MatchPage({ params }: MatchPageProps) {
     const resJson = await pgnResponse.json();
     if (resJson?.type === "validation") {
       // TODO - nav to different page or smth
+    } else {
+      gamePGN = resJson;
     }
   } catch (err: unknown) {
     if (err instanceof Error) {
