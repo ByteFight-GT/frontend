@@ -40,7 +40,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
   // fetching match data
   let pgnDownloadUrl: string;
   try {
-    pgnDownloadUrl = (await getPublicGameMatchFile(matchUuid, COMPETITION_SLUG)).downloadLink?.uri ?? "";
+    pgnDownloadUrl = (await getPublicGameMatchFile(matchUuid, "game_log")).downloadLink?.uri ?? "";
     if (!pgnDownloadUrl) {
       throw new Error("Missing PGN download URL in API response.");
     }
