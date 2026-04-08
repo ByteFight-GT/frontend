@@ -63,7 +63,14 @@ export default async function MatchPage({ params }: MatchPageProps) {
       throw new Error(`PGN download failed with status ${pgnResponse.status}.`);
     }
 
-    gamePGN = await pgnResponse.json();
+    // this could be either an actual game PGN, or validation logs
+    // if validation logs we'll just use a separate page that has only a download button
+    // TODO - implement some sort of auth for validation logs so not just anyone can view them
+    // since they could leak sensitive info about the bot
+    const resJson = await pgnResponse.json();
+    if (resJson?.type === "validation") {
+      // TODO - nav to different page or smth
+    }
   } catch (err: unknown) {
     if (err instanceof Error) {
       throw new Error(`Failed to download PGN payload: ${err.message}`);
