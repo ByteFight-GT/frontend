@@ -46,7 +46,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 			(entirePGN, currGameFrame, currFrameIdx) => {
 				if (!entirePGN || !currGameFrame) return;
 
-				setMaxGameFrame(entirePGN.turn_count);
+				setMaxGameFrame(entirePGN.aPos.length - 1);
 				setCurrFrameIdx(currFrameIdx);
 				const isAtEndOfGame = currFrameIdx === entirePGN.turn_count;
 				setMatchResult(prev => {
