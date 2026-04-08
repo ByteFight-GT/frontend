@@ -4,7 +4,6 @@ import React from 'react';
 import type { TournamentMatch } from '../../types';
 import { CheckIcon } from 'lucide-react';
 import Link from 'next/link';
-import { useBracketLayout } from '../../useBracket';
 
 
 /* delay because if it updates instantly then users can see 
@@ -25,8 +24,6 @@ function MatchGameSlotComponent({
   match,
   onClickNext,
 }: MatchGameSlotProps) {
-
-  const { tournament } = useBracketLayout();
 
   const isCompleted = gameNumber <= currentProgress;
   const isNext = gameNumber === currentProgress + 1;
