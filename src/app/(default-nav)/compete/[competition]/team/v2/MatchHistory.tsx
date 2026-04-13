@@ -30,6 +30,7 @@ import useSWR from "swr";
 import { getAllSubmissionsByTeam, searchGameMatches } from "@/api/bytefight";
 import {
   GameMatchDto,
+  GameMatchDtoReason,
   SearchGameMatchesMatchStatus,
   SubmissionDto,
 } from "@/api/model";
@@ -519,7 +520,10 @@ export function MatchHistoryCard({
   }
 
   const replayLink = `/match/${match.uuid}`;
-  const shouldDisplayReplay = isMyTeam;
+
+  // display all matches for logged-in team
+  // display all except validation matches publicly
+  const shouldDisplayReplay = (match.reason != GameMatchDtoReason.validation) || isMyTeam;
 
   return (
     <tr
