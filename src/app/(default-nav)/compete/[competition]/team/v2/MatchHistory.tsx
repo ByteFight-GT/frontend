@@ -30,7 +30,6 @@ import useSWR from "swr";
 import { getAllSubmissionsByTeam, searchGameMatches } from "@/api/bytefight";
 import {
   GameMatchDto,
-  GameMatchDtoReason,
   SearchGameMatchesMatchStatus,
   SubmissionDto,
 } from "@/api/model";
@@ -306,7 +305,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
               <SelectValue placeholder={filterMatchType || "Type..."} />
             </SelectTrigger>
             <SelectContent className="text-xs">
-              {Object.entries(MATCH_TYPES).map(([key, value]) => (
+              {Object.entries(MATCH_TYPES).map(([key]) => (
                 <SelectItem key={key} value={key} className="text-xs">
                   {key}
                 </SelectItem>
@@ -470,8 +469,6 @@ export function MatchHistoryCard({
   thisTeamUuid,
   isMyTeam,
 }: MatchHistoryCardProps) {
-  const competition = useCompetition();
-
   const opponentTeamName =
     match.teamAUuid === thisTeamUuid ? match.teamBName : match.teamAName;
   const opponentTeamUuid =
@@ -522,8 +519,7 @@ export function MatchHistoryCard({
   }
 
   const replayLink = `/match/${match.uuid}`;
-  const shouldDisplayReplay =
-    match.reason != GameMatchDtoReason.validation || isMyTeam;
+  const shouldDisplayReplay = isMyTeam;
 
   return (
     <tr
