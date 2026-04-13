@@ -54,11 +54,12 @@ import type {
   PublicPlayerDto,
   PublicTeamDto,
   RegisterUserDto,
+  ResumeDto,
   SearchGameMatchesParams,
   SearchTeamParams,
+  SelfAuthUserDto,
   SelfPlayerDto,
   SelfTeamDto,
-  SelfUserDto,
   SetSubmissionDto,
   SubmissionDto,
   SubmissionStatusDto,
@@ -72,6 +73,7 @@ import type {
   TournamentMatchDto,
   TournamentRankingDto,
   UpdatePlayerProfileDto,
+  UploadResumeBody,
   UploadSubmissionDto,
 } from "./model";
 
@@ -758,6 +760,9 @@ export const adminListAllUsers = async (
 };
 
 /**
+ * Returns a concise summary of the currently authenticated user (using JWT bearer token in header).
+Can be used to quickly check if the JWT token is valid or view a summary of user details.
+
  * @summary Get current authenticated user
  */
 export const getGetCurrentUserUrl = () => {
@@ -766,8 +771,8 @@ export const getGetCurrentUserUrl = () => {
 
 export const getCurrentUser = async (
   options?: RequestInit,
-): Promise<SelfUserDto> => {
-  return orvalServerMutator<SelfUserDto>(getGetCurrentUserUrl(), {
+): Promise<SelfAuthUserDto> => {
+  return orvalServerMutator<SelfAuthUserDto>(getGetCurrentUserUrl(), {
     ...options,
     method: "GET",
   });
@@ -1525,6 +1530,41 @@ export const setCurrentSubmission = async (
     method: "PATCH",
     headers: { "Content-Type": "application/json", ...options?.headers },
     body: JSON.stringify(setSubmissionDto),
+  });
+};
+
+/**
+ * @summary Get the authenticated user's resume + a short-lived download link
+ */
+export const getGetResumeUrl = () => {
+  return `/api/v1/user/resume`;
+};
+
+export const getResume = async (options?: RequestInit): Promise<ResumeDto> => {
+  return orvalServerMutator<ResumeDto>(getGetResumeUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary Upload or replace the authenticated user's resume (Max 2 MiB limit)
+ */
+export const getUploadResumeUrl = () => {
+  return `/api/v1/user/resume`;
+};
+
+export const uploadResume = async (
+  uploadResumeBody: UploadResumeBody,
+  options?: RequestInit,
+): Promise<void> => {
+  const formData = new FormData();
+  formData.append(`file`, uploadResumeBody.file);
+
+  return orvalServerMutator<void>(getUploadResumeUrl(), {
+    ...options,
+    method: "POST",
+    body: formData,
   });
 };
 
