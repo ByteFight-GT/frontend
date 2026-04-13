@@ -9,6 +9,7 @@ import { DEFAULT_COMPETITION_SLUG, DEFAULT_LADDER_SLUG } from '@/utils/competiti
 
 import './page.css';
 import './components/sidepanel/sidepanel.css';
+import ValidationDownloadPage from './validation-download';
 
 type MatchPageProps = {
   params: Promise<{
@@ -69,8 +70,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
     // since they could leak sensitive info about the bot
     const resJson = await pgnResponse.json();
     if (resJson?.type === "validation") {
-      // TODO - nav to different page or smth
-      gamePGN = resJson;
+      return <ValidationDownloadPage data={resJson} />
     } else {
       gamePGN = resJson;
     }
