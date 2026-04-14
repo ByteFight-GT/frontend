@@ -153,3 +153,23 @@ export function getQueueStatusKey(
       return "UNKNOWN";
   }
 }
+
+
+export function downloadStringData(data: string, filename: string) {
+  const blob = new Blob([data], {
+    type: "application/json",
+  });
+  const downloadLink = document.createElement("a");
+  const downloadUrl = URL.createObjectURL(blob);
+  downloadLink.href = downloadUrl;
+  downloadLink.download = filename;
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  document.body.removeChild(downloadLink);
+  URL.revokeObjectURL(downloadUrl);
+};
+
+/** returns `{count} {plural}` if count != 1 otherwise `{count} {singular}` */
+export function word(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1? singular : plural}`;
+}

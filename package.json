@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/prepare-competition-rules.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -54,6 +55,7 @@
     "ra-data-simple-rest": "^5.12.2",
     "react": "^19.0.1",
     "react-admin": "^5.12.2",
+    "react-collapsed": "^4.2.0",
     "react-dom": "^19.0.1",
     "react-markdown": "^10.1.0",
     "react-range": "^1.10.0",
@@ -92,8 +94,5 @@
   },
   "overrides": {
     "react-is": "^19.0.0-rc-69d4b800-20241021"
-  },
-  "workspaces": [
-    "src/app/(default-nav)/compete/[competition]/match/renderer_bf2026"
-  ]
+  }
 }

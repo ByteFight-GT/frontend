@@ -100,9 +100,9 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
       {myRowLocation === "top" && (
         <div
           className={`
-					leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
-					sticky-lb-card sticky-top
-				`}
+          leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
+          sticky-lb-card sticky-top
+        `}
         >
           <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
         </div>
@@ -122,11 +122,11 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
               key={team.teamUuid}
               ref={i === myTeamIdx ? myRowElement : null}
               className={`
-							leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
-							${i === myTeamIdx ? "my-lb-card " : ""}
-							${team.type === "ta_bot" ? "ta-lb-card" : ""}
-							border-t border-border
-						`}
+              leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
+              ${i === myTeamIdx ? "my-lb-card " : ""}
+              ${team.type === "ta_bot" ? "ta-lb-card" : ""}
+              border-t border-border
+            `}
             >
               <LeaderboardRow team={team} isMyTeam={i === myTeamIdx} />
             </div>
@@ -141,9 +141,9 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
       {myRowLocation === "bottom" && (
         <div
           className={`
-					leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
-					sticky-lb-card sticky-bottom
-				`}
+          leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
+          sticky-lb-card sticky-bottom
+        `}
         >
           <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
         </div>

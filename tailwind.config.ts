@@ -6,6 +6,8 @@ export default {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/gamerenderer/**/*.{js,ts,jsx,tsx,mdx}",
+    "!./src/app/**/node_modules/**",
   ],
   theme: {
     extend: {
@@ -36,6 +38,10 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        complementary: {
+					DEFAULT: 'hsl(var(--complementary))',
+					foreground: 'hsl(var(--foreground))'
+				},
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",

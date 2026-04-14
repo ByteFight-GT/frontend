@@ -19,28 +19,28 @@
       "linkedin": "https://www.linkedin.com/in/msh379/"
     },
     {
-      "name": "Tanishq Punj",
-      "role": "Infrastructure Developer, Outreach",
-      "image": "/Devs_images/Tanishq.jpeg",
-      "linkedin": "https://www.linkedin.com/in/tanishq-punj-64b928244/"
-    },
-    {
       "name": "Dean Chen",
       "role": "Engine Lead",
       "image": "/Devs_images/Dean.png",
       "linkedin": "https://www.linkedin.com/in/deanchen2718/"
     },
     {
-      "name": "Jayan Sirikonda",
-      "role": "Business Operations",
-      "image": "/Devs_images/Jayan.jpg",
-      "linkedin": "https://www.linkedin.com/in/jayan-sirikonda/"
-    },
-    {
       "name": "\"Alistair\" C. Tarver",
       "role": "Design Lead",
       "image": "/Devs_images/Alistair.png",
       "linkedin": "https://www.linkedin.com/in/cjtarver00/"
+    },
+    {
+      "name": "Tanishq Punj",
+      "role": "Infrastructure Developer, Outreach",
+      "image": "/Devs_images/Tanishq.jpeg",
+      "linkedin": "https://www.linkedin.com/in/tanishq-punj-64b928244/"
+    },
+    {
+      "name": "Jayan Sirikonda",
+      "role": "Business Operations",
+      "image": "/Devs_images/Jayan.jpg",
+      "linkedin": "https://www.linkedin.com/in/jayan-sirikonda/"
     },
     {
       "name": "Andy Huang",
@@ -71,15 +71,15 @@
       "role": "Infrastructure Developer",
       "image": "/Devs_images/Thinh.jpg",
       "linkedin": "https://www.linkedin.com/in/thinh-minh-nguyen/"
-    },
+    }
+  ],
+	"alumni": [
     {
       "name": "Henry Liao",
       "role": "Founder & Advisor (Engine & Client)",
       "image": "/Devs_images/Henry.jpeg",
       "linkedin": "https://www.linkedin.com/in/henry-l-890470198/"
-    }
-  ],
-	"alumni": [
+    },
     {
       "name": "Tyler Kwok",
       "role": "Founder & Advisor \n (Infra & Frontend)",

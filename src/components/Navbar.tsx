@@ -8,10 +8,13 @@ import {
 import MobileMenu from "@/components/mobile-menu";
 import ProfileDropdown from "./profile-dropdown";
 import { getSession } from "@/api/get";
+import { cn } from "@/lib/utils";
+import type { ComponentPropsWithoutRef } from "react";
+import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 
 const navItems = [
   { label: "Home", href: "/home" },
-  { label: "Compete", href: "/compete/bf2026" },
+  { label: "Compete", href: DEFAULT_COMPETE_PATH },
   // { label: "Leaderboard", href: "/leaderboard" },
   // { label: "Schedule", href: "/schedule" },
   { label: "Devs", href: "/devs" },
@@ -20,12 +23,14 @@ const navItems = [
   { label: "Feature Request", href: "https://discord.gg/QCndpT7tjv" },
 ];
 
+type NavbarProps = ComponentPropsWithoutRef<"div">;
+
 /** sitewide top navbar. specify onLandingPage for stronger colors/styling that look better on the front page. */
-export default async function Navbar() {
+export default async function Navbar({ className, ...props }: NavbarProps) {
   const userSession = await getSession();
 
   return (
-    <div className="mb-[var(--navbar-bottomMargin)] pt-[var(--navbar-topMargin)]">
+    <div className={cn(className)} {...props}>
       <header
       className={`
         bg-background/90 landing-navbar-shadow

@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import "../globals.css";
+import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
-import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/footer";
@@ -28,7 +27,7 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <div className="sticky top-0 left-0 z-50">
-            <Navbar />
+            <Navbar className="pt-[var(--navbar-topMargin)] mb-[var(--navbar-bottomMargin)]" />
           </div>
           <main className="relative">
             {children}

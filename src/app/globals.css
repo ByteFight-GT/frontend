@@ -57,6 +57,14 @@
     --rank2-color: 210 30% 80%;
     --rank3-color: 32 60% 50%;
 
+    /** for main competitions */
+    --team-blue-color: 210 100% 60%;
+    --team-green-color: 130 100% 60%;
+
+    /** for 3600 */
+    --team-a-color: 15 50% 50%;
+    --team-b-color: 50 80% 70%;
+
     --ta-highlight-color: 228 65% 60%;
 
     --font-normal: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -69,6 +77,9 @@
     --sponsor-challenger-tier: 343 78% 53%;  
     --sponsor-champion-tier: 316 99% 61%;
     --sponsor-legend-tier: 41 100% 61%;
+
+    --team-green-color: 130 100% 60%;
+    --team-blue-color: 210 100% 60%;
   }
 }
 

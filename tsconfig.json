@@ -23,6 +23,6 @@
     },
     "noImplicitAny": false,
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/lib/actions.js", "src/app/competitions/[competition]/page.tsx", "src/api/orvalServerMutator.js"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.d.ts", ".next/types/**/*.ts", "src/lib/actions.js", "src/app/competitions/[competition]/page.tsx", "src/api/orvalServerMutator.js", "src/app/(match)/MatchPageNav.tsx"],
   "exclude": ["node_modules", "_archive"]
 }

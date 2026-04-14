@@ -3,13 +3,14 @@ import LoginFrame from "./components";
 import { cookies } from "next/headers";
 import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
 import { createClient } from "@/utils/server";
+import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 
 export default async function LoginPage() {
   if (isGoAuth) {
     const cookieStore = await cookies();
     const token = cookieStore.get(GOAUTH_JWT_COOKIE)?.value;
     if (token) {
-      return redirect("/compete/bf2026");
+      return redirect(DEFAULT_COMPETE_PATH);
     }
   } else {
     const supabase = await createClient();
@@ -19,7 +20,7 @@ export default async function LoginPage() {
     } = await supabase.auth.getUser();
 
     if (user) {
-      return redirect("/compete/bf2026");
+      return redirect(DEFAULT_COMPETE_PATH);
     }
   }
 
