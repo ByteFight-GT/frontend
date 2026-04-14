@@ -80,7 +80,6 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
           <GameWindow setMatchResult={setMatchResult} />
         </div>        
       }
-
     </div>
   );
 };

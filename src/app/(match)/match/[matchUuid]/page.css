@@ -64,6 +64,8 @@ body {
   grid-template-columns: 1fr auto;
   gap: 2rem;
   flex: 1;
+  max-width: 95%;
+  margin: 0 auto;
   min-height: 0;
   overflow: hidden;
 }
@@ -71,6 +73,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  max-width: 95%;
+  margin: 0 auto;
 }
 
 .MatchSideColumnScroller {
@@ -124,7 +128,7 @@ body {
 /* --- tailwind "sm" breakpoint (max-width: 768px) --- */
 @media (max-width: 768px) {
   .MatchPageMain {
-    padding: 2rem min(6rem, 10vw);
+    padding: 2rem 0;
     gap: 1rem;
   }
   .GameWindow {
