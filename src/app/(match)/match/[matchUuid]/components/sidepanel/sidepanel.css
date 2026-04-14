@@ -67,3 +67,15 @@
 	color: hsl(var(--team-b-color));
 	font-size: 1.25rem;
 }
+
+
+.commentary-pre {
+	font-family: var(--font-mono);
+	max-height: 18rem;
+	overflow: auto;
+	white-space: pre-wrap;
+	break-words: break-word;
+	background-color: hsl(var(--secondary));
+	padding: 0.5rem;
+	font-size: 0.875rem;
+}

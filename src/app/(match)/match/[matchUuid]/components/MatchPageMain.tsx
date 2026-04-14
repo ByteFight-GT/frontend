@@ -3,6 +3,7 @@
 import React from 'react';
 import VerticalFadeScroll from '@/components/vertical-fade-scroll';
 import { GameInfo } from './sidepanel/GameInfo';
+import { CommentaryPanel } from './sidepanel/ErrorLogPanel';
 import { GameResultPanel } from './sidepanel/ResultBar';
 import { GameWindow } from './GameWindow';
 import { TopSection } from './TopSection';
@@ -54,6 +55,7 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
           pgnDownloadUrl={props.pgnDownloadUrl}
           matchResult={matchResult}
           setMatchResult={setMatchResult} />
+          <CommentaryPanel gamePGN={props.gamePGN} />
         </div>
       :
         <div className='MatchPageDesktop'>
@@ -72,6 +74,8 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
             pgnDownloadUrl={props.pgnDownloadUrl}
             matchResult={matchResult}
             setMatchResult={setMatchResult} />
+            <CommentaryPanel gamePGN={props.gamePGN} />
+            
           </VerticalFadeScroll>
           <GameWindow setMatchResult={setMatchResult} />
         </div>        
