@@ -10,15 +10,13 @@ import devsData from "@/content/devs.json";
 
 export default function DevsPage() {
   return (
-    <GenericPage 
-    variant="thin" 
-    titleEle="Development Team" 
-    subtitleEle="Meet the talented developers behind ByteFight!">
-
+    <GenericPage
+      variant="thin"
+      titleEle="Development Team"
+      subtitleEle="Meet the talented developers behind ByteFight!"
+    >
       <div className="my-6">
-        <h2 className="scroll-m-20 text-3xl font-bold">
-          Main Team
-        </h2>
+        <h2 className="scroll-m-20 text-3xl font-bold">Main Team</h2>
         <p className="text-secondary-foreground text-sm mt-1">
           Currently active ByteFight Developers.
         </p>
@@ -30,14 +28,10 @@ export default function DevsPage() {
         ))}
       </div>
 
-
       <br />
 
-
       <div className="my-6">
-        <h2 className="scroll-m-20 text-3xl font-bold">
-          Alumni
-        </h2>
+        <h2 className="scroll-m-20 text-3xl font-bold">Alumni</h2>
         <p className="text-secondary-foreground text-sm mt-1">
           Former team members who contributed to ByteFight.
         </p>
@@ -49,14 +43,10 @@ export default function DevsPage() {
         ))}
       </div>
 
-
       <br />
 
-
       <div className="mt-12 mb-4">
-        <h2 className="scroll-m-20 text-3xl font-bold">
-          Advisors
-        </h2>
+        <h2 className="scroll-m-20 text-3xl font-bold">Advisors</h2>
         <p className="text-secondary-foreground text-sm mt-1">
           Georgia Tech staff that have mentored and contributed to ByteFight.
         </p>
@@ -67,8 +57,6 @@ export default function DevsPage() {
           <ContributorCard key={index} person={advisor} />
         ))}
       </div>
-
-
     </GenericPage>
   );
 }
@@ -78,14 +66,20 @@ function ContributorCard({ person }) {
     <Card className="h-full bg-background border rounded-lg p-6 shadow-sm hover:border-muted-foreground duration-100 cursor-pointer">
       <CardContent className="flex flex-col items-center text-center">
         <Image
-        src={person.image ?? "/user_logo.png"}
-        alt={person.name}
-        width={80}
-        height={80}
-        className="w-20 h-20 rounded-full object-cover" />
+          src={person.image ?? "/user_logo.png"}
+          alt={person.name}
+          width={80}
+          height={80}
+          className="w-20 h-20 rounded-full object-cover"
+        />
 
         <h3 className="font-bold text-lg mt-4">{person.name}</h3>
-        <p className="text-muted-foreground text-sm whitespace-pre-line">{person.role}</p>
+        <p className="text-muted-foreground text-sm whitespace-pre-line">
+          {person.role}
+        </p>
+        {person.bio && (
+          <p className="text-xs mt-1 text-foreground/90">{person.bio}</p>
+        )}
       </CardContent>
     </Card>
   );
@@ -95,8 +89,8 @@ function ContributorCard({ person }) {
       <Link href={person.linkedin} target="_blank" rel="noopener noreferrer">
         {mainCard}
       </Link>
-    )
-  }  else {
+    );
+  } else {
     return mainCard;
   }
 }

@@ -71,6 +71,13 @@
       "role": "Infrastructure Developer",
       "image": "/Devs_images/Thinh.jpg",
       "linkedin": "https://www.linkedin.com/in/thinh-minh-nguyen/"
+    },
+    {
+      "name": "Katie Engel",
+      "role": "Frontend Developer",
+      "image": "/Devs_images/Katie.jpg",
+      "linkedin": "https://www.linkedin.com/in/kathleen-engel-gt/",
+      "bio": "I like robots more than people"
     }
   ],
 	"alumni": [
