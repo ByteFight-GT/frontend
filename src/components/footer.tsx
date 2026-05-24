@@ -14,6 +14,7 @@ const footerNavItems = [
   // { label: "Schedule", href: "/schedule" },
   { label: "Devs", href: "/devs" },
   { label: "Past Years", href: "/past_years" },
+  { label: "Code of Conduct", href: "/code_of_conduct" },
   { label: "Feature Request", href: "https://discord.gg/QCndpT7tjv" },
   { label: "Sign Up", href: "/signup" },
   // { label: "Sponsor", href: "mailto:" + email },
