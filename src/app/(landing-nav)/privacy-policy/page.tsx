@@ -43,9 +43,13 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-2">
           <h2 className="text-2xl font-semibold text-foreground">Your Choices</h2>
           <p>
-            You can request corrections or deletion of your personal information
-            when applicable. Contact us at{" "}
-            <a className="underline hover:text-foreground" href="mailto:tkwok7@gatech.edu">
+            You can request correction or deletion of your personal information.
+            Contact us at{" "}
+            <a
+              className="underline hover:text-foreground"
+              href="mailto:tkwok7@gatech.edu"
+              aria-label="Email ByteFight for privacy-related requests"
+            >
               tkwok7@gatech.edu
             </a>{" "}
             for privacy-related requests.
