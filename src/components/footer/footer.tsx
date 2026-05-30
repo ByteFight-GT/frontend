@@ -24,18 +24,18 @@ const FOOTER_SOCIALS = [
   {
     type: "instagram",
     href: "https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr",
-    icon: <IconBrandInstagram className="footer-social-icon" />,
+    icon: <IconBrandInstagram className={styles["footer-social-icon"]} />,
   },
   {
     type: "discord",
     href: "https://discord.gg/uakrHEcAaN",
-    icon: <IconBrandDiscordFilled className="footer-social-icon" />,
+    icon: <IconBrandDiscordFilled className={styles["footer-social-icon"]} />,
   }
 ]
 
 export default function Footer() {
   return (
-    <footer className="footer"
+    <footer className={styles.footer}
     data-aos="fade-up"
     data-aos-easing="ease-sine"
     data-aos-anchor-placement="center-bottom"
