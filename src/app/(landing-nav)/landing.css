@@ -1,4 +1,5 @@
 .landing-page-main {
+	position: relative;
 	width: 100%;
 	--gradient-1: 35 70% 12%;
 	--gradient-2: 5 10% 3%;

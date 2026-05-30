@@ -6,13 +6,13 @@ import './landing.css';
 
 export default function LandingPage() {
   return (
-    <main className="landing-page-main">
+    <>
       <div className="landing-page-hero">
         <AnimatedLogo />
         <HeroSection />
       </div>
       <LandingPageInfo />
-    </main>
+    </>
   );
 }
 
