@@ -26,7 +26,7 @@ export type ActionResult =
 export async function login(formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
-  
+
   if (isGoAuth) {
     if (!GOAUTH_BASE_URL) {
       return {
@@ -44,17 +44,14 @@ export async function login(formData: FormData) {
       };
     }
 
-    const res = await fetch(
-      `${GOAUTH_BASE_URL}/token?grant_type=password`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: GOAUTH_ANON_KEY,
-        },
-        body: JSON.stringify({ email, password }),
+    const res = await fetch(`${GOAUTH_BASE_URL}/token?grant_type=password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: GOAUTH_ANON_KEY,
       },
-    );
+      body: JSON.stringify({ email, password }),
+    });
 
     const payload = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -118,9 +115,10 @@ export async function signup(formData: FormData): Promise<ActionResult> {
     const name = formData.get("name")?.toString();
     const email = formData.get("email")?.toString();
     const password = formData.get("password")?.toString();
+    const heardAboutByteFight = formData.get("heardAboutByteFight")?.toString();
 
     // 1. Validations
-    if (!email || !password || !name) {
+    if (!email || !password || !name || !heardAboutByteFight) {
       return { success: false, error: "All fields are required!" };
     }
 
@@ -137,17 +135,23 @@ export async function signup(formData: FormData): Promise<ActionResult> {
       body: JSON.stringify({ name, email, password }),
     });
 
-    // 3. Conditional Supabase Logic
+    // 4. Conditional Supabase Logic
     // Only call resend if NOT using GoAuth (Standard Supabase mode)
     if (!isGoAuth) {
-      const { createClient } = await import("@/utils/server"); 
+      const { createClient } = await import("@/utils/server");
       const supabaseServer = await createClient();
-      
+
       await supabaseServer.auth.resend({
         type: "signup",
         email: email,
       });
     }
+    // 3. Send survey data as a separate call
+    await apiFetch(`/api/v1/auth/signup/sendSurveyData`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, heardAboutByteFight }),
+    });
 
     return {
       success: true,
