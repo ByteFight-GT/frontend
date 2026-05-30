@@ -84,9 +84,6 @@ function ContributorCard({ person }) {
           <p className="text-muted-foreground text-sm whitespace-pre-line">
             {person.role}
           </p>
-          {person.bio && (
-            <p className="text-xs mt-1 text-foreground/90">{person.bio}</p>
-          )}
         </CardContent>
       </Card>
 
