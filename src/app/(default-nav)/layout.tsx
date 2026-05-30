@@ -4,7 +4,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/footer";
+import Footer from "@/components/footer/footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
