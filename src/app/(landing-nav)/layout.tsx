@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/footer/footer";
 
+import './landing.css';
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
   title: "ByteFight",
@@ -18,14 +20,13 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <ThemeProvider
-      attribute="class"
-      defaultTheme="dark"
-      enableSystem
-      disableTransitionOnChange>
-        <body className="antialiased flex min-h-screen overflow-x-hidden overflow-y-auto flex-col">
-        
-          <div className="sticky top-0 left-0 z-50">
+      <body className="antialiased flex min-h-screen overflow-x-hidden overflow-y-auto flex-col landing-background">
+        <ThemeProvider
+        attribute="class"
+        defaultTheme="dark"
+        enableSystem
+        disableTransitionOnChange>
+          <div className="sticky top-0 left-0 w-full z-50">
             <Navbar className="pt-[var(--navbar-topMargin)] mb-[var(--navbar-bottomMargin)]" />
           </div>
           <main className="landing-page-main">
@@ -33,8 +34,8 @@ export default async function RootLayout({
             <Footer />
           </main>
           <Toaster />
-        </body>
-      </ThemeProvider>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

@@ -6,7 +6,7 @@ import ReactMarkdown from "react-markdown";
 
 export default async function PrivacyPolicyPage() {
   const privacyMarkdown = await readFile(
-    path.join(process.cwd(), "src", "app", "(landing-nav)", "privacy", "privacy.md"),
+    path.join(process.cwd(), "src/app/(landing-nav)/privacy/privacy.md"),
     "utf8"
   );
 
