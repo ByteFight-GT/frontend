@@ -4,7 +4,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
-import { ConnectionBanner } from "@/components/connection-banner";
 import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
@@ -27,7 +26,6 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <ConnectionBanner />
           <Navbar className="pt-[var(--navbar-topMargin)] mb-[var(--navbar-bottomMargin)]" />
           <main className="flex-1">
             {children}
