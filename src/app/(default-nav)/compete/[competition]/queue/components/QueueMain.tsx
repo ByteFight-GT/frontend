@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import useSWR from "swr";
@@ -8,16 +8,16 @@ import {
   getCompetitionGameMatchQueue,
   getGetCompetitionGameMatchQueueUrl,
 } from "@/api/bytefight";
-import { Button } from "@/components/ui/button";
-import { LoadingBlock } from "@/components/loading-block";
-import { ErrorBlock } from "@/components/error-block";
+import { Button } from "@/components";
+import { LoadingBlock } from "@/components";
+import { ErrorBlock } from "@/components";
 import {
   formatDateTime,
   getQueueStatusKey,
   MATCH_STATUS_COLORS,
   timeAgo,
 } from "@/app/util/util";
-import TeamName from "@/components/team-name";
+import { TeamName } from "@/components";
 import type { GameMatchDto } from "@/api/model";
 import { useCompetition } from "../../components/CompetitionProvider";
 import "../../team/v2/MatchHistory.css";
@@ -163,7 +163,7 @@ function QueueMatchRow({
         </div>
       </td>
 
-      <td className="match-history-card-info">{match.reason ?? "—"}</td>
+      <td className="match-history-card-info">{match.reason ?? "â€”"}</td>
 
       <td
         title={queuedAt ? formatDateTime(queuedAt) : "Queued time unknown"}
@@ -178,3 +178,4 @@ function QueueMatchRow({
     </tr>
   );
 }
+

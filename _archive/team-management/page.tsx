@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation';
 import { JoinTeamCard, CreateTeamCard } from './components';
 import { getSession } from '@/api/get';
-import { GenericPage } from '@/components/generic-page';
+import { GenericPage } from "@/components";
 
 export default async function TeamManagementPage() {
 	const userSession = await getSession();

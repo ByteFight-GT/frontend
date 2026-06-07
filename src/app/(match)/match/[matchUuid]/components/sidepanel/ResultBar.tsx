@@ -4,7 +4,7 @@ import React from 'react';
 import { DownloadIcon, EyeIcon, EyeOffIcon } from 'lucide-react';
 import { GameMatchDto } from '@/api/model';
 import { word } from '@/app/util/util';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components';
 import { GamePGN, GameResult } from '@/gamerenderer/types';
 
 type GameResultPanelProps = {

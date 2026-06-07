@@ -1,13 +1,13 @@
-'use client'
+﻿'use client'
 
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
 import sponsors from '@/content/sponsors.json';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components';
 import { ArrowUpRightIcon } from 'lucide-react';
-import { SponsorTierBadge } from '@/components/sponsor-tier';
+import { SponsorTierBadge } from '@/components';
 
 const SPONSOR_LOGOS_DIR = '/sponsors/' // this should be in the public/ folder
 export const SponsorSection = () => {
@@ -54,3 +54,4 @@ export const SponsorSection = () => {
 		</section>
 	);
 };
+

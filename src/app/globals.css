@@ -1,8 +1,6 @@
 /* @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap'); */
 /* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); */
 /* @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap'); */
-@import url('https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -80,6 +78,8 @@
 
     --team-green-color: 130 100% 60%;
     --team-blue-color: 210 100% 60%;
+
+    --scrollbar-size: 0.5rem;
   }
 }
 
@@ -140,6 +140,40 @@ hr {
   border-color: hsl(var(--border));
   width: 100%;
 }
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+*::-webkit-scrollbar-track {
+  background: hsl(var(--secondary));
+}
+*::-webkit-scrollbar-thumb {
+  border-radius: var(--radius2);
+  background-color: hsl(var(--muted-foreground) / 0.5);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.8);
+}
+*::-webkit-scrollbar-corner {
+  background: hsl(var(--secondary));
+}
+
+*:focus-visible {
+  outline: 1px solid hsl(var(--complementary));
+  outline-offset: 1px;
+}
+
+*::selection {
+  background-color: hsl(var(--complementary) / 0.5);
+  color: hsl(var(--foreground));
+}
+
+*::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+
 
 .vert-divider {
   height: 1em;

@@ -6,8 +6,8 @@ import { toast } from "sonner";
 import useSWR, { mutate } from "swr";
 
 import { editTeam, getMyCompetitionTeam } from "@/api/bytefight";
-import { Button } from "@/components/ui/button";
 import {
+  Button, Input, InputLabel, Checkbox,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -15,10 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox"; // ✅ import checkbox
+} from "@/components";
 import { ApiError } from "@/app/types/api-error";
 import { TeamSettingsDto } from "@/api/model";
 import { useCompetition } from "../../components/CompetitionProvider";
@@ -125,7 +122,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
         </DialogHeader>
 
         <div className="grid w-full items-center gap-1.5">
-          <Label htmlFor="name">Name</Label>
+          <InputLabel htmlFor="name">Name</InputLabel>
           <Input
             id="name"
             value={name}
@@ -133,7 +130,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
             placeholder="Enter your team name"
           />
 
-          <Label htmlFor="quote">Quote</Label>
+          <InputLabel htmlFor="quote">Quote</InputLabel>
           <Input
             id="quote"
             value={quote}
@@ -142,7 +139,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
             }
             placeholder="Enter your team quote"
           />
-          <div className="flex justify-end text-sm text-gray-500">
+          <div className="flex justify-end text-sm text-muted-foreground">
             {quote.length}/{QUOTE_MAX_LENGTH} characters
           </div>
 
@@ -153,12 +150,12 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
               onCheckedChange={(checked) => setDisplayMembers(checked === true)}
               disabled={isSaving}
             />
-            <Label
+            <InputLabel
               htmlFor="display-members"
               className="text-sm text-muted-foreground cursor-pointer select-none"
             >
               Display team members publicly
-            </Label>
+            </InputLabel>
           </div>
 
           {error && <p className="text-sm text-red-600">{error}</p>}

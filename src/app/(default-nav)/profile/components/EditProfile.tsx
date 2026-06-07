@@ -4,6 +4,7 @@ import React from 'react';
 
 import { mutate } from 'swr'
 import {
+	Button, Input, InputLabel,
 	DialogContent,
 	DialogDescription,
 	DialogFooter,
@@ -11,13 +12,10 @@ import {
 	DialogTitle,
 	Dialog,
 	DialogTrigger
-} from "@/components/ui/dialog"
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+} from "@/components"
 import { updateCurrentPlayer } from '@/api/bytefight';
 import { UpdatePlayerProfileDto } from '@/api/model';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
 
 interface EditProfileProps {
 	currentName: string;
@@ -84,9 +82,9 @@ export function EditProfile({ currentName, onNameUpdate }: EditProfileProps) {
 					</DialogDescription>
 				</DialogHeader>
 				<div className="grid w-full items-center gap-1.5">
-					<Label htmlFor="name">
+					<InputLabel htmlFor="name">
 						Name
-					</Label>
+					</InputLabel>
 					<Input
 						id="name"
 						value={name}

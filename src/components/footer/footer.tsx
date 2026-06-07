@@ -33,7 +33,7 @@ const FOOTER_SOCIALS = [
   }
 ]
 
-export default function Footer() {
+export function Footer() {
   return (
     <footer className={styles.footer}
     data-aos="fade-up"

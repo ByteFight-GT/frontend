@@ -9,8 +9,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+} from "@/components";
+import { Button } from "@/components";
 import { mutate } from "swr";
 import { toast } from "sonner";
 import { SubmissionDto } from "@/api/model";

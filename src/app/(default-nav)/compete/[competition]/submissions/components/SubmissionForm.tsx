@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 
@@ -10,12 +10,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+} from "@/components";
+import { Button, Input, InputLabel } from "@/components";
 import { useRouter } from "next/navigation";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@/components";
 import { mutate } from "swr";
 import { uploadSubmission } from "@/api/bytefight";
 import { toast } from "sonner";
@@ -25,7 +23,7 @@ import { SelfTeamDto, UploadSubmissionDto } from "@/api/model";
 import Link from "next/link";
 import { useCompetition } from "../../components/CompetitionProvider";
 import { ApiError } from "@/app/types/api-error";
-import TurnstileWidget from "@/components/turnstile-widget";
+import { TurnstileWidget } from "@/components";
 
 type SubmissionFormProps = {
   session: SessionInfo;
@@ -148,9 +146,9 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
               </DialogDescription>
             </DialogHeader>
             <div className="grid w-full items-center gap-1.5">
-              <Label htmlFor="submission">
+              <InputLabel htmlFor="submission">
                 Upload a zip file for submission (200MB max file size)
-              </Label>
+              </InputLabel>
               <Input
                 id="submission"
                 type="file"
@@ -222,3 +220,4 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
     </>
   );
 }
+

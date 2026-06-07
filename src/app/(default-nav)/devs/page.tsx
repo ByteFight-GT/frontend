@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-import { GenericPage } from "@/components/generic-page";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, GenericPage } from "@/components";
 
 import devsData from "@/content/devs.json";
 

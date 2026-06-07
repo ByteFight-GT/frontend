@@ -1,13 +1,6 @@
 "use client";
 
 import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-
-import {
   CalendarIcon,
   ChartNoAxesCombinedIcon,
   FileIcon,
@@ -25,7 +18,13 @@ import { SessionInfo } from "@/api/get";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useRouter } from "next/navigation";
 import { useCompetition } from "./CompetitionProvider";
-import { Button } from "@/components/ui/button";
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components";
 
 const GENERAL_SIDEBAR_LINKS = {
   "Overview": { href: "", icon: <HomeIcon /> },

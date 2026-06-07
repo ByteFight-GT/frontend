@@ -1,26 +1,25 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { DownloadIcon, LockIcon } from "lucide-react";
-import {
+import { 
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+  Checkbox,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow, 
+  Tooltipped
+} from "@/components";
+import { DownloadIcon, LockIcon } from "lucide-react";
 import useSWR from "swr";
 import {
   getAllSubmissionsByTeam,
@@ -34,8 +33,8 @@ import {
 } from "@/api/model";
 import { ApiError } from "@/app/types/api-error";
 // import { DeleteDialog } from "./DeleteDialog";
-import { WithTooltip } from "@/components/WithTooltip";
-import { LoadingBlock } from "@/components/loading-block";
+import { WithTooltip } from "@/components";
+import { LoadingBlock } from "@/components";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useCompetition } from "../../components/CompetitionProvider";
 import { DeleteDialog } from "./DeleteDialog";
@@ -189,12 +188,10 @@ export function SubmissionHistory({
                 <TableCell className="text-left">
                   {!competition.allowSetSubmission ? (
                     submission.uuid === current ? (
-                      <WithTooltip
-                        className="h-full flex items-center"
-                        tooltipContent="Submissions are currently locked! You may not upload new or change your submissions during this time."
-                      >
+                      <Tooltipped
+                      tooltip="Submissions are currently locked! You may not upload new or change your submissions during this time.">
                         <LockIcon className="text-muted-foreground" />
-                      </WithTooltip>
+                      </Tooltipped>
                     ) : null
                   ) : (
                     <Checkbox
@@ -266,3 +263,4 @@ export function SubmissionHistory({
     </>
   );
 }
+

@@ -1,12 +1,13 @@
-"use client"
+﻿"use client"
 
 import React from 'react'
 import Link from "next/link"
 import { signup } from "../actions"
-import { SubmitButton } from "@/components/submit-button";
+import { SubmitButton } from "@/components";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { EmailSentToSpamNoticeCard } from '../components';
+import { Input } from '@/components';
 
 interface SignUpFrameProps {
   message: any
@@ -56,57 +57,27 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
           </p>
         </div>
 
-        <form className="mt-8 space-y-6 bg-card p-8 rounded-lg border shadow-sm">
+        <form className="mt-8 space-y-6 bg-card p-8 border shadow-sm">
           <div className="space-y-4">
             <div className="space-y-2">
-              <label htmlFor="name" className="block text-sm font-medium text-foreground">
-                Username
-              </label>
-              <input
-                id="name"
-                name="name"
-                required
-                aria-invalid={!!fieldErrors.name}
-                className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-              />
+              <Input label="Username" id="name" name="name" aria-invalid={!!fieldErrors.name} required />
               {fieldErrors.name && (
-                <p className="text-sm text-red-600">{fieldErrors.name}</p>
+                <p className="text-sm text-destructive">{fieldErrors.name}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="email" className="block text-sm font-medium text-foreground">
-                GT Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                aria-invalid={!!fieldErrors.email}
-                className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-              />
+              <Input label="GT Email" id="email" name="email" aria-invalid={!!fieldErrors.email} required />
               {fieldErrors.email && (
-                <p className="text-sm text-red-600">{fieldErrors.email}</p>
+                <p className="text-sm text-destructive">{fieldErrors.email}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-foreground">
-                Password
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                minLength={6}
-                aria-invalid={!!fieldErrors.password}
-                className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-              />
-              {fieldErrors.password && (
-                <p className="text-sm text-red-600">{fieldErrors.password}</p>
-              )}
+              <Input label="Password" id="password" name="password" type="password" aria-invalid={!!fieldErrors.password} required minLength={6} />
+               {fieldErrors.password && (
+                 <p className="text-sm text-destructive">{fieldErrors.password}</p>
+               )}
             </div>
           </div>
 

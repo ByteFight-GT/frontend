@@ -1,4 +1,4 @@
-import { GenericPage } from "@/components/generic-page";
+import { GenericPage } from "@/components";
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";

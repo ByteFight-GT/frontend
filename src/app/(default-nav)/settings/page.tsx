@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
+import { Button, Switch, Card, CardContent, CardHeader, CardTitle } from "@/components";
 
 export default function SettingsPage() {
     return (

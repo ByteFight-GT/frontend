@@ -5,8 +5,7 @@ import {
   IconBrandDiscordFilled,
   IconBrandInstagram,
 } from "@tabler/icons-react";
-import MobileMenu from "@/components/mobile-menu";
-import ProfileDropdown from "./profile-dropdown";
+import { MobileMenu, ProfileDropdown } from "@/components";
 import { getSession } from "@/api/get";
 import { cn } from "@/lib/utils";
 import type { ComponentPropsWithoutRef } from "react";

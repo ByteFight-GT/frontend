@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "../globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
+import { fontVariables } from "../fonts";
+import { ThemeProvider } from "@/components";
+import { Toaster } from "@/components";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
@@ -15,7 +16,7 @@ export default async function MatchLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={fontVariables}>
       <body className="flex min-h-screen flex-col">
         <ThemeProvider
         attribute="class"

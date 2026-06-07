@@ -1,6 +1,6 @@
 "use client";
 
-import TeamName from '@/components/team-name';
+import { TeamName } from '@/components';
 import React from 'react';
 import { DEFAULT_COMPETITION_SLUG } from '@/utils/competition';
 

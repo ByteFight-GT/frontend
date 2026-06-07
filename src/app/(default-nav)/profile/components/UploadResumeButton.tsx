@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 import { deleteResume, getResume, uploadResume } from "@/api/bytefight";
 import { ApiError } from "@/app/types/api-error";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components";
 import {
   Dialog,
   DialogContent,
@@ -15,7 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
+} from "@/components";
 
 const MAX_RESUME_SIZE_BYTES = 2 * 1024 * 1024;
 

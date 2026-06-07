@@ -9,10 +9,16 @@ import type { AdminListGameMatchesParams } from "@/api/model/adminListGameMatche
 import type { AdminGameMatchDto } from "@/api/model/adminGameMatchDto";
 
 // import { SearchFilter } from "../leaderboard/v2/SearchFilter";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { LoadingBlock } from "@/components/loading-block";
-import { ErrorBlock } from "@/components/error-block";
+import { 
+  Button, 
+  Table, 
+  TableBody, 
+  TableCell, 
+  TableHead, 
+  TableHeader, 
+  TableRow,
+} from "@/components";
+import { LoadingBlock, ErrorBlock } from "@/components";
 import { formatDateTime, timeAgo } from "@/app/util/util";
 
 const PAGE_SIZE = 1000;

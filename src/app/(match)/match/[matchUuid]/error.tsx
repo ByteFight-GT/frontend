@@ -1,7 +1,7 @@
 'use client';
 
-import { ErrorBlock } from '@/components/error-block';
-import { Button } from '@/components/ui/button';
+import { ErrorBlock } from '@/components';
+import { Button } from '@/components';
 import { ArrowLeftIcon, RefreshCwIcon } from 'lucide-react';
 import React from 'react';
 

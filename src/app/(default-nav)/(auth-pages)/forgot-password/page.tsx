@@ -1,14 +1,14 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
-import { SubmitButton } from "@/components/submit-button";
-import { Input } from "@/components/ui/input";
+import { SubmitButton } from "@/components";
+import { Input } from "@/components";
 import Link from "next/link";
 import { createClient } from "@/utils/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { EmailSentToSpamNoticeCard } from "../components";
-import { GenericPage } from "@/components/generic-page";
+import { GenericPage } from "@/components";
 
 export default function ForgotPassword() {
   const [step, setStep] = useState<"request" | "verify">("request");

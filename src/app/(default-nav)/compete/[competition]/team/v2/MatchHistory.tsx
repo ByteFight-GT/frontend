@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import {
@@ -10,17 +10,11 @@ import {
 } from "lucide-react";
 
 import "./MatchHistory.css";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import ArrowNav from "@/components/ui/arrow_nav";
-import TeamName from "@/components/team-name";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { 
+  Button, Input, ArrowNav,
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from "@/components";
+import { TeamName } from "@/components";
 
 import { MATCH_TYPES, MatchType_t } from "../types";
 import { MATCH_STATUS_COLORS, timeAgo } from "@/app/util/util";
@@ -34,8 +28,8 @@ import {
   SearchGameMatchesMatchStatus,
   SubmissionDto,
 } from "@/api/model";
-import { LoadingBlock } from "@/components/loading-block";
-import { ErrorBlock } from "@/components/error-block";
+import { LoadingBlock } from "@/components";
+import { ErrorBlock } from "@/components";
 import { useCompetition } from "../../components/CompetitionProvider";
 // const matchTypeToReasonMap: Record<
 //   MatchType_t,
@@ -263,7 +257,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             {/* no div here = button shrinks. idfk lol */}
             <Button
               variant="default"
-              size="iconsm"
+              size="icon"
               className="h-8 w-8"
               onClick={() => {
                 setPageIndex(0); // reset to first page on filter change
@@ -302,7 +296,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
               setFilterMatchType(value);
             }}
           >
-            <SelectTrigger className="h-8 md:w-28 overflow-x-hidden text-ellipsis text-nowrap text-xs">
+            <SelectTrigger className="md:w-28 overflow-x-hidden text-ellipsis text-nowrap text-xs">
               <SelectValue placeholder={filterMatchType || "Type..."} />
             </SelectTrigger>
             <SelectContent className="text-xs">
@@ -321,7 +315,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
               setFilterMatchStatus(value);
             }}
           >
-            <SelectTrigger className="h-8 md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
+            <SelectTrigger className="md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
               <SelectValue placeholder="Status..." />
             </SelectTrigger>
             <SelectContent className="text-xs">
@@ -345,7 +339,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
                 setFilterSubmissionUuid(value);
               }}
             >
-              <SelectTrigger className="h-8 md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
+              <SelectTrigger className="md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
                 <SelectValue placeholder="Submission..." />
               </SelectTrigger>
               <SelectContent className="text-xs">
@@ -372,7 +366,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
               setFilterInitiator(value);
             }}
           >
-            <SelectTrigger className="h-8 md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
+            <SelectTrigger className="md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
               <SelectValue placeholder="Initiated by..." />
             </SelectTrigger>
             <SelectContent className="text-xs">
@@ -393,7 +387,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
             {/* no div here = button shrinks. idfk lol */}
             <Button
               variant="outline"
-              size="iconsm"
+              size="icon"
               className="h-8 w-8"
               onClick={handleClearFilters}
             >
@@ -584,7 +578,7 @@ export function MatchHistoryCard({
         >
           <Button
             variant="ghost"
-            size="iconsm"
+            size="icon"
             onClick={(e) => {
               e.stopPropagation();
               window.open(replayLink, "_blank");
@@ -599,3 +593,4 @@ export function MatchHistoryCard({
     </tr>
   );
 }
+

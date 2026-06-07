@@ -1,18 +1,17 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import "../page.css";
 import { LeaderboardDto } from "@/api/model";
-import TeamName from "@/components/team-name";
+import { TeamName } from "@/components";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@/components";
 import { ScrimmageButton } from "../../team/v2/ScrimmageButton";
-import { EloDisplay, GLICKO_UNRATED } from "@/components/elo-display";
-import { RankDisplay } from "@/components/rank-display";
+import { EloDisplay, GLICKO_UNRATED, RankDisplay } from "@/components";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useCompetition } from "../../components/CompetitionProvider";
 
@@ -92,3 +91,4 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
     </>
   );
 };
+

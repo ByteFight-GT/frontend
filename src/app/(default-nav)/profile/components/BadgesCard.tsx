@@ -1,12 +1,10 @@
 'use client'
 
 import React from 'react'
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Badge, Card, CardContent, CardHeader } from "@/components";
 import { getPlayer } from '@/api/get';
 import useSWR from 'swr'
-import { ErrorBlock } from '@/components/error-block';
-import { LoadingBlock } from '@/components/loading-block';
+import { ErrorBlock, LoadingBlock } from '@/components';
 
 export function BadgesCard() {
 	const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer());

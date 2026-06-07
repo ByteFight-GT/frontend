@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 
-import { Button, ButtonProps } from "@/components/ui/button";
 import {
+  Button, ButtonProps, Input, InputLabel,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -11,9 +11,7 @@ import {
   DialogTitle,
   Dialog,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+} from "@/components";
 
 import { SwordsIcon } from "lucide-react";
 import { toast } from "sonner";
@@ -22,7 +20,7 @@ import { CreateMatchDto } from "@/api/model";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { ApiError } from "@/app/types/api-error";
 import { useCompetition } from "../../components/CompetitionProvider";
-import TurnstileWidget from "@/components/turnstile-widget";
+import { TurnstileWidget } from "@/components";
 import {
   Select,
   SelectContent,
@@ -30,7 +28,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/components";
 
 interface ScrimmageButtonProps {
   teamUuid?: string;
@@ -216,7 +214,7 @@ export function ScrimmageButton({
             {/* Side Selection */}
             {!isSelf && (
               <div className="flex flex-col gap-2">
-                <Label>Select Side</Label>
+                <InputLabel>Select Side</InputLabel>
                 <div className="flex gap-2">
                   <Button
                     variant={sideSelection === "A" ? "default" : "outline"}
@@ -238,7 +236,7 @@ export function ScrimmageButton({
 
             {configuredMaps.length > 0 && (
               <div className="flex flex-col gap-2">
-                <Label>Map</Label>
+                <InputLabel>Map</InputLabel>
                 <Select
                   value={selectedMap || ""}
                   onValueChange={setSelectedMap}
@@ -247,7 +245,7 @@ export function ScrimmageButton({
                     <SelectValue placeholder="Select a map" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="RANDOM">🎲 Random</SelectItem>
+                    <SelectItem value="RANDOM">ðŸŽ² Random</SelectItem>
                     <SelectGroup>
                       {configuredMaps.map((mapName) => (
                         <SelectItem key={mapName} value={mapName}>
@@ -262,8 +260,8 @@ export function ScrimmageButton({
 
             {/* Number of Scrimmages */}
             <div className="flex flex-col gap-2">
-              <Label>Number of Scrimmages</Label>
               <Input
+                label="Number of Scrimmages"
                 type="number"
                 value={numScrimmages}
                 onChange={(e) =>
@@ -312,3 +310,4 @@ export function ScrimmageButton({
     </>
   );
 }
+

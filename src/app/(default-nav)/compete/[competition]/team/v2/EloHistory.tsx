@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import {
@@ -22,8 +22,8 @@ import {
   getAxisTickmarks,
   toNiceNumber,
 } from "@/app/util/util";
-import { LoadingBlock } from "@/components/loading-block";
-import { ErrorBlock } from "@/components/error-block";
+import { LoadingBlock } from "@/components";
+import { ErrorBlock } from "@/components";
 import { FormattedGlickoHistory } from "../types";
 
 /** how much the rating chart y-axis extends outward past min/max rating (in elo) */
@@ -339,3 +339,4 @@ function CustomTooltip(props: CustomTooltipProps): React.ReactNode {
   }
   return null;
 }
+
