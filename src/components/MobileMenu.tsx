@@ -91,7 +91,7 @@ export function MobileMenu({ session }: MobileMenuProps) {
 						</li>
 					)}
 				</ul>
-				<button className="absolute text-2xl top-4 right-4 text-zinc-300 hover:text-primary transition-colors hover:cursor-pointer" onClick={() => { setMenuOpen(false) }}>
+				<button className="absolute text-2xl top-4 right-4 text-secondary-foreground hover:text-primary transition-colors hover:cursor-pointer" onClick={() => { setMenuOpen(false) }}>
 					<XIcon />
 				</button>
 			</div>

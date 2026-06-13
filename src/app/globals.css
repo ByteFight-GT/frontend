@@ -26,10 +26,9 @@
     --accent-foreground: 60 9% 95%;
     --complementary: 240 40% 60%;
     --destructive: 355 65% 50%;
-    --destructive2: 350 70% 70%;
     --destructive-foreground: 60 10% 95%;
-    --success: 140 70% 60%;
-    --success2: 145 70% 40%;
+    --success: 135 80% 50%;
+    --success-foreground: 60 10% 95%;
     --border: 12 6% 18%;
     --gold: 35 65% 30%;
     --gold-light: 36 40% 72%;

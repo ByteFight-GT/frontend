@@ -144,7 +144,7 @@ export function TurnstileWidget({
   if (loadError) {
     return (
       <div className={className}>
-        <p className="text-sm text-red-500">{loadError}</p>
+        <p className="text-sm text-destructive">{loadError}</p>
       </div>
     );
   }

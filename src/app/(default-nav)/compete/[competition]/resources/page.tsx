@@ -72,7 +72,7 @@ export default function CompeteResources() {
           description="Watch tutorials, stream VODs, and catch the latest match highlights."
           linkText="Watch Videos"
           href="https://www.youtube.com/@ByteFight-i3i" // Add your YouTube link here
-          iconColor="text-red-500"
+          iconColor="text-destructive"
         />
       </section>
 

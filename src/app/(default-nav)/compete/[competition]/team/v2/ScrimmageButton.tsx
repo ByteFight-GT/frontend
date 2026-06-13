@@ -289,7 +289,7 @@ export function ScrimmageButton({
               />
             </div>
 
-            {error && <p className="text-red-500 text-sm">{error}</p>}
+            {error && <p className="text-destructive text-sm">{error}</p>}
 
             <DialogFooter>
               <div className="flex flex-row gap-4 justify-end">

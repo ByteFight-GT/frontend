@@ -142,7 +142,7 @@ export const CompeteMobileHeader = ({
               </p>
 
               {teamIsLoading ? (
-                <div className="text-xs text-zinc-500 py-2">Loading...</div>
+                <div className="text-xs text-muted-foreground py-2">Loading...</div>
               ) : hasTeam(competitionSlug) ? (
                 Object.entries(COMPETITOR_SIDEBAR_LINKS).map(([name, item]) => {
                   const isSelected = (segment ?? "") === item.href;

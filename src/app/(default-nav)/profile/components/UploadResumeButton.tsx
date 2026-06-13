@@ -136,9 +136,8 @@ export function UploadResumeButton() {
   return (
     <div className="flex items-center gap-3">
       {hasResume && (
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <CheckCircle2Icon className="h-4 w-4 text-green-600" />
-          Resume uploaded
+        <div className="flex items-center gap-2 text-sm text-success">
+          <CheckCircle2Icon /> Resume uploaded
         </div>
       )}
 

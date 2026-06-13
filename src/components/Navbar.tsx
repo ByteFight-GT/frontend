@@ -56,7 +56,7 @@ export default async function Navbar({ className, ...props }: NavbarProps) {
             ))}
           </ul>
 
-          <div className="items-center gap-4 text-zinc-400 xl:flex hidden">
+          <div className="items-center gap-4 text-muted-foreground xl:flex hidden">
             <Link
               href="https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr"
               target="_blank"

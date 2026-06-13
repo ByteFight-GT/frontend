@@ -151,7 +151,7 @@ export function SubmissionHistory({
             </DialogDescription>
           </DialogHeader>
           {error && (
-            <div className="text-sm text-red-600 text-center sm:text-left">
+            <div className="text-sm text-destructive text-center sm:text-left">
               {error}
             </div>
           )}

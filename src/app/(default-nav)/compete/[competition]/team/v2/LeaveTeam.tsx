@@ -69,7 +69,7 @@ export function LeaveTeam({ team }: { team: SelfTeamDto }) {
           <AlertDialogAction
             onClick={onLeaveTeam}
             disabled={isLoading}
-            className="bg-destructive text-white hover:bg-destructive/90"
+            className="bg-destructive text-foreground hover:bg-destructive/90"
           >
             {isLoading ? "Leaving..." : "Yes, Leave Team"}
           </AlertDialogAction>

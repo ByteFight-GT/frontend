@@ -163,7 +163,7 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
                     : `(${(file.size / (1000 * 1000)).toFixed(2)} MB)`}
                 </div>
               )}
-              {error && <div className="text-sm text-red-600">{error}</div>}
+              {error && <div className="text-sm text-destructive">{error}</div>}
               <div className="flex items-center space-x-2 pt-2">
                 <Checkbox
                   id="terms"

@@ -201,7 +201,7 @@ export const CompeteSidebar = ({
       `}
           >
             <span className="icon">
-              <TrophyIcon className="w-5 h-5 shrink-0 !text-yellow-400" />
+              <TrophyIcon className="w-5 h-5 shrink-0 !text-primary" />
             </span>
 
             {!collapsed && (

@@ -64,8 +64,8 @@ export const CodeBlock = ({
                 onClick={() => setActiveTab(index)}
                 className={`px-3 !py-1.5 text-xs transition-colors font-sans ${
                   activeTab === index
-                    ? "text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-secondary-foreground"
                 }`}
               >
                 {tab.name}
@@ -75,10 +75,10 @@ export const CodeBlock = ({
         )}
         {!tabsExist && filename && (
           <div className="flex justify-between items-center pb-2">
-            <div className="text-xs text-zinc-400">{filename}</div>
+            <div className="text-xs text-muted-foreground">{filename}</div>
             <button
               onClick={copyToClipboard}
-              className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 transition-colors font-sans"
+              className="flex items-center gap-1 text-xs text-muted-foreground hover:text-secondary-foreground transition-colors font-sans"
             >
               {copied ? <CheckIcon /> : <CopyIcon size={14} />}
             </button>
