@@ -245,7 +245,7 @@ export function ScrimmageButton({
                     <SelectValue placeholder="Select a map" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="RANDOM">ðŸŽ² Random</SelectItem>
+                    <SelectItem value="RANDOM">Random</SelectItem>
                     <SelectGroup>
                       {configuredMaps.map((mapName) => (
                         <SelectItem key={mapName} value={mapName}>

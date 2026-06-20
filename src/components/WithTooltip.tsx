@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./Tooltip";
 import { TooltipTriggerProps } from '@radix-ui/react-tooltip';
 
 type WithTooltipProps = {

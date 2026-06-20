@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -8,7 +10,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./Tool
 const darkOnHoverAndActive = "[&:not(:disabled)]:hover:brightness-[80%] [&:not(:disabled)]:active:brightness-[70%]";
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition duration-100 "+
-  "[&:not(:disabled)]cursor-pointer "+
+  "[&:not(:disabled)]:cursor-pointer "+
   "disabled:brightness-50 disabled:saturate-80",
   {
     variants: {

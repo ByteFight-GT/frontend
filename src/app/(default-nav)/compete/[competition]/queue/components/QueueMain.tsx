@@ -163,7 +163,7 @@ function QueueMatchRow({
         </div>
       </td>
 
-      <td className="match-history-card-info">{match.reason ?? "â€”"}</td>
+      <td className="match-history-card-info">{match.reason ?? "-"}</td>
 
       <td
         title={queuedAt ? formatDateTime(queuedAt) : "Queued time unknown"}
