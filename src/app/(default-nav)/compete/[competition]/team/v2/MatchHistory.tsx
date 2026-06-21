@@ -13,8 +13,8 @@ import "./MatchHistory.css";
 import { 
   Button, Input, ArrowNav,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+  LoadingBlock, ErrorBlock, TeamName
 } from "@/components";
-import { TeamName } from "@/components";
 
 import { MATCH_TYPES, MatchType_t } from "../types";
 import { MATCH_STATUS_COLORS, timeAgo } from "@/app/util/util";
@@ -28,8 +28,6 @@ import {
   SearchGameMatchesMatchStatus,
   SubmissionDto,
 } from "@/api/model";
-import { LoadingBlock } from "@/components";
-import { ErrorBlock } from "@/components";
 import { useCompetition } from "../../components/CompetitionProvider";
 // const matchTypeToReasonMap: Record<
 //   MatchType_t,
@@ -405,10 +403,9 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
           outerStyle={{ minHeight: tablePreviousHeight }}
         />
       ) : error ? (
-        <ErrorBlock
-          text="Failed to Load Matches!"
-          outerStyle={{ minHeight: tablePreviousHeight }}
-        />
+        <ErrorBlock style={{ minHeight: tablePreviousHeight }}>
+          Failed to Load Matches!
+        </ErrorBlock>
       ) : (
         /* else */ <div
           ref={tableContainerRef}

@@ -16,7 +16,7 @@ export function BadgesCard() {
 			</CardHeader>
 			<CardContent>
 				{error?
-					<ErrorBlock text="Failed to load profile badges!" /> 
+					<ErrorBlock>Failed to load profile badges!</ErrorBlock> 
 				:!player?
 					<LoadingBlock text="Loading profile badges..." />
 				:/* else: */

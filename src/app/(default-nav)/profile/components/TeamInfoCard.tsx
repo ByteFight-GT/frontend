@@ -41,7 +41,7 @@ export function TeamInfoCard() {
 	// 			</CardHeader>
 	// 			<CardContent className="h-full">
 	// 				{error && error.status !== 404? // note: as of 19 nov 2025, 404 seems to mean no team
-	// 					<ErrorBlock text="Failed to load team information!" /> :
+	// 					<ErrorBlock>Failed to load team information!</ErrorBlock> :
 	// 				isLoading?
 	// 					<LoadingBlock text="Loading team..." /> :
 	// 					<div className="flex flex-col justify-center gap-2 py-4 h-full">
