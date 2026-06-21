@@ -1,12 +1,12 @@
 "use client";
 
-import { GenericPage } from "@/components/generic-page";
-import {
+import { 
+  GenericPage,
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@/components";
 
 import faqData from "@/content/faq.json";
 

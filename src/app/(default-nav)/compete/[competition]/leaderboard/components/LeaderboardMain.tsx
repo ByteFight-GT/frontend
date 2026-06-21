@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import React from "react";
-import { SearchFilter } from "@/components/SearchFilter";
+import { SearchFilter } from "@/components";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { LeaderboardTable } from "./LeaderboardTable";
 import { LeaderboardMobile } from "./mobile/LeaderboardMobile";
@@ -25,3 +25,4 @@ export default function LeaderboardMain() {
     </div>
   );
 }
+

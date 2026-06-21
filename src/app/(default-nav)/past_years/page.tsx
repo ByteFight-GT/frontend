@@ -3,8 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Button, Card, CardContent } from "@/components";
 import { Play, BookOpen, GraduationCap, ExternalLink, Download } from "lucide-react";
 
 import pastYearsData from "@/content/past_years.json";

@@ -1,17 +1,13 @@
 "use server";
-const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/utils/server";
 import { encodedRedirect } from "@/utils/utils";
-import { isNameExist } from "@/api/get";
 import { cookies } from "next/headers";
 import apiFetch from "../../../api/apiFetch";
-import { ProblemDetail } from "@/app/types/problem-detail";
 import { ApiError } from "@/app/types/api-error";
-import { supabase } from "@/utils/supabase";
 import {
   GOAUTH_ANON_KEY,
   GOAUTH_BASE_URL,

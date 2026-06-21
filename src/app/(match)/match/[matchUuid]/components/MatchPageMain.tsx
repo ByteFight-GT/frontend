@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import React from 'react';
-import VerticalFadeScroll from '@/components/vertical-fade-scroll';
+import { VerticalFadeScroll } from '@/components';
 import { GameInfo } from './sidepanel/GameInfo';
 import { CommentaryPanel } from './sidepanel/ErrorLogPanel';
 import { GameResultPanel } from './sidepanel/ResultBar';
@@ -83,3 +83,4 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
     </div>
   );
 };
+

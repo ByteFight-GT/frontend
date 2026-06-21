@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { SubmissionForm } from "./components/SubmissionForm";
 import { SubmissionHistory } from "./components/SubmissionHistory";
@@ -14,7 +14,7 @@ import {
   SelfTeamDtoType,
   SubmissionDtoValidity,
 } from "@/api/model";
-import { URLSearchFilter } from "@/components/URLSearchFilter";
+import { URLSearchFilter } from "@/components";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { cookies } from "next/headers";
 import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
@@ -79,3 +79,4 @@ export default async function SubmissionPage({
     </div>
   );
 }
+

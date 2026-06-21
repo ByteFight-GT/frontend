@@ -1,12 +1,12 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 
 import useSWR from "swr";
 import { LeaderboardRow } from "./LeaderboardRow";
 import { useTeamStore } from "../../../../team-utils/teamStore";
-import { LoadingBlock } from "@/components/loading-block";
-import { ErrorBlock } from "@/components/error-block";
+import { LoadingBlock } from "@/components";
+import { ErrorBlock } from "@/components";
 import { useCompetition } from "../../components/CompetitionProvider";
 
 import {
@@ -151,3 +151,4 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
     </>
   );
 }
+

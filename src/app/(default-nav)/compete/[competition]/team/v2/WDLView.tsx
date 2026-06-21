@@ -13,7 +13,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/components";
 
 
 export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {

@@ -6,7 +6,7 @@ import { UserInfoCard } from './components/ProfileInfoCard';
 import { TeamInfoCard } from './components/TeamInfoCard';
 import { BadgesCard } from './components/BadgesCard';
 import { UploadResumeButton } from './components/UploadResumeButton';
-import { GenericPage } from '@/components/generic-page';
+import { GenericPage } from "@/components";
 
 
 export default async function ProfilePage() {

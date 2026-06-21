@@ -96,7 +96,7 @@ export default function Hero() {
 
 			{/* dates */}
 			<motion.p
-			className="text-xl sm:text-2xl text-zinc-400 flex items-center mt-12"
+			className="text-xl sm:text-2xl text-muted-foreground flex items-center mt-12"
 			variants={fadeUpVariants}>
 				<span className="flex items-center gap-2 group-hover:text-primary transition">
 					<CalendarDaysIcon />

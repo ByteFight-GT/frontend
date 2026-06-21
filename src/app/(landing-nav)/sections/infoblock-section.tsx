@@ -1,6 +1,6 @@
-'use client'
+﻿'use client'
 
-import InfoBlock from '@/components/info-block';
+import { InfoBlock } from '@/components';
 import React from 'react';
 
 export const InfoBlockSection = () => {
@@ -15,3 +15,4 @@ export const InfoBlockSection = () => {
 		</section>
 	);
 };
+

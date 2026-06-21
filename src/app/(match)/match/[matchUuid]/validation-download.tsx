@@ -1,7 +1,7 @@
 'use client';
 
 import { downloadStringData } from '@/app/util/util';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components';
 import { ArrowLeftIcon, DownloadIcon } from 'lucide-react';
 import React from 'react';
 

@@ -9,10 +9,16 @@ import type { AdminListGameMatchesParams } from "@/api/model/adminListGameMatche
 import type { AdminGameMatchDto } from "@/api/model/adminGameMatchDto";
 
 // import { SearchFilter } from "../leaderboard/v2/SearchFilter";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { LoadingBlock } from "@/components/loading-block";
-import { ErrorBlock } from "@/components/error-block";
+import { 
+  Button, 
+  Table, 
+  TableBody, 
+  TableCell, 
+  TableHead, 
+  TableHeader, 
+  TableRow,
+} from "@/components";
+import { LoadingBlock, ErrorBlock } from "@/components";
 import { formatDateTime, timeAgo } from "@/app/util/util";
 
 const PAGE_SIZE = 1000;
@@ -104,16 +110,16 @@ export default function QueueMain() {
       <Table className="table-fixed">
         <TableHeader>
           <TableRow>
-            <TableHead className="w-16 font-bold text-yellow-400">#</TableHead>
-            <TableHead className="w-24 font-bold text-yellow-400">ID</TableHead>
-            <TableHead className="font-bold text-yellow-400">Team 1</TableHead>
-            <TableHead className="font-bold text-yellow-400">Team 2</TableHead>
-            <TableHead className="w-36 font-bold text-yellow-400">Reason</TableHead>
-            <TableHead className="w-28 font-bold text-yellow-400">Map</TableHead>
-            <TableHead className="w-56 font-bold text-yellow-400">
+            <TableHead className="w-16 font-bold text-primary">#</TableHead>
+            <TableHead className="w-24 font-bold text-primary">ID</TableHead>
+            <TableHead className="font-bold text-primary">Team 1</TableHead>
+            <TableHead className="font-bold text-primary">Team 2</TableHead>
+            <TableHead className="w-36 font-bold text-primary">Reason</TableHead>
+            <TableHead className="w-28 font-bold text-primary">Map</TableHead>
+            <TableHead className="w-56 font-bold text-primary">
               Queued At
             </TableHead>
-            <TableHead className="w-28 font-bold text-yellow-400">
+            <TableHead className="w-28 font-bold text-primary">
               Requeues
             </TableHead>
           </TableRow>

@@ -24,7 +24,7 @@ interface TeamInfoHeaderProps {
 export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
   if (props.team.deletionDto.deleted) {
     return (
-      <div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-gray-600 text-white text-md font-normal tracking-wide">
+      <div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-gray-600 text-foreground text-md font-normal tracking-wide">
         <Trash2Icon size={14} className="inline-block" />
         <span>Team Deleted</span>
       </div>

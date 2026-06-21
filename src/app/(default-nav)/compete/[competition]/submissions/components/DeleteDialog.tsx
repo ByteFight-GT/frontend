@@ -9,8 +9,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+} from "@/components";
+import { Button } from "@/components";
 import { mutate } from "swr";
 import { toast } from "sonner";
 import { SubmissionDto } from "@/api/model";
@@ -80,7 +80,7 @@ export function DeleteDialog({ submission, currentUuid }: DeleteDialogProps) {
           </DialogDescription>
         </DialogHeader>
         {error && (
-          <div className="text-sm text-red-600 text-center sm:text-left">
+          <div className="text-sm text-destructive text-center sm:text-left">
             {error}
           </div>
         )}

@@ -4,8 +4,8 @@ import React from "react";
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { ArrowRightIcon, BanIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input, InputProps } from "@/components/ui/input";
+import { Button } from "@/components";
+import { Input, InputProps } from "@/components";
 import { useCompetition } from "@/app/(default-nav)/compete/[competition]/components/CompetitionProvider";
 
 type URLSearchFilterProps = {
@@ -47,10 +47,10 @@ export function URLSearchFilter({ initialValue, ...rest }: URLSearchFilterProps)
 				}}
 				{...rest}
 			/>
-			<Button className="flex-shrink-0" variant="default" size="iconsm" onClick={() => applySearch(inputValue)}>
+			<Button className="flex-shrink-0" variant="default" size="icon" onClick={() => applySearch(inputValue)}>
 				<ArrowRightIcon />
 			</Button>
-			<Button className="flex-shrink-0" variant="outline" size="iconsm" onClick={() => applySearch("")}>
+			<Button className="flex-shrink-0" variant="outline" size="icon" onClick={() => applySearch("")}>
 				<BanIcon />
 			</Button>
 		</div>

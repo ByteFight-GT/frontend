@@ -1,5 +1,5 @@
 import React from 'react'
-import { Input } from '@/components/ui/input';
+import { Input } from "@/components";
 import {
   Select,
   SelectContent,
@@ -8,7 +8,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/components";
 
 const speeds = [
   { label: "1x", value: 200 },
