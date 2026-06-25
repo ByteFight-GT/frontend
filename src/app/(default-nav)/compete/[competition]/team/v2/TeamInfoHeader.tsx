@@ -11,6 +11,7 @@ import { EditTeam } from "./EditTeam";
 import { ScrimmageButton } from "./ScrimmageButton";
 import { ManageSubmissionButton } from "../../util_components";
 import { LeaveTeam } from "./LeaveTeam";
+import { UserName } from "@/components/UserName/UserName";
 
 interface TeamInfoHeaderProps {
   session: SessionInfo;
@@ -50,9 +51,14 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
 
       {props.team.type != "ta_bot" && (
         <div className="team-info-subheader-item">
-          <p className="font-bold">
-            {formatPlural(props.team.members?.length ?? 0, "Member", "Members")}{props.team.members && `: ${props.team.members.map(m => m.username).join(", ")}`}
-          </p>
+          <span className="font-bold">
+            {formatPlural(props.team.members?.length ?? 0, "Member", "Members")}:
+          </span>
+          <div className="inline-flex flex-wrap gap-2">
+            {props.team.members && props.team.members.map(m => (
+              <UserName key={m.username} username={m.username} />
+            ))}
+          </div>
         </div>
       )}
 

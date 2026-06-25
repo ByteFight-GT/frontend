@@ -5,7 +5,7 @@ import {
   IconBrandInstagram,
 } from "@tabler/icons-react";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
-import styles from "./footer.module.css";
+import styles from "./Footer.module.css";
 
 const FOOTER_LINKS = [
   { label: "Home", href: "/home" },
