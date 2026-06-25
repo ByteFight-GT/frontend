@@ -33,7 +33,19 @@ jobs:
           # 3. Sync the modified .gitmodules to Git's internal engine
           git submodule sync
           
-          cat .git/config
+          # ---
+          echo "=== .gitmodules ==="
+          cat .gitmodules
+
+          echo "=== submodule config ==="
+          git config --get-regexp submodule || true
+
+          echo "=== url rewrites ==="
+          git config --show-origin --get-regexp '^url\.' || true
+
+          echo "=== all git config ==="
+          git config --list --show-origin
+          # ---
 
           # 4. Clone the submodule
           git submodule update --init "src/gamerenderer"
