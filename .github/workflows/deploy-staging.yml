@@ -29,6 +29,7 @@ jobs:
           # sed -i 's|git@github.com:ByteFight-GT/gamerenderer.git|https://x-access-token:${{ secrets.GAMERENDERER_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git|g' .gitmodules
           
           # 2. Just using the SSH URL in .gitmodules
+          echo "test"
 
           # 3. Sync the modified .gitmodules to Git's internal engine
           git submodule sync
