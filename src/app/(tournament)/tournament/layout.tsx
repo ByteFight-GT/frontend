@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "../../globals.css";
+import { fontVariables } from "../../fonts";
 import './page.css';
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider, Navbar } from "@/components";
 import '@fortawesome/fontawesome-svg-core/styles.css';
-import { Toaster } from "@/components/ui/sonner";
-import Navbar from "@/components/Navbar";
+import { Toaster } from "@/components";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bytefight.org/"),
@@ -18,7 +18,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={fontVariables}>
       <body>
         <ThemeProvider
           attribute="class"

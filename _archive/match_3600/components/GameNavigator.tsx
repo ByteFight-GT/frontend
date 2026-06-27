@@ -40,7 +40,7 @@ export const GameNavigator = (props: GameNavigatorProps) => {
 				<Button 
 				disabled={props.currRound <= 0}
 				title='Previous Move'
-				size="iconsm"
+				size="icon"
 				onClick={() => props.setRound(props.currRound - 1)}>
 					<ChevronLeftIcon />
 				</Button>
@@ -48,7 +48,7 @@ export const GameNavigator = (props: GameNavigatorProps) => {
 				<Button 
 				disabled={props.currRound >= props.maxRounds - 1}
 				title='Next Move'
-				size="iconsm"
+				size="icon"
 				onClick={() => props.setRound(props.currRound + 1)}>
 					<ChevronRightIcon />
 				</Button>
@@ -68,7 +68,7 @@ export const GameNavigator = (props: GameNavigatorProps) => {
 			}
 
 			<ButtonGroup className='gamenav-area-3 w-fit'>
-				<Button title="Play/Pause" variant="secondary" size="iconsm" onClick={() => props.setPlaying(!props.isPlaying)}>
+				<Button title="Play/Pause" variant="secondary" size="icon" onClick={() => props.setPlaying(!props.isPlaying)}>
 					{props.isPlaying? <PauseIcon /> : <PlayIcon />}
 				</Button>
 
@@ -76,7 +76,7 @@ export const GameNavigator = (props: GameNavigatorProps) => {
 					<Button 
 					title={`${speed.label} Speed`}
 					variant={speed.value === props.currSpeed? "default": "secondary"}
-					size="iconsm" 
+					size="icon" 
 					onClick={() => props.setSpeed(speed.value)}
 					key={speed.value}>
 						{speed.label}

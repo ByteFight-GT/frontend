@@ -22,15 +22,11 @@ jobs:
           git submodule deinit -f . || true
           rm -rf .git/modules/src/gamerenderer
           rm -rf "src/gamerenderer"
-          
-          # 2. Hard-replace the SSH URL in the .gitmodules file with our Token URL
-          # This ensures Git has literally no other option but to use this token
-          sed -i 's|git@github.com:ByteFight-GT/gamerenderer.git|https://x-access-token:${{ secrets.GAMERENDERER_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git|g' .gitmodules
-          
-          # 3. Sync the modified .gitmodules to Git's internal engine
+
+          # 2. Sync the modified .gitmodules to Git's internal engine
           git submodule sync
-          
-          # 4. Clone the submodule
+
+          # 3. Clone the submodule
           git submodule update --init "src/gamerenderer"
 
       - name: Copy env file

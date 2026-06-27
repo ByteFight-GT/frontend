@@ -3,7 +3,6 @@
 import React from 'react';
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDaysIcon } from 'lucide-react';
-import Link from 'next/link';
 import { DEFAULT_COMPETE_PATH } from '@/utils/competition';
 
 const fadeUpContainer = {
@@ -97,12 +96,12 @@ export default function Hero() {
 
 			{/* dates */}
 			<motion.p
-			className="text-xl sm:text-2xl text-zinc-400 flex items-center mt-12"
+			className="text-xl sm:text-2xl text-muted-foreground flex items-center mt-12"
 			variants={fadeUpVariants}>
-				<Link href={DEFAULT_COMPETE_PATH} className="flex items-center gap-2 group-hover:text-primary transition">
+				<span className="flex items-center gap-2 group-hover:text-primary transition">
 					<CalendarDaysIcon />
-					<span>CS3600 Competition on Now!</span>
-				</Link>
+					<span>Fall Competition Coming Soon!</span>
+				</span>
 			</motion.p>
 
 			{/* action buttons */}

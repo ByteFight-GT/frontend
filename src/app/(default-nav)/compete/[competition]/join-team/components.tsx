@@ -1,16 +1,20 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { 
+  Button, 
+  Checkbox, 
+  Input, 
+  InputLabel, 
+  Card, 
+  CardContent, 
+  CardHeader
+} from "@/components";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { toast } from "sonner";
 import { createCompetitionTeam, joinCompetitionTeam } from "@/api/bytefight";
 import { TeamSettingsDto, JoinTeamDto } from "@/api/model";
 import { ApiError } from "@/app/types/api-error";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { useCompetition } from "../components/CompetitionProvider";
 
 export function CreateTeamCard() {
@@ -78,12 +82,12 @@ export function CreateTeamCard() {
             checked={showMembers}
             onCheckedChange={(checked) => setShowMembers(checked === true)}
           />
-          <Label
+          <InputLabel
             htmlFor="show-members"
             className="text-sm text-muted-foreground"
           >
             Display team members publicly (you can always change this later)
-          </Label>
+          </InputLabel>
         </div>
 
         <br />

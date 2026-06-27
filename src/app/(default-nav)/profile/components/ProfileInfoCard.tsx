@@ -2,10 +2,9 @@
 
 import React from 'react';
 
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { SelfPlayerDto, SelfUserDto } from '@/api/model';
 import { EditProfile } from './EditProfile';
-import { Button } from '@/components/ui/button';
+import { Button, Card, CardContent, CardHeader } from '@/components';
 import Link from 'next/link';
 import { SessionInfo } from '@/api/get';
 

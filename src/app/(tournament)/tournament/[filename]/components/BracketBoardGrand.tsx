@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { LoadingBlock } from '@/components/loading-block';
+import { LoadingBlock } from '@/components';
 import { useBracketGameState, useBracketLayout } from '../../useBracket';
 import { MATCH_CARD_WIDTH, ROUND_GAP } from '../../BracketManager';
 import MatchCard from './MatchCard';

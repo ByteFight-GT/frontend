@@ -1,20 +1,20 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import "../page.css";
 import { LeaderboardDto } from "@/api/model";
-import TeamName from "@/components/team-name";
+import { TeamName } from "@/components";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@/components";
 import { ScrimmageButton } from "../../team/v2/ScrimmageButton";
-import { EloDisplay, GLICKO_UNRATED } from "@/components/elo-display";
-import { RankDisplay } from "@/components/rank-display";
+import { EloDisplay, GLICKO_UNRATED, RankDisplay } from "@/components";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useCompetition } from "../../components/CompetitionProvider";
+import { UserName } from "@/components/UserName/UserName";
 
 type LeaderboardRowProps = {
   isMyTeam: boolean;
@@ -49,9 +49,10 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
         </h2>
         {team.type !== "ta_bot" &&
           (team.members ? (
-            <p className="text-xs text-secondary-foreground">
-              {team.members?.map((member) => member.username).join(", ") ||
-                "No members"}
+            <p className="text-xs">
+              {team.members?.map((member) => 
+                <UserName key={member.username} username={member.username || ""} />
+              ) || "No members"}
             </p>
           ) : (
             <p className="text-xs italic text-muted-foreground">
@@ -92,3 +93,4 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
     </>
   );
 };
+

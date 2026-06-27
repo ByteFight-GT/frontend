@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function AnimatedLogo() {
 	return (
-		<motion.div className="absolute overflow-hidden w-[100vw]">
+		<motion.div className="absolute -z-10 w-screen">
 			<motion.svg
 				initial={{
 					x: "-25%",

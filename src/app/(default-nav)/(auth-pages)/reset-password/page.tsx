@@ -1,7 +1,7 @@
-import { resetPasswordAction } from "@/app/(default-nav)/(auth-pages)/actions";
-import { GenericPage } from "@/components/generic-page";
-import { SubmitButton } from "@/components/submit-button";
-import { Input } from "@/components/ui/input";
+﻿import { resetPasswordAction } from "@/app/(default-nav)/(auth-pages)/actions";
+import { GenericPage } from "@/components";
+import { SubmitButton } from "@/components";
+import { Input } from "@/components";
 import { createClient } from "@/utils/server";
 import { redirect } from "next/navigation";
 
@@ -72,3 +72,4 @@ export default async function ResetPassword({
     </GenericPage>
   );
 }
+

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import "./TournamentCard.css";
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components';
 import { ArrowRightIcon } from 'lucide-react';
 import Link from 'next/link';
 
@@ -26,7 +26,7 @@ export const TournamentCard = (props: TournamentCardProps) => {
       </div>
 
       <Link href={`/tournament/${props.filename}`}>
-        <Button size="iconsm">
+        <Button size="icon">
           <ArrowRightIcon />
         </Button>
       </Link>

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useBracketLayout } from '../../useBracket';
-import { LoadingBlock } from '@/components/loading-block';
+import { LoadingBlock } from '@/components';
 import MatchCard from './MatchCard';
 import { getConnectorLines } from '../../BracketManager';
 import ConnectorLine from './ConnectorLine';

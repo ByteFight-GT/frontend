@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 import { deleteResume, getResume, uploadResume } from "@/api/bytefight";
 import { ApiError } from "@/app/types/api-error";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components";
 import {
   Dialog,
   DialogContent,
@@ -15,7 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
+} from "@/components";
 
 const MAX_RESUME_SIZE_BYTES = 2 * 1024 * 1024;
 
@@ -136,9 +136,8 @@ export function UploadResumeButton() {
   return (
     <div className="flex items-center gap-3">
       {hasResume && (
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <CheckCircle2Icon className="h-4 w-4 text-green-600" />
-          Resume uploaded
+        <div className="flex items-center gap-2 text-sm text-success">
+          <CheckCircle2Icon /> Resume uploaded
         </div>
       )}
 
