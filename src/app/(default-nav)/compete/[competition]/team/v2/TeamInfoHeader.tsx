@@ -54,9 +54,12 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
           <span className="font-bold">
             {formatPlural(props.team.members?.length ?? 0, "Member", "Members")}:
           </span>
-          <div className="inline-flex flex-wrap gap-2">
-            {props.team.members && props.team.members.map(m => (
-              <UserName key={m.username} username={m.username} />
+          <div className="inline-flex flex-wrap">
+            {props.team.members && props.team.members.map((m, idx) => (
+              <span key={m.username}>
+                {idx > 0 && <>,&nbsp;</>}
+                <UserName username={m.username} />
+              </span>
             ))}
           </div>
         </div>

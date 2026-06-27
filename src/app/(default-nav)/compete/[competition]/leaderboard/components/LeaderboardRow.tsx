@@ -50,9 +50,12 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
         {team.type !== "ta_bot" &&
           (team.members ? (
             <p className="text-xs">
-              {team.members?.map((member) => 
-                <UserName key={member.username} username={member.username || ""} />
-              ) || "No members"}
+              {team.members.map((m, idx) => (
+                <span key={m.username}>
+                  {idx > 0 && <>,&nbsp;</>}
+                  <UserName username={m.username || ""} />
+                </span>
+              )) || "No members"}
             </p>
           ) : (
             <p className="text-xs italic text-muted-foreground">
