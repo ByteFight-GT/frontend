@@ -4,6 +4,9 @@
     "year": 2026,
     "title": "Spring 3600",
     "docsCodeName": "CS3600_Hillegass",
+    "downloadsCodeName": "bf_3600_sp26",
+    "gameFileName": null,
+    "sampleAgentFileName": "Albert_Lite.zip",
     "subtitle": "Spring semester competition",
     "descriptionHtml": "<p>A turn-based strategy competition on an 8x8 board. Student teams write AI agents to paint and carpet squares with their workers while also tracking a moving rat from noisy audio and distance clues to earn extra points.</p>"
   },
@@ -12,6 +15,10 @@
     "year": 2026,
     "title": "ByteFight 2026: Paint",
     "docsCodeName": "bf_2026",
+    "downloadsCodeName": "bf_paint_2026",
+    "gameDownloadUrl": "https://drive.google.com/drive/folders/1TzzlKlM2wT8nvdzCBMrqZJGEs-V1wzsh",
+    "gameFileName": null,
+    "sampleAgentFileName": "player_b.zip",
     "videos": [
       {
         "label": "2026 Final Tournament",
