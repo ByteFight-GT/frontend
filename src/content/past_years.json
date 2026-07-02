@@ -29,13 +29,12 @@
         "url": "https://www.youtube.com/watch?v=2ln1764yJU0"
       }
     ],
-    "descriptionHtml": "<p>The second iteration of the main ByteFight competition. A mysterious virus has wiped out the primordial cyber-serpents, leaving behind only the algorithmic energy upon which they feasted. \"Painters\" now vie for control over conduits of power, tethered to their original reality only by the signal beacons they have brought with them.</p><p><strong>This is ByteFight 2026: Paint.</strong></p>"
+    "descriptionHtml": "<p>The second iteration of the main ByteFight competition. A mysterious virus has wiped out the cyber-serpents, leaving behind only the algorithmic energy upon which they feasted. \"Painters\" now vie for control over conduits of power, tethered to their original reality only by the signal beacons they have brought with them.</p><p><strong>This is ByteFight 2026: Paint.</strong></p>"
   },
   {
     "id": "fall-3600",
     "year": 2025,
     "title": "Fall 3600",
-    "docsCodeName": "CS3600_Hillegass",
     "subtitle": "Fall semester competition",
     "videos": [
       {
@@ -43,7 +42,7 @@
         "url": "https://www.youtube.com/watch?v=klzHj5kxaDE"
       }
     ],
-    "descriptionHtml": "<p>A turn-based strategy competition on an 8x8 board. Student teams write AI agents to paint and carpet squares with their workers while also tracking a moving rat from noisy audio and distance clues to earn extra points.</p>"
+    "descriptionHtml": "<p></p>"
   },
   {
     "id": "bytefight-2025-snake",
