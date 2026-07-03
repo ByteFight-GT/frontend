@@ -10,6 +10,7 @@ import { getSession } from "@/api/get";
 import { cn } from "@/lib/utils";
 import type { ComponentPropsWithoutRef } from "react";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
+import Image from "next/image";
 
 const navItems = [
   { label: "Home", href: "/home" },
@@ -37,10 +38,11 @@ export default async function Navbar({ className, ...props }: NavbarProps) {
 			`}
       >
         <nav className="flex items-center justify-between w-full">
+
           <Link
-            className="hover:text-foreground font-bold transition duration-300 text-primary hover:cursor-pointer xl:px-4"
-            href="/home"
-          >
+          className="flex items-center gap-x-2 hover:brightness-200 font-bold transition duration-100 text-primary xl:px-4"
+          href="/home">
+            <Image src="/logo.png" alt="ByteFight Logo" width={24} height={24} />
             ByteFight
           </Link>
 
