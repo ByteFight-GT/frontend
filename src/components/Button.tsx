@@ -15,7 +15,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary border border-secondary text-primary-foreground " + darkOnHoverAndActive,
+        default: "bg-primary border-b-2 border-primary2 text-primary-foreground " + darkOnHoverAndActive,
         destructive: "bg-destructive text-destructive-foreground border border-secondary " + darkOnHoverAndActive,
         success: "bg-success text-success-foreground border border-secondary " + darkOnHoverAndActive,
         outline: "border border-border bg-background hover:border-muted-foreground text-foreground [&_svg.lucide]:text-muted-foreground",
