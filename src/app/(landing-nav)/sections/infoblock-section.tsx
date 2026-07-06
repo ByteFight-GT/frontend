@@ -29,13 +29,9 @@ export const InfoBlockSection = () => {
         className="flex"
       >
         <InfoBlock
-          title="Want to Sponsor Us?"
-          subheading="Corporate Partnerships"
-          desc="Connect directly with top undergraduate computing talent. Sponsoring offers headline visibility, priority recruiting access, and the chance to support student-driven AI innovation."
-          button={{
-            label: "Contact Us",
-            href: "mailto:sponsors@bytefight.org",
-          }}
+          title="Can I Play?"
+          subheading="Getting Started"
+          desc="ByteFight is currently open to all Georgia Tech students, from beginners to experts alike! We will be hosting workshops on essential techniques, algorithms, and concepts to help you craft your bots, so feel free to play even if you're new to coding!"
         />
       </div>
 
@@ -47,9 +43,13 @@ export const InfoBlockSection = () => {
         className="flex"
       >
         <InfoBlock
-          title="Can I Play?"
-          subheading="Getting Started"
-          desc="ByteFight is currently open to all Georgia Tech students, from beginners to experts alike! We will be hosting workshops on essential techniques, algorithms, and concepts to help you craft your bots, so feel free to play even if you're new to coding!"
+          title="Want to Sponsor Us?"
+          subheading="Corporate Partnerships"
+          desc="Connect directly with top undergraduate computing talent. Sponsoring offers headline visibility, priority recruiting access, and the chance to support student-driven AI innovation."
+          button={{
+            label: "Contact Us",
+            href: "mailto:bytefightgt@gmail.com",
+          }}
         />
       </div>
     </section>
