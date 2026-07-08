@@ -128,7 +128,7 @@ export default function PastYears() {
                           : {})}
                       >
                         <Download className="w-4 h-4 mr-2" />
-                        {entry.gameDownloadUrl ? "Open Game Files" : "Download the Game"}
+                        {entry.gameDownloadUrl ? "Download the Game" : "Download the Game"}
                       </a>
                     </Button>
                   )}
