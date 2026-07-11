@@ -1,19 +1,65 @@
 [
   {
+    "id": "spring-3600",
+    "year": 2026,
+    "title": "Spring 3600",
+    "docsCodeName": "CS3600_Hillegass",
+    "downloadsCodeName": "bf_3600_sp26",
+    "gameFileName": null,
+    "sampleAgentFileName": "Albert_Lite.zip",
+    "subtitle": "Spring semester competition",
+    "descriptionHtml": "<p>A turn-based strategy competition on an 8x8 board. Student teams write AI agents to paint and carpet squares with their workers while also tracking a moving rat from noisy audio and distance clues to earn extra points.</p>"
+  },
+  {
+    "id": "bytefight-2026",
+    "year": 2026,
+    "title": "ByteFight 2026: Paint",
+    "docsCodeName": "bf_2026",
+    "downloadsCodeName": "bf_paint_2026",
+    "gameDownloadUrl": "https://drive.google.com/drive/folders/1TzzlKlM2wT8nvdzCBMrqZJGEs-V1wzsh",
+    "gameFileName": null,
+    "sampleAgentFileName": "player_b.zip",
+    "videos": [
+      {
+        "label": "2026 Final Tournament",
+        "url": "https://www.youtube.com/watch?v=SQGE3ZutjZg"
+      },
+      {
+        "label": "2026 Mid Season Tournament",
+        "url": "https://www.youtube.com/watch?v=2ln1764yJU0"
+      }
+    ],
+    "descriptionHtml": "<p>The second iteration of the main ByteFight competition. A mysterious virus has wiped out the cyber-serpents, leaving behind only the algorithmic energy upon which they feasted. \"Painters\" now vie for control over conduits of power, tethered to their original reality only by the signal beacons they have brought with them.</p><p><strong>This is ByteFight 2026: Paint.</strong></p>"
+  },
+  {
+    "id": "fall-3600",
+    "year": 2025,
+    "title": "Fall 3600",
+    "subtitle": "Fall semester competition",
+    "videos": [
+      {
+        "label": "Fall 2025 Elo Race",
+        "url": "https://www.youtube.com/watch?v=klzHj5kxaDE"
+      }
+    ],
+    "descriptionHtml": "<p></p>"
+  },
+  {
+    "id": "bytefight-2025-snake",
     "year": 2025,
     "title": "ByteFight 2025: Snake",
     "competition_code_name": "bf_snake_2025",
     "videos": [
       {
-        "label": "Watch the 2025 Final Tournament here!",
+        "label": "2025 Final Tournament",
         "url": "https://www.youtube.com/watch?v=YMaVsT0gEHE"
       },
       {
-        "label": "Watch the 2025 Mid Season Tournament here!",
+        "label": "2025 Mid Season Tournament",
         "url": "https://www.youtube.com/watch?v=NDk6TRl0CYY&t=1565s"
       }
     ],
-    "descriptionHtml": "<p>Welcome to Georgia Tech's inaugural ByteFight competition! In the distant future, the digital world is overrun with hyper-intelligent cyber-serpents. They hurtle across the neon landscape in a scramble for domination, constrained only by their programmed protocols: Consume. Grow. Survive.</p><p><strong>This is ByteFight 2025: Snake.</strong></p>",
-    "lecturesUrl": "https://www.youtube.com/watch?v=GpGqJbBeRnY&list=PLj12cZjIhD06kLfmWMmulYLezoRuz5fqr"
+    "descriptionHtml": "<p>Georgia Tech's inaugural ByteFight competition. In the distant future, the digital world is overrun with hyper-intelligent cyber-serpents. They hurtle across the neon landscape in a scramble for domination, constrained only by their programmed protocols: Consume. Grow. Survive.</p><p><strong>This is ByteFight 2025: Snake.</strong></p>",
+    "lecturesUrl": "https://youtube.com/playlist?list=PL0pTFAT0iGl4KpAAn3GMLTpMVqgm0bXHR&si=nOK7SYy2_8PdP3QO"
   }
 ]
