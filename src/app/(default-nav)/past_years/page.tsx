@@ -9,10 +9,16 @@ import { Play, BookOpen, GraduationCap, ExternalLink, Download } from "lucide-re
 import pastYearsData from "@/content/past_years.json";
 
 type YearEntry = {
+  id: string;
   year: number;
   title: string;
   subtitle?: string;
-  competition_code_name?: string; // e.g. "bf_snake_2025" → /past_years/bf_snake_2025/game.zip, sample_agent.zip
+  docsCodeName?: string;
+  downloadsCodeName?: string;
+  gameDownloadUrl?: string;
+  gameFileName?: string | null;
+  sampleAgentFileName?: string | null;
+  competition_code_name?: string; // legacy fallback for older entries
   videos?: {
     label: string;
     url: string;
@@ -42,8 +48,17 @@ export default function PastYears() {
       {/* Year Cards */}
       <div className="grid grid-cols-1 gap-8">
         {pastYearsData.map((entry: YearEntry) => (
+          (() => {
+            const downloadsCode = entry.downloadsCodeName ?? entry.competition_code_name;
+            const gameFileName = entry.gameFileName ?? "game.zip";
+            const sampleAgentFileName = entry.sampleAgentFileName ?? "sample_agent.zip";
+            const hasGameDownload = Boolean(entry.gameDownloadUrl || (downloadsCode && entry.gameFileName !== null));
+            const hasSampleAgentDownload = Boolean(downloadsCode && entry.sampleAgentFileName !== null);
+            const gameDownloadHref = entry.gameDownloadUrl ?? `/past_years/${downloadsCode}/${gameFileName}`;
+
+            return (
           <Card
-            key={entry.year}
+            key={entry.id}
             className="bg-card border-2 border-border rounded-xl p-0 shadow-lg overflow-hidden group"
           >
             <CardContent className="flex flex-col gap-6 p-8">
@@ -67,9 +82,9 @@ export default function PastYears() {
 
                 {/* Action Buttons */}
                 <div className="flex items-center gap-3 flex-wrap">
-                  {entry.competition_code_name && (
+                  {(entry.docsCodeName || entry.competition_code_name) && (
                     <Button
-                      onClick={() => router.push(`/game-docs/${entry.competition_code_name}/index.html`!)}
+                      onClick={() => router.push(`/game-docs/${entry.docsCodeName ?? entry.competition_code_name}/index.html`!)}
                       variant="outline"
                       className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
                     >
@@ -97,34 +112,38 @@ export default function PastYears() {
               </div>
 
               {/* Download buttons (game.zip, sample_agent.zip) — before Tournament Videos */}
-              {entry.competition_code_name && (
+              {(hasGameDownload || hasSampleAgentDownload) && (
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center items-stretch w-full gap-3 pt-4 border-t border-border">
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
-                  >
-                    <a
-                      href={`/past_years/${entry.competition_code_name}/game.zip`}
-                      download
+                  {hasGameDownload && (
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
                     >
-                      <Download className="w-4 h-4 mr-2" />
-                      Download the Game
-                    </a>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
-                  >
-                    <a
-                      href={`/past_years/${entry.competition_code_name}/sample_agent.zip`}
-                      download
+                      <a
+                        href={gameDownloadHref}
+                        {...(!entry.gameDownloadUrl ? { download: true } : {})}
+                        {...(entry.gameDownloadUrl
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        {entry.gameDownloadUrl ? "Download the Game" : "Download the Game"}
+                      </a>
+                    </Button>
+                  )}
+                  {hasSampleAgentDownload && (
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
                     >
-                      <Download className="w-4 h-4 mr-2" />
-                      Download a Sample Agent
-                    </a>
-                  </Button>
+                      <a href={`/past_years/${downloadsCode}/${sampleAgentFileName}`} download>
+                        <Download className="w-4 h-4 mr-2" />
+                        Download a Sample Agent
+                      </a>
+                    </Button>
+                  )}
                 </div>
               )}
 
@@ -168,6 +187,8 @@ export default function PastYears() {
               )}
             </CardContent>
           </Card>
+            );
+          })()
         ))}
       </div>
     </div>

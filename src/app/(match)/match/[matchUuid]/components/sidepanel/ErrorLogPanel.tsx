@@ -2,16 +2,17 @@
 
 import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components';
-import { GamePGN } from '@/gamerenderer/types';
+import { GamePGN } from '@/gamerenderer-cs3600/types';
 
 type CommentaryPanelProps = {
-  gamePGN: GamePGN;
+  gamePGN: GamePGN | Record<string, unknown>;
 };
 
 export const CommentaryPanel = (props: CommentaryPanelProps) => {
+  const gamePGN = props.gamePGN as GamePGN;
 
-  const commentaryA = props.gamePGN.errlog_a.trim();
-  const commentaryB = props.gamePGN.errlog_b.trim();
+  const commentaryA = gamePGN.errlog_a.trim();
+  const commentaryB = gamePGN.errlog_b.trim();
 
   return (
     <div className='SidePanel-card'>

@@ -4,7 +4,7 @@ import { ApiError } from '@/app/types/api-error';
 import { notFound } from 'next/navigation';
 import { MatchPageWrapper } from './components/MatchPageWrapper';
 import { GameMatchDto, LeaderboardDto, LeaderboardDtoType } from '@/api/model';
-import { GamePGN } from '@/gamerenderer/types';
+import { GamePGN } from '@/gamerenderer-cs3600/types';
 import { DEFAULT_COMPETITION_SLUG, DEFAULT_LADDER_SLUG } from '@/utils/competition';
 
 import './page.css';
@@ -17,12 +17,6 @@ type MatchPageProps = {
   }>;
 };
 
-/**
- * Storing this here hardcoded for now, since we will likely need a new match page
- * for each competition anyway. Maybe we can setup a thing where the backend includes
- * the competition config when we fetch the game data so we can know what renderer to use
- */
-const COMPETITION_SLUG = DEFAULT_COMPETITION_SLUG;
 const RANKED_LADDER = DEFAULT_LADDER_SLUG;
 
 const USE_TEST_DATA = false;
@@ -57,7 +51,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
     }
   }
 
-  let gamePGN: GamePGN;
+  let gamePGN: GamePGN | Record<string, unknown>;
   try {
     const pgnResponse = await fetch(pgnDownloadUrl);
     if (!pgnResponse.ok) {
@@ -98,10 +92,13 @@ export default async function MatchPage({ params }: MatchPageProps) {
     }
   }
 
+  const competitionSlug =
+    matchMetadata.competitionSlug || DEFAULT_COMPETITION_SLUG;
+
   // wanna get team elos/ranks but we have to fetch the entire leaderboard for that... bruh
   let leaderboardData: LeaderboardDto[];
   try {
-    leaderboardData = await getLadderLeaderboardByCompetition(COMPETITION_SLUG, RANKED_LADDER);
+    leaderboardData = await getLadderLeaderboardByCompetition(competitionSlug, RANKED_LADDER);
   } catch (err: unknown) {
     if (err instanceof Error) {
       throw new Error(`Failed to fetch ladder leaderboard: ${err.message}`);

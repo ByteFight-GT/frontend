@@ -7,8 +7,8 @@ import { Button, ButtonGroup } from '@/components';
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from 'lucide-react';
 import { Range } from 'react-range';
 
-import { useVisualizer } from '@/gamerenderer/useVisualizer';
-import { GameResult } from '@/gamerenderer/types';
+import { useVisualizer } from '@/gamerenderer-cs3600/useVisualizer';
+import { GameResult } from '@/gamerenderer-cs3600/types';
 
 const speeds = [
 	{ label: "1x", value: 1 },
