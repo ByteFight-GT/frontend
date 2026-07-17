@@ -4,8 +4,9 @@ import React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
-import { LoadingSpinner } from "./LoadingSpinner"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./Tooltip"
+import { LoadingSpinner } from "../LoadingSpinner"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../Tooltip"
+import styles from "./Button.module.css"
 
 const darkOnHoverAndActive = "[&:not(:disabled)]:hover:brightness-[80%] [&:not(:disabled)]:active:brightness-[70%]";
 const buttonVariants = cva(
@@ -15,7 +16,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary border-b-2 border-primary2 text-primary-foreground " + darkOnHoverAndActive,
+        default: styles["primary-button-bevel"] + " bg-primary text-primary-foreground " + darkOnHoverAndActive,
         destructive: "bg-destructive text-destructive-foreground border border-secondary " + darkOnHoverAndActive,
         success: "bg-success text-success-foreground border border-secondary " + darkOnHoverAndActive,
         outline: "border border-border bg-background hover:border-muted-foreground text-foreground [&_svg.lucide]:text-muted-foreground",

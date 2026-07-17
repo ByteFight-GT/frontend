@@ -1,0 +1,5 @@
+.primary-button-bevel {
+	box-shadow: /* top and bottom "border" */
+    inset 0 2px 0 0 rgb(255 242 121), /* forgive the color hardcode. */ 
+    inset 0 -2px 0 0 hsl(var(--primary2));
+}

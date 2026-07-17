@@ -2,7 +2,7 @@ export * from "./Accordion";
 export * from "./AlertDialog";
 export * from "./ArrowNav";
 export * from "./Badge";
-export * from "./Button";
+export * from "./Button/Button";
 export * from "./ButtonGroup";
 export * from "./Checkbox";
 export * from "./Dialog";
