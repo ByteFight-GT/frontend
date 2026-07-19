@@ -3,15 +3,15 @@
 import React, { useState } from 'react'
 import Link from "next/link";
 import { login } from "../actions";
-import { SubmitButton } from "@/components/submit-button";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation";
 import VerifyOtpFrame, { EmailSentToSpamNoticeCard } from '../components';
+import { Button, Input } from '@/components';
 
 export default function LoginFrame() {
   const router = useRouter();
 
-  const [isVerifyOtp, setIsVerifyOtp] = useState<Boolean>(false);
+  const [isVerifyOtp, setIsVerifyOtp] = useState<boolean>(false);
   const [verifyOtpEmail, setVerifyOtpEmail] = useState<string | null>();
 
   const handleLogin = async (formData: FormData) => {
@@ -53,57 +53,19 @@ export default function LoginFrame() {
             Sign in to your account
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Don't have an account?{" "}
+            New here?{" "}
             <Link className="hover:text-primary font-medium underline" href="/signup">
               Sign up
             </Link>
           </p>
         </div>
 
-        <form className="mt-8 space-y-6 bg-card p-8 rounded-lg border shadow-sm">
+        <form className="mt-8 space-y-6 bg-card p-8 border shadow-sm">
           <div className="space-y-4">
-            <div className="space-y-2">
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-foreground"
-              >
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-              />
-            </div>
-            <div className="space-y-2">
-              <div className="flex flex-row gap-2">
-                <label
-                  htmlFor="password"
-                  className="block text-sm font-medium text-foreground"
-                >
-                  Password
-                </label>
-                <Link
-                  className="text-xs text-foreground underline"
-                  href="/forgot-password"
-                >
-                  Forgot Password?
-                </Link>
-              </div>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                className="w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-              />
-            </div>
+            <Input label="Email" id="email" name="email" type="email" required />
+            <Input label="Password" id="password" name="password" type="password" required />
           </div>
-          <SubmitButton pendingText="Signing In..." formAction={handleLogin}>
-            Sign in
-          </SubmitButton>
+          <Button className="w-full" formAction={handleLogin}>Sign in</Button>
         </form>
         <EmailSentToSpamNoticeCard />
       </div>

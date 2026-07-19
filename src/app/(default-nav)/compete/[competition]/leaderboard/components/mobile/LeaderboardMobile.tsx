@@ -4,8 +4,7 @@ import useSWR from "swr";
 // import { getGetLeaderboardAllUrl } from "@/api/bytefight";
 import { getLeaderboardPublicAll } from '@/api/get';
 import { useTeamStore } from '@/app/(default-nav)/team-utils/teamStore';
-import { LoadingBlock } from '@/components/loading-block';
-import { ErrorBlock } from '@/components/error-block';
+import { LoadingBlock, ErrorBlock } from '@/components';
 import { LeaderboardCardMobile } from './LeaderboardCardMobile';
 
 import {

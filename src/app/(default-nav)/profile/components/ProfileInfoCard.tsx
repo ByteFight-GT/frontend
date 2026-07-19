@@ -3,13 +3,12 @@
 import React from 'react';
 import { toast } from 'sonner';
 
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { SelfPlayerDto, SelfUserDto } from '@/api/model';
 import { getAvatar, uploadAvatar } from '@/api/bytefight';
 import { ApiError } from '@/app/types/api-error';
 import { EditProfile } from './EditProfile';
 import { ProfilePictureDialog } from './ProfilePictureDialog';
-import { Button } from '@/components/ui/button';
+import { Button, Card, CardContent, CardHeader } from '@/components';
 import Link from 'next/link';
 import { SessionInfo } from '@/api/get';
 

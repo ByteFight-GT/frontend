@@ -1,14 +1,14 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
-import { SubmitButton } from "@/components/submit-button";
-import { Input } from "@/components/ui/input";
+import { SubmitButton } from "@/components";
+import { Input } from "@/components";
 import Link from "next/link";
 import { createClient } from "@/utils/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { EmailSentToSpamNoticeCard } from "../components";
-import { GenericPage } from "@/components/generic-page";
+import { GenericPage } from "@/components";
 
 export default function ForgotPassword() {
   const [step, setStep] = useState<"request" | "verify">("request");
@@ -100,12 +100,12 @@ export default function ForgotPassword() {
             <SubmitButton>Send Reset Code</SubmitButton>
 
             {message.error && (
-              <div className="text-sm border-l-2 border-red-400 px-3 text-red-500">
+              <div className="text-sm border-l-2 border-destructive px-3 text-destructive">
                 {message.error}
               </div>
             )}
             {message.success && (
-              <div className="text-sm border-l-2 border-green-400 px-3 text-green-600">
+              <div className="text-sm border-l-2 border-success px-3 text-success">
                 {message.success}
               </div>
             )}
@@ -141,12 +141,12 @@ export default function ForgotPassword() {
             <SubmitButton>Update Password</SubmitButton>
 
             {message.error && (
-              <div className="text-sm border-l-2 border-red-400 px-3 text-red-500">
+              <div className="text-sm border-l-2 border-destructive px-3 text-destructive">
                 {message.error}
               </div>
             )}
             {message.success && (
-              <div className="text-sm border-l-2 border-green-400 px-3 text-green-600">
+              <div className="text-sm border-l-2 border-success px-3 text-success">
                 {message.success}
               </div>
             )}

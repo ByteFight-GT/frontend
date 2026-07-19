@@ -2,8 +2,7 @@
 
 import React from "react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button, Input } from "@/components";
 import { ArrowRightIcon, BanIcon } from "lucide-react";
 
 type SearchFilterProps = {
@@ -29,13 +28,13 @@ export function SearchFilter(props: SearchFilterProps) {
 					}
 				}}
 			/>
-			<Button className="flex-shrink-0" variant="default" size="iconsm" onClick={() => props.handleSearch(inputValue)}>
+			<Button className="flex-shrink-0" variant="default" size="icon" onClick={() => props.handleSearch(inputValue)}>
 				<ArrowRightIcon />
 			</Button>
 			<Button
 				className="flex-shrink-0"
 				variant="outline"
-				size="iconsm"
+				size="icon"
 				onClick={() => {
 					setInputValue("");
 					props.handleClearSearch();

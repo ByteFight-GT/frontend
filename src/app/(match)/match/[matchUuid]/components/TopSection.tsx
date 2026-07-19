@@ -1,8 +1,7 @@
 "use client";
 
 import React from 'react';
-import { EloDisplay } from '@/components/elo-display';
-import { RankDisplay } from '@/components/rank-display';
+import { EloDisplay, RankDisplay } from '@/components';
 import { GameMatchDto, LeaderboardDto } from '@/api/model';
 import Image from 'next/image';
 

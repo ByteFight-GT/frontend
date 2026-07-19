@@ -3,13 +3,12 @@
 import React from 'react'
 import './GameNavigator.css';
 
-import { Button } from '@/components/ui/button';
-import { ButtonGroup } from '@/components/ui/button-group';
+import { Button, ButtonGroup } from '@/components';
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from 'lucide-react';
 import { Range } from 'react-range';
 
-import { useVisualizer } from '@/gamerenderer/useVisualizer';
-import { GameResult } from '@/gamerenderer/types';
+import { useVisualizer } from '@/gamerenderer-cs3600/useVisualizer';
+import { GameResult } from '@/gamerenderer-cs3600/types';
 
 const speeds = [
 	{ label: "1x", value: 1 },
@@ -122,7 +121,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 				<ButtonGroup>
 					<Button 
 					disabled={controlsDisabled}
-					size="iconsm"
+					size="icon"
 					onClick={() => {
 						setAutoAdvance(false);
 						incrementRenderedGameFrame(-1);
@@ -132,7 +131,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 
 					<Button 
 					disabled={controlsDisabled}
-					size="iconsm"
+					size="icon"
 					onClick={() => {
 						setAutoAdvance(false);
 						incrementRenderedGameFrame(1);
@@ -165,7 +164,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 				<Button 
 				disabled={controlsDisabled}
 				variant={autoAdvance? "default": "secondary"}
-				size="iconsm" 
+				size="icon" 
 				onClick={() => setAutoAdvance(prev => !prev)}>
 					{autoAdvance? <PauseIcon /> : <PlayIcon />}
 				</Button>
@@ -173,7 +172,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 				{speeds.map((speed) => (
 					<Button 
 					variant={speed.value === playbackSpeed? "default": "secondary"}
-					size="iconsm" 
+					size="icon" 
 					onClick={() => setPlaybackSpeed(speed.value)}
 					key={speed.value}>
 						{speed.label}

@@ -1,6 +1,6 @@
 'use client';
 
-import { CodeBlock } from '@/components/ui/code-block';
+import { CodeBlock } from '@/components';
 import React from 'react';
 
 const EXAMPLE_CODE = `from game import *

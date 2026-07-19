@@ -3,7 +3,7 @@
 import React from 'react';
 import { useBracket, useBracketUI, useBracketGameState } from '../../useBracket';
 import { EyeClosedIcon, EyeIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components';
 
 export const TournamentMenubar = () => {
   const { tournament, matches } = useBracket();
@@ -60,10 +60,10 @@ export const TournamentMenubar = () => {
         onClick={() => setWhichBracket("grandfinals")}>
           Grands
         </Button>
-        <Button variant="outline" size="iconsm" onClick={handleShowAll}>
+        <Button variant="outline" size="icon" onClick={handleShowAll}>
           <EyeIcon />
         </Button>
-        <Button variant="outline" size="iconsm" onClick={handleHideAll}>
+        <Button variant="outline" size="icon" onClick={handleHideAll}>
           <EyeClosedIcon />
         </Button>
       </div>

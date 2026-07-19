@@ -4,11 +4,11 @@ import React from 'react';
 import { DownloadIcon, EyeIcon, EyeOffIcon } from 'lucide-react';
 import { GameMatchDto } from '@/api/model';
 import { word } from '@/app/util/util';
-import { Button } from '@/components/ui/button';
-import { GamePGN, GameResult } from '@/gamerenderer/types';
+import { Button } from '@/components';
+import { GamePGN, GameResult } from '@/gamerenderer-cs3600/types';
 
 type GameResultPanelProps = {
-  gamePGN: GamePGN;
+  gamePGN: GamePGN | Record<string, unknown>;
   matchMetadata: GameMatchDto;
   pgnDownloadUrl: string;
   matchResult: GameResult | null;
@@ -17,11 +17,12 @@ type GameResultPanelProps = {
 
 export const GameResultPanel = (props: GameResultPanelProps) => {
   const isResultHidden = props.matchResult === null;
+  const gamePGN = props.gamePGN as GamePGN;
 
   const winnerText = 
-  props.gamePGN.result === GameResult.TEAM_A_WIN?
+  gamePGN.result === GameResult.TEAM_A_WIN?
     props.matchMetadata.teamAName 
-  :props.gamePGN.result === GameResult.TEAM_B_WIN?
+  :gamePGN.result === GameResult.TEAM_B_WIN?
     props.matchMetadata.teamBName
   :
     'Draw';
@@ -32,7 +33,7 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
         <div className='flex items-center justify-center gap-2 mb-2'>
           <p className='text-center text-muted-foreground'>GAME RESULT</p>
           <button
-          onClick={() => props.setMatchResult((prev) => prev === null? props.gamePGN.result : null)}
+          onClick={() => props.setMatchResult((prev) => prev === null? gamePGN.result : null)}
           aria-label={isResultHidden? 'Show game result' : 'Hide game result'}
           title={isResultHidden? 'Show game result' : 'Hide game result'}>
             {isResultHidden? <EyeOffIcon /> : <EyeIcon />}
@@ -45,9 +46,9 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
           </h3>
           <p className='text-center'>
             <span className='text-muted-foreground'>by </span>
-            <span className='text-foreground'>{isResultHidden? '???' : props.gamePGN.reason}</span>
+            <span className='text-foreground'>{isResultHidden? '???' : gamePGN.reason}</span>
             <span className='text-muted-foreground'> in </span>
-            <span className='text-foreground'>{isResultHidden? '???' : word(props.gamePGN.turn_count, 'turn', 'turns')}</span>
+            <span className='text-foreground'>{isResultHidden? '???' : word(gamePGN.turn_count, 'turn', 'turns')}</span>
           </p>
         </div>
       </div>

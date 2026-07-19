@@ -1,5 +1,5 @@
 'use server';
-import { GenericPage } from '@/components/generic-page';
+import { GenericPage } from "@/components";
 
 export default async function QueuePage() {
   return (

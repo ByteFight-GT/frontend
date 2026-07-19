@@ -4,15 +4,8 @@ import { CitrusIcon } from "lucide-react";
 import useSWR from "swr";
 import Link from 'next/link';
 
-
-
-import { EloDisplay, GLICKO_UNRATED } from "@/components/elo-display";
-import { ErrorBlock } from "@/components/error-block";
-import { LoadingBlock } from "@/components/loading-block";
-import { RankDisplay } from "@/components/rank-display";
-import TeamName from "@/components/team-name";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Button, Card, CardContent, CardHeader } from "@/components";
+import { EloDisplay, ErrorBlock, GLICKO_UNRATED, LoadingBlock, RankDisplay, TeamName } from "@/components";
 import { LeaveTeam } from "../../compete/[competition]/team/v2/LeaveTeam";
 
 export function TeamInfoCard() {
@@ -48,7 +41,7 @@ export function TeamInfoCard() {
 	// 			</CardHeader>
 	// 			<CardContent className="h-full">
 	// 				{error && error.status !== 404? // note: as of 19 nov 2025, 404 seems to mean no team
-	// 					<ErrorBlock text="Failed to load team information!" /> :
+	// 					<ErrorBlock>Failed to load team information!</ErrorBlock> :
 	// 				isLoading?
 	// 					<LoadingBlock text="Loading team..." /> :
 	// 					<div className="flex flex-col justify-center gap-2 py-4 h-full">

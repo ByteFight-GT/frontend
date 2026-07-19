@@ -1,7 +1,7 @@
 'use client';
 
-import { ErrorBlock } from '@/components/error-block';
-import { Button } from '@/components/ui/button';
+import { ErrorBlock } from '@/components';
+import { Button } from '@/components';
 import { ArrowLeftIcon, RefreshCwIcon } from 'lucide-react';
 import React from 'react';
 
@@ -13,7 +13,7 @@ interface ErrorProps {
 export default function Error({ error, reset }: ErrorProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-4">
-      <ErrorBlock text='Failed to load match!' />
+      <ErrorBlock>Failed to load match!</ErrorBlock>
       <p className="text-muted-foreground">
         {error.message || 'An unknown error occurred while fetching match data.'}
       </p>

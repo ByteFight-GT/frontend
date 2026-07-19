@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import React from 'react';
 import Image from 'next/image';
-import { useVisualizer } from '@/gamerenderer/useVisualizer';
-import { GamePGN, GameFrame } from '@/gamerenderer/types';
-import { FilledBar, FilledBarDoubleSide } from '@/components/FilledBar';
+import { useVisualizer } from '@/gamerenderer-cs3600/useVisualizer';
+import { GamePGN, GameFrame } from '@/gamerenderer-cs3600/types';
+import { FilledBar, FilledBarDoubleSide } from '@/components';
 
 const FALLBACK_MAX_TIME_PER_BOT = 240; // seconds, used if we cant get a max time from the PGN for some reason
 
@@ -87,3 +87,4 @@ export const GameInfo = () => {
 		</div>
 	);
 };
+
