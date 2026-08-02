@@ -5,7 +5,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@/components";
 import Link from "next/link";
 
 const DISCORD_INVITE_URL = "https://discord.gg/uakrHEcAaN";

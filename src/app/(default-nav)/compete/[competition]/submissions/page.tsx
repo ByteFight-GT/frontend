@@ -5,7 +5,7 @@ import { SubmissionHistory } from "./components/SubmissionHistory";
 import { SubmissionStorageUsage } from "./components/SubmissionStorageUsage";
 import { getSession } from "@/api/get";
 import { CodeOfConductContent } from "@/app/(default-nav)/code_of_conduct/CodeOfConductContent";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components";
 
 import "./page.css";
 
