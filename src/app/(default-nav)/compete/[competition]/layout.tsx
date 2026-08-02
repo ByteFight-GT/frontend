@@ -1,4 +1,4 @@
-import { GenericPage } from "@/components/generic-page";
+import { GenericPage } from "@/components";
 import { CompeteWindow } from "./components/CompeteWindow";
 import { CompetitionProvider } from "./components/CompetitionProvider";
 import { getCompetitionBySlug, getAllCompetitions } from "@/api/bytefight";

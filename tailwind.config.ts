@@ -6,8 +6,11 @@ export default {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/gamerenderer/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/gamerenderer-cs3600/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/gamerenderer-bf2026/**/*.{js,ts,jsx,tsx,mdx}",
     "!./src/app/**/node_modules/**",
+    "!./src/gamerenderer-cs3600/node_modules/**",
+    "!./src/gamerenderer-bf2026/node_modules/**",
   ],
   theme: {
     extend: {
@@ -24,6 +27,10 @@ export default {
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        primary2: {
+          DEFAULT: "hsl(var(--primary2))",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
@@ -46,9 +53,13 @@ export default {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
+  			ring: 'hsl(var(--complementary))',
         chart: {
           "1": "hsl(var(--chart-1))",
           "2": "hsl(var(--chart-2))",

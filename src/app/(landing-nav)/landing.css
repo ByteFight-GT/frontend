@@ -1,5 +1,4 @@
-.landing-page-main {
-	width: 100%;
+.landing-background {
 	--gradient-1: 35 70% 12%;
 	--gradient-2: 5 10% 3%;
 	--gradient-3: 270 8% 7%;
@@ -11,11 +10,14 @@
 	);
 }
 
+.landing-page-main {
+	width: 100%;
+}
+
 .landing-page-hero {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	position: relative;
 	width: 100%;
 }
 

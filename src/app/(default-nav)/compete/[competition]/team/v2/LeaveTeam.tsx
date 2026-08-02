@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { Button } from "@/components/ui/button";
-import {
+import { 
+  Button,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -12,7 +12,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+} from "@/components";
 import { useRouter } from "next/navigation";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { leaveCompetitionTeam } from "@/api/bytefight";
@@ -69,7 +69,7 @@ export function LeaveTeam({ team }: { team: SelfTeamDto }) {
           <AlertDialogAction
             onClick={onLeaveTeam}
             disabled={isLoading}
-            className="bg-destructive text-white hover:bg-destructive/90"
+            className="bg-destructive text-foreground hover:bg-destructive/90"
           >
             {isLoading ? "Leaving..." : "Yes, Leave Team"}
           </AlertDialogAction>

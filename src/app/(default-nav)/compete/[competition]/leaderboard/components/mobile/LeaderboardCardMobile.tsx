@@ -2,9 +2,7 @@
 
 import { LeaderboardDto } from '@/api/model';
 import { ScrimmageButton } from '../../../team/v2/ScrimmageButton';
-import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
-import TeamName from '@/components/team-name';
-import { RankDisplay } from '@/components/rank-display';
+import { EloDisplay, GLICKO_UNRATED, RankDisplay, TeamName } from '@/components';
 import { MessageCircleMoreIcon, UsersIcon } from 'lucide-react';
 import React from 'react';
 import { useCompetition } from '../../../components/CompetitionProvider';

@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { GameNavigator } from './GameNavigator';
-import { GameRenderer } from '@/gamerenderer/GameRenderer';
-import { GameResult } from '@/gamerenderer/types';
+import { GameRenderer } from '@/gamerenderer-cs3600/GameRenderer';
+import { GameResult } from '@/gamerenderer-cs3600/types';
 
 type GameWindowProps = {
   setMatchResult: React.Dispatch<React.SetStateAction<GameResult | null>>;

@@ -1,13 +1,6 @@
 "use client";
 
 import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-
-import {
   CalendarIcon,
   ChartNoAxesCombinedIcon,
   FileIcon,
@@ -32,7 +25,13 @@ import type { PublicLadderDto } from "@/api/model";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useRouter } from "next/navigation";
 import { useCompetition } from "./CompetitionProvider";
-import { Button } from "@/components/ui/button";
+import { 
+  Button,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components";
 
 const GENERAL_SIDEBAR_LINKS = [
   { href: "", name: "Overview", icon: <HomeIcon /> },
@@ -182,7 +181,7 @@ export const CompeteSidebar = ({
     <div className={`compete-sidebar ${collapsed ? "collapsed" : ""}`}>
       <Button
         variant="ghost"
-        size="iconsm"
+        size="icon"
         onClick={() => setCollapsed((prev) => !prev)}
       >
         {collapsed ? <SidebarOpenIcon /> : <SidebarCloseIcon />}
@@ -202,7 +201,7 @@ export const CompeteSidebar = ({
       `}
           >
             <span className="icon">
-              <TrophyIcon className="w-5 h-5 shrink-0 !text-yellow-400" />
+              <TrophyIcon className="w-5 h-5 shrink-0 !text-primary" />
             </span>
 
             {!collapsed && (

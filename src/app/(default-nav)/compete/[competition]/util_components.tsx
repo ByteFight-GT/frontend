@@ -1,36 +1,30 @@
-"use client";
+﻿"use client";
 import React, { useEffect, useState } from "react";
-import MarkdownWrapper from "@/components/MarkdownWrapper";
+import { MarkdownWrapper } from "@/components";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faFileAlt } from "@fortawesome/free-solid-svg-icons";
+import { useRouter } from "next/navigation";
+import { Download } from "lucide-react";
 import {
+  Button,
+  InputLabel,
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFileAlt } from "@fortawesome/free-solid-svg-icons";
-import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
-import { Download } from "lucide-react";
-import {
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   Dialog,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import {
   Select,
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
+} from "@/components";
 import { SelfTeamDto } from "@/api/model";
 import Link from "next/link";
 import { SubmissionForm } from "./submissions/components/SubmissionForm";
@@ -190,7 +184,7 @@ export function InstallButton() {
             Please Download the Client and Game
           </DialogDescription>
         </DialogHeader>
-        <Label>Operating System</Label>
+        <InputLabel>Operating System</InputLabel>
         <Select onValueChange={setOs}>
           <SelectTrigger>
             <SelectValue placeholder="Select Your Operating System" />
@@ -259,3 +253,4 @@ export const YouTubeGallery: React.FC<{
     </div>
   );
 };
+

@@ -1,5 +1,5 @@
 import { getGameMatchByUuid, getGameMatchLogsByGameMatchUuid } from "@/api/bytefight";
-import { GenericPage } from "@/components/generic-page";
+import { GenericPage } from "@/components";
 
 export default async function ValidationMatchPage({ params }) {
     const { matchUuid } = params;

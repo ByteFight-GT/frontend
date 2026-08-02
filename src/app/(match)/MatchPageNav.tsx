@@ -8,7 +8,7 @@ import {
   TrophyIcon,
   FileIcon,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components';
 import Image from 'next/image';
 import { DEFAULT_COMPETITION_SLUG } from '@/utils/competition';
 
@@ -54,7 +54,7 @@ export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPag
           href={href}
           aria-label={label}
           title={label}>
-            <Button className='relative' variant="ghost" size="iconsm">
+            <Button className='relative' variant="ghost" size="icon">
               {icon}
               <span className="sr-only">{label}</span>
             </Button>
@@ -66,7 +66,7 @@ export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPag
         target="_blank"
         aria-label="View team A"
         title="View team A">
-          <Button className='relative' variant="ghost" size="iconsm">
+          <Button className='relative' variant="ghost" size="icon">
             <Image src="/3600/team_a_icon.svg" alt="Team A" width={16} height={16} />
             <span className="sr-only">Team A</span>
           </Button>
@@ -77,7 +77,7 @@ export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPag
         target="_blank"
         aria-label="View team B"
         title="View team B">
-          <Button className='relative' variant="ghost" size="iconsm">
+          <Button className='relative' variant="ghost" size="icon">
             <Image src="/3600/team_b_icon.svg" alt="Team B" width={16} height={16} />
             <span className="sr-only">Team B</span>
           </Button>

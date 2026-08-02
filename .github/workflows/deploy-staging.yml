@@ -16,22 +16,22 @@ jobs:
           # It stops the default GITHUB_TOKEN from overriding our submodule token
           persist-credentials: false
 
-      - name: Clean and Pull Submodule
+      - name: Clean and Pull Submodules
         run: |
           # 1. Clean the broken runner state
           git submodule deinit -f . || true
           rm -rf .git/modules/src/gamerenderer
+          rm -rf .git/modules/src/gamerenderer-cs3600
+          rm -rf .git/modules/src/gamerenderer-bf2026
           rm -rf "src/gamerenderer"
-          
-          # 2. Hard-replace the SSH URL in the .gitmodules file with our Token URL
-          # This ensures Git has literally no other option but to use this token
-          sed -i 's|git@github.com:ByteFight-GT/gamerenderer.git|https://x-access-token:${{ secrets.GAMERENDERER_ACCESS_TOKEN }}@github.com/ByteFight-GT/gamerenderer.git|g' .gitmodules
-          
-          # 3. Sync the modified .gitmodules to Git's internal engine
+          rm -rf "src/gamerenderer-cs3600"
+          rm -rf "src/gamerenderer-bf2026"
+
+          # 2. Sync the modified .gitmodules to Git's internal engine
           git submodule sync
-          
-          # 4. Clone the submodule
-          git submodule update --init "src/gamerenderer"
+
+          # 3. Clone both competition renderers
+          git submodule update --init "src/gamerenderer-cs3600" "src/gamerenderer-bf2026"
 
       - name: Copy env file
         run: |

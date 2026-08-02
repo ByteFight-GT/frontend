@@ -4,9 +4,7 @@ import React from 'react';
 import './TeamInfoHeader.css';
 import { InfoIcon, MessageCircleMoreIcon } from 'lucide-react';
 import { PublicTeamDto } from '@/api/model';
-import { EloDisplay, GLICKO_UNRATED } from '@/components/elo-display';
-import { RankDisplay } from '@/components/rank-display';
-import TeamName from '@/components/team-name';
+import { EloDisplay, GLICKO_UNRATED, RankDisplay, TeamName } from '@/components';
 
 export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 	return (

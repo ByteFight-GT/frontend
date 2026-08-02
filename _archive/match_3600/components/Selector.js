@@ -7,7 +7,7 @@ import {
  SelectLabel,
  SelectTrigger,
  SelectValue,
-} from "@/components/ui/select"
+} from "@/components"
 
 const WEBSERVER = process.env.NEXT_PUBLIC_WEBSERVER_URL;
 

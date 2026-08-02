@@ -2,13 +2,13 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Input } from "@/components";
+import { Button } from "@/components";
 import { useTeamStore } from '../team-utils/teamStore';
 import { toast } from 'sonner';
 import { createTeam, joinTeam } from '@/api/bytefight';
 import { ApiError } from '@/app/types/api-error';
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@/components";
 import { Label } from '@/components/ui/label';
 
 export function CreateTeamCard() {
