@@ -25,6 +25,7 @@ import type {
   AdminUpdateCompetitionDto,
   AdminUpdateLadderDto,
   AdminUpdateTeamDto,
+  AvatarDto,
   CheckPublicUsernameAvailability200,
   CompetitionDto,
   CompetitionPlayerCountDto,
@@ -73,6 +74,7 @@ import type {
   TournamentMatchDto,
   TournamentRankingDto,
   UpdatePlayerProfileDto,
+  UploadAvatarBody,
   UploadResumeBody,
   UploadSubmissionDto,
 } from "./model";
@@ -1606,5 +1608,54 @@ export const download = async (
   return orvalServerMutator<Blob>(getDownloadUrl(uuid, params), {
     ...options,
     method: "GET",
+  });
+};
+
+/**
+ * @summary Delete the authenticated player's avatar
+ */
+export const getDeleteAvatarUrl = () => {
+  return `/api/v1/player/avatar`;
+};
+
+export const deleteAvatar = async (options?: RequestInit): Promise<void> => {
+  return orvalServerMutator<void>(getDeleteAvatarUrl(), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+/**
+ * @summary Get the authenticated player's avatar + a short-lived download link
+ */
+export const getGetAvatarUrl = () => {
+  return `/api/v1/player/avatar`;
+};
+
+export const getAvatar = async (options?: RequestInit): Promise<AvatarDto> => {
+  return orvalServerMutator<AvatarDto>(getGetAvatarUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary Upload or replace the authenticated player's avatar (Max 5 MiB limit)
+ */
+export const getUploadAvatarUrl = () => {
+  return `/api/v1/player/avatar`;
+};
+
+export const uploadAvatar = async (
+  uploadAvatarBody: UploadAvatarBody,
+  options?: RequestInit,
+): Promise<void> => {
+  const formData = new FormData();
+  formData.append(`file`, uploadAvatarBody.file);
+
+  return orvalServerMutator<void>(getUploadAvatarUrl(), {
+    ...options,
+    method: "POST",
+    body: formData,
   });
 };
