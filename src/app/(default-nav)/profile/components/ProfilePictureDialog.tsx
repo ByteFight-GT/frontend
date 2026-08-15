@@ -258,13 +258,6 @@ export function ProfilePictureDialog({
 		const ctx = canvas.getContext('2d');
 		if (!ctx) return;
 
-		ctx.fillStyle = '#000';
-		ctx.fillRect(0, 0, outputSize, outputSize);
-
-		ctx.save();
-		ctx.beginPath();
-		ctx.arc(outputSize / 2, outputSize / 2, outputSize / 2, 0, Math.PI * 2);
-		ctx.clip();
 		ctx.drawImage(
 			img,
 			sourceX,
@@ -276,7 +269,6 @@ export function ProfilePictureDialog({
 			outputSize,
 			outputSize
 		);
-		ctx.restore();
 
 		canvas.toBlob((blob) => {
 			if (blob) {
