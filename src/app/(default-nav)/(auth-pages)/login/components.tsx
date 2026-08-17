@@ -63,7 +63,14 @@ export default function LoginFrame() {
         <form className="mt-8 space-y-6 bg-card p-8 border shadow-sm">
           <div className="space-y-4">
             <Input label="Email" id="email" name="email" type="email" required />
-            <Input label="Password" id="password" name="password" type="password" required />
+            <div className="space-y-2">
+              <Input label="Password" id="password" name="password" type="password" required />
+              <div className="flex justify-end">
+                <Link className="text-xs text-muted-foreground underline" href="/forgot-password">
+                  Forgot password?
+                </Link>
+              </div>
+            </div>
           </div>
           <Button className="w-full" formAction={handleLogin}>Sign in</Button>
         </form>
