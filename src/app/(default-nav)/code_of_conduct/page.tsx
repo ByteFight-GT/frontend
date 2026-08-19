@@ -1,7 +1,7 @@
 "use client";
 
 import { CodeOfConductContent } from "./CodeOfConductContent";
-import { GenericPage } from "@/components/generic-page";
+import { GenericPage } from "@/components";
 
 export default function CodeOfConductPage() {
   return (
