@@ -6,15 +6,16 @@ import { CompeteSidebar } from "./CompeteSidebar";
 import { CompeteMobileHeader } from "./CompeteMobileHeader";
 import { SessionInfo } from "@/api/get";
 import { useIsMobile } from "@/hooks/use-mobile";
+import type { CompetitionOption } from "../../competitionOptions";
 
 type CompeteWindowProps = {
-  competitionMap: Record<string, string>;
+  competitionOptions: CompetitionOption[];
   children: ReactNode;
   session: SessionInfo;
 };
 
 export function CompeteWindow({
-  competitionMap,
+  competitionOptions,
   children,
   session,
 }: CompeteWindowProps) {
@@ -30,12 +31,12 @@ export function CompeteWindow({
       
       {isMobile?
         <CompeteMobileHeader
-          competitionMap={competitionMap}
+          competitionOptions={competitionOptions}
           session={session}
         />
       :
         <CompeteSidebar
-          competitionMap={competitionMap}
+          competitionOptions={competitionOptions}
           collapsed={collapsed}
           setCollapsed={setCollapsed}
           session={session}

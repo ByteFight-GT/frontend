@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { GenericPage } from "@/components";
 import { getAllCompetitions } from "@/api/bytefight";
 import type { CompetitionDto } from "@/api/model";
+import { toCompetitionOption } from "./competitionOptions";
 import { CompeteEmptyState } from "./components/CompeteEmptyState";
 import "./[competition]/layout.css";
 
@@ -44,13 +45,11 @@ export default async function CompeteIndex() {
     redirect(`/compete/${mostRecentActive.slug}`);
   }
 
-  const competitionMap = Object.fromEntries(
-    competitions.map((competition) => [competition.slug, competition.name]),
-  );
-
   return (
     <GenericPage variant="wide" titleEle="Compete">
-      <CompeteEmptyState competitionMap={competitionMap} />
+      <CompeteEmptyState
+        competitionOptions={competitions.map(toCompetitionOption)}
+      />
     </GenericPage>
   );
 }

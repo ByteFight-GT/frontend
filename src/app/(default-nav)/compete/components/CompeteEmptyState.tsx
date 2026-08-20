@@ -21,6 +21,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components";
 import { useIsMobile } from "@/hooks/use-mobile";
+import {
+  splitCompetitionOptions,
+  type CompetitionOption,
+} from "../competitionOptions";
 
 const PLACEHOLDER_LINKS = [
   { name: "Overview", icon: <HomeIcon /> },
@@ -32,24 +36,26 @@ const PLACEHOLDER_LINKS = [
 ];
 
 type CompeteEmptyStateProps = {
-  /** Any competitions that exist but are not active, keyed by slug. */
-  competitionMap: Record<string, string>;
+  /** Every competition that exists; none of them are active. */
+  competitionOptions: CompetitionOption[];
 };
 
-export function CompeteEmptyState({ competitionMap }: CompeteEmptyStateProps) {
+export function CompeteEmptyState({
+  competitionOptions,
+}: CompeteEmptyStateProps) {
   const isMobile = useIsMobile();
-  const hasCompetitions = Object.keys(competitionMap).length > 0;
+  const hasCompetitions = competitionOptions.length > 0;
 
   return (
     <div className={isMobile ? "compete-container-mobile" : "compete-container"}>
       {isMobile ? (
         <CompetitionPicker
-          competitionMap={competitionMap}
+          competitionOptions={competitionOptions}
           hasCompetitions={hasCompetitions}
         />
       ) : (
         <PlaceholderSidebar
-          competitionMap={competitionMap}
+          competitionOptions={competitionOptions}
           hasCompetitions={hasCompetitions}
         />
       )}
@@ -70,12 +76,17 @@ export function CompeteEmptyState({ competitionMap }: CompeteEmptyStateProps) {
 }
 
 type PickerProps = {
-  competitionMap: Record<string, string>;
+  competitionOptions: CompetitionOption[];
   hasCompetitions: boolean;
 };
 
-function CompetitionPicker({ competitionMap, hasCompetitions }: PickerProps) {
+function CompetitionPicker({
+  competitionOptions,
+  hasCompetitions,
+}: PickerProps) {
   const router = useRouter();
+  const { activeOptions, pastOptions } =
+    splitCompetitionOptions(competitionOptions);
 
   return (
     <div className="compete-mobile-header">
@@ -95,23 +106,44 @@ function CompetitionPicker({ competitionMap, hasCompetitions }: PickerProps) {
           <p className="text-sm text-center text-muted-foreground pb-2 mb-2 border-b">
             Switch Competition
           </p>
-          {Object.entries(competitionMap).map(([slug, name]) => (
+          {activeOptions.map((option) => (
             <DropdownMenuItem
-              key={slug}
-              onClick={() => router.push(`/compete/${slug}`)}
+              key={option.slug}
+              onClick={() => router.push(`/compete/${option.slug}`)}
             >
-              {name}
+              {option.name}
             </DropdownMenuItem>
           ))}
+
+          {pastOptions.length > 0 && (
+            <>
+              <p className="text-[0.7rem] text-center text-muted-foreground py-2 my-2">
+                Past Competitions
+              </p>
+              {pastOptions.map((option) => (
+                <DropdownMenuItem
+                  key={option.slug}
+                  onClick={() => router.push(`/compete/${option.slug}`)}
+                >
+                  {option.name}
+                </DropdownMenuItem>
+              ))}
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
   );
 }
 
-function PlaceholderSidebar({ competitionMap, hasCompetitions }: PickerProps) {
+function PlaceholderSidebar({
+  competitionOptions,
+  hasCompetitions,
+}: PickerProps) {
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
+  const { activeOptions, pastOptions } =
+    splitCompetitionOptions(competitionOptions);
 
   return (
     <div className={`compete-sidebar ${collapsed ? "collapsed" : ""}`}>
@@ -150,14 +182,30 @@ function PlaceholderSidebar({ competitionMap, hasCompetitions }: PickerProps) {
           sideOffset={8}
           className="shadow-lg min-w-48"
         >
-          {Object.entries(competitionMap).map(([slug, name]) => (
+          {activeOptions.map((option) => (
             <DropdownMenuItem
-              key={slug}
-              onClick={() => router.push(`/compete/${slug}`)}
+              key={option.slug}
+              onClick={() => router.push(`/compete/${option.slug}`)}
             >
-              {name}
+              {option.name}
             </DropdownMenuItem>
           ))}
+
+          {pastOptions.length > 0 && (
+            <>
+              <p className="my-1 px-2 py-1 text-center text-[0.7rem] uppercase tracking-wider text-muted-foreground">
+                Past Competitions
+              </p>
+              {pastOptions.map((option) => (
+                <DropdownMenuItem
+                  key={option.slug}
+                  onClick={() => router.push(`/compete/${option.slug}`)}
+                >
+                  {option.name}
+                </DropdownMenuItem>
+              ))}
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
 

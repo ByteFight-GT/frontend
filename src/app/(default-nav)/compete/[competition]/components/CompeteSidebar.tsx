@@ -25,6 +25,10 @@ import type { PublicLadderDto } from "@/api/model";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useRouter } from "next/navigation";
 import { useCompetition } from "./CompetitionProvider";
+import {
+  splitCompetitionOptions,
+  type CompetitionOption,
+} from "../../competitionOptions";
 import { 
   Button,
   DropdownMenu,
@@ -155,14 +159,14 @@ function formatNextRunDate(nextRunAt: Date): string {
 }
 
 type CompetePageSidebarProps = {
-  competitionMap: Record<string, string>;
+  competitionOptions: CompetitionOption[];
   collapsed: boolean;
   setCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   session: SessionInfo;
 };
 
 export const CompeteSidebar = ({
-  competitionMap,
+  competitionOptions,
   collapsed,
   setCollapsed,
   session,
@@ -171,6 +175,12 @@ export const CompeteSidebar = ({
   const competitionSlug = competition.slug;
   const segment = useSelectedLayoutSegment();
   const router = useRouter();
+
+  const { activeOptions, pastOptions } =
+    splitCompetitionOptions(competitionOptions);
+  const currentCompetitionName =
+    competitionOptions.find((option) => option.slug === competitionSlug)?.name ??
+    "Select Competition";
 
   const { fetchTeam, hasTeam, teamIsLoading } = useTeamStore();
   React.useEffect(() => {
@@ -205,9 +215,7 @@ export const CompeteSidebar = ({
             </span>
 
             {!collapsed && (
-              <span className="label truncate">
-                {competitionMap[competitionSlug] ?? "Select Competition"}
-              </span>
+              <span className="label truncate">{currentCompetitionName}</span>
             )}
           </button>
         </DropdownMenuTrigger>
@@ -218,17 +226,30 @@ export const CompeteSidebar = ({
           sideOffset={8}
           className="shadow-lg min-w-48"
         >
-          {Object.entries(competitionMap).map(([slug, name]) => (
-            <DropdownMenuItem
-              key={slug}
-              onClick={() => router.push(`/compete/${slug}`)}
-              className={
-                slug === competitionSlug ? "bg-zinc-900 font-semibold" : ""
-              }
-            >
-              {name}
-            </DropdownMenuItem>
+          {activeOptions.map((option) => (
+            <CompetitionMenuItem
+              key={option.slug}
+              option={option}
+              current={option.slug === competitionSlug}
+              onSelect={() => router.push(`/compete/${option.slug}`)}
+            />
           ))}
+
+          {pastOptions.length > 0 && (
+            <>
+              <p className="my-1 px-2 py-1 text-center text-[0.7rem] uppercase tracking-wider text-muted-foreground">
+                Past Competitions
+              </p>
+              {pastOptions.map((option) => (
+                <CompetitionMenuItem
+                  key={option.slug}
+                  option={option}
+                  current={option.slug === competitionSlug}
+                  onSelect={() => router.push(`/compete/${option.slug}`)}
+                />
+              ))}
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
 
@@ -305,6 +326,25 @@ export const CompeteSidebar = ({
     </div>
   );
 };
+
+type CompetitionMenuItemProps = {
+  option: CompetitionOption;
+  current: boolean;
+  onSelect: () => void;
+};
+
+const CompetitionMenuItem = ({
+  option,
+  current,
+  onSelect,
+}: CompetitionMenuItemProps) => (
+  <DropdownMenuItem
+    onClick={onSelect}
+    className={current ? "bg-zinc-900 font-semibold" : ""}
+  >
+    {option.name}
+  </DropdownMenuItem>
+);
 
 type RankedMatchTimerProps = {
   competitionSlug: string;

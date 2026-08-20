@@ -4,6 +4,7 @@ import { CompetitionProvider } from "./components/CompetitionProvider";
 import { getCompetitionBySlug, getAllCompetitions } from "@/api/bytefight";
 import { getSession } from "@/api/get";
 import type { CompetitionDto } from "@/api/model";
+import { toCompetitionOption } from "../competitionOptions";
 import { notFound } from "next/navigation";
 import "./layout.css";
 
@@ -88,10 +89,10 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
 
   const competitionData = resolvedCompetitionData ?? fallbackCompetition!;
 
-  const competitionMap = Object.fromEntries(
-    competitions.map((c) => [c.slug, c.name]),
-  );
-  competitionMap[competitionData.slug] ??= competitionData.name;
+  const competitionOptions = competitions.map(toCompetitionOption);
+  if (!competitionOptions.some((o) => o.slug === competitionData.slug)) {
+    competitionOptions.push(toCompetitionOption(competitionData));
+  }
 
   return (
     <GenericPage
@@ -99,7 +100,10 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
       titleEle={competitionData.name}
     >
       <CompetitionProvider competition={competitionData}>
-        <CompeteWindow competitionMap={competitionMap} session={session}>
+        <CompeteWindow
+          competitionOptions={competitionOptions}
+          session={session}
+        >
           {children}
         </CompeteWindow>
       </CompetitionProvider>

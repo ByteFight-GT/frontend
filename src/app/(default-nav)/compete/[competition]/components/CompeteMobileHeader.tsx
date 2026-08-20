@@ -19,6 +19,10 @@ import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useRouter } from "next/navigation";
 import { useCompetition } from "./CompetitionProvider";
 import {
+  splitCompetitionOptions,
+  type CompetitionOption,
+} from "../../competitionOptions";
+import {
   Button,
   DropdownMenu,
   DropdownMenuTrigger,
@@ -41,18 +45,21 @@ const COMPETITOR_SIDEBAR_LINKS = {
 };
 
 type CompeteMobileHeaderProps = {
-  competitionMap: Record<string, string>;
+  competitionOptions: CompetitionOption[];
   session: SessionInfo;
 };
 
 export const CompeteMobileHeader = ({
-  competitionMap,
+  competitionOptions,
   session,
 }: CompeteMobileHeaderProps) => {
   const competition = useCompetition();
   const competitionSlug = competition.slug;
   const segment = useSelectedLayoutSegment();
   const router = useRouter();
+
+  const { activeOptions, pastOptions } =
+    splitCompetitionOptions(competitionOptions);
 
   const { fetchTeam, hasTeam, teamIsLoading } = useTeamStore();
   useEffect(() => {
@@ -89,17 +96,30 @@ export const CompeteMobileHeader = ({
           <p className="text-sm text-center text-muted-foreground pb-2 mb-2 border-b">
             Switch Competition
           </p>
-          {Object.entries(competitionMap).map(([slug, name]) => {
-            const isSelected = slug === competitionSlug;
-            return (
-              <DropdownMenuItem
-              key={slug}
-              onClick={() => router.push(`/compete/${slug}`)}
-              className={isSelected ? "text-primary font-semibold" : ""}>
-                {name}
-              </DropdownMenuItem>
-            );
-          })}
+          {activeOptions.map((option) => (
+            <CompetitionMenuItem
+              key={option.slug}
+              option={option}
+              current={option.slug === competitionSlug}
+              onSelect={() => router.push(`/compete/${option.slug}`)}
+            />
+          ))}
+
+          {pastOptions.length > 0 && (
+            <>
+              <p className="text-[0.7rem] text-center text-muted-foreground py-2 my-2">
+                Past Competitions
+              </p>
+              {pastOptions.map((option) => (
+                <CompetitionMenuItem
+                  key={option.slug}
+                  option={option}
+                  current={option.slug === competitionSlug}
+                  onSelect={() => router.push(`/compete/${option.slug}`)}
+                />
+              ))}
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
 
@@ -175,3 +195,22 @@ export const CompeteMobileHeader = ({
     </div>
   );
 };
+
+type CompetitionMenuItemProps = {
+  option: CompetitionOption;
+  current: boolean;
+  onSelect: () => void;
+};
+
+const CompetitionMenuItem = ({
+  option,
+  current,
+  onSelect,
+}: CompetitionMenuItemProps) => (
+  <DropdownMenuItem
+    onClick={onSelect}
+    className={current ? "text-primary font-semibold" : ""}
+  >
+    {option.name}
+  </DropdownMenuItem>
+);
