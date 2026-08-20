@@ -15,6 +15,7 @@ export interface AdminUpdateCompetitionDto {
   allowNewSubmission?: boolean;
   allowSetSubmission?: boolean;
   description?: string;
+  internal?: boolean;
   isActive?: boolean;
   isWhitelisted?: boolean;
   /** @minimum 1 */

@@ -17,6 +17,7 @@ export interface CompetitionDto {
   allowNewSubmission: boolean;
   allowSetSubmission: boolean;
   description?: string;
+  internal: boolean;
   name: string;
   settings: CompetitionDtoSettings;
   slug: string;

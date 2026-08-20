@@ -17,6 +17,7 @@ export interface AdminCompetitionDto {
   allowSetSubmission?: boolean;
   description?: string;
   id?: number;
+  internal?: boolean;
   isActive?: boolean;
   isWhitelisted?: boolean;
   maxPlayersPerTeam?: number;
