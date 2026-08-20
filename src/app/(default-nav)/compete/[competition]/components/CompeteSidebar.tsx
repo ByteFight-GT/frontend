@@ -176,7 +176,7 @@ export const CompeteSidebar = ({
   const segment = useSelectedLayoutSegment();
   const router = useRouter();
 
-  const { activeOptions, pastOptions } =
+  const { activeOptions, pastOptions, internalOptions } =
     splitCompetitionOptions(competitionOptions);
   const currentCompetitionName =
     competitionOptions.find((option) => option.slug === competitionSlug)?.name ??
@@ -235,21 +235,19 @@ export const CompeteSidebar = ({
             />
           ))}
 
-          {pastOptions.length > 0 && (
-            <>
-              <p className="my-1 px-2 py-1 text-center text-[0.7rem] uppercase tracking-wider text-muted-foreground">
-                Past Competitions
-              </p>
-              {pastOptions.map((option) => (
-                <CompetitionMenuItem
-                  key={option.slug}
-                  option={option}
-                  current={option.slug === competitionSlug}
-                  onSelect={() => router.push(`/compete/${option.slug}`)}
-                />
-              ))}
-            </>
-          )}
+          <CompetitionMenuGroup
+            label="Past Competitions"
+            options={pastOptions}
+            currentSlug={competitionSlug}
+            onSelect={(slug) => router.push(`/compete/${slug}`)}
+          />
+
+          <CompetitionMenuGroup
+            label="Internal"
+            options={internalOptions}
+            currentSlug={competitionSlug}
+            onSelect={(slug) => router.push(`/compete/${slug}`)}
+          />
         </DropdownMenuContent>
       </DropdownMenu>
 
@@ -324,6 +322,41 @@ export const CompeteSidebar = ({
         </>
       )}
     </div>
+  );
+};
+
+type CompetitionMenuGroupProps = {
+  label: string;
+  options: CompetitionOption[];
+  currentSlug: string;
+  onSelect: (slug: string) => void;
+};
+
+/** A labelled group in the competition selector; renders nothing when empty. */
+const CompetitionMenuGroup = ({
+  label,
+  options,
+  currentSlug,
+  onSelect,
+}: CompetitionMenuGroupProps) => {
+  if (options.length === 0) {
+    return null;
+  }
+
+  return (
+    <>
+      <p className="my-1 px-2 py-1 text-center text-[0.7rem] uppercase tracking-wider text-muted-foreground">
+        {label}
+      </p>
+      {options.map((option) => (
+        <CompetitionMenuItem
+          key={option.slug}
+          option={option}
+          current={option.slug === currentSlug}
+          onSelect={() => onSelect(option.slug)}
+        />
+      ))}
+    </>
   );
 };
 

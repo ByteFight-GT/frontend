@@ -4,6 +4,7 @@ export type CompetitionOption = {
   slug: string;
   name: string;
   active: boolean;
+  internal: boolean;
 };
 
 /**
@@ -17,15 +18,20 @@ export function toCompetitionOption(
     slug: competition.slug,
     name: competition.name,
     active: competition.active !== false,
+    internal: competition.internal === true,
   };
 }
 
 export function splitCompetitionOptions(options: CompetitionOption[]): {
   activeOptions: CompetitionOption[];
   pastOptions: CompetitionOption[];
+  internalOptions: CompetitionOption[];
 } {
   return {
-    activeOptions: options.filter((option) => option.active),
-    pastOptions: options.filter((option) => !option.active),
+    activeOptions: options.filter(
+      (option) => option.active && !option.internal,
+    ),
+    pastOptions: options.filter((option) => !option.active && !option.internal),
+    internalOptions: options.filter((option) => option.internal),
   };
 }

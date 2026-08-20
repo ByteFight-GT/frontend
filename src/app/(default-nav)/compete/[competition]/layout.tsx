@@ -26,6 +26,7 @@ function buildFallbackCompetition(slug: string): CompetitionDto | null {
     name: fallbackName,
     description: "Competition info temporarily unavailable.",
     active: true,
+    internal: false,
     allowCreateTeam: false,
     allowCreateUserMatch: false,
     allowEditTeamName: false,
