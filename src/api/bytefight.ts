@@ -25,7 +25,6 @@ import type {
   AdminUpdateCompetitionDto,
   AdminUpdateLadderDto,
   AdminUpdateTeamDto,
-  AvatarDto,
   CheckPublicUsernameAvailability200,
   CompetitionDto,
   CompetitionPlayerCountDto,
@@ -47,7 +46,7 @@ import type {
   PagedModelAdminPlayerDto,
   PagedModelAdminSubmissionDto,
   PagedModelAdminTeamWithMemberDto,
-  PagedModelAdminUserWithPlayerDto,
+  PagedModelAdminUserWithPlayerAndResumeDto,
   PagedModelGameMatchDto,
   PagedModelPublicTeamDto,
   Ping200,
@@ -74,7 +73,6 @@ import type {
   TournamentMatchDto,
   TournamentRankingDto,
   UpdatePlayerProfileDto,
-  UploadAvatarBody,
   UploadResumeBody,
   UploadSubmissionDto,
 } from "./model";
@@ -428,32 +426,19 @@ export const adminCreateGameMatch = async (
   });
 };
 
-export const getAdminRescheduleMatchesUrl = () => {
-  return `/api/v1/admin/game-match/reschedule`;
+export const getAdminScheduleMatchesUrl = () => {
+  return `/api/v1/admin/game-match/schedule`;
 };
 
-export const adminRescheduleMatches = async (
-  adminRescheduleMatchesBody: number[],
+export const adminScheduleMatches = async (
+  adminScheduleMatchesBody: string[],
   options?: RequestInit,
 ): Promise<void> => {
-  return orvalServerMutator<void>(getAdminRescheduleMatchesUrl(), {
+  return orvalServerMutator<void>(getAdminScheduleMatchesUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(adminRescheduleMatchesBody),
-  });
-};
-
-export const getReschduleStaleMatchesUrl = () => {
-  return `/api/v1/admin/game-match/reschedule-stale`;
-};
-
-export const reschduleStaleMatches = async (
-  options?: RequestInit,
-): Promise<void> => {
-  return orvalServerMutator<void>(getReschduleStaleMatchesUrl(), {
-    ...options,
-    method: "POST",
+    body: JSON.stringify(adminScheduleMatchesBody),
   });
 };
 
@@ -751,14 +736,31 @@ export const getAdminListAllUsersUrl = (params: AdminListAllUsersParams) => {
 export const adminListAllUsers = async (
   params: AdminListAllUsersParams,
   options?: RequestInit,
-): Promise<PagedModelAdminUserWithPlayerDto> => {
-  return orvalServerMutator<PagedModelAdminUserWithPlayerDto>(
+): Promise<PagedModelAdminUserWithPlayerAndResumeDto> => {
+  return orvalServerMutator<PagedModelAdminUserWithPlayerAndResumeDto>(
     getAdminListAllUsersUrl(params),
     {
       ...options,
       method: "GET",
     },
   );
+};
+
+/**
+ * @summary Get a user's resume + a short-lived download link
+ */
+export const getAdminGetUserResumeUrl = (userUuid: string) => {
+  return `/api/v1/admin/user/${userUuid}/resume`;
+};
+
+export const adminGetUserResume = async (
+  userUuid: string,
+  options?: RequestInit,
+): Promise<ResumeDto> => {
+  return orvalServerMutator<ResumeDto>(getAdminGetUserResumeUrl(userUuid), {
+    ...options,
+    method: "GET",
+  });
 };
 
 /**
@@ -1030,6 +1032,7 @@ export const updateCurrentPlayer = async (
 };
 
 /**
+ * Internal competitions are only included for admin callers.
  * @summary Return all competitions
  */
 export const getGetAllCompetitionsUrl = () => {
@@ -1608,54 +1611,5 @@ export const download = async (
   return orvalServerMutator<Blob>(getDownloadUrl(uuid, params), {
     ...options,
     method: "GET",
-  });
-};
-
-/**
- * @summary Delete the authenticated player's avatar
- */
-export const getDeleteAvatarUrl = () => {
-  return `/api/v1/player/avatar`;
-};
-
-export const deleteAvatar = async (options?: RequestInit): Promise<void> => {
-  return orvalServerMutator<void>(getDeleteAvatarUrl(), {
-    ...options,
-    method: "DELETE",
-  });
-};
-
-/**
- * @summary Get the authenticated player's avatar + a short-lived download link
- */
-export const getGetAvatarUrl = () => {
-  return `/api/v1/player/avatar`;
-};
-
-export const getAvatar = async (options?: RequestInit): Promise<AvatarDto> => {
-  return orvalServerMutator<AvatarDto>(getGetAvatarUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
-/**
- * @summary Upload or replace the authenticated player's avatar (Max 5 MiB limit)
- */
-export const getUploadAvatarUrl = () => {
-  return `/api/v1/player/avatar`;
-};
-
-export const uploadAvatar = async (
-  uploadAvatarBody: UploadAvatarBody,
-  options?: RequestInit,
-): Promise<void> => {
-  const formData = new FormData();
-  formData.append(`file`, uploadAvatarBody.file);
-
-  return orvalServerMutator<void>(getUploadAvatarUrl(), {
-    ...options,
-    method: "POST",
-    body: formData,
   });
 };

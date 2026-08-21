@@ -19,6 +19,7 @@ export interface AdminLadderDto {
   glickoTau?: number;
   id?: number;
   ladder?: string;
+  maxQueuedPerTeam?: number;
   scheduledMatchmakingCron?: string;
   scheduledMatchmakingEnabled?: boolean;
 }

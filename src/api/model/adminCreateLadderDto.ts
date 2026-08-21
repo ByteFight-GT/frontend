@@ -18,4 +18,5 @@ export interface AdminCreateLadderDto {
   glickoTau?: number;
   /** @minLength 1 */
   ladder: string;
+  maxQueuedPerTeam?: number;
 }

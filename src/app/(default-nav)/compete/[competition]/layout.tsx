@@ -1,4 +1,4 @@
-import { GenericPage } from "@/components";
+import { Badge, GenericPage } from "@/components";
 import { CompeteWindow } from "./components/CompeteWindow";
 import { CompetitionProvider } from "./components/CompetitionProvider";
 import { getCompetitionBySlug, getAllCompetitions } from "@/api/bytefight";
@@ -26,6 +26,7 @@ function buildFallbackCompetition(slug: string): CompetitionDto | null {
     name: fallbackName,
     description: "Competition info temporarily unavailable.",
     active: true,
+    internal: false,
     allowCreateTeam: false,
     allowCreateUserMatch: false,
     allowEditTeamName: false,
@@ -97,7 +98,16 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
   return (
     <GenericPage
       variant="wide"
-      titleEle={competitionData.name}
+      titleEle={
+        competitionData.internal ? (
+          <span className="inline-flex flex-wrap items-center gap-3">
+            {competitionData.name}
+            <Badge variant="secondary">Internal</Badge>
+          </span>
+        ) : (
+          competitionData.name
+        )
+      }
     >
       <CompetitionProvider competition={competitionData}>
         <CompeteWindow
