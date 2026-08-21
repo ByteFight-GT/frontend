@@ -1,4 +1,4 @@
-import { adminRescheduleMatches } from '@/api/bytefight';
+import { adminScheduleMatches } from '@/api/bytefight';
 import { GameMatchDto } from '@/api/model';
 import { Button } from '@mui/material';
 import Chip from '@mui/material/Chip';
@@ -27,7 +27,8 @@ export const BulkRequeueButton = () => {
     const unselectAll = useUnselectAll(resource);
 
     const handleClick = async () => {
-        adminRescheduleMatches(selectedIds).then(() => {
+        // react-admin hands back Identifier[] (string | number); the endpoint takes string[].
+        adminScheduleMatches(selectedIds.map(String)).then(() => {
             notify(`Rescheduled ${selectedIds.length} matches`, { type: 'success' });
             unselectAll();
             refresh();
