@@ -1,9 +1,11 @@
 'use client';
 
+import React from 'react';
+import { ArrowLeftIcon, RefreshCwIcon } from 'lucide-react';
+
 import { ErrorBlock } from '@/components';
 import { Button } from '@/components';
-import { ArrowLeftIcon, RefreshCwIcon } from 'lucide-react';
-import React from 'react';
+
 
 interface ErrorProps {
   error: Error & { digest?: string };

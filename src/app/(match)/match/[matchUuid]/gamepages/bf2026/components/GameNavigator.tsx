@@ -1,14 +1,16 @@
 "use client";
 
 import React from 'react'
-import './GameNavigator.css';
+import styles from './GameNavigator.module.css';
 
-import { Button, ButtonGroup } from '@/components';
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from 'lucide-react';
 import { Range } from 'react-range';
 
-import { useVisualizer } from '@/gamerenderer-cs3600/useVisualizer';
-import { GameResult } from '@/gamerenderer-cs3600/types';
+import { Button, ButtonGroup } from '@/components';
+
+import { useVisualizer } from '@/gamerenderer/competitions/bf2026';
+import { MatchResultState } from './sidepanel/ResultBar';
+
 
 const speeds = [
 	{ label: "1x", value: 1 },
@@ -19,7 +21,13 @@ const speeds = [
 ];
 
 type GameNavigatorProps = {
-	setMatchResult: React.Dispatch<React.SetStateAction<GameResult | null>>;
+	setMatchResult: React.Dispatch<React.SetStateAction<MatchResultState>>;
+};
+
+const resolveMatchResult = (result: string): Exclude<MatchResultState, null> => {
+	if (result === 'PLAYER_1') return 'blue';
+	if (result === 'PLAYER_2') return 'green';
+	return 'draw';
 };
 
 export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
@@ -35,24 +43,18 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 
 	// state to show, received from visualizer subscription
 	const [maxGameFrame, setMaxGameFrame] = React.useState(0);
-	const [currFrameIdx, setCurrFrameIdx] = React.useState<number>(0);
+	const [renderedGameFrame, setRenderedGameFrameState] = React.useState<number>(0);
 
 	const controlsDisabled = maxGameFrame <= 0;
 
 	// get live updates from game managers
 	React.useEffect(() => {
 		return subscribeToGameOrFrameChanges(
-			(entirePGN, currGameFrame, currFrameIdx) => {
-				if (!entirePGN || !currGameFrame) return;
-
-				setMaxGameFrame(entirePGN.a_pos.length - 1);
-				setCurrFrameIdx(currFrameIdx);
-				const isAtEndOfGame = currFrameIdx === entirePGN.a_pos.length - 1;
-				setMatchResult(prev => {
-					if (prev !== null) return prev; // keep it if already revealed
-					if (isAtEndOfGame) return entirePGN.result; // surprise!!!!
-					else return null; // still hidden cuz game not over
-				});
+			(entirePGN, currentFrame) => {
+				setMaxGameFrame(entirePGN.turn_count);
+				setRenderedGameFrameState(currentFrame);
+				const isAtEndOfGame = currentFrame === entirePGN.turn_count;
+				setMatchResult(isAtEndOfGame ? resolveMatchResult(entirePGN.result) : null);
 			}
 		);
 	}, [setMatchResult, subscribeToGameOrFrameChanges]);
@@ -62,7 +64,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 	const RenderSliderTrack = React.useCallback(({ props, children }) => {
 		const {key, ...rest} = props;
 		return (
-			<div key={key} {...rest} className={`gamenav-slider-track ${controlsDisabled? "disabled" : ""}`}>
+			<div key={key} {...rest} className={`${styles['gamenav-slider-track']} ${controlsDisabled? styles['disabled'] : ""}`}>
 				{children}
 			</div>
 		);
@@ -72,7 +74,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 		if (controlsDisabled) return null; // hide the thumb if controls are disabled
 		const {key, ...rest} = props;
 		return (
-			<div key={key} {...rest} className="gamenav-slider-thumb" />
+			<div key={key} {...rest} className={styles['gamenav-slider-thumb']} />
 		);
 	}, [controlsDisabled]);
 	
@@ -106,11 +108,11 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 
 
 	return (
-		<div className="gamenav-container">
+		<div className={styles["gamenav-container"]}>
 			<div className='flex gap-2 items-center gamenav-area-1'>
 				<div className='flex justify-center text-secondary-foreground'>
 					<span className='w-[4ch] text-right tabular-nums text-foreground font-bold'>
-						{controlsDisabled? "-" : currFrameIdx}
+						{controlsDisabled? "-" : renderedGameFrame}
 					</span>
 					/
 					<span className='w-[4ch] text-left tabular-nums'>
@@ -141,13 +143,13 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 				</ButtonGroup>
 			</div>
 
-			<div className="gamenav-area-2">
+			<div className={styles["gamenav-area-2"]}>
 				<Range
 				disabled={controlsDisabled}
 				min={0}
 				max={controlsDisabled? 1 : maxGameFrame} // 1 if disabled just so rendering doesnt break. Shouldnt be usable anyway
 				step={1}
-				values={controlsDisabled? [0] : [Math.min(currFrameIdx, maxGameFrame)]}
+				values={controlsDisabled? [0] : [Math.min(renderedGameFrame, maxGameFrame)]}
 				onChange={(values) => {
 					// blur this element to prevent keybinds from doublecounting (see GameWindow)
 					if (document.activeElement instanceof HTMLElement) {
@@ -160,7 +162,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 				renderThumb={RenderSliderThumb} />
 			</div>
 
-			<ButtonGroup className='gamenav-area-3'>
+			<ButtonGroup className={styles["gamenav-area-3"]}>
 				<Button 
 				disabled={controlsDisabled}
 				variant={autoAdvance? "default": "secondary"}

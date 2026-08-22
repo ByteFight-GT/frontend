@@ -7,26 +7,27 @@ import { CommentaryPanel } from './sidepanel/ErrorLogPanel';
 import { GameResultPanel } from './sidepanel/ResultBar';
 import { GameWindow } from './GameWindow';
 import { TopSection } from './TopSection';
-import { useVisualizer } from '@/gamerenderer-cs3600/useVisualizer';
+import { useVisualizer } from '@/gamerenderer/competitions/cs3600_sp2026';
 import { GameMatchDto, LeaderboardDto } from '@/api/model';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { GamePGN, GameResult } from '@/gamerenderer-cs3600/types';
+import { GamePGN, GameResult } from '@/gamerenderer/competitions/cs3600_sp2026';
 
-export type MatchPageMainProps = {
-  /** CS3600 GamePGN, or bf2026 match JSON when competition uses that renderer */
-  gamePGN: GamePGN | Record<string, unknown>;
+import styles from '../styles.module.css';
+
+export type MatchPageContentProps = {
+  gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
   pgnDownloadUrl: string;
   teamAStats?: LeaderboardDto;
   teamBStats?: LeaderboardDto;
 };
 
-export const MatchPageMain = (props: MatchPageMainProps) => {
+export const MatchPageContent = (props: MatchPageContentProps) => {
 
   const { setVisualizerState } = useVisualizer();
 
   React.useEffect(() => {
-    setVisualizerState(props.gamePGN as GamePGN);
+    setVisualizerState(props.gamePGN);
   }, [props.gamePGN, setVisualizerState]);
 
   const isMobile = useIsMobile(768); // 768 = tailwind sm
@@ -34,16 +35,16 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
 
   const mainBgClass = 
   matchResult === GameResult.TEAM_A_WIN? 
-    'MatchPageMain-bg-a'
+    'MatchPageContent-bg-a'
   :matchResult === GameResult.TEAM_B_WIN?
-    'MatchPageMain-bg-b'
+    'MatchPageContent-bg-b'
   : 
-    'MatchPageMain-bg-neutral';
+    'MatchPageContent-bg-neutral';
 
   return (
-    <div className={`MatchPageMain ${mainBgClass}`}>
+    <div className={`${styles.MatchPageContent} ${styles[mainBgClass]}`}>
       {isMobile?
-        <div className='MatchPageMobile'>
+        <div className={styles.MatchPageMobile}>
           <TopSection 
           matchMetadata={props.matchMetadata} 
           teamAStats={props.teamAStats} 
@@ -59,8 +60,8 @@ export const MatchPageMain = (props: MatchPageMainProps) => {
           <CommentaryPanel gamePGN={props.gamePGN} />
         </div>
       :
-        <div className='MatchPageDesktop'>
-          <VerticalFadeScroll fadeSize={64} className='MatchSideColumnScroller'>
+        <div className={styles.MatchPageDesktop}>
+          <VerticalFadeScroll fadeSize={64} className={styles.MatchSideColumnScroller}>
             <TopSection 
             matchMetadata={props.matchMetadata} 
             teamAStats={props.teamAStats} 
