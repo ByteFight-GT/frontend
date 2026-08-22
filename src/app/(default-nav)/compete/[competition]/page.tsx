@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import ReactMarkdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
 import { getCompetitionBySlug } from "@/api/bytefight";
 
 const DEFAULT_COMPETITION_DESCRIPTION =
@@ -41,6 +42,8 @@ async function loadRulesMarkdown(competition: string): Promise<string | null> {
     path.join(SOURCE_RULES_DIRECTORY, fileName),
   ];
 
+  let sawUnexpectedError = false;
+
   for (const rulesPath of rulesPathCandidates) {
     try {
       const rulesMarkdown = await readFile(rulesPath, "utf8");
@@ -55,6 +58,7 @@ async function loadRulesMarkdown(competition: string): Promise<string | null> {
     } catch (error) {
       const err = error as NodeJS.ErrnoException;
       if (err.code !== "ENOENT") {
+        sawUnexpectedError = true;
         console.error(
           `[compete-overview] unexpected error while loading rules markdown for slug ${competition} at ${rulesPath}`,
           error,
@@ -63,11 +67,14 @@ async function loadRulesMarkdown(competition: string): Promise<string | null> {
     }
   }
 
-  console.error(
-    `[compete-overview] failed to load rules markdown for slug ${competition}. Tried: ${rulesPathCandidates.join(
-      ", ",
-    )}`,
-  );
+  if (sawUnexpectedError) {
+    console.error(
+      `[compete-overview] failed to load rules markdown for slug ${competition}. Tried: ${rulesPathCandidates.join(
+        ", ",
+      )}`,
+    );
+  }
+
   return null;
 }
 
@@ -108,12 +115,11 @@ export default async function CompeteOverview({ params }: CompeteOverviewProps) 
 
     return (
       <section className="space-y-3">
-        <h1 className="text-3xl font-bold tracking-tight">
-          {competitionSummary.name}
-        </h1>
-        <p className="text-muted-foreground whitespace-pre-line">
-          {competitionSummary.description}
-        </p>
+        <article className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-strong:font-semibold">
+          <ReactMarkdown remarkPlugins={[remarkBreaks]}>
+            {competitionSummary.description}
+          </ReactMarkdown>
+        </article>
       </section>
     );
   }
