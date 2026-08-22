@@ -129,13 +129,18 @@ export default async function CompeteOverview({ params }: CompeteOverviewProps) 
       <article className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-strong:font-semibold">
         <ReactMarkdown
           components={{
-            img: ({ alt, src, ...props }) => (
-              <img
-                alt={alt ?? ""}
-                src={resolveMarkdownImageSrc(src, competition)}
-                {...props}
-              />
-            ),
+            img: ({ alt, src, ...props }) => {
+              // ReactMarkdown sends blob as a possible src type idk why. but its internal??
+              const resolvedSrc = resolveMarkdownImageSrc(src as string | undefined, competition);
+              if (!resolvedSrc) return null;
+              return (
+                <img
+                  alt={alt ?? ""}
+                  src={resolvedSrc}
+                  {...props}
+                />
+              );
+            },
           }}
         >
           {rulesMarkdown}
