@@ -6,6 +6,9 @@ import { useVisualizer } from '@/gamerenderer/competitions/cs3600_sp2026';
 import { GamePGN, GameFrame } from '@/gamerenderer/competitions/cs3600_sp2026';
 import { FilledBar, FilledBarDoubleSide } from '@/components';
 
+import styles from './sidepanel.module.css';
+
+
 const FALLBACK_MAX_TIME_PER_BOT = 240; // seconds, used if we cant get a max time from the PGN for some reason
 
 export const GameInfo = () => {
@@ -41,7 +44,7 @@ export const GameInfo = () => {
 		<div className='flex flex-col gap-4'>
 
 			<div className='flex flex-col items-center gap-2'>
-				<div className='game-info-row'>
+				<div className={styles['game-info-row']}>
 					<div>{currGameFrame?.aPoints ?? '-'}</div>
 					<Image unoptimized src="/sprites/territory.png" alt="territory" width={64} height={64} />
 					<div>{currGameFrame?.bPoints ?? '-'}</div>
@@ -58,7 +61,7 @@ export const GameInfo = () => {
 			</div>
 
 			<div className='flex flex-col items-center'>
-				<div className='game-info-row'>
+				<div className={styles['game-info-row']}>
 					<div>
 						{currGameFrame?.aTimeLeft?.toFixed(2) ?? '-'}
 						<FilledBar

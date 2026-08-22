@@ -1,9 +1,12 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import { EloDisplay, RankDisplay } from '@/components';
 import { GameMatchDto, LeaderboardDto } from '@/api/model';
-import Image from 'next/image';
+
+import styles from '../styles.module.css';
+
 
 type TopSectionProps = {
   matchMetadata: GameMatchDto;
@@ -36,8 +39,8 @@ export const TopSection = (props: TopSectionProps) => {
   const BFontSize = getFontSize(props.matchMetadata.teamBName);
 
   return (
-    <div className='TopSectionBar'>
-      <div className='TopSectionTeam TopSectionTeamA truncate' style={{ fontSize: AFontSize }}>
+    <div className={styles.TopSectionBar}>
+      <div className={`${styles.TopSectionTeam} ${styles.TopSectionTeamA} truncate`} style={{ fontSize: AFontSize }}>
         <Image src="/3600/team_a_icon.svg" alt="Team A" width={16} height={16} />
         <h2 className='truncate'>
           {props.matchMetadata.teamAName}
@@ -48,7 +51,7 @@ export const TopSection = (props: TopSectionProps) => {
         </div>
       </div>
 
-      <div className='TopSectionTeam TopSectionTeamB truncate' style={{ fontSize: BFontSize }}>
+      <div className={`${styles.TopSectionTeam} ${styles.TopSectionTeamB} truncate`} style={{ fontSize: BFontSize }}>
         <Image src="/3600/team_b_icon.svg" alt="Team B" width={16} height={16} />
         <h2 className='truncate'>
           {props.matchMetadata.teamBName}

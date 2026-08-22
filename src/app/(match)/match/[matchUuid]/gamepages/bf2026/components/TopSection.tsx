@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { EloDisplay, RankDisplay } from '@/components';
 import { GameMatchDto, LeaderboardDto } from '@/api/model';
 
+import styles from '../styles.module.css';
+
 type TopSectionProps = {
   matchMetadata: GameMatchDto;
   teamAStats?: LeaderboardDto;
@@ -36,31 +38,31 @@ export const TopSection = (props: TopSectionProps) => {
   const greenFontSize = getFontSize(props.matchMetadata.teamBName);
 
   return (
-    <div className='TopSectionBar'>
-      <div className='TopSectionTeam TopSectionTeamBlue'>
+    <div className={styles.TopSectionBar}>
+      <div className={`${styles.TopSectionTeam} ${styles.TopSectionTeamBlue}`}>
         <Image 
         src="/blue_team_icon.svg"
         className="mr-4" 
         width={48} 
         height={48} 
         alt="^" />
-        <div className='TopSection-blue-team-name truncate'>
+        <div className={`${styles[ 'TopSection-blue-team-name' ]} truncate`}>
           <h2 className='truncate' style={{ fontSize: blueFontSize }}>
             {props.matchMetadata.teamAName}
           </h2>
-          <div className='TopSection-team-elo-rank'>
+          <div className={styles['TopSection-team-elo-rank']}>
             <EloDisplay value={props.teamAStats?.glicko ?? null} />
             <RankDisplay rank={props.teamAStats?.rank} />
           </div>
         </div>
       </div>
 
-      <div className='TopSectionTeam TopSectionTeamGreen'>
-        <div className='TopSection-green-team-name truncate'>
+      <div className={`${styles.TopSectionTeam} ${styles.TopSectionTeamGreen}`}>
+        <div className={`${styles['TopSection-green-team-name']} truncate`}>
           <h2 className='truncate' style={{ fontSize: greenFontSize }}>
             {props.matchMetadata.teamBName}
           </h2>
-          <div className='TopSection-team-elo-rank justify-end'>
+          <div className={`${styles['TopSection-team-elo-rank']} justify-end`}>
             <EloDisplay value={props.teamBStats?.glicko ?? null} />
             <RankDisplay rank={props.teamBStats?.rank} />
           </div>

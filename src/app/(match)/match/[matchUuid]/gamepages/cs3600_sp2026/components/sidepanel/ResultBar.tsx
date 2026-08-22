@@ -7,6 +7,9 @@ import { word } from '@/app/util/util';
 import { Button } from '@/components';
 import { GamePGN, GameResult } from '@/gamerenderer/competitions/cs3600_sp2026';
 
+import styles from './sidepanel.module.css';
+
+
 type GameResultPanelProps = {
   gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
@@ -27,7 +30,7 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
     'Draw';
 
   return (
-    <div className='SidePanel-card'>
+    <div className={styles["SidePanel-card"]}>
       <div>
         <div className='flex items-center justify-center gap-2 mb-2'>
           <p className='text-center text-muted-foreground'>GAME RESULT</p>

@@ -12,6 +12,8 @@ import { GameMatchDto, LeaderboardDto } from '@/api/model';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { GamePGN, GameResult } from '@/gamerenderer/competitions/cs3600_sp2026';
 
+import styles from '../styles.module.css';
+
 export type MatchPageContentProps = {
   gamePGN: GamePGN;
   matchMetadata: GameMatchDto;
@@ -40,9 +42,9 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
     'MatchPageContent-bg-neutral';
 
   return (
-    <div className={`MatchPageContent ${mainBgClass}`}>
+    <div className={`${styles.MatchPageContent} ${styles[mainBgClass]}`}>
       {isMobile?
-        <div className='MatchPageMobile'>
+        <div className={styles.MatchPageMobile}>
           <TopSection 
           matchMetadata={props.matchMetadata} 
           teamAStats={props.teamAStats} 
@@ -58,8 +60,8 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
           <CommentaryPanel gamePGN={props.gamePGN} />
         </div>
       :
-        <div className='MatchPageDesktop'>
-          <VerticalFadeScroll fadeSize={64} className='MatchSideColumnScroller'>
+        <div className={styles.MatchPageDesktop}>
+          <VerticalFadeScroll fadeSize={64} className={styles.MatchSideColumnScroller}>
             <TopSection 
             matchMetadata={props.matchMetadata} 
             teamAStats={props.teamAStats} 

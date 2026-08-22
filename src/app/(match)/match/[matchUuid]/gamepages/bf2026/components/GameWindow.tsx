@@ -9,9 +9,11 @@ type GameWindowProps = {
   setMatchResult: React.Dispatch<React.SetStateAction<MatchResultState>>;
 };
 
+import styles from '../styles.module.css';
+
 export const GameWindow = ({ setMatchResult }: GameWindowProps) => {
 	return (
-		<div className='GameWindow'>
+		<div className={styles.GameWindow}>
 			<GameRenderer 
       transformComponentProps={{
         wrapperStyle: {

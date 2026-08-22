@@ -1,8 +1,12 @@
 "use client";
 
 import React from 'react';
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components';
 import { GamePGN } from '@/gamerenderer/competitions/cs3600_sp2026';
+
+import styles from './sidepanel.module.css';
+
 
 type CommentaryPanelProps = {
   gamePGN: GamePGN;
@@ -14,7 +18,7 @@ export const CommentaryPanel = (props: CommentaryPanelProps) => {
   const commentaryB = props.gamePGN.errlog_b.trim();
 
   return (
-    <div className='SidePanel-card'>
+    <div className={styles["SidePanel-card"]}>
       <p className='text-center text-muted-foreground mb-2'>COMMENTARY</p>
 
       <Tabs defaultValue='a' className='w-full border border-border rounded'>
@@ -25,7 +29,7 @@ export const CommentaryPanel = (props: CommentaryPanelProps) => {
 
         <TabsContent value='a'>
           {commentaryA.length > 0?
-            <pre className='commentary-pre'>
+            <pre className={styles["commentary-pre"]}>
               {commentaryA}
             </pre>
           :
@@ -35,7 +39,7 @@ export const CommentaryPanel = (props: CommentaryPanelProps) => {
 
         <TabsContent value='b'>
           {commentaryB.length > 0?
-            <pre className='commentary-pre'>
+            <pre className={styles["commentary-pre"]}>
               {commentaryB}
             </pre>
           :

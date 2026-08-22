@@ -8,6 +8,7 @@ import { FilledBarDoubleSide } from '@/components/FilledBar';
 
 import { GameInfoRow } from './GameInfoRow';
 import { PreviousActionCard } from './PreviousActionCard';
+import styles from './sidepanel.module.css';
 
 
 const FALLBACK_MAX_TIME_PER_BOT = 180; // seconds, used if we cant get a max time from the PGN for some reason
@@ -98,7 +99,7 @@ export const GameInfo = () => {
 		<div className='flex flex-col gap-4'>
 
 			<div className='flex flex-col items-center gap-1'>
-				<div className='game-info-row'>
+				<div className={styles['game-info-row']}>
 					<div>{renderedState?.p1_territory ?? '-'}</div>
 					<Image unoptimized src="/sprites/territory.png" alt="territory" width={64} height={64} />
 					<div>{renderedState?.p2_territory ?? '-'}</div>
@@ -117,7 +118,7 @@ export const GameInfo = () => {
 
 			{/* custom gameinforow since we need one FilledBarDoubleSide instad of two normal FilledBars */ }
 			<div className='flex flex-col items-center gap-1'>
-				<div className='game-info-row'>
+				<div className={styles['game-info-row']}>
 					<div>{renderedState?.p1_hills_controlled ?? '-'}</div>
 					<Image unoptimized src="/sprites/hills_controlled.png" alt="hills" width={64} height={64} />
 					<div>{renderedState?.p2_hills_controlled ?? '-'}</div>

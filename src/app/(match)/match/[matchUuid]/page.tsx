@@ -5,11 +5,10 @@ import { notFound } from 'next/navigation';
 import { GameMatchDto, LeaderboardDto } from '@/api/model';
 import { DEFAULT_COMPETITION_SLUG, DEFAULT_LADDER_SLUG } from '@/utils/competition';
 
-import './page.css';
-import './components/sidepanel/sidepanel.css';
 import ValidationDownloadPage from './validation-download';
 import { getMatchPage } from './gamepages/registry';
-import { MatchPageNav } from '../../MatchPageNav';
+import MatchPageNav from '../../MatchPageNav';
+
 
 type MatchPageProps = {
   params: Promise<{
@@ -107,7 +106,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
   }
 
   return (
-    <main className="flex flex-col flex-grow lg:h-screen lg:overflow-hidden">
+    <main className="flex flex-col flex-grow lg:h-screen lg:overflow-hidden font-mono">
       <div className="hidden lg:block">
         <MatchPageNav
         competitionSlug={matchMetadata.competitionSlug}

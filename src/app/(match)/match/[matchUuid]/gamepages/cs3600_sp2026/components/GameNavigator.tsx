@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react'
-import './GameNavigator.css';
+import styles from './GameNavigator.module.css';
 
 import { Button, ButtonGroup } from '@/components';
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from 'lucide-react';
@@ -62,7 +62,11 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 	const RenderSliderTrack = React.useCallback(({ props, children }) => {
 		const {key, ...rest} = props;
 		return (
-			<div key={key} {...rest} className={`gamenav-slider-track ${controlsDisabled? "disabled" : ""}`}>
+			<div
+				key={key}
+				{...rest}
+				className={`${styles['gamenav-slider-track']} ${controlsDisabled ? styles.disabled : ''}`}
+			>
 				{children}
 			</div>
 		);
@@ -72,7 +76,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 		if (controlsDisabled) return null; // hide the thumb if controls are disabled
 		const {key, ...rest} = props;
 		return (
-			<div key={key} {...rest} className="gamenav-slider-thumb" />
+			<div key={key} {...rest} className={styles['gamenav-slider-thumb']} />
 		);
 	}, [controlsDisabled]);
 	
@@ -106,8 +110,8 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 
 
 	return (
-		<div className="gamenav-container">
-			<div className='flex gap-2 items-center gamenav-area-1'>
+		<div className={styles['gamenav-container']}>
+			<div className={`flex gap-2 items-center ${styles['gamenav-area-1']}`}>
 				<div className='flex justify-center text-secondary-foreground'>
 					<span className='w-[4ch] text-right tabular-nums text-foreground font-bold'>
 						{controlsDisabled? "-" : currFrameIdx}
@@ -141,7 +145,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 				</ButtonGroup>
 			</div>
 
-			<div className="gamenav-area-2">
+			<div className={styles['gamenav-area-2']}>
 				<Range
 				disabled={controlsDisabled}
 				min={0}
@@ -160,7 +164,7 @@ export const GameNavigator = ({ setMatchResult }: GameNavigatorProps) => {
 				renderThumb={RenderSliderThumb} />
 			</div>
 
-			<ButtonGroup className='gamenav-area-3'>
+			<ButtonGroup className={styles['gamenav-area-3']}>
 				<Button 
 				disabled={controlsDisabled}
 				variant={autoAdvance? "default": "secondary"}

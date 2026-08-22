@@ -8,6 +8,8 @@ import { word } from '@/app/util/util';
 import { Button } from '@/components';
 import { GamePGN } from '@/gamerenderer/competitions/bf2026';
 
+import styles from './sidepanel.module.css';
+
 
 export type MatchResultState = 'blue' | 'green' | 'draw' | null;
 
@@ -36,7 +38,7 @@ export const GameResultPanel = (props: GameResultPanelProps) => {
     'Draw';
 
   return (
-    <div className='SidePanel-card'>
+    <div className={styles['SidePanel-card']}>
       <div>
         <div className='flex items-center justify-center gap-2 mb-2'>
           <p className='text-center text-muted-foreground'>GAME RESULT</p>

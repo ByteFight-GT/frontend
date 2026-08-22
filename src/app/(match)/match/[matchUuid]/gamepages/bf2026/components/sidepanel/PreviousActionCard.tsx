@@ -4,6 +4,8 @@ import React from 'react';
 
 import type { Dir_t, GameTurn } from '@/gamerenderer/competitions/bf2026';
 
+import styles from './sidepanel.module.css';
+
 
 const DIRECTION_TO_ARROW: Record<Dir_t, string> = {
   "UP": "△",
@@ -21,7 +23,7 @@ export const PreviousActionCard = (props: PreviousActionCardProps) => {
 
   if (props.actions === "NONE") {
     return (
-      <div className='SidePanel-card'>
+      <div className={styles['SidePanel-card']}>
         <p className='text-center text-muted-foreground'>Game not started yet</p>
       </div>
     );
@@ -54,7 +56,7 @@ export const PreviousActionCard = (props: PreviousActionCardProps) => {
     : "-";
 
   return (
-    <div className='SidePanel-card' style={{borderColor: accentColor}}>
+    <div className={styles['SidePanel-card']} style={{borderColor: accentColor}}>
       <p className='text-center text-muted-foreground'>LATEST TURN</p>        
 
       <div className='grid grid-cols-3 items-center'>

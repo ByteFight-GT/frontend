@@ -2,15 +2,19 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { Button } from '@/components';
 import {
   ChartNoAxesCombinedIcon,
   HomeIcon,
   TrophyIcon,
   FileIcon,
 } from 'lucide-react';
-import { Button } from '@/components';
 import Image from 'next/image';
+
 import { DEFAULT_COMPETITION_SLUG } from '@/utils/competition';
+
+import styles from './MatchPageNav.module.css';
+
 
 type MatchPageNavLink = {
   href: string;
@@ -37,7 +41,7 @@ export default async function MatchPageNav({ competitionSlug, teamAUuid, teamBUu
   ];
 
   return (
-    <nav className="MatchPageNav-container">
+    <nav className={styles.container}>
 
       <div className='w-full flex items-center gap-2'>
         <Image src="/logo.png" alt="ByteFight Logo" width={32} height={32} className='mr-2' />

@@ -4,6 +4,8 @@ import React from 'react';
 
 import { FilledBar } from '@/components';
 
+import styles from './sidepanel.module.css';
+
 type GameInfoRowProps = {
   icon: React.ReactNode;
   label: string;
@@ -16,7 +18,7 @@ type GameInfoRowProps = {
 export const GameInfoRow = (props: GameInfoRowProps) => {
   return (
     <div className='flex flex-col items-center'>
-      <div className='game-info-row'>
+      <div className={styles['game-info-row']}>
         <div>
           {props.blueVal}
           {props.blueFillProportion !== undefined && (
