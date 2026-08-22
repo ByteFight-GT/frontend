@@ -101,8 +101,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
 
   const MatchPageComponent = getMatchPage(matchMetadata.competitionSlug);
   if (!MatchPageComponent) {
-    console.error(`No registered match page for competition slug: ${matchMetadata.competitionSlug}!!!`);
-    notFound();
+    throw new Error(`No renderer is available for competition ${matchMetadata.competitionSlug} yet!`);
   }
 
   return (
