@@ -1,4 +1,4 @@
-"use client";
+"use server";
 
 import React from 'react';
 import Link from 'next/link';
@@ -24,7 +24,7 @@ type MatchPageNavProps = {
   teamBUuid: string;
 };
 
-export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPageNavProps) => {
+export default async function MatchPageNav({ competitionSlug, teamAUuid, teamBUuid }: MatchPageNavProps) {
   const resolvedCompetitionSlug = competitionSlug || DEFAULT_COMPETITION_SLUG;
   const teamALink = `/compete/${resolvedCompetitionSlug}/team/${teamAUuid}`;
   const teamBLink = `/compete/${resolvedCompetitionSlug}/team/${teamBUuid}`;
@@ -49,39 +49,27 @@ export const MatchPageNav = ({ competitionSlug, teamAUuid, teamBUuid }: MatchPag
 
       <div className='flex items-center'>
         {MATCH_SIDE_NAV_LINKS.map(({ href, label, icon }) => 
-          <Link
-          key={href}
-          href={href}
-          aria-label={label}
-          title={label}>
-            <Button className='relative' variant="ghost" size="icon">
+          <Button key={href} asChild className='relative' variant="ghost" size="icon">
+            <Link href={href} aria-label={label} title={label}>
               {icon}
               <span className="sr-only">{label}</span>
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         )}
 
-        <Link
-        href={teamALink}
-        target="_blank"
-        aria-label="View team A"
-        title="View team A">
-          <Button className='relative' variant="ghost" size="icon">
+        <Button asChild className='relative' variant="ghost" size="icon">
+          <Link href={teamALink} target="_blank" aria-label="View team A" title="View team A">
             <Image src="/3600/team_a_icon.svg" alt="Team A" width={16} height={16} />
             <span className="sr-only">Team A</span>
-          </Button>
-        </Link>
+          </Link>
+        </Button>
 
-        <Link
-        href={teamBLink}
-        target="_blank"
-        aria-label="View team B"
-        title="View team B">
-          <Button className='relative' variant="ghost" size="icon">
+        <Button asChild className='relative' variant="ghost" size="icon">
+          <Link href={teamBLink} target="_blank" aria-label="View team B" title="View team B">
             <Image src="/3600/team_b_icon.svg" alt="Team B" width={16} height={16} />
             <span className="sr-only">Team B</span>
-          </Button>
-        </Link>
+          </Link>
+        </Button>
 
       </div>
     </nav>

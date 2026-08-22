@@ -2,14 +2,14 @@ import React from 'react';
 import { getGameMatchByUuid, getLadderLeaderboardByCompetition, getPublicGameMatchFile } from '@/api/bytefight';
 import { ApiError } from '@/app/types/api-error';
 import { notFound } from 'next/navigation';
-import { MatchPageWrapper } from './components/MatchPageWrapper';
-import { GameMatchDto, LeaderboardDto, LeaderboardDtoType } from '@/api/model';
-import { GamePGN } from '@/gamerenderer-cs3600/types';
+import { GameMatchDto, LeaderboardDto } from '@/api/model';
 import { DEFAULT_COMPETITION_SLUG, DEFAULT_LADDER_SLUG } from '@/utils/competition';
 
 import './page.css';
 import './components/sidepanel/sidepanel.css';
 import ValidationDownloadPage from './validation-download';
+import { getMatchPage } from './gamepages/registry';
+import { MatchPageNav } from '../../MatchPageNav';
 
 type MatchPageProps = {
   params: Promise<{
@@ -19,19 +19,9 @@ type MatchPageProps = {
 
 const RANKED_LADDER = DEFAULT_LADDER_SLUG;
 
-const USE_TEST_DATA = false;
-
 export default async function MatchPage({ params }: MatchPageProps) {
   const { matchUuid } = await params;
 
-
-  if (USE_TEST_DATA) {
-    return (
-      <MatchPageWrapper {...(await TEMP_getData())} />
-    );
-  }
-
-  
   // fetching match data
   let pgnDownloadUrl: string;
   try {
@@ -51,7 +41,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
     }
   }
 
-  let gamePGN: GamePGN | Record<string, unknown>;
+  let gamePGN: Record<string, unknown>;
   try {
     const pgnResponse = await fetch(pgnDownloadUrl);
     if (!pgnResponse.ok) {
@@ -110,49 +100,29 @@ export default async function MatchPage({ params }: MatchPageProps) {
   const teamAStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamAUuid);
   const teamBStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamBUuid);
 
+  const MatchPageComponent = getMatchPage(matchMetadata.competitionSlug);
+  if (!MatchPageComponent) {
+    console.error(`No registered match page for competition slug: ${matchMetadata.competitionSlug}!!!`);
+    notFound();
+  }
+
   return (
-    <MatchPageWrapper
-    gamePGN={gamePGN}
-    matchMetadata={matchMetadata}
-    pgnDownloadUrl={pgnDownloadUrl}
-    teamAStats={teamAStats}
-    teamBStats={teamBStats} />
+    <main className="flex flex-col flex-grow lg:h-screen lg:overflow-hidden">
+      <div className="hidden lg:block">
+        <MatchPageNav
+        competitionSlug={matchMetadata.competitionSlug}
+        teamAUuid={matchMetadata.teamAUuid}
+        teamBUuid={matchMetadata.teamBUuid} />
+      </div>
+
+      <div className="flex-grow min-h-0 flex-1">
+        <MatchPageComponent
+        gamePGN={gamePGN}
+        matchMetadata={matchMetadata}
+        pgnDownloadUrl={pgnDownloadUrl}
+        teamAStats={teamAStats}
+        teamBStats={teamBStats} />
+      </div>
+    </main>
   );
-}
-
-
-// just for local testing!
-async function TEMP_getData(): Promise<{
-  gamePGN: GamePGN;
-  matchMetadata: GameMatchDto;
-  pgnDownloadUrl: string;
-  teamAStats: LeaderboardDto;
-  teamBStats: LeaderboardDto;
-}> {
-  const gamePGN = (await import("./TEMP_GAMEPGN.json")).default as unknown as GamePGN;
-  const matchMetadata = (await import("./TEMP_MATCHMETADATA.json")).default as unknown as GameMatchDto;
-  const teamAStats: LeaderboardDto = {
-    glicko: 1500,
-    rank: 23,
-    teamName: "Team A",
-    teamQuote: "Team A Quote",
-    teamUuid: "team-a-uuid",
-    type: "regular" as LeaderboardDtoType,
-  }
-  const teamBStats: LeaderboardDto = {
-    glicko: 1400,
-    rank: 42,
-    teamName: "Team B",
-    teamQuote: "Team B Quote",
-    teamUuid: "team-b-uuid",
-    type: "regular" as LeaderboardDtoType,
-  };
-
-  return {
-    gamePGN,
-    matchMetadata,
-    pgnDownloadUrl: `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(gamePGN, null, 2))}`,
-    teamAStats,
-    teamBStats,
-  }
 }
