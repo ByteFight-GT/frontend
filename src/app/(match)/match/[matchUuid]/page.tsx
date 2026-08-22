@@ -5,9 +5,9 @@ import { notFound } from 'next/navigation';
 import { GameMatchDto, LeaderboardDto } from '@/api/model';
 import { DEFAULT_COMPETITION_SLUG, DEFAULT_LADDER_SLUG } from '@/utils/competition';
 
-import ValidationDownloadPage from './validation-download';
+import MatchPageNav from './MatchPageNav';
+import { ValidationDownloadPage } from './ValidationDownload';
 import { getMatchPage } from './gamepages/registry';
-import MatchPageNav from '../../MatchPageNav';
 
 
 type MatchPageProps = {
