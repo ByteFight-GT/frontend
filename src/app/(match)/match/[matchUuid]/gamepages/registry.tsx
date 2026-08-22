@@ -1,6 +1,6 @@
 import { MatchPage as MatchPage__bf2026 } from './bf2026/MatchPage';
 import { MatchPage as MatchPage__cs3600_sp2026 } from './cs3600_sp2026/MatchPage';
-import { MatchPage as MatchPage__cs6601_fa2026 } from './cs6601_fa2026/MatchPage';
+//import { MatchPage as MatchPage__cs6601_fa2026 } from './cs6601_fa2026/MatchPage';
 
 /** 
  * REGISTER MATCH PAGES PER COMPETITION HERE!!!!!!!!
@@ -30,7 +30,7 @@ import { MatchPage as MatchPage__cs6601_fa2026 } from './cs6601_fa2026/MatchPage
 const GAME_REGISTRY = {
 	bf2026: MatchPage__bf2026,
 	cs3600_sp2026: MatchPage__cs3600_sp2026,
-	cs6601_fa2026: MatchPage__cs6601_fa2026,
+	//cs6601_fa2026: MatchPage__cs6601_fa2026,
 };
 
 /** 
@@ -38,6 +38,6 @@ const GAME_REGISTRY = {
  * If null, there isnt a registered page for that game yet,
  * so redirect to notfound (or handle some other way)
 */
-export function getMatchPage(slug: string): React.FC | null {
+export function getMatchPage(slug: string) {
 	return GAME_REGISTRY[slug] ?? null;
 }
