@@ -3,10 +3,9 @@
 import React from 'react'
 import Link from "next/link"
 import { signup } from "../actions"
-import { SubmitButton } from "@/components";
+import { SubmitButton, TurnstileWidget } from "@/components";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
-import { EmailSentToSpamNoticeCard } from '../components';
 import { Input } from '@/components';
 
 interface SignUpFrameProps {
@@ -17,9 +16,12 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
   const router = useRouter();
 
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
+  const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
 
   const handleSignup = async (formData: FormData) => {
     setFieldErrors({});
+
+    if (turnstileToken) formData.set("turnstileToken", turnstileToken);
 
     const result: any = await signup(formData);
 
@@ -67,7 +69,10 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
             </div>
 
             <div className="space-y-2">
-              <Input label="GT Email" id="email" name="email" aria-invalid={!!fieldErrors.email} required />
+              <Input label="Email" id="email" name="email" aria-describedby="email-hint" aria-invalid={!!fieldErrors.email} required />
+              <p id="email-hint" className="text-sm text-muted-foreground">
+                If you have a school email address, please use it to register.
+              </p>
               {fieldErrors.email && (
                 <p className="text-sm text-destructive">{fieldErrors.email}</p>
               )}
@@ -81,7 +86,19 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
             </div>
           </div>
 
-          <SubmitButton formAction={handleSignup} pendingText="Signing up...">
+          <TurnstileWidget
+            action="signup"
+            className="min-h-[65px]"
+            onVerify={(token) => setTurnstileToken(token)}
+            onExpire={() => setTurnstileToken(null)}
+            onError={() => setTurnstileToken(null)}
+          />
+
+          <SubmitButton
+            formAction={handleSignup}
+            pendingText="Signing up..."
+            disabled={!turnstileToken}
+          >
             Sign up
           </SubmitButton>
 
@@ -91,7 +108,6 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
             </div>
           )}
         </form>
-        <EmailSentToSpamNoticeCard />
       </div>
     </div>
   )
