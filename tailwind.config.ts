@@ -6,11 +6,9 @@ export default {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/gamerenderer-cs3600/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/gamerenderer-bf2026/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/gamerenderer/**/*.{js,ts,jsx,tsx,mdx}",
     "!./src/app/**/node_modules/**",
-    "!./src/gamerenderer-cs3600/node_modules/**",
-    "!./src/gamerenderer-bf2026/node_modules/**",
+    "!./src/gamerenderer/node_modules/**",
   ],
   theme: {
     extend: {

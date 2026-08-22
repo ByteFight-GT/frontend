@@ -15,13 +15,13 @@ const fadeUpContainer = {
 const fadeUpVariants = {
 	hidden: { opacity: 0, y: 20 },
 	visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
+} as const;
 
 const heroTextVariants = {
 	enter: { opacity: 0, y: 10 },
 	center: { opacity: 1, y: 0 },
 	exit: { opacity: 0, y: 5 },
-};
+} as const;
 
 const HERO_PHRASE_SWITCH_INTERVAL = 3000; // in ms
 

@@ -1,4 +1,5 @@
 export * from "./Accordion";
+export * from "./Alert";
 export * from "./AlertDialog";
 export * from "./ArrowNav";
 export * from "./Badge";

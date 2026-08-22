@@ -1,41 +1,35 @@
 'use client';
 
-import { downloadStringData } from '@/app/util/util';
-import { Button } from '@/components';
-import { ArrowLeftIcon, DownloadIcon } from 'lucide-react';
 import React from 'react';
+import { ArrowLeftIcon, DownloadIcon } from 'lucide-react';
 
-/** im PRETTY sure this is what it looks like */
-type ValidationJsonType = {
-  type: string,
-  game_match_uuid: string,
-  submission_a_uuid: string,
-  status: string,
-  is_valid: boolean,
-  error: string,
-}
+import { Button } from '@/components';
+import { downloadStringData } from '@/app/util/util';
 
-interface ValidationDownloadPageProps {
+import { ValidationJsonType } from './types';
+
+
+type ValidationDownloadPageProps = {
   data: ValidationJsonType,
 }
 
-export default function ValidationDownloadPage({ data }: ValidationDownloadPageProps) {
+export function ValidationDownloadPage(props: ValidationDownloadPageProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       <h1 className='text-xl font-bold'>Validation</h1>
       <p className="text-muted-foreground text-center">
-        Submission UUID: <span className="text-foreground">{data.submission_a_uuid}</span>
+        Submission UUID: <span className="text-foreground">{props.data.submission_a_uuid}</span>
         <br />
-        Result: {data.is_valid?
+        Result: {props.data.is_valid?
           <span className='text-foreground'>Valid</span> :
           <span className="text-destructive">Invalid</span>
         }
       </p>
 
       
-      {data.error && 
+      {props.data.error && 
         <pre className='p-2 bg-secondary border border-border rounded max-w-[90vw] lg:max-w-xl overflow-auto'>
-          {data.error}
+          {props.data.error}
         </pre>
       }
 
@@ -43,7 +37,7 @@ export default function ValidationDownloadPage({ data }: ValidationDownloadPageP
         <Button variant="secondary" onClick={() => window.history.back()}>
           <ArrowLeftIcon /> Go Back
         </Button>
-        <Button onClick={() => downloadStringData(JSON.stringify(data), "validation.json")}>
+        <Button onClick={() => downloadStringData(JSON.stringify(props.data), "validation.json")}>
           <DownloadIcon /> Download JSON
         </Button>
       </div>
