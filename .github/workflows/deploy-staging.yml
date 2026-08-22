@@ -21,17 +21,13 @@ jobs:
           # 1. Clean the broken runner state
           git submodule deinit -f . || true
           rm -rf .git/modules/src/gamerenderer
-          rm -rf .git/modules/src/gamerenderer-cs3600
-          rm -rf .git/modules/src/gamerenderer-bf2026
           rm -rf "src/gamerenderer"
-          rm -rf "src/gamerenderer-cs3600"
-          rm -rf "src/gamerenderer-bf2026"
 
           # 2. Sync the modified .gitmodules to Git's internal engine
           git submodule sync
 
           # 3. Clone both competition renderers
-          git submodule update --init "src/gamerenderer-cs3600" "src/gamerenderer-bf2026"
+          git submodule update --init "src/gamerenderer"
 
       - name: Copy env file
         run: |
