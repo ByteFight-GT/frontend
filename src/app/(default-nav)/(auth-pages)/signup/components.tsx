@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from "next/link"
 import { signup } from "../actions"
-import { SubmitButton } from "@/components";
+import { SubmitButton, TurnstileWidget } from "@/components";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { Input } from '@/components';
@@ -16,9 +16,12 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
   const router = useRouter();
 
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
+  const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
 
   const handleSignup = async (formData: FormData) => {
     setFieldErrors({});
+
+    if (turnstileToken) formData.set("turnstileToken", turnstileToken);
 
     const result: any = await signup(formData);
 
@@ -83,7 +86,19 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
             </div>
           </div>
 
-          <SubmitButton formAction={handleSignup} pendingText="Signing up...">
+          <TurnstileWidget
+            action="signup"
+            className="min-h-[65px]"
+            onVerify={(token) => setTurnstileToken(token)}
+            onExpire={() => setTurnstileToken(null)}
+            onError={() => setTurnstileToken(null)}
+          />
+
+          <SubmitButton
+            formAction={handleSignup}
+            pendingText="Signing up..."
+            disabled={!turnstileToken}
+          >
             Sign up
           </SubmitButton>
 

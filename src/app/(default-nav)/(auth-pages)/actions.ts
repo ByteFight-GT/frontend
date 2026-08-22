@@ -114,6 +114,7 @@ export async function signup(formData: FormData): Promise<ActionResult> {
     const name = formData.get("name")?.toString();
     const email = formData.get("email")?.toString();
     const password = formData.get("password")?.toString();
+    const turnstileToken = formData.get("turnstileToken")?.toString();
 
     // 1. Validations
     if (!email || !password || !name) {
@@ -127,7 +128,12 @@ export async function signup(formData: FormData): Promise<ActionResult> {
     // 2. Main Signup Request (Spring Boot Webserver)
     const user = await apiFetch(`/api/v1/auth/signup`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(turnstileToken
+          ? { "CF-Turnstile-Response": turnstileToken }
+          : {}),
+      },
       body: JSON.stringify({ name, email, password }),
     });
 
