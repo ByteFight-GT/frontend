@@ -7,7 +7,6 @@ import Link from "next/link";
 import { createClient } from "@/utils/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { EmailSentToSpamNoticeCard } from "../components";
 import { GenericPage } from "@/components";
 
 export default function ForgotPassword() {
@@ -161,8 +160,6 @@ export default function ForgotPassword() {
         </p>
 
         <br />
-
-        <EmailSentToSpamNoticeCard />
       </div>
     </GenericPage>
   );

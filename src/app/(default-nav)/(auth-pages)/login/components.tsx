@@ -5,7 +5,7 @@ import Link from "next/link";
 import { login } from "../actions";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation";
-import VerifyOtpFrame, { EmailSentToSpamNoticeCard } from '../components';
+import VerifyOtpFrame from '../components';
 import { Button, Input } from '@/components';
 
 export default function LoginFrame() {
@@ -74,7 +74,6 @@ export default function LoginFrame() {
           </div>
           <Button className="w-full" formAction={handleLogin}>Sign in</Button>
         </form>
-        <EmailSentToSpamNoticeCard />
       </div>
     </div>
   )

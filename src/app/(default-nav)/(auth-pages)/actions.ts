@@ -122,8 +122,6 @@ export async function signup(formData: FormData): Promise<ActionResult> {
 
     if (!email.includes("@")) {
       return { success: false, error: "Must be a valid email" };
-    } else if (!email.includes(".edu")) {
-      return { success: false, error: "Only school emails are allowed" };
     }
 
     // 2. Main Signup Request (Spring Boot Webserver)
