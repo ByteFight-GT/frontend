@@ -8,6 +8,7 @@ import { DEFAULT_COMPETITION_SLUG, DEFAULT_LADDER_SLUG } from '@/utils/competiti
 import MatchPageNav from './MatchPageNav';
 import { ValidationDownloadPage } from './ValidationDownload';
 import { getMatchPage } from './gamepages/registry';
+import { NoRendererPage } from './NoRendererPage';
 
 
 type MatchPageProps = {
@@ -99,10 +100,8 @@ export default async function MatchPage({ params }: MatchPageProps) {
   const teamAStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamAUuid);
   const teamBStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamBUuid);
 
-  const MatchPageComponent = getMatchPage(matchMetadata.competitionSlug);
-  if (!MatchPageComponent) {
-    throw new Error(`No renderer is available for competition ${matchMetadata.competitionSlug} yet!`);
-  }
+  const MatchPageComponent =
+    getMatchPage(matchMetadata.competitionSlug) ?? NoRendererPage;
 
   return (
     <main className="flex flex-col flex-grow lg:h-screen lg:overflow-hidden font-mono">
