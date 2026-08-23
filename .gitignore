@@ -23,7 +23,7 @@
 # misc
 .DS_Store
 *.pem
-/public/compete-rules/
+/public/comps/**/rules_docs
 
 # debug
 npm-debug.log*

@@ -2,7 +2,6 @@ import React from "react";
 import { Button, Card, CardContent } from "@/components";
 import { 
   BookOpen, 
-  ChevronRight, 
   ExternalLink, 
   FolderDown, 
   Youtube 
@@ -29,27 +28,34 @@ const ResourceCard = ({ icon: Icon, title, description, linkText, href, iconColo
   </Card>
 );
 
-export default function CompeteResources() {
-  const competition_code_name = "bf_2026";
-  const docPath = `/game-docs/${competition_code_name}/index.html`;
-  const displayName = competition_code_name.replace(/_/g, ' ');
+
+type CompeteResourcesProps = {
+  params: Promise<{ competition: string }>;
+};
+export default async function CompeteResources(props: CompeteResourcesProps) {
+
+  const { competition } = await props.params;
+
+  const docPath = `/comps/${competition}/docs/resources/index.html`;
 
   return (
     <div className="flex flex-col max-w-4xl px-8 mx-auto gap-10 py-12">
       
-      {/* Breadcrumbs */}
+      {/* 
+      // TODO: add back when we have a global competitions context
+      // otherwise we have to pull the name every time
       <nav className="flex items-center text-sm text-muted-foreground gap-2">
         <span className="hover:text-foreground cursor-default transition-colors">Resources</span>
         <ChevronRight className="w-4 h-4" />
         <span className="text-foreground capitalize font-medium">
           {displayName}
         </span>
-      </nav>
+      </nav> */}
 
       {/* Header Section */}
       <header className="flex flex-col gap-4">
         <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl capitalize">
-          {displayName} Resources
+          Resources
         </h1>
         <p className="leading-7 text-muted-foreground text-lg max-w-2xl">
           Access the full technical specifications, API references, and competition rules below.

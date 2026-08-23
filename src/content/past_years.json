@@ -3,8 +3,7 @@
     "id": "spring-3600",
     "year": 2026,
     "title": "Spring 3600",
-    "docsCodeName": "CS3600_Hillegass",
-    "downloadsCodeName": "bf_3600_sp26",
+    "slug": "cs3600_sp2026",
     "gameFileName": null,
     "sampleAgentFileName": "Albert_Lite.zip",
     "subtitle": "Spring semester competition",
@@ -14,8 +13,7 @@
     "id": "bytefight-2026",
     "year": 2026,
     "title": "ByteFight 2026: Paint",
-    "docsCodeName": "bf_2026",
-    "downloadsCodeName": "bf_paint_2026",
+    "slug": "bf2026",
     "gameDownloadUrl": "https://drive.google.com/drive/folders/1TzzlKlM2wT8nvdzCBMrqZJGEs-V1wzsh",
     "gameFileName": null,
     "sampleAgentFileName": "player_b.zip",
@@ -35,6 +33,7 @@
     "id": "fall-3600",
     "year": 2025,
     "title": "Fall 3600",
+    "slug": "cs3600_fa2025",
     "subtitle": "Fall semester competition",
     "videos": [
       {
@@ -48,7 +47,7 @@
     "id": "bytefight-2025-snake",
     "year": 2025,
     "title": "ByteFight 2025: Snake",
-    "competition_code_name": "bf_snake_2025",
+    "slug": "bf2025",
     "videos": [
       {
         "label": "2025 Final Tournament",

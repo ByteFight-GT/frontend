@@ -13,12 +13,10 @@ type YearEntry = {
   year: number;
   title: string;
   subtitle?: string;
-  docsCodeName?: string;
-  downloadsCodeName?: string;
+  slug?: string;
   gameDownloadUrl?: string;
   gameFileName?: string | null;
   sampleAgentFileName?: string | null;
-  competition_code_name?: string; // legacy fallback for older entries
   videos?: {
     label: string;
     url: string;
@@ -49,12 +47,11 @@ export default function PastYears() {
       <div className="grid grid-cols-1 gap-8">
         {pastYearsData.map((entry: YearEntry) => (
           (() => {
-            const downloadsCode = entry.downloadsCodeName ?? entry.competition_code_name;
             const gameFileName = entry.gameFileName ?? "game.zip";
             const sampleAgentFileName = entry.sampleAgentFileName ?? "sample_agent.zip";
-            const hasGameDownload = Boolean(entry.gameDownloadUrl || (downloadsCode && entry.gameFileName !== null));
-            const hasSampleAgentDownload = Boolean(downloadsCode && entry.sampleAgentFileName !== null);
-            const gameDownloadHref = entry.gameDownloadUrl ?? `/past_years/${downloadsCode}/${gameFileName}`;
+            const hasGameDownload = Boolean(entry.gameDownloadUrl || (entry.slug && entry.gameFileName !== null));
+            const hasSampleAgentDownload = Boolean(entry.slug && entry.sampleAgentFileName !== null);
+            const gameDownloadHref = entry.gameDownloadUrl ?? `/comps/${entry.slug}/downloads/${gameFileName}`;
 
             return (
           <Card
@@ -82,9 +79,9 @@ export default function PastYears() {
 
                 {/* Action Buttons */}
                 <div className="flex items-center gap-3 flex-wrap">
-                  {(entry.docsCodeName || entry.competition_code_name) && (
+                  {entry.slug && (
                     <Button
-                      onClick={() => router.push(`/game-docs/${entry.docsCodeName ?? entry.competition_code_name}/index.html`!)}
+                      onClick={() => router.push(`/comps/${entry.slug}/docs/resources/index.html`)}
                       variant="outline"
                       className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
                     >
@@ -138,7 +135,7 @@ export default function PastYears() {
                       variant="outline"
                       className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
                     >
-                      <a href={`/past_years/${downloadsCode}/${sampleAgentFileName}`} download>
+                      <a href={`/comps/${entry.slug}/downloads/${sampleAgentFileName}`} download>
                         <Download className="w-4 h-4 mr-2" />
                         Download a Sample Agent
                       </a>

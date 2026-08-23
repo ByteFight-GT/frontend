@@ -3,79 +3,79 @@
     {
       "name": "Roopjeet Singh",
       "role": "President",
-      "image": "/Devs_images/Roopjeet.jpeg",
+      "image": "/dev_photos/Roopjeet.jpeg",
       "linkedin": "https://www.linkedin.com/in/roopjeet-singh-166a3127b/"
     },
     {
       "name": "Jaeheon Shim",
       "role": "Infrastructure Lead",
-      "image": "/Devs_images/Jaeheon.jpeg",
+      "image": "/dev_photos/Jaeheon.jpeg",
       "linkedin": "https://www.linkedin.com/in/jaeheonshim/"
     },
     {
       "name": "Michael Sheng",
       "role": "Frontend Lead",
-      "image": "/Devs_images/Michael.jpg",
+      "image": "/dev_photos/Michael.jpg",
       "linkedin": "https://www.linkedin.com/in/msh379/"
     },
     {
       "name": "Dean Chen",
       "role": "Engine Lead",
-      "image": "/Devs_images/Dean.png",
+      "image": "/dev_photos/Dean.png",
       "linkedin": "https://www.linkedin.com/in/deanchen2718/"
     },
     {
       "name": "\"Alistair\" C. Tarver",
       "role": "Design Lead",
-      "image": "/Devs_images/Alistair.png",
+      "image": "/dev_photos/Alistair.png",
       "linkedin": "https://www.linkedin.com/in/cjtarver00/"
     },
     {
       "name": "Tanishq Punj",
       "role": "Infrastructure Developer, Outreach",
-      "image": "/Devs_images/Tanishq.jpeg",
+      "image": "/dev_photos/Tanishq.jpeg",
       "linkedin": "https://www.linkedin.com/in/tanishq-punj-64b928244/"
     },
     {
       "name": "Jayan Sirikonda",
       "role": "Business Operations",
-      "image": "/Devs_images/Jayan.jpg",
+      "image": "/dev_photos/Jayan.jpg",
       "linkedin": "https://www.linkedin.com/in/jayan-sirikonda/"
     },
     {
       "name": "Andy Huang",
       "role": "Engine & Infrastructure Developer",
-      "image": "/Devs_images/Andy.jpg",
+      "image": "/dev_photos/Andy.jpg",
       "linkedin": "https://www.linkedin.com/in/andy-huang-563469276/"
     },
     {
       "name": "Misha Shahi",
       "role": "Frontend Developer",
-      "image": "/Devs_images/Misha.jpg",
+      "image": "/dev_photos/Misha.jpg",
       "linkedin": "https://www.linkedin.com/in/misha-shahi-676079358/"
     },
     {
       "name": "Ioannis Mermigkas",
       "role": "Infrastructure Developer",
-      "image": "/Devs_images/JohnM.jpg",
+      "image": "/dev_photos/JohnM.jpg",
       "linkedin": "https://www.linkedin.com/in/john-mermigkas-61997117b/"
     },
     {
       "name": "Rohan Konaki",
       "role": "Engine Developer",
-      "image": "/Devs_images/Rohan.jpg",
+      "image": "/dev_photos/Rohan.jpg",
       "linkedin": "https://www.linkedin.com/in/rohan-s-konanki/"
     },
     {
       "name": "Thinh Nguyen",
       "role": "Infrastructure Developer",
-      "image": "/Devs_images/Thinh.jpg",
+      "image": "/dev_photos/Thinh.jpg",
       "linkedin": "https://www.linkedin.com/in/thinh-minh-nguyen/"
     },
     {
       "name": "Katie Engel",
       "role": "Frontend Developer",
-      "image": "/Devs_images/Katie.jpg",
+      "image": "/dev_photos/Katie.jpg",
       "linkedin": "https://www.linkedin.com/in/kathleen-engel-gt/",
       "contributions": "Designed and built the developer cards and interactive UI pop-ups!"
     }
@@ -84,37 +84,37 @@
     {
       "name": "Henry Liao",
       "role": "Founder & Advisor (Engine & Client)",
-      "image": "/Devs_images/Henry.jpeg",
+      "image": "/dev_photos/Henry.jpeg",
       "linkedin": "https://www.linkedin.com/in/henry-l-890470198/"
     },
     {
       "name": "Tyler Kwok",
       "role": "Founder & Advisor \n (Infra & Frontend)",
-      "image": "/Devs_images/Tyler.jpeg",
+      "image": "/dev_photos/Tyler.jpeg",
       "linkedin": "https://www.linkedin.com/in/tylerkwok/"
     },
     {
       "name": "Marianna Cao",
       "role": "President",
-      "image": "/Devs_images/Marianna.jpeg",
+      "image": "/dev_photos/Marianna.jpeg",
       "linkedin": "https://www.linkedin.com/in/mariannacao/"
     },
     {
       "name": "Miguel Schlicht",
       "role": "Infrastructure & Frontend Developer",
-      "image": "/Devs_images/MiguelS.jpg",
+      "image": "/dev_photos/MiguelS.jpg",
       "linkedin": "https://www.linkedin.com/in/miguel-schlicht/"
     },
     {
       "name": "Revanth Reddy",
       "role": "Frontend Developer",
-      "image": "/Devs_images/Revanth.jpg",
+      "image": "/dev_photos/Revanth.jpg",
       "linkedin": "https://www.linkedin.com/in/revbr/"
     },
     {
       "name": "Alex Thummalapalli",
       "role": "Frontend Developer",
-      "image": "/Devs_images/AlexT.jpg",
+      "image": "/dev_photos/AlexT.jpg",
       "linkedin": "https://www.linkedin.com/in/alext101/"
     }
   ],
@@ -122,25 +122,25 @@
     {
       "name": "Abrahim Ladha",
       "role": "Main Advisor",
-      "image": "/Devs_images/Ladha.jpg",
+      "image": "/dev_photos/Ladha.jpg",
       "linkedin": "https://faculty.cc.gatech.edu/~ladha/"
     },
     {
       "name": "Dr. Feijóo-García",
       "role": "Research Mentor",
-      "image": "/Devs_images/PFeijooGarcia.jpeg",
+      "image": "/dev_photos/PFeijooGarcia.jpeg",
       "linkedin": "https://www.pfeijoo.com/"
     },
     {
       "name": "Aaron Hillegass",
       "role": "Academic Collaborator",
-      "image": "/Devs_images/hillegass.jpg",
+      "image": "/dev_photos/hillegass.jpg",
       "linkedin": "https://www.linkedin.com/in/aaronhillegass/"
     },
     {
       "name": "Thad Starner",
       "role": "Academic Collaborator",
-      "image": "/Devs_images/starner.jpg",
+      "image": "/dev_photos/starner.jpg",
       "linkedin": "https://faculty.cc.gatech.edu/~thad/"
     }
   ]

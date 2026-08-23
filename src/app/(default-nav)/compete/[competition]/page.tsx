@@ -35,8 +35,8 @@ function resolveMarkdownImageSrc(src: string | undefined, competition: string) {
   return src;
 }
 
-async function loadRulesMarkdown(competition: string): Promise<string | null> {
-  const fileName = `rules_${competition}.md`;
+async function loadRulesMarkdown(compSlug: string): Promise<string | null> {
+  const fileName = `rules_${compSlug}.md`;
   const rulesPathCandidates = [
     path.join(PUBLIC_RULES_DIRECTORY, fileName),
     path.join(SOURCE_RULES_DIRECTORY, fileName),
@@ -50,7 +50,7 @@ async function loadRulesMarkdown(competition: string): Promise<string | null> {
 
       if (rulesPath !== rulesPathCandidates[0]) {
         console.warn(
-          `[compete-overview] loaded rules from source fallback for slug ${competition} at ${rulesPath}`,
+          `[compete-overview] loaded rules from source fallback for slug ${compSlug} at ${rulesPath}`,
         );
       }
 
@@ -60,7 +60,7 @@ async function loadRulesMarkdown(competition: string): Promise<string | null> {
       if (err.code !== "ENOENT") {
         sawUnexpectedError = true;
         console.error(
-          `[compete-overview] unexpected error while loading rules markdown for slug ${competition} at ${rulesPath}`,
+          `[compete-overview] unexpected error while loading rules markdown for slug ${compSlug} at ${rulesPath}`,
           error,
         );
       }
@@ -69,7 +69,7 @@ async function loadRulesMarkdown(competition: string): Promise<string | null> {
 
   if (sawUnexpectedError) {
     console.error(
-      `[compete-overview] failed to load rules markdown for slug ${competition}. Tried: ${rulesPathCandidates.join(
+      `[compete-overview] failed to load rules markdown for slug ${compSlug}. Tried: ${rulesPathCandidates.join(
         ", ",
       )}`,
     );

@@ -1,9 +1,6 @@
 ﻿"use client";
 import React, { useEffect, useState } from "react";
 import { MarkdownWrapper } from "@/components";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFileAlt } from "@fortawesome/free-solid-svg-icons";
-import { useRouter } from "next/navigation";
 import { Download } from "lucide-react";
 import {
   Button,
@@ -42,7 +39,7 @@ export function InstallationMd() {
   const [content, setContent] = useState("");
 
   useEffect(() => {
-    fetchMarkdown("/md-files/installation.md").then(setContent);
+    fetchMarkdown("/common_docs/installation.md").then(setContent);
   }, []);
 
   return <MarkdownWrapper content={content} />;
@@ -85,7 +82,7 @@ export function CompetitonRulesMd() {
   const [content, setContent] = useState("");
 
   useEffect(() => {
-    fetchMarkdown("/md-files/competitionRules.md").then(setContent);
+    fetchMarkdown("/common_docs/competitionRules.md").then(setContent);
   }, []);
 
   return <MarkdownWrapper content={content} />;
@@ -95,7 +92,7 @@ export function GameRulesMd() {
   const [content, setContent] = useState("");
 
   useEffect(() => {
-    fetchMarkdown("/md-files/gameRules.md").then(setContent);
+    fetchMarkdown("/common_docs/gameRules.md").then(setContent);
   }, []);
 
   return <MarkdownWrapper content={content} />;
@@ -132,19 +129,6 @@ export function InfoAccordion() {
   );
 }
 
-export function DocsButton() {
-  const router = useRouter();
-
-  const routeToDocs = () => {
-    router.push("/game-docs/CS3600_Hillegass/index.html");
-  };
-
-  return (
-    <Button variant={"secondary"} onClick={routeToDocs}>
-      Documentation <FontAwesomeIcon icon={faFileAlt} className="mr-2" />
-    </Button>
-  );
-}
 
 export function InstallButton() {
   const [error, setError] = useState<string | null>(null);
