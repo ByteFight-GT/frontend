@@ -16,7 +16,7 @@ export default function Error({ error, reset }: ErrorProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       <ErrorBlock>Failed to load match!</ErrorBlock>
-      <p className="text-muted-foreground">
+      <p className="text-muted-foreground max-w-lg text-center">
         {error.message || 'An unknown error occurred while fetching match data.'}
       </p>
 
