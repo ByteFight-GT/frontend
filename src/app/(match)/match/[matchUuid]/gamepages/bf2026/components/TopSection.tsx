@@ -41,7 +41,7 @@ export const TopSection = (props: TopSectionProps) => {
     <div className={styles.TopSectionBar}>
       <div className={`${styles.TopSectionTeam} ${styles.TopSectionTeamBlue}`}>
         <Image 
-        src="/blue_team_icon.svg"
+        src="/comps/bf2026/team_icons/a.svg"
         className="mr-4" 
         width={48} 
         height={48} 
@@ -68,7 +68,7 @@ export const TopSection = (props: TopSectionProps) => {
           </div>
         </div>
         <Image 
-        src="/green_team_icon.svg" 
+        src="/comps/bf2026/team_icons/b.svg" 
         className="ml-4"
         width={48} 
         height={48}

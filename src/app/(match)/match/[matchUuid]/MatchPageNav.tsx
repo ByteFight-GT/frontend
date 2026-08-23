@@ -63,14 +63,14 @@ export default async function MatchPageNav({ competitionSlug, teamAUuid, teamBUu
 
         <Button asChild className='relative' variant="ghost" size="icon">
           <Link href={teamALink} target="_blank" aria-label="View team A" title="View team A">
-            <Image src="/3600/team_a_icon.svg" alt="Team A" width={16} height={16} />
+            <Image src="/comps/cs3600_sp2026/team_icons/a.svg" alt="Team A" width={16} height={16} />
             <span className="sr-only">Team A</span>
           </Link>
         </Button>
 
         <Button asChild className='relative' variant="ghost" size="icon">
           <Link href={teamBLink} target="_blank" aria-label="View team B" title="View team B">
-            <Image src="/3600/team_b_icon.svg" alt="Team B" width={16} height={16} />
+            <Image src="/comps/cs3600_sp2026/team_icons/b.svg" alt="Team B" width={16} height={16} />
             <span className="sr-only">Team B</span>
           </Link>
         </Button>
