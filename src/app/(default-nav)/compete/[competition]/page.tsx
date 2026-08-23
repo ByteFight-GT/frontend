@@ -1,6 +1,9 @@
 import { readFile } from "node:fs/promises";
+
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
+import remarkGfm from 'remark-gfm';
+
 import { getCompetitionBySlug } from "@/api/bytefight";
 
 const DEFAULT_COMPETITION_DESCRIPTION =
@@ -9,24 +12,6 @@ const FALLBACK_COMPETITION_NAMES: Record<string, string> = {
   bf2026: "ByteFight 2026",
   cs3600_sp2026: "CS 3600 Spring 2026",
 };
-
-function resolveMarkdownImageSrc(src: string | undefined, competition: string) {
-  if (!src) {
-    return src;
-  }
-
-  if (src.startsWith("./images/")) {
-    const fileName = src.replace("./images/", "");
-    return `/compete/${competition}/images/${fileName}`;
-  }
-
-  if (src.startsWith("/overview/images/")) {
-    const fileName = src.replace("/overview/images/", "");
-    return `/compete/${competition}/images/${fileName}`;
-  }
-
-  return src;
-}
 
 async function loadRulesMarkdown(compSlug: string): Promise<string | null> {
   try {
@@ -72,44 +57,15 @@ type CompeteOverviewProps = {
 
 export default async function CompeteOverview({ params }: CompeteOverviewProps) {
   const { competition } = await params;
-  const rulesMarkdown = await loadRulesMarkdown(competition);
 
-  if (rulesMarkdown === null) {
-    const competitionSummary = await loadCompetitionSummary(competition);
-
-    return (
-      <section className="space-y-3">
-        <article className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-strong:font-semibold">
-          <ReactMarkdown remarkPlugins={[remarkBreaks]}>
-            {competitionSummary.description}
-          </ReactMarkdown>
-        </article>
-      </section>
-    );
-  }
+  const rulesMarkdown = await loadRulesMarkdown(competition) 
+    ?? (await loadCompetitionSummary(competition)).description;
 
   return (
-    <div>
-      <article className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-strong:font-semibold">
-        <ReactMarkdown
-          components={{
-            img: ({ alt, src, ...props }) => {
-              // ReactMarkdown sends blob as a possible src type idk why. but its internal??
-              const resolvedSrc = resolveMarkdownImageSrc(src as string | undefined, competition);
-              if (!resolvedSrc) return null;
-              return (
-                <img
-                  alt={alt ?? ""}
-                  src={resolvedSrc}
-                  {...props}
-                />
-              );
-            },
-          }}
-        >
-          {rulesMarkdown}
-        </ReactMarkdown>
-      </article>
-    </div>
+    <article className="font-family-normal prose prose-sm dark:prose-invert max-w-none">
+      <ReactMarkdown remarkPlugins={[remarkBreaks, remarkGfm]}>
+        {rulesMarkdown}
+      </ReactMarkdown>
+    </article>
   );
 }
