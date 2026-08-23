@@ -6,7 +6,6 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 
 import { SponsorSection } from "@/app/(landing-nav)/sections/sponsor-section";
-import { MillenniumInfoSection } from "@/app/(landing-nav)/sections/millennium-info-section";
 import { InfoBlockSection } from "@/app/(landing-nav)/sections/infoblock-section";
 import { CodeBlockSection } from "./sections/codeblock-section";
 import { PlayOtherBotsSection } from "./sections/other-bots-section";
