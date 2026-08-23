@@ -41,7 +41,7 @@ export const TopSection = (props: TopSectionProps) => {
   return (
     <div className={styles.TopSectionBar}>
       <div className={`${styles.TopSectionTeam} ${styles.TopSectionTeamA} truncate`} style={{ fontSize: AFontSize }}>
-        <Image src="/comps/cs3600_sp2026/team_icons/a.svg" alt="Team A" width={16} height={16} />
+        <Image src="/comps/cs3600_sp2026/team_a.svg" alt="Team A" width={16} height={16} />
         <h2 className='truncate'>
           {props.matchMetadata.teamAName}
         </h2>
@@ -52,7 +52,7 @@ export const TopSection = (props: TopSectionProps) => {
       </div>
 
       <div className={`${styles.TopSectionTeam} ${styles.TopSectionTeamB} truncate`} style={{ fontSize: BFontSize }}>
-        <Image src="/comps/cs3600_sp2026/team_icons/b.svg" alt="Team B" width={16} height={16} />
+        <Image src="/comps/cs3600_sp2026/team_b.svg" alt="Team B" width={16} height={16} />
         <h2 className='truncate'>
           {props.matchMetadata.teamBName}
         </h2>
