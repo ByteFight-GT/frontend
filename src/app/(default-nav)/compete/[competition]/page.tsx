@@ -1,7 +1,9 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
+
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
+import remarkGfm from 'remark-gfm';
+
 import { getCompetitionBySlug } from "@/api/bytefight";
 
 const DEFAULT_COMPETITION_DESCRIPTION =
@@ -11,71 +13,18 @@ const FALLBACK_COMPETITION_NAMES: Record<string, string> = {
   cs3600_sp2026: "CS 3600 Spring 2026",
 };
 
-const PUBLIC_RULES_DIRECTORY = path.join(process.cwd(), "public/compete-rules");
-const SOURCE_RULES_DIRECTORY = path.join(
-  process.cwd(),
-  "src/app/(default-nav)/compete/[competition]/rules_md",
-);
-
-function resolveMarkdownImageSrc(src: string | undefined, competition: string) {
-  if (!src) {
-    return src;
-  }
-
-  if (src.startsWith("./images/")) {
-    const fileName = src.replace("./images/", "");
-    return `/compete/${competition}/images/${fileName}`;
-  }
-
-  if (src.startsWith("/overview/images/")) {
-    const fileName = src.replace("/overview/images/", "");
-    return `/compete/${competition}/images/${fileName}`;
-  }
-
-  return src;
-}
-
-async function loadRulesMarkdown(competition: string): Promise<string | null> {
-  const fileName = `rules_${competition}.md`;
-  const rulesPathCandidates = [
-    path.join(PUBLIC_RULES_DIRECTORY, fileName),
-    path.join(SOURCE_RULES_DIRECTORY, fileName),
-  ];
-
-  let sawUnexpectedError = false;
-
-  for (const rulesPath of rulesPathCandidates) {
-    try {
-      const rulesMarkdown = await readFile(rulesPath, "utf8");
-
-      if (rulesPath !== rulesPathCandidates[0]) {
-        console.warn(
-          `[compete-overview] loaded rules from source fallback for slug ${competition} at ${rulesPath}`,
-        );
-      }
-
-      return rulesMarkdown;
-    } catch (error) {
-      const err = error as NodeJS.ErrnoException;
-      if (err.code !== "ENOENT") {
-        sawUnexpectedError = true;
-        console.error(
-          `[compete-overview] unexpected error while loading rules markdown for slug ${competition} at ${rulesPath}`,
-          error,
-        );
-      }
+async function loadRulesMarkdown(compSlug: string): Promise<string | null> {
+  try {
+    return await readFile(`${process.cwd()}/public/comps/${compSlug}/docs/rules.md`, "utf8");
+  } catch (error) {
+    const err = error as NodeJS.ErrnoException;
+    if (err.code !== "ENOENT") {
+      console.error(`Failed to load rules md for ${compSlug}:`, error);
+    } else {
+      console.warn(`Rules md not found for ${compSlug}!`);
     }
+    return null;
   }
-
-  if (sawUnexpectedError) {
-    console.error(
-      `[compete-overview] failed to load rules markdown for slug ${competition}. Tried: ${rulesPathCandidates.join(
-        ", ",
-      )}`,
-    );
-  }
-
-  return null;
 }
 
 async function loadCompetitionSummary(competition: string): Promise<{
@@ -108,44 +57,15 @@ type CompeteOverviewProps = {
 
 export default async function CompeteOverview({ params }: CompeteOverviewProps) {
   const { competition } = await params;
-  const rulesMarkdown = await loadRulesMarkdown(competition);
 
-  if (rulesMarkdown === null) {
-    const competitionSummary = await loadCompetitionSummary(competition);
-
-    return (
-      <section className="space-y-3">
-        <article className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-strong:font-semibold">
-          <ReactMarkdown remarkPlugins={[remarkBreaks]}>
-            {competitionSummary.description}
-          </ReactMarkdown>
-        </article>
-      </section>
-    );
-  }
+  const rulesMarkdown = await loadRulesMarkdown(competition) 
+    ?? (await loadCompetitionSummary(competition)).description;
 
   return (
-    <div>
-      <article className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-strong:font-semibold">
-        <ReactMarkdown
-          components={{
-            img: ({ alt, src, ...props }) => {
-              // ReactMarkdown sends blob as a possible src type idk why. but its internal??
-              const resolvedSrc = resolveMarkdownImageSrc(src as string | undefined, competition);
-              if (!resolvedSrc) return null;
-              return (
-                <img
-                  alt={alt ?? ""}
-                  src={resolvedSrc}
-                  {...props}
-                />
-              );
-            },
-          }}
-        >
-          {rulesMarkdown}
-        </ReactMarkdown>
-      </article>
-    </div>
+    <article className="font-family-normal prose prose-sm dark:prose-invert max-w-none">
+      <ReactMarkdown remarkPlugins={[remarkBreaks, remarkGfm]}>
+        {rulesMarkdown}
+      </ReactMarkdown>
+    </article>
   );
 }

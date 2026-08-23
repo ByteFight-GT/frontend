@@ -3,7 +3,7 @@ body {
   height: 100vh;
   width: 100vw;
   overflow: hidden;
-  background-image: url('/gamerenderer-bg.webp');
+  background-image: url('/comps/bf2026/gamerenderer-bg.webp');
   background-size: cover;
 }
 .tournament-window-container {

@@ -21,7 +21,7 @@ export const GameWindow = ({ setMatchResult }: GameWindowProps) => {
           height: '100%',
           width: '100%', 
           border: '1px solid hsl(var(--border))',
-          backgroundImage: `url(/gamerenderer-bg.webp)`,
+          backgroundImage: `url(/comps/bf2026/gamerenderer-bg.webp)`,
           backgroundSize: 'cover',
         },
         contentStyle: {

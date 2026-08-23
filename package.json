@@ -4,14 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/prepare-competition-rules.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "workspaces": [
-		"src/gamerenderer"
-	],
+    "src/gamerenderer"
+  ],
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-brands-svg-icons": "^6.7.2",
@@ -68,6 +67,7 @@
     "react-zoom-pan-pinch": "^3.7.0",
     "recharts": "^2.15.0",
     "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1",
     "sonner": "^2.0.1",
     "swr": "^2.3.0",
     "tailwind-merge": "^2.6.0",
