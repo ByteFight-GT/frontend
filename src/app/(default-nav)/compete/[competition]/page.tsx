@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import { getCompetitionBySlug } from "@/api/bytefight";
@@ -10,12 +9,6 @@ const FALLBACK_COMPETITION_NAMES: Record<string, string> = {
   bf2026: "ByteFight 2026",
   cs3600_sp2026: "CS 3600 Spring 2026",
 };
-
-const PUBLIC_RULES_DIRECTORY = path.join(process.cwd(), "public/compete-rules");
-const SOURCE_RULES_DIRECTORY = path.join(
-  process.cwd(),
-  "src/app/(default-nav)/compete/[competition]/rules_md",
-);
 
 function resolveMarkdownImageSrc(src: string | undefined, competition: string) {
   if (!src) {
@@ -36,46 +29,17 @@ function resolveMarkdownImageSrc(src: string | undefined, competition: string) {
 }
 
 async function loadRulesMarkdown(compSlug: string): Promise<string | null> {
-  const fileName = `rules_${compSlug}.md`;
-  const rulesPathCandidates = [
-    path.join(PUBLIC_RULES_DIRECTORY, fileName),
-    path.join(SOURCE_RULES_DIRECTORY, fileName),
-  ];
-
-  let sawUnexpectedError = false;
-
-  for (const rulesPath of rulesPathCandidates) {
-    try {
-      const rulesMarkdown = await readFile(rulesPath, "utf8");
-
-      if (rulesPath !== rulesPathCandidates[0]) {
-        console.warn(
-          `[compete-overview] loaded rules from source fallback for slug ${compSlug} at ${rulesPath}`,
-        );
-      }
-
-      return rulesMarkdown;
-    } catch (error) {
-      const err = error as NodeJS.ErrnoException;
-      if (err.code !== "ENOENT") {
-        sawUnexpectedError = true;
-        console.error(
-          `[compete-overview] unexpected error while loading rules markdown for slug ${compSlug} at ${rulesPath}`,
-          error,
-        );
-      }
+  try {
+    return await readFile(`${process.cwd()}/public/comps/${compSlug}/docs/rules.md`, "utf8");
+  } catch (error) {
+    const err = error as NodeJS.ErrnoException;
+    if (err.code !== "ENOENT") {
+      console.error(`Failed to load rules md for ${compSlug}:`, error);
+    } else {
+      console.warn(`Rules md not found for ${compSlug}!`);
     }
+    return null;
   }
-
-  if (sawUnexpectedError) {
-    console.error(
-      `[compete-overview] failed to load rules markdown for slug ${compSlug}. Tried: ${rulesPathCandidates.join(
-        ", ",
-      )}`,
-    );
-  }
-
-  return null;
 }
 
 async function loadCompetitionSummary(competition: string): Promise<{

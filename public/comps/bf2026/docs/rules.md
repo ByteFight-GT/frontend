@@ -1,4 +1,4 @@
-![Top banner](/compete-images/top_banner.png)
+![Top banner](/comps/bf2026/docs/rules_imgs/top_banner.png)
 
 # ByteFight 2026: Paint
 
@@ -22,12 +22,12 @@ A match can be won in any of the following ways:
 
 ByteFight is a turn-based strategy game played on a grid map. Each player controls a single agent that moves around the map painting territory, capturing hills, and competing for resources.
 
-![Sample match board](/compete-images/sample_match.png)
+![Sample match board](/comps/bf2026/docs/rules_imgs/sample_match.png)
 
 Player agent sprites:
 
-![Player 1 agent](/compete-images/player1.png)
-![Player 2 agent](/compete-images/player2.png)
+![Player 1 agent](/comps/bf2026/docs/rules_imgs/player1.png)
+![Player 2 agent](/comps/bf2026/docs/rules_imgs/player2.png)
 
 Players spend a shared resource called stamina to perform actions such as:
 
@@ -77,15 +77,15 @@ A cell may contain one beacon.
 Beacons act as teleport anchors.
 Only one player's beacon may occupy a cell.
 
-![Blue beacon example](/compete-images/blue_beacon.png)
-![Green beacon example](/compete-images/green_beacon.png)
+![Blue beacon example](/comps/bf2026/docs/rules_imgs/blue_beacon.png)
+![Green beacon example](/comps/bf2026/docs/rules_imgs/green_beacon.png)
 
 ### Hills
 
 Some cells belong to a Hill region.
 Controlling hills increases your maximum stamina.
 
-![Hill region example](/compete-images/hill.png)
+![Hill region example](/comps/bf2026/docs/rules_imgs/hill.png)
 
 ### Powerups
 
@@ -97,7 +97,7 @@ Powerups:
 - Spawn locations are randomly chosen at the start of the match
   Powerups restore stamina but cannot exceed your maximum stamina.
 
-![Power cell example](/compete-images/power_cell.png)
+![Power cell example](/comps/bf2026/docs/rules_imgs/power_cell.png)
 
 ## Controlling Cells
 
