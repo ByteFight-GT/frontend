@@ -101,7 +101,7 @@ export const GameInfo = () => {
 			<div className='flex flex-col items-center gap-1'>
 				<div className={styles['game-info-row']}>
 					<div>{renderedState?.p1_territory ?? '-'}</div>
-					<Image unoptimized src="/sprites/territory.png" alt="territory" width={64} height={64} />
+					<Image unoptimized src="/comps/bf2026/misc_sprites/territory.png" alt="territory" width={64} height={64} />
 					<div>{renderedState?.p2_territory ?? '-'}</div>
 				</div>
 
@@ -120,7 +120,7 @@ export const GameInfo = () => {
 			<div className='flex flex-col items-center gap-1'>
 				<div className={styles['game-info-row']}>
 					<div>{renderedState?.p1_hills_controlled ?? '-'}</div>
-					<Image unoptimized src="/sprites/hills_controlled.png" alt="hills" width={64} height={64} />
+					<Image unoptimized src="/comps/bf2026/misc_sprites/hills_controlled.png" alt="hills" width={64} height={64} />
 					<div>{renderedState?.p2_hills_controlled ?? '-'}</div>
 				</div>
 
@@ -137,7 +137,7 @@ export const GameInfo = () => {
 
 			<GameInfoRow
 			label='STAMINA'
-			icon={<Image unoptimized src="/sprites/stamina.png" alt="stamina" width={64} height={64} />}
+			icon={<Image unoptimized src="/comps/bf2026/misc_sprites/stamina.png" alt="stamina" width={64} height={64} />}
 			blueVal={
 				<p className='flex items-baseline justify-between gap-2 mb-2'>
 					<span className='text-[0.75em] leading-none text-muted-foreground'>({renderedState?.p1_max_stamina ?? '-'})</span>
@@ -165,7 +165,7 @@ export const GameInfo = () => {
 
 			<GameInfoRow
 			label='TIME'
-			icon={<Image unoptimized src="/sprites/time.png" alt="time" width={64} height={64} />}
+			icon={<Image unoptimized src="/comps/bf2026/misc_sprites/time.png" alt="time" width={64} height={64} />}
 			blueVal={renderedState?.p1_time_left?.toFixed(2) ?? '-'}
 			greenVal={renderedState?.p2_time_left?.toFixed(2) ?? '-'}
 			blueFillProportion={
