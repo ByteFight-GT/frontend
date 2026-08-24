@@ -7,13 +7,28 @@ import {
   CitrusIcon,
   ClockIcon,
   ExternalLink,
+  SlidersHorizontalIcon,
 } from "lucide-react";
 
 import "./MatchHistory.css";
-import { 
-  Button, Input, ArrowNav,
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-  LoadingBlock, ErrorBlock, TeamName
+import {
+  Button,
+  Input,
+  ArrowNav,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  LoadingBlock,
+  ErrorBlock,
+  TeamName,
 } from "@/components";
 
 import { MATCH_TYPES, MatchType_t } from "../types";
@@ -21,7 +36,11 @@ import { MATCH_STATUS_COLORS, timeAgo } from "@/app/util/util";
 import { TeamPageCard } from "./Card";
 
 import useSWR from "swr";
-import { getAllSubmissionsByTeam, searchGameMatches } from "@/api/bytefight";
+import { getAllSubmissionsByTeam } from "@/api/bytefight";
+import {
+  getGameMatchFilterOptions,
+  searchGameMatchesWithOutcomeFilters,
+} from "@/api/gameMatchFilters";
 import {
   GameMatchDto,
   GameMatchDtoReason,
@@ -47,6 +66,10 @@ import { useCompetition } from "../../components/CompetitionProvider";
 // }
 
 const PAGE_SIZE = 20;
+const ALL_FILTER_VALUE = "__all_filters__";
+const OTHER_OUTCOME_REASON_VALUE = "__other_outcome_reason__";
+const MAP_VALUE_PREFIX = "map:";
+const OUTCOME_REASON_VALUE_PREFIX = "outcome-reason:";
 type MatchStatusFilter_t =
   | "all"
   | "draw"
@@ -107,6 +130,11 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     React.useState<string>("all");
   const [filterInitiator, setFilterInitiator] =
     React.useState<InitiatorFilter_t>("all");
+  const [filterOutcomeReasonCode, setFilterOutcomeReasonCode] =
+    React.useState<string>("");
+  const [filterUnregisteredOutcomeReason, setFilterUnregisteredOutcomeReason] =
+    React.useState<boolean>(false);
+  const [filterDrawerOpen, setFilterDrawerOpen] = React.useState(false);
 
   const { data: teamSubmissions } = useSWR(
     isMyTeam ? `matchHistorySubmissions-${teamUuid}` : null,
@@ -120,8 +148,13 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     return teamSubmissions ?? [];
   }, [teamSubmissions]);
 
+  const { data: gameMatchFilterOptions, error: gameMatchFilterOptionsError } =
+    useSWR(`matchHistoryFilterOptions-${competitionSlug}`, () =>
+      getGameMatchFilterOptions(competitionSlug),
+    );
+
   const computeSwrKey = React.useCallback(() => {
-    return `matchHistory-${teamUuid}-${filterOtherTeam}-${filterMap}-${filterMatchType}-${filterMatchStatus}-${filterSubmissionUuid}-${filterInitiator}-p${pageIndex}`;
+    return `matchHistory-${teamUuid}-${filterOtherTeam}-${filterMap}-${filterMatchType}-${filterMatchStatus}-${filterSubmissionUuid}-${filterInitiator}-${filterOutcomeReasonCode}-${filterUnregisteredOutcomeReason}-p${pageIndex}`;
   }, [
     teamUuid,
     filterOtherTeam,
@@ -130,6 +163,8 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     filterMatchStatus,
     filterSubmissionUuid,
     filterInitiator,
+    filterOutcomeReasonCode,
+    filterUnregisteredOutcomeReason,
     pageIndex,
   ]);
 
@@ -143,6 +178,8 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
       filterMatchStatus,
       filterSubmissionUuid,
       filterInitiator,
+      filterOutcomeReasonCode,
+      filterUnregisteredOutcomeReason,
       teamUuid,
       computeSwrKey,
     ],
@@ -189,7 +226,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     const resolvedOpponentTeamName =
       filterOtherTeam.trim() === "" ? undefined : filterOtherTeam.trim();
 
-    return searchGameMatches({
+    return searchGameMatchesWithOutcomeFilters({
       competitionSlug,
       teamUuid,
       opponentTeamName: resolvedOpponentTeamName,
@@ -201,6 +238,9 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
       submissionUuid: resolvedSubmissionUuid,
       initiatingTeamUuid: resolvedInitiatingTeamUuid,
       notInitiatingTeamUuid: resolvedNotInitiatingTeamUuid,
+      mapCode: filterMap || undefined,
+      outcomeReasonCode: filterOutcomeReasonCode || undefined,
+      unregisteredOutcomeReason: filterUnregisteredOutcomeReason || undefined,
     });
   });
   React.useEffect(() => {
@@ -217,7 +257,9 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
       !filterMap &&
       (!filterMatchStatus || filterMatchStatus === "all") &&
       (!filterSubmissionUuid || filterSubmissionUuid === "all") &&
-      (!filterInitiator || filterInitiator === "all")
+      (!filterInitiator || filterInitiator === "all") &&
+      !filterOutcomeReasonCode &&
+      !filterUnregisteredOutcomeReason
     ) {
       // alr cleared
       return;
@@ -230,8 +272,26 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
     setFilterMatchStatus("all");
     setFilterSubmissionUuid("all");
     setFilterInitiator("all");
+    setFilterOutcomeReasonCode("");
+    setFilterUnregisteredOutcomeReason(false);
     setPageIndex(0);
   }
+
+  const activeFilterCount = [
+    filterMap,
+    filterMatchType !== "all",
+    filterMatchStatus !== "all",
+    isMyTeam && filterSubmissionUuid !== "all",
+    filterInitiator !== "all",
+    filterOutcomeReasonCode,
+    filterUnregisteredOutcomeReason,
+  ].filter(Boolean).length;
+  const outcomeReasonFilterLabel =
+    filterMatchStatus === "won"
+      ? "Win by"
+      : filterMatchStatus === "lose"
+        ? "Lose by"
+        : "Result reason";
 
   return (
     <TeamPageCard title="Match History">
@@ -267,133 +327,226 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 md:w-fit w-full">
-          {/* <Select
-            value={filterMap}
-            onValueChange={(value: Map_t) => {
-              setPageIndex(0); // reset to first page on filter change
-              setFilterMap(value);
-            }}
-          >
-            <SelectTrigger className="xl:w-36 overflow-x-hidden text-ellipsis text-nowrap">
-              <SelectValue placeholder={filterMap || "Map..."} />
-            </SelectTrigger>
-            <SelectContent>
-              {MAPS.map((m) => (
-                <SelectItem key={m} value={m}>
-                  {m}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select> */}
-
-          <Select
-            value={filterMatchType}
-            onValueChange={(value: MatchType_t) => {
-              setPageIndex(0); // reset to first page on filter change
-              setFilterMatchType(value);
-            }}
-          >
-            <SelectTrigger className="md:w-28 overflow-x-hidden text-ellipsis text-nowrap text-xs">
-              <SelectValue placeholder={filterMatchType || "Type..."} />
-            </SelectTrigger>
-            <SelectContent className="text-xs">
-              {Object.entries(MATCH_TYPES).map(([key]) => (
-                <SelectItem key={key} value={key} className="text-xs">
-                  {key}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <Select
-            value={filterMatchStatus}
-            onValueChange={(value: MatchStatusFilter_t) => {
-              setPageIndex(0); // reset to first page on filter change
-              setFilterMatchStatus(value);
-            }}
-          >
-            <SelectTrigger className="md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
-              <SelectValue placeholder="Status..." />
-            </SelectTrigger>
-            <SelectContent className="text-xs">
-              {MATCH_STATUS_FILTER_OPTIONS.map((status) => (
-                <SelectItem
-                  key={status.value}
-                  value={status.value}
-                  className="text-xs"
-                >
-                  {status.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          {isMyTeam && (
-            <Select
-              value={filterSubmissionUuid}
-              onValueChange={(value: string) => {
-                setPageIndex(0); // reset to first page on filter change
-                setFilterSubmissionUuid(value);
-              }}
-            >
-              <SelectTrigger className="md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
-                <SelectValue placeholder="Submission..." />
-              </SelectTrigger>
-              <SelectContent className="text-xs">
-                <SelectItem value="all" className="text-xs">
-                  All Submissions
-                </SelectItem>
-                {sortedTeamSubmissions.map((submission: SubmissionDto) => (
-                  <SelectItem
-                    key={submission.uuid}
-                    value={submission.uuid}
-                    className="text-xs"
-                  >
-                    {submission.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
-
-          <Select
-            value={filterInitiator}
-            onValueChange={(value: InitiatorFilter_t) => {
-              setPageIndex(0); // reset to first page on filter change
-              setFilterInitiator(value);
-            }}
-          >
-            <SelectTrigger className="md:w-32 overflow-x-hidden text-ellipsis text-nowrap text-xs">
-              <SelectValue placeholder="Initiated by..." />
-            </SelectTrigger>
-            <SelectContent className="text-xs">
-              <SelectItem value="all" className="text-xs">
-                Any
-              </SelectItem>
-              <SelectItem value="initiated_by_team" className="text-xs">
-                Initiated by
-              </SelectItem>
-              <SelectItem value="not_initiated_by_team" className="text-xs">
-                Not initiated by
-              </SelectItem>
-            </SelectContent>
-          </Select>
-
-          <div>
-            {" "}
-            {/* no div here = button shrinks. idfk lol */}
-            <Button
-              variant="outline"
-              size="icon"
-              className="h-8 w-8"
-              onClick={handleClearFilters}
-            >
-              <BanIcon />
-            </Button>
-          </div>
-        </div>
+        <Button
+          variant="outline"
+          className="h-8 w-full md:w-auto text-xs"
+          onClick={() => setFilterDrawerOpen(true)}
+        >
+          <SlidersHorizontalIcon className="h-4 w-4" />
+          Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+        </Button>
       </div>
+
+      <Dialog open={filterDrawerOpen} onOpenChange={setFilterDrawerOpen}>
+        <DialogContent className="left-auto right-0 top-0 h-dvh max-h-none w-full max-w-sm translate-x-0 translate-y-0 gap-0 overflow-y-auto rounded-none p-5">
+          <DialogHeader>
+            <DialogTitle>Match filters</DialogTitle>
+            <DialogDescription>
+              Narrow this team&apos;s match history without crowding the table.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="grid gap-5 py-5">
+            <label className="grid gap-2 text-sm font-medium">
+              Match type
+              <Select
+                value={filterMatchType}
+                onValueChange={(value: MatchType_t) => {
+                  setPageIndex(0);
+                  setFilterMatchType(value);
+                }}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Any match type" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(MATCH_TYPES).map(([key]) => (
+                    <SelectItem key={key} value={key}>
+                      {key}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </label>
+
+            <label className="grid gap-2 text-sm font-medium">
+              Result
+              <Select
+                value={filterMatchStatus}
+                onValueChange={(value: MatchStatusFilter_t) => {
+                  setPageIndex(0);
+                  setFilterMatchStatus(value);
+                }}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Any result" />
+                </SelectTrigger>
+                <SelectContent>
+                  {MATCH_STATUS_FILTER_OPTIONS.map((status) => (
+                    <SelectItem key={status.value} value={status.value}>
+                      {status.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </label>
+
+            {gameMatchFilterOptions?.mapCodes.length ? (
+              <label className="grid gap-2 text-sm font-medium">
+                Map
+                <Select
+                  value={
+                    filterMap
+                      ? `${MAP_VALUE_PREFIX}${filterMap}`
+                      : ALL_FILTER_VALUE
+                  }
+                  onValueChange={(value) => {
+                    setPageIndex(0);
+                    setFilterMap(
+                      value === ALL_FILTER_VALUE
+                        ? ""
+                        : value.slice(MAP_VALUE_PREFIX.length),
+                    );
+                  }}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Any map" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_FILTER_VALUE}>Any map</SelectItem>
+                    {gameMatchFilterOptions.mapCodes.map((mapCode) => (
+                      <SelectItem
+                        key={mapCode}
+                        value={`${MAP_VALUE_PREFIX}${mapCode}`}
+                      >
+                        {mapCode}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </label>
+            ) : null}
+
+            {gameMatchFilterOptions?.outcomeReasons.length ||
+            gameMatchFilterOptions?.hasOtherOutcomeReasons ? (
+              <label className="grid gap-2 text-sm font-medium">
+                {outcomeReasonFilterLabel}
+                <Select
+                  value={
+                    filterUnregisteredOutcomeReason
+                      ? OTHER_OUTCOME_REASON_VALUE
+                      : filterOutcomeReasonCode
+                        ? `${OUTCOME_REASON_VALUE_PREFIX}${filterOutcomeReasonCode}`
+                        : ALL_FILTER_VALUE
+                  }
+                  onValueChange={(value) => {
+                    setPageIndex(0);
+                    if (value === ALL_FILTER_VALUE) {
+                      setFilterOutcomeReasonCode("");
+                      setFilterUnregisteredOutcomeReason(false);
+                    } else if (value === OTHER_OUTCOME_REASON_VALUE) {
+                      setFilterOutcomeReasonCode("");
+                      setFilterUnregisteredOutcomeReason(true);
+                    } else {
+                      setFilterOutcomeReasonCode(
+                        value.slice(OUTCOME_REASON_VALUE_PREFIX.length),
+                      );
+                      setFilterUnregisteredOutcomeReason(false);
+                    }
+                  }}
+                >
+                  <SelectTrigger>
+                    <SelectValue
+                      placeholder={`Any ${outcomeReasonFilterLabel.toLowerCase()}`}
+                    />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_FILTER_VALUE}>
+                      Any {outcomeReasonFilterLabel.toLowerCase()}
+                    </SelectItem>
+                    {gameMatchFilterOptions.outcomeReasons.map((reason) => (
+                      <SelectItem
+                        key={reason.code}
+                        value={`${OUTCOME_REASON_VALUE_PREFIX}${reason.code}`}
+                      >
+                        {reason.displayLabel}
+                      </SelectItem>
+                    ))}
+                    {gameMatchFilterOptions.hasOtherOutcomeReasons ? (
+                      <SelectItem value={OTHER_OUTCOME_REASON_VALUE}>
+                        Other (unregistered)
+                      </SelectItem>
+                    ) : null}
+                  </SelectContent>
+                </Select>
+              </label>
+            ) : null}
+
+            {gameMatchFilterOptionsError ? (
+              <p className="text-sm text-muted-foreground">
+                Game-specific map and reason filters could not be loaded.
+              </p>
+            ) : null}
+
+            {isMyTeam && (
+              <label className="grid gap-2 text-sm font-medium">
+                Submission
+                <Select
+                  value={filterSubmissionUuid}
+                  onValueChange={(value: string) => {
+                    setPageIndex(0);
+                    setFilterSubmissionUuid(value);
+                  }}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Any submission" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All submissions</SelectItem>
+                    {sortedTeamSubmissions.map((submission: SubmissionDto) => (
+                      <SelectItem key={submission.uuid} value={submission.uuid}>
+                        {submission.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </label>
+            )}
+
+            <label className="grid gap-2 text-sm font-medium">
+              Initiated by
+              <Select
+                value={filterInitiator}
+                onValueChange={(value: InitiatorFilter_t) => {
+                  setPageIndex(0);
+                  setFilterInitiator(value);
+                }}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Either team" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Either team</SelectItem>
+                  <SelectItem value="initiated_by_team">This team</SelectItem>
+                  <SelectItem value="not_initiated_by_team">
+                    Other team
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </label>
+          </div>
+
+          <DialogFooter className="mt-auto gap-2 sm:space-x-0">
+            <Button variant="outline" onClick={handleClearFilters}>
+              <BanIcon className="h-4 w-4" />
+              Clear filters
+            </Button>
+            <Button onClick={() => setFilterDrawerOpen(false)}>
+              Show matches
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <hr className="my-3" />
 
@@ -514,7 +667,8 @@ export function MatchHistoryCard({
 
   // display all matches for logged-in team
   // display all except validation matches publicly
-  const shouldDisplayReplay = (match.reason != GameMatchDtoReason.validation) || isMyTeam;
+  const shouldDisplayReplay =
+    match.reason != GameMatchDtoReason.validation || isMyTeam;
 
   return (
     <tr
@@ -590,4 +744,3 @@ export function MatchHistoryCard({
     </tr>
   );
 }
-
