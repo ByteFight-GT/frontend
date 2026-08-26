@@ -1,5 +1,5 @@
 {
-	"devs": [
+  "devs": [
     {
       "name": "Roopjeet Singh",
       "role": "President",
@@ -49,12 +49,6 @@
       "linkedin": "https://www.linkedin.com/in/andy-huang-563469276/"
     },
     {
-      "name": "Misha Shahi",
-      "role": "Frontend Developer",
-      "image": "/dev_photos/Misha.jpg",
-      "linkedin": "https://www.linkedin.com/in/misha-shahi-676079358/"
-    },
-    {
       "name": "Ioannis Mermigkas",
       "role": "Infrastructure Developer",
       "image": "/dev_photos/JohnM.jpg",
@@ -80,7 +74,7 @@
       "contributions": "Designed and built the developer cards and interactive UI pop-ups!"
     }
   ],
-	"alumni": [
+  "alumni": [
     {
       "name": "Henry Liao",
       "role": "Founder & Advisor (Engine & Client)",
@@ -118,7 +112,7 @@
       "linkedin": "https://www.linkedin.com/in/alext101/"
     }
   ],
-	"advisors": [
+  "advisors": [
     {
       "name": "Abrahim Ladha",
       "role": "Main Advisor",
