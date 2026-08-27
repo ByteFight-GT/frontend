@@ -2,8 +2,8 @@
 
 import React from 'react'
 import Link from "next/link"
-import { signup } from "../actions"
-import { SubmitButton, TurnstileWidget } from "@/components";
+import { ActionResult, signup } from "../actions"
+import { Checkbox, SubmitButton, TurnstileWidget } from "@/components";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { Input } from '@/components';
@@ -11,19 +11,19 @@ import { Input } from '@/components';
 interface SignUpFrameProps {
   message: any
 }
-
 export default function SignUpFrame({ message }: SignUpFrameProps) {
   const router = useRouter();
 
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
   const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
+  const [termsAgreed, setTermsAgreed] = React.useState(false); // client side val only
 
   const handleSignup = async (formData: FormData) => {
     setFieldErrors({});
 
     if (turnstileToken) formData.set("turnstileToken", turnstileToken);
 
-    const result: any = await signup(formData);
+    const result: ActionResult = await signup(formData);
 
     if (!result.success) {
       toast.error("Sign up failed", { description: result.error });
@@ -84,11 +84,30 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
                  <p className="text-sm text-destructive">{fieldErrors.password}</p>
                )}
             </div>
+
+            <div className="space-y-2">
+              <div className="flex justify-between gap-4">
+                <p className="text-sm text-muted-foreground">
+                  Agree to the{" "}
+                  <Link className="hover:text-primary font-medium underline" href="/terms">
+                    Bytefight Terms of Service  
+                  </Link>
+                </p>
+                <Checkbox checked={termsAgreed} onCheckedChange={(checked) => setTermsAgreed(!!checked)} required />
+              </div>
+                
+              <p className="text-sm text-secondary-foreground">
+                Please note that you must be at least 18 years old OR an enrolled Georgia Tech student to participate, due to institute restrictions.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                By signing up you attest to meeting this restriction and agree to the Terms of Service. 
+              </p>
+            </div>
           </div>
 
           <TurnstileWidget
             action="signup"
-            className="min-h-[65px]"
+            className="min-h-[65px] w-full"
             onVerify={(token) => setTurnstileToken(token)}
             onExpire={() => setTurnstileToken(null)}
             onError={() => setTurnstileToken(null)}
@@ -97,7 +116,7 @@ export default function SignUpFrame({ message }: SignUpFrameProps) {
           <SubmitButton
             formAction={handleSignup}
             pendingText="Signing up..."
-            disabled={!turnstileToken}
+            disabled={!turnstileToken || !termsAgreed}
           >
             Sign up
           </SubmitButton>

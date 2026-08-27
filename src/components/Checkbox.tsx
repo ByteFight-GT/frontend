@@ -4,6 +4,7 @@ import React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
 
 import { cn } from "@/lib/utils"
+import { PlusIcon } from "lucide-react"
 
 const Checkbox = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
@@ -22,7 +23,7 @@ const Checkbox = React.forwardRef<
     <CheckboxPrimitive.Indicator
       className={cn("grid place-content-center text-current")}
     >
-      <span>+</span>
+      <PlusIcon className="text-[0.8em]" />
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>
 ))
