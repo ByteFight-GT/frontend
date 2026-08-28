@@ -9,5 +9,6 @@ export interface SelfAuthUserDto {
   admin?: boolean;
   createdAt?: string;
   email?: string;
+  lastAcceptedTos: string;
   uuid?: string;
 }

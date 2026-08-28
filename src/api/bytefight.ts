@@ -1278,6 +1278,26 @@ export const checkPublicUsernameAvailability = async (
 };
 
 /**
+ * @summary Get public player profile contents
+ */
+export const getGetPublicPlayerProfileByUsernameUrl = (username: string) => {
+  return `/api/v1/public/player/username/${username}`;
+};
+
+export const getPublicPlayerProfileByUsername = async (
+  username: string,
+  options?: RequestInit,
+): Promise<PublicPlayerDto> => {
+  return orvalServerMutator<PublicPlayerDto>(
+    getGetPublicPlayerProfileByUsernameUrl(username),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
  * @summary Get a public player profile
  */
 export const getGetPublicPlayerByUuidUrl = (uuid: string) => {
@@ -1535,6 +1555,20 @@ export const setCurrentSubmission = async (
     method: "PATCH",
     headers: { "Content-Type": "application/json", ...options?.headers },
     body: JSON.stringify(setSubmissionDto),
+  });
+};
+
+/**
+ * @summary Accept the terms of service for ByteFight
+ */
+export const getAcceptTosUrl = () => {
+  return `/api/v1/user/accept-tos`;
+};
+
+export const acceptTos = async (options?: RequestInit): Promise<void> => {
+  return orvalServerMutator<void>(getAcceptTosUrl(), {
+    ...options,
+    method: "POST",
   });
 };
 
