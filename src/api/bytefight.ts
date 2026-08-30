@@ -50,6 +50,7 @@ import type {
   PagedModelGameMatchDto,
   PagedModelPublicTeamDto,
   Ping200,
+  PlayerCompetitionDto,
   PublicLadderDto,
   PublicPlayerDto,
   PublicTeamDto,
@@ -1310,6 +1311,26 @@ export const getPublicPlayerByUuid = async (
 ): Promise<PublicPlayerDto> => {
   return orvalServerMutator<PublicPlayerDto>(
     getGetPublicPlayerByUuidUrl(uuid),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Get PlayerCompetitionDtos associated with a player's profile
+ */
+export const getGetProfileCompetitionsUrl = (uuid: string) => {
+  return `/api/v1/public/profile/competitions/${uuid}`;
+};
+
+export const getProfileCompetitions = async (
+  uuid: string,
+  options?: RequestInit,
+): Promise<PlayerCompetitionDto[]> => {
+  return orvalServerMutator<PlayerCompetitionDto[]>(
+    getGetProfileCompetitionsUrl(uuid),
     {
       ...options,
       method: "GET",

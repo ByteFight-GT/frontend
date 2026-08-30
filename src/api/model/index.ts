@@ -83,6 +83,8 @@ export * from "./pagedModelAdminUserWithPlayerDto";
 export * from "./pagedModelGameMatchDto";
 export * from "./pagedModelPublicTeamDto";
 export * from "./ping200";
+export * from "./playerCompetitionDto";
+export * from "./playerCompetitionMemberDto";
 export * from "./problemDetail";
 export * from "./problemDetailProperties";
 export * from "./publicLadderDto";
