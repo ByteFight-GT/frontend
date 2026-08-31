@@ -7,6 +7,7 @@ import React from 'react';
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 import { Tooltipped } from "../Tooltip";
+import { profilePath } from "@/utils/profile";
 
 type UserNameProps = {
   username: string;
@@ -14,9 +15,6 @@ type UserNameProps = {
   noLink?: boolean;
   isDev?: boolean; // whether to use the gold glint (dev only)
 } & React.HTMLAttributes<HTMLDivElement>;
-
-export const profilePath = (username: string) =>
-  `/profile/${encodeURIComponent(username)}`;
 
 /**
  * Common component for rendering an account's username.

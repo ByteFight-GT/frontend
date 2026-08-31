@@ -1,7 +1,7 @@
 'use server';
 
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 
 import {
 	getProfileCompetitions,
@@ -11,6 +11,7 @@ import {
 import { PlayerCompetitionDto, ProfileStatsDto, PublicPlayerDto } from '@/api/model';
 import { ApiError } from '@/app/types/api-error';
 import { GenericPage } from '@/components';
+import { profilePath } from '@/utils/profile';
 
 import { PublicProfileHeader } from './components/PublicProfileHeader';
 import { AboutCard } from './components/AboutCard';
@@ -95,6 +96,10 @@ export default async function PublicProfilePage(props: PublicProfilePageProps) {
 
 	if (!player) {
 		return notFound();
+	}
+
+	if (player.username !== username) {
+		redirect(profilePath(player.username));
 	}
 
 	const [stats, competitions] = await Promise.all([
