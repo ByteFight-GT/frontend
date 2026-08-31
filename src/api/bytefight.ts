@@ -51,6 +51,7 @@ import type {
   PagedModelPublicTeamDto,
   Ping200,
   PlayerCompetitionDto,
+  ProfileStatsDto,
   PublicLadderDto,
   PublicPlayerDto,
   PublicTeamDto,
@@ -1322,7 +1323,7 @@ export const getPublicPlayerByUuid = async (
  * @summary Get PlayerCompetitionDtos associated with a player's profile
  */
 export const getGetProfileCompetitionsUrl = (uuid: string) => {
-  return `/api/v1/public/profile/competitions/${uuid}`;
+  return `/api/v1/public/profile/${uuid}/competitions`;
 };
 
 export const getProfileCompetitions = async (
@@ -1336,6 +1337,23 @@ export const getProfileCompetitions = async (
       method: "GET",
     },
   );
+};
+
+/**
+ * @summary Get ProfileStatsDto associated with a player's profile
+ */
+export const getGetProfileStatsUrl = (uuid: string) => {
+  return `/api/v1/public/profile/${uuid}/stats`;
+};
+
+export const getProfileStats = async (
+  uuid: string,
+  options?: RequestInit,
+): Promise<ProfileStatsDto> => {
+  return orvalServerMutator<ProfileStatsDto>(getGetProfileStatsUrl(uuid), {
+    ...options,
+    method: "GET",
+  });
 };
 
 export const getSearchTeamUrl = (params: SearchTeamParams) => {

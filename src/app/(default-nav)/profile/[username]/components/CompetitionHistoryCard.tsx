@@ -58,11 +58,14 @@ function CompetitionEntry({ entry, ownerUuid }: { entry: PlayerCompetitionDto; o
 					</div>
 				</div>
 
-				{entry.leaderboardRank != null ? (
-					<RankDisplay rank={entry.leaderboardRank} />
-				) : (
-					<span className="text-sm text-muted-foreground">Unranked</span>
-				)}
+				<div className="shrink-0 text-right">
+					<p className="text-xs text-muted-foreground">Leaderboard Rank</p>
+					{entry.leaderboardRank != null ? (
+						<RankDisplay rank={entry.leaderboardRank} />
+					) : (
+						<p className="text-sm italic text-muted-foreground">Unranked</p>
+					)}
+				</div>
 			</div>
 
 			<TeamMembers entry={entry} ownerUuid={ownerUuid} />

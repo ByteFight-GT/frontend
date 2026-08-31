@@ -87,6 +87,7 @@ export * from "./playerCompetitionDto";
 export * from "./playerCompetitionMemberDto";
 export * from "./problemDetail";
 export * from "./problemDetailProperties";
+export * from "./profileStatsDto";
 export * from "./publicLadderDto";
 export * from "./publicPlayerDto";
 export * from "./publicTeamDto";

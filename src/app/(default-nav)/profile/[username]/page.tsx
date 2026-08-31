@@ -3,13 +3,18 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { getProfileCompetitions, getPublicPlayerProfileByUsername } from '@/api/bytefight';
-import { PlayerCompetitionDto, PublicPlayerDto } from '@/api/model';
+import {
+	getProfileCompetitions,
+	getProfileStats,
+	getPublicPlayerProfileByUsername,
+} from '@/api/bytefight';
+import { PlayerCompetitionDto, ProfileStatsDto, PublicPlayerDto } from '@/api/model';
 import { ApiError } from '@/app/types/api-error';
 import { GenericPage } from '@/components';
 
 import { PublicProfileHeader } from './components/PublicProfileHeader';
 import { AboutCard } from './components/AboutCard';
+import { StatsCard } from './components/StatsCard';
 import { CompetitionHistoryCard } from './components/CompetitionHistoryCard';
 
 interface PublicProfilePageProps {
@@ -54,6 +59,15 @@ async function getCompetitionHistory(uuid: string): Promise<PlayerCompetitionDto
 	}
 }
 
+/** Career stats. Returns null on failure so the card can degrade on its own. */
+async function getStats(uuid: string): Promise<ProfileStatsDto | null> {
+	try {
+		return await getProfileStats(uuid);
+	} catch {
+		return null;
+	}
+}
+
 export async function generateMetadata(props: PublicProfilePageProps): Promise<Metadata> {
 	const { username } = await props.params;
 	const player = await getPublicProfile(username).catch(() => null);
@@ -83,7 +97,10 @@ export default async function PublicProfilePage(props: PublicProfilePageProps) {
 		return notFound();
 	}
 
-	const competitions = await getCompetitionHistory(player.uuid);
+	const [stats, competitions] = await Promise.all([
+		getStats(player.uuid),
+		getCompetitionHistory(player.uuid),
+	]);
 
 	return (
 		<GenericPage>
@@ -91,6 +108,7 @@ export default async function PublicProfilePage(props: PublicProfilePageProps) {
 
 			<div className="grid gap-6 mt-6">
 				<AboutCard player={player} />
+				<StatsCard stats={stats} />
 				<CompetitionHistoryCard player={player} competitions={competitions} />
 			</div>
 		</GenericPage>
