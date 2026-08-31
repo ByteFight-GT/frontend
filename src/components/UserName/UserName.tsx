@@ -11,8 +11,12 @@ import { Tooltipped } from "../Tooltip";
 type UserNameProps = {
   username: string;
   profileLink?: string;
+  noLink?: boolean;
   isDev?: boolean; // whether to use the gold glint (dev only)
 } & React.HTMLAttributes<HTMLDivElement>;
+
+export const profilePath = (username: string) =>
+  `/profile/${encodeURIComponent(username)}`;
 
 /**
  * Common component for rendering an account's username.
@@ -20,13 +24,16 @@ type UserNameProps = {
 export const UserName = ({
   username,
   profileLink,
+  noLink = false,
   isDev = false,
   className,
   ...rest
 }: UserNameProps) => {
 
-  const nameElement = profileLink?
-    <Link href={profileLink} className="hover:underline">
+  const href = noLink || !username ? null : profileLink ?? profilePath(username);
+
+  const nameElement = href?
+    <Link href={href} className="hover:underline">
       {username}
     </Link>
   :

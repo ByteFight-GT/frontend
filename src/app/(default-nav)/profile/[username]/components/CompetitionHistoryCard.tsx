@@ -31,7 +31,7 @@ function TeamMembers({ entry, ownerUuid }: { entry: PlayerCompetitionDto; ownerU
 					className="text-sm"
 					username={member.username}
 					// Don't link the profile we're already on.
-					profileLink={member.uuid === ownerUuid ? undefined : `/profile/${member.username}`}
+					noLink={member.uuid === ownerUuid}
 				/>
 			))}
 		</div>

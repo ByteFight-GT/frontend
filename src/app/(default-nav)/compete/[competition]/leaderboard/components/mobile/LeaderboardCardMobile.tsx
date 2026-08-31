@@ -6,6 +6,7 @@ import { EloDisplay, GLICKO_UNRATED, RankDisplay, TeamName } from '@/components'
 import { MessageCircleMoreIcon, UsersIcon } from 'lucide-react';
 import React from 'react';
 import { useCompetition } from '../../../components/CompetitionProvider';
+import { UserName } from "@/components/UserName/UserName";
 
 
 type LeaderboardCardMobileProps = {
@@ -66,8 +67,14 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 				{team.members?
 					<p className='text-sm text-secondary-foreground'>
 						<UsersIcon className='inline align-middle' />&nbsp;
-						{team.members?.map((member) => member.username).join(", ") ||
-                "No members"}
+						{team.members.length > 0
+							? team.members.map((member, idx) => (
+								<span key={member.username}>
+									{idx > 0 && <>,&nbsp;</>}
+									<UserName username={member.username || ""} className="inline" />
+								</span>
+							))
+							: "No members"}
 					</p>
 					:
 					<p className='text-sm italic text-muted-foreground'>
