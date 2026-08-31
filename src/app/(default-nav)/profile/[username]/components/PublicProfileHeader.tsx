@@ -28,10 +28,11 @@ export function PublicProfileHeader({ player }: PublicProfileHeaderProps) {
 
 	const fullName = cleanText(player.fullName);
 
+	const school = cleanText(player.school);
+	const major = cleanText(player.major);
+
 	// School / major are both optional; only show the separator when both exist.
-	const affiliation = [cleanText(player.school), "Major: " + cleanText(player.major)]
-		.filter(Boolean)
-		.join(' · ');
+	const affiliation = [school, major && `Major: ${major}`].filter(Boolean).join(' · ');
 
 	return (
 		<div className="flex items-center gap-4">

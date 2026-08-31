@@ -11,8 +11,12 @@ interface StatsCardProps {
 /**
  * Percentiles come from CUME_DIST() ordered descending, so they're a fraction in
  * (0, 1] where smaller means more games played, i.e. "top 5%".
+ *
+ * The webserver leaves the field null until the recompute job has run for the
+ * player (ProfileStatsDto.notYetComputed()), and it arrives as a JSON null
+ * rather than an absent key, so accept null as well as undefined here.
  */
-function formatPercentile(percentile: number | undefined) {
+function formatPercentile(percentile: number | null | undefined) {
 	if (percentile == null) {
 		return 'Top -- %';
 	}
@@ -28,7 +32,7 @@ function Stat({
 }: {
 	label: string;
 	value: number;
-	percentile: number | undefined;
+	percentile: number | null | undefined;
 }) {
 	return (
 		<div>
