@@ -20,7 +20,6 @@ import { CreateMatchDto } from "@/api/model";
 import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { ApiError } from "@/app/types/api-error";
 import { useCompetition } from "../../components/CompetitionProvider";
-import { TurnstileWidget } from "@/components";
 import {
   Select,
   SelectContent,
@@ -57,9 +56,6 @@ export function ScrimmageButton({
   const [selectedMap, setSelectedMap] = React.useState<string | null>(null);
   const [numScrimmages, setNumScrimmages] = React.useState<number>(1);
   const [sideSelection, setSideSelection] = React.useState<SideSelection>("A");
-  const [turnstileToken, setTurnstileToken] = React.useState<string | null>(
-    null,
-  );
   const configuredMaps = React.useMemo(() => {
     if (!competition.settings || typeof competition.settings !== "object") {
       return [];
@@ -88,7 +84,6 @@ export function ScrimmageButton({
     setSelectedMap(null);
     setSideSelection("A");
     setNumScrimmages(1);
-    setTurnstileToken(null);
   };
 
   const handleSubmit = async () => {
@@ -145,12 +140,7 @@ export function ScrimmageButton({
     };
 
     try {
-      const result = await createGameMatch(
-        data,
-        turnstileToken
-          ? { headers: { "CF-Turnstile-Response": turnstileToken } }
-          : undefined,
-      );
+      const result = await createGameMatch(data);
 
       setIsDialogOpen(false);
 
@@ -184,7 +174,6 @@ export function ScrimmageButton({
             setIsDialogOpen(open);
             if (open) {
               setError(null);
-              setTurnstileToken(null);
             }
           }}
         >
@@ -273,22 +262,6 @@ export function ScrimmageButton({
               />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <TurnstileWidget
-                action="scrimmage"
-                className="min-h-[65px]"
-                onVerify={(token) => {
-                  setTurnstileToken(token);
-                }}
-                onExpire={() => {
-                  setTurnstileToken(null);
-                }}
-                onError={() => {
-                  setTurnstileToken(null);
-                }}
-              />
-            </div>
-
             {error && <p className="text-destructive text-sm">{error}</p>}
 
             <DialogFooter>
@@ -296,10 +269,7 @@ export function ScrimmageButton({
                 <Button variant={"outline"} onClick={handleCancel}>
                   Cancel
                 </Button>
-                <Button
-                  disabled={isUploading || !turnstileToken}
-                  onClick={handleSubmit}
-                >
+                <Button disabled={isUploading} onClick={handleSubmit}>
                   {isUploading ? "Submitting..." : "Submit"}
                 </Button>
               </div>
