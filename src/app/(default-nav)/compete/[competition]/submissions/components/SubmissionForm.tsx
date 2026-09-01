@@ -23,7 +23,6 @@ import { SelfTeamDto, UploadSubmissionDto } from "@/api/model";
 import Link from "next/link";
 import { useCompetition } from "../../components/CompetitionProvider";
 import { ApiError } from "@/app/types/api-error";
-import { TurnstileWidget } from "@/components";
 
 type SubmissionFormProps = {
   session: SessionInfo;
@@ -35,9 +34,6 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
-  const [turnstileToken, setTurnstileToken] = React.useState<string | null>(
-    null,
-  );
   const router = useRouter();
   const [currentCheck, setCurrentCheck] = React.useState(true);
 
@@ -70,13 +66,7 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
             description: "Description here",
             isAutoSet: currentCheck,
           };
-          await uploadSubmission(
-            team.uuid,
-            dto,
-            turnstileToken
-              ? { headers: { "CF-Turnstile-Response": turnstileToken } }
-              : undefined,
-          );
+          await uploadSubmission(team.uuid, dto);
           setIsDialogOpen(false);
           router.push(`/compete/${competition.slug}/submissions`);
         },
@@ -104,7 +94,6 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
     setFile(null);
     setError(null);
     setIsDialogOpen(false);
-    setTurnstileToken(null);
   };
 
   return (
@@ -118,7 +107,6 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
             if (open) {
               setError(null);
               setFile(null);
-              setTurnstileToken(null);
             }
           }}
         >
@@ -179,15 +167,6 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
                   Set as current submission once validated
                 </label>
               </div>
-              <div className="flex flex-col gap-2 pt-2">
-                <TurnstileWidget
-                  action="submission"
-                  className="min-h-[65px]"
-                  onVerify={(token) => setTurnstileToken(token)}
-                  onExpire={() => setTurnstileToken(null)}
-                  onError={() => setTurnstileToken(null)}
-                />
-              </div>
             </div>
             <DialogFooter>
               <div className="flex flex-row gap-4 justify-end">
@@ -195,7 +174,7 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
                   Cancel
                 </Button>
                 <Button
-                  disabled={!file || !!error || !turnstileToken}
+                  disabled={!file || !!error}
                   onClick={handleFileUpload}
                 >
                   {isUploading ? "Uploading..." : "Upload"}
