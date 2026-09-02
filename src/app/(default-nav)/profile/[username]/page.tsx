@@ -111,11 +111,15 @@ export default async function PublicProfilePage(props: PublicProfilePageProps) {
 		<GenericPage>
 			<PublicProfileHeader player={player} />
 
-			<div className="grid gap-6 mt-6">
-				<AboutCard player={player} />
-				<StatsCard stats={stats} />
+			<div className="flex flex-col gap-6 mt-6">
+				<div className="flex max-lg:flex-col lg:flex-row gap-6">
+					<AboutCard player={player} />
+					<StatsCard stats={stats} />
+				</div>
+
 				<CompetitionHistoryCard player={player} competitions={competitions} />
 			</div>
+
 		</GenericPage>
 	);
 }
