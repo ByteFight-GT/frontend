@@ -8,6 +8,7 @@ import type { TimestampsDto } from "./timestampsDto";
 
 export interface PublicPlayerDto {
   description?: string;
+  dev?: boolean;
   fullName?: string;
   githubLink?: string;
   linkedinLink?: string;
