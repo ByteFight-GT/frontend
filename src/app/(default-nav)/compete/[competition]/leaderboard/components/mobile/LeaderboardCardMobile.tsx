@@ -71,7 +71,7 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 							? team.members.map((member, idx) => (
 								<span key={member.username}>
 									{idx > 0 && <>,&nbsp;</>}
-									<UserName username={member.username || ""} className="inline" />
+									<UserName username={member.username || ""} isDev={member.dev} className="inline" />
 								</span>
 							))
 							: "No members"}

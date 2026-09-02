@@ -41,10 +41,10 @@ export const UserName = ({
   return isDev? (
 
     <span className={twMerge(styles["username-gold-glint"], className)} {...rest}>
-      <Tooltipped tooltip="ByteFight Developer">
-        <Image width={128} height={128} src="/logo.png" alt="[DEV]" className={styles["username-gold-icon"]} />
-      </Tooltipped>
       {nameElement}
+      <Tooltipped tooltip="ByteFight Developer">
+        <Image width={430} height={340} src="/logo.png" alt="[DEV]" className={styles["username-dev-icon"]} />
+      </Tooltipped>
     </span>
 
   ) : (

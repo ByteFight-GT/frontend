@@ -10,14 +10,15 @@
 .username-gold-glint {
   font-weight: bold;
 
-  /* Gold gradient */
+  /* Gold gradient. The highlight is a pale gold rather than the near-white
+     --foreground, so the sweep reads as a sheen instead of a flash. */
   background-image: linear-gradient(
     80deg,
     hsl(var(--primary)) 10%,
-    hsl(var(--foreground)) 30%,
+    hsl(48 100% 82%) 30%,
     hsl(var(--primary)) 50%,
     hsl(var(--primary)) 60%,
-    hsl(var(--foreground)) 80%,
+    hsl(48 100% 82%) 80%,
     hsl(var(--primary)) 100%
   );
 
@@ -28,12 +29,30 @@
   background-clip: text;
   color: transparent;
 
-  animation: gold-glint-scroll 5s linear infinite;
+  animation: gold-glint-scroll 12s linear infinite;
 }
 
-.username-gold-icon {
-  display: inline;
-  width: 0.9em;
-  margin-right: 0.2em;
+@media (prefers-reduced-motion: reduce) {
+  .username-gold-glint {
+    animation: none;
+  }
+}
+
+/*
+ * The mark is wide, so it's sized by height with the width left to follow.
+ * em keeps it tied to the name it trails; the rem clamp keeps it readable in an
+ * xs leaderboard row and stops it dominating a 5xl profile heading.
+ */
+.username-dev-icon {
+  display: inline-block;
+  height: clamp(0.875rem, 0.9em, 2rem);
+  width: auto;
+  /* The mark carries ~7% transparent padding of its own, so the gap stays small. */
+  margin-left: 0.2em;
+
   vertical-align: middle;
+  /* Sit on the x-height rather than the baseline. */
+  translate: 0 -0.06em;
+
+  filter: drop-shadow(0 0 0.25em hsl(var(--primary) / 0.4));
 }

@@ -29,7 +29,8 @@ function TeamMembers({ entry, ownerUuid }: { entry: PlayerCompetitionDto; ownerU
 				<UserName
 					key={member.uuid}
 					className="text-sm"
-					username={member.username}
+					username={member.username ?? ''}
+					isDev={member.dev}
 					// Don't link the profile we're already on.
 					noLink={member.uuid === ownerUuid}
 				/>
