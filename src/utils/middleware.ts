@@ -22,6 +22,12 @@ function isAuthRequired(pathname: string): boolean {
     return PROTECTED_COMPETE_SUB_PATHS.some(p => subPath.startsWith(p));
   }
 
+  // /profile/{username} is a public profile (viewing another player),
+  // but /profile alone is the signed-in user's own profile.
+  if (pathname === "/profile" || pathname.startsWith("/profile/")) {
+    return pathname === "/profile" || pathname === "/profile/";
+  }
+
   // Non-compete protected routes
   return PROTECTED_ROUTE_PREFIXES.some(prefix => pathname.startsWith(prefix));
 }

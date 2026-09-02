@@ -50,6 +50,8 @@ import type {
   PagedModelGameMatchDto,
   PagedModelPublicTeamDto,
   Ping200,
+  PlayerCompetitionDto,
+  ProfileStatsDto,
   PublicLadderDto,
   PublicPlayerDto,
   PublicTeamDto,
@@ -1278,6 +1280,26 @@ export const checkPublicUsernameAvailability = async (
 };
 
 /**
+ * @summary Get public player profile contents
+ */
+export const getGetPublicPlayerProfileByUsernameUrl = (username: string) => {
+  return `/api/v1/public/player/username/${username}`;
+};
+
+export const getPublicPlayerProfileByUsername = async (
+  username: string,
+  options?: RequestInit,
+): Promise<PublicPlayerDto> => {
+  return orvalServerMutator<PublicPlayerDto>(
+    getGetPublicPlayerProfileByUsernameUrl(username),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
  * @summary Get a public player profile
  */
 export const getGetPublicPlayerByUuidUrl = (uuid: string) => {
@@ -1295,6 +1317,43 @@ export const getPublicPlayerByUuid = async (
       method: "GET",
     },
   );
+};
+
+/**
+ * @summary Get PlayerCompetitionDtos associated with a player's profile
+ */
+export const getGetProfileCompetitionsUrl = (uuid: string) => {
+  return `/api/v1/public/profile/${uuid}/competitions`;
+};
+
+export const getProfileCompetitions = async (
+  uuid: string,
+  options?: RequestInit,
+): Promise<PlayerCompetitionDto[]> => {
+  return orvalServerMutator<PlayerCompetitionDto[]>(
+    getGetProfileCompetitionsUrl(uuid),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Get ProfileStatsDto associated with a player's profile
+ */
+export const getGetProfileStatsUrl = (uuid: string) => {
+  return `/api/v1/public/profile/${uuid}/stats`;
+};
+
+export const getProfileStats = async (
+  uuid: string,
+  options?: RequestInit,
+): Promise<ProfileStatsDto> => {
+  return orvalServerMutator<ProfileStatsDto>(getGetProfileStatsUrl(uuid), {
+    ...options,
+    method: "GET",
+  });
 };
 
 export const getSearchTeamUrl = (params: SearchTeamParams) => {
@@ -1535,6 +1594,20 @@ export const setCurrentSubmission = async (
     method: "PATCH",
     headers: { "Content-Type": "application/json", ...options?.headers },
     body: JSON.stringify(setSubmissionDto),
+  });
+};
+
+/**
+ * @summary Accept the terms of service for ByteFight
+ */
+export const getAcceptTosUrl = () => {
+  return `/api/v1/user/accept-tos`;
+};
+
+export const acceptTos = async (options?: RequestInit): Promise<void> => {
+  return orvalServerMutator<void>(getAcceptTosUrl(), {
+    ...options,
+    method: "POST",
   });
 };
 
