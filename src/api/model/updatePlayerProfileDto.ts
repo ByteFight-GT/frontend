@@ -6,5 +6,45 @@
  */
 
 export interface UpdatePlayerProfileDto {
+  /**
+   * @minLength 0
+   * @maxLength 512
+   */
+  description?: string;
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  fullName?: string;
+  /**
+   * @minLength 0
+   * @maxLength 500
+   */
+  githubLink?: string;
+  /**
+   * @minLength 0
+   * @maxLength 500
+   */
+  linkedinLink?: string;
+  /**
+   * @minLength 0
+   * @maxLength 256
+   */
+  major?: string;
+  /**
+   * @minLength 0
+   * @maxLength 150
+   */
+  school?: string;
+  /**
+   * @minLength 3
+   * @maxLength 20
+   * @pattern ^[A-Za-z0-9_]+$
+   */
   username?: string;
+  /**
+   * @minLength 0
+   * @maxLength 500
+   */
+  websiteLink?: string;
 }

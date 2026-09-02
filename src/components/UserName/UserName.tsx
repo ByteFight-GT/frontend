@@ -7,10 +7,12 @@ import React from 'react';
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 import { Tooltipped } from "../Tooltip";
+import { profilePath } from "@/utils/profile";
 
 type UserNameProps = {
   username: string;
   profileLink?: string;
+  noLink?: boolean;
   isDev?: boolean; // whether to use the gold glint (dev only)
 } & React.HTMLAttributes<HTMLDivElement>;
 
@@ -20,13 +22,16 @@ type UserNameProps = {
 export const UserName = ({
   username,
   profileLink,
+  noLink = false,
   isDev = false,
   className,
   ...rest
 }: UserNameProps) => {
 
-  const nameElement = profileLink?
-    <Link href={profileLink} className="hover:underline">
+  const href = noLink || !username ? null : profileLink ?? profilePath(username);
+
+  const nameElement = href?
+    <Link href={href} className="hover:underline">
       {username}
     </Link>
   :
@@ -37,7 +42,7 @@ export const UserName = ({
 
     <span className={twMerge(styles["username-gold-glint"], className)} {...rest}>
       <Tooltipped tooltip="ByteFight Developer">
-        <Image width={16} height={16} src="/logo.png" alt="[DEV]" className={styles["username-gold-icon"]} />
+        <Image width={128} height={128} src="/logo.png" alt="[DEV]" className={styles["username-gold-icon"]} />
       </Tooltipped>
       {nameElement}
     </span>
