@@ -40,7 +40,13 @@ export function PublicProfileHeader({ player }: PublicProfileHeaderProps) {
 
 			<div className="min-w-0">
 				<h1 className="text-4xl lg:text-5xl font-bold break-words">
-					<UserName className="text-foreground" username={player.username} noLink />
+					<UserName
+						// The dev styling paints the name with a gradient, so leave its color alone.
+						className={player.dev ? undefined : 'text-foreground'}
+						username={player.username}
+						isDev={player.dev}
+						noLink
+					/>
 				</h1>
 
 				{fullName && (

@@ -7,9 +7,16 @@
 import type { TimestampsDto } from "./timestampsDto";
 
 export interface AdminPlayerDto {
+  description?: string;
+  fullName?: string;
+  githubLink?: string;
   id: number;
+  linkedinLink?: string;
+  major?: string;
+  school?: string;
   timestampsDto: TimestampsDto;
   userId: number;
   username: string;
   uuid: string;
+  websiteLink?: string;
 }

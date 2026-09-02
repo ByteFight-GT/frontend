@@ -6,6 +6,7 @@
  */
 
 export interface MemberSummaryDto {
+  dev?: boolean;
   username?: string;
   uuid?: string;
 }

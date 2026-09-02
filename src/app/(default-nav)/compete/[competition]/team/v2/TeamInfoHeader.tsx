@@ -58,7 +58,7 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
             {props.team.members && props.team.members.map((m, idx) => (
               <span key={m.username}>
                 {idx > 0 && <>,&nbsp;</>}
-                <UserName username={m.username} />
+                <UserName username={m.username} isDev={m.dev} />
               </span>
             ))}
           </div>

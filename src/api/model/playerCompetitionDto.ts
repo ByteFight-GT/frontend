@@ -4,13 +4,13 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-import type { PlayerCompetitionMemberDto } from "./playerCompetitionMemberDto";
+import type { MemberSummaryDto } from "./memberSummaryDto";
 
 export interface PlayerCompetitionDto {
   competitionName: string;
   competitionSlug: string;
   leaderboardRank?: number;
-  teamMembers?: PlayerCompetitionMemberDto[];
+  teamMembers?: MemberSummaryDto[];
   teamName: string;
   teamUuid: string;
 }
