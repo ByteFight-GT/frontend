@@ -40,7 +40,7 @@ export function PublicProfileHeader({ player }: PublicProfileHeaderProps) {
 
 			<div className="min-w-0">
 				<h1 className="text-4xl lg:text-5xl font-bold break-words">
-					<UserName username={player.username} noLink />
+					<UserName className="text-foreground" username={player.username} noLink />
 				</h1>
 
 				{fullName && (
