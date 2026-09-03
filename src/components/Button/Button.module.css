@@ -1,6 +1,9 @@
-.primary-button-bevel {
-	box-shadow: inset 0 -2px 0 0 hsl(var(--primary2));
+.button-bevel {
+	box-shadow: inset 0 -2px 0 0 #0006;
 }
-.complementary-button-bevel {
-	box-shadow: inset 0 -2px 0 0 hsl(var(--complementary2));
+.dark-on-hover-active:not(:disabled):hover {
+	filter: brightness(80%);
+}
+.dark-on-hover-active:not(:disabled):active {
+	filter: brightness(70%);
 }
