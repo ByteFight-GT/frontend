@@ -17,6 +17,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: styles["primary-button-bevel"] + " bg-primary text-primary-foreground " + darkOnHoverAndActive,
+        complementary: styles["complementary-button-bevel"] + " bg-complementary text-foreground " + darkOnHoverAndActive,
         destructive: "bg-destructive text-destructive-foreground border border-secondary " + darkOnHoverAndActive,
         success: "bg-success text-success-foreground border border-secondary " + darkOnHoverAndActive,
         outline: "border border-border bg-background hover:border-muted-foreground text-foreground [&_svg.lucide]:text-muted-foreground",
@@ -27,7 +28,7 @@ const buttonVariants = cva(
       size: {
         default: "px-3 py-1.5",
         sm: "px-2",
-        lg: "h-11 px-8",
+        lg: "px-8 py-3 text-lg font-medium",
         icon: "h-8 w-8 p-0",
       },
     },
