@@ -198,7 +198,7 @@ body {
   background-color: hsl(var(--primary));
   padding: 0 0.75rem;
   font-weight: 700;
-  color: hsl(var(--primary-foreground));
+  color: hsl(var(--negative-foreground));
   border-radius: var(--radius2);
   font-variant-numeric: tabular-nums;
   text-align: center;

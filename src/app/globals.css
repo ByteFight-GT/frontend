@@ -11,13 +11,13 @@
     --themecolor: 0 0% 0%;
     --background: 20 6% 6%;
     --foreground: 60 9% 95%;
+    --negative-foreground: 0 0% 15%;
     --card: 20 14% 4%;
     --card-foreground: 60 9% 95%;
     --popover: 20 14% 4%;
     --popover-foreground: 60 9% 95%;
     --primary: 48 96% 55%;
     --primary2: 32 88% 40%;
-    --primary-foreground: 26 83% 14%;
     --secondary: 20 2% 10%;
     --secondary-foreground: 60 5% 75%;
     --muted: 12 6% 15%;
@@ -29,7 +29,6 @@
     --destructive: 355 65% 50%;
     --destructive-foreground: 60 10% 95%;
     --success: 135 80% 50%;
-    --success-foreground: 60 10% 95%;
     --border: 12 6% 18%;
     --gold: 35 65% 30%;
     --gold-light: 36 40% 72%;

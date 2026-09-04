@@ -83,7 +83,7 @@ export default function PastYears() {
                     <Button
                       onClick={() => router.push(`/comps/${entry.slug}/docs/resources/index.html`)}
                       variant="outline"
-                      className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
+                      className="border-primary/30 text-foreground hover:bg-primary hover:text-negative-foreground hover:border-primary transition-all duration-200"
                     >
                       <BookOpen className="w-4 h-4 mr-2" />
                       Documentation
@@ -93,7 +93,7 @@ export default function PastYears() {
                     <Button
                       asChild
                       variant="outline"
-                      className="border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
+                      className="border-primary/30 text-foreground hover:bg-primary hover:text-negative-foreground hover:border-primary transition-all duration-200"
                     >
                       <Link
                         href={entry.lecturesUrl}
@@ -115,7 +115,7 @@ export default function PastYears() {
                     <Button
                       asChild
                       variant="outline"
-                      className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
+                      className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-negative-foreground hover:border-primary transition-all duration-200"
                     >
                       <a
                         href={gameDownloadHref}
@@ -133,7 +133,7 @@ export default function PastYears() {
                     <Button
                       asChild
                       variant="outline"
-                      className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200"
+                      className="w-full sm:w-auto justify-start sm:justify-center border-primary/30 text-foreground hover:bg-primary hover:text-negative-foreground hover:border-primary transition-all duration-200"
                     >
                       <a href={`/comps/${entry.slug}/downloads/${sampleAgentFileName}`} download>
                         <Download className="w-4 h-4 mr-2" />

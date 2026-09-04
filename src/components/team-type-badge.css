@@ -19,6 +19,6 @@
 }
 
 .team-type-badge.t-DEV {
-	color: hsl(var(--primary-foreground));
+	color: hsl(var(--negative-foreground));
 	background-color: hsl(var(--primary));
 }

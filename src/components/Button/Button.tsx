@@ -17,7 +17,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 
-          styles["button-bevel"] + " bg-primary text-primary-foreground ",
+          styles["button-bevel"] + " bg-primary text-negative-foreground ",
         complementary:
           styles["button-bevel"] + " bg-complementary text-foreground ",
         destructive:

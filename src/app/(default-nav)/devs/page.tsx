@@ -127,7 +127,7 @@ function ContributorCard({ person }) {
                 href={person.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-md py-2 px-4 text-sm font-semibold transition-colors"
+                className="w-full bg-primary text-negative-foreground hover:bg-primary/90 rounded-md py-2 px-4 text-sm font-semibold transition-colors"
               >
                 LinkedIn
               </Link>
