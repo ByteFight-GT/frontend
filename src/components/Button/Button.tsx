@@ -3,7 +3,7 @@
 import React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
+import { cn } from "@/utils/shadcn"
 import { LoadingSpinner } from "../LoadingSpinner"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../Tooltip"
 import styles from "./Button.module.css"

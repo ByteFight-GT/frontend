@@ -3,7 +3,7 @@
 import React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/utils/shadcn"
 import { PlusIcon } from "lucide-react"
 
 const Checkbox = React.forwardRef<

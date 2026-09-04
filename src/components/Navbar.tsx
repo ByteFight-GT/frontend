@@ -7,7 +7,7 @@ import {
 } from "@tabler/icons-react";
 import { MobileMenu, ProfileDropdown } from "@/components";
 import { getSession } from "@/api/get";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/shadcn";
 import type { ComponentPropsWithoutRef } from "react";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 import Image from "next/image";

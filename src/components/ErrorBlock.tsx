@@ -3,7 +3,7 @@
 import React from 'react';
 import { XIcon } from 'lucide-react';
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/shadcn";
 
 type ErrorBlockProps = React.ComponentProps<"div">;
 
