@@ -67,8 +67,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       className={cn("relative", buttonVariants({ variant, size, className }))}
       {...props}>
         {children}
-        <div className="absolute-cover backdrop-brightness-50 flex items-center justify-center">
-          <LoadingSpinner />
+        <div className="absolute-cover bg-black/30 z-10 flex items-center justify-center" aria-hidden="true">
+          <LoadingSpinner className="text-foreground" />
         </div>
       </Comp>
     ) : (
