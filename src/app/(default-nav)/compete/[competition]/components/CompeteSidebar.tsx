@@ -12,6 +12,7 @@ import {
   UserIcon,
   SidebarCloseIcon,
   SidebarOpenIcon,
+  SearchIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
@@ -48,6 +49,7 @@ const GENERAL_SIDEBAR_LINKS = [
   { href: "schedule", name: "Schedule", icon: <CalendarIcon /> },
   { href: "results", name: "Results", icon: <TrophyIcon /> },
   { href: "queue", name: "Match Queue", icon: <TimerIcon /> },
+  { href: "search-team", name: "Find a Team", icon: <SearchIcon /> },
 ];
 
 const COMPETITOR_SIDEBAR_LINKS = [

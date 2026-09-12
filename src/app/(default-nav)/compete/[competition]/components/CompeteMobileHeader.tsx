@@ -11,7 +11,8 @@ import {
   ChevronDown,
   TimerIcon,
   UserIcon,
-} from "lucide-react";;
+  SearchIcon,
+} from "lucide-react";
 import { useSelectedLayoutSegment } from "next/navigation";
 import React, { useEffect } from "react";
 import { SessionInfo } from "@/api/get";
@@ -37,6 +38,7 @@ const GENERAL_SIDEBAR_LINKS = {
   "Schedule": { href: "schedule", icon: <CalendarIcon /> },
   "Results": { href: "results", icon: <TrophyIcon /> },
   "Queue": { href: "queue", icon: <TimerIcon /> },
+  "Find a Team": { href: "search-team", icon: <SearchIcon /> },
 };
 
 const COMPETITOR_SIDEBAR_LINKS = {
