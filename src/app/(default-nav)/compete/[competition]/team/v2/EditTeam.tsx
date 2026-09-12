@@ -22,6 +22,16 @@ import { useCompetition } from "../../components/CompetitionProvider";
 
 const QUOTE_MAX_LENGTH = 100;
 
+type RecruitingTeamSettingsDto = TeamSettingsDto & {
+  lookingForPlayers?: boolean;
+};
+
+type RecruitingSelfTeam = NonNullable<
+  Awaited<ReturnType<typeof getMyCompetitionTeam>>
+> & {
+  lookingForPlayers?: boolean | null;
+};
+
 interface EditTeamProps {
   onNameUpdate?: (name: string) => void;
   onQuoteUpdate?: (quote: string) => void;
@@ -42,22 +52,24 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
   const [error, setError] = React.useState<string | null>(null);
   const [name, setName] = React.useState("");
   const [quote, setQuote] = React.useState("");
-  const [displayMembers, setDisplayMembers] = React.useState(true);
+  const [lookingForPlayers, setLookingForPlayers] = React.useState(false);
   const [isSaving, setIsSaving] = React.useState(false);
 
   React.useEffect(() => {
-    if (team) {
-      setName(team.name ?? "");
-      setQuote(team.quote ?? "");
-      setDisplayMembers(team.displayMembers ?? true);
+    const recruitingTeam = team as RecruitingSelfTeam | undefined;
+    if (recruitingTeam) {
+      setName(recruitingTeam.name ?? "");
+      setQuote(recruitingTeam.quote ?? "");
+      setLookingForPlayers(recruitingTeam.lookingForPlayers === true);
     }
   }, [team]);
 
   const handleCancel = () => {
-    if (team) {
-      setName(team.name ?? "");
-      setQuote(team.quote ?? "");
-      setDisplayMembers(team.displayMembers ?? true);
+    const recruitingTeam = team as RecruitingSelfTeam | undefined;
+    if (recruitingTeam) {
+      setName(recruitingTeam.name ?? "");
+      setQuote(recruitingTeam.quote ?? "");
+      setLookingForPlayers(recruitingTeam.lookingForPlayers === true);
     }
     setError(null);
     setIsDialogOpen(false);
@@ -69,10 +81,16 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
     setError(null);
 
     try {
-      const dto: TeamSettingsDto = { name, quote, displayMembers };
       if (!team?.uuid) {
         throw new Error("Team UUID is not defined");
       }
+
+      const dto: RecruitingTeamSettingsDto = {
+        name,
+        quote,
+        displayMembers: team.displayMembers,
+        lookingForPlayers,
+      };
 
       await editTeam(team.uuid, dto);
       toast.success("Team updated successfully");
@@ -104,7 +122,9 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
             setError(null);
             setName(team.name ?? "");
             setQuote(team.quote ?? "");
-            setDisplayMembers(team.displayMembers ?? true);
+            setLookingForPlayers(
+              (team as RecruitingSelfTeam).lookingForPlayers === true,
+            );
             setIsDialogOpen(true);
           }}
         >
@@ -145,16 +165,18 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
 
           <div className="flex items-center gap-2 mt-3">
             <Checkbox
-              id="display-members"
-              checked={displayMembers}
-              onCheckedChange={(checked) => setDisplayMembers(checked === true)}
+              id="looking-for-players"
+              checked={lookingForPlayers}
+              onCheckedChange={(checked) =>
+                setLookingForPlayers(checked === true)
+              }
               disabled={isSaving}
             />
             <InputLabel
-              htmlFor="display-members"
+              htmlFor="looking-for-players"
               className="text-sm text-muted-foreground cursor-pointer select-none"
             >
-              Display team members publicly
+              Looking for players
             </InputLabel>
           </div>
 

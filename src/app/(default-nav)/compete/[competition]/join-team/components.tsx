@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { 
   Button, 
@@ -17,29 +17,25 @@ import { TeamSettingsDto, JoinTeamDto } from "@/api/model";
 import { ApiError } from "@/app/types/api-error";
 import { useCompetition } from "../components/CompetitionProvider";
 
+type RecruitingTeamSettingsDto = TeamSettingsDto & {
+  lookingForPlayers?: boolean;
+};
+
 export function CreateTeamCard() {
   const competition = useCompetition();
   const competitionSlug = competition.slug;
   const [teamName, setTeamName] = useState("");
-  const [showMembers, setShowMembers] = useState(true);
+  const [lookingForPlayers, setLookingForPlayers] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const fetchTeam = useTeamStore((state) => state.fetchTeam);
-
-
-  useEffect(() => {
-      const spritesheet = new Image();
-      const boardImage = new Image();
-  
-    
-    }, []);
-
   const handleCreateTeam = async () => {
     setIsLoading(true);
 
-    const dto: TeamSettingsDto = {
+    const dto: RecruitingTeamSettingsDto = {
       name: teamName,
-      displayMembers: showMembers,
+      displayMembers: true,
+      lookingForPlayers,
     };
 
     await toast.promise(
@@ -78,15 +74,16 @@ export function CreateTeamCard() {
 
         <div className="flex items-center gap-2 mt-2">
           <Checkbox
-            id="show-members"
-            checked={showMembers}
-            onCheckedChange={(checked) => setShowMembers(checked === true)}
+            id="looking-for-players"
+            checked={lookingForPlayers}
+            onCheckedChange={(checked) => setLookingForPlayers(checked === true)}
+            disabled={isLoading}
           />
           <InputLabel
-            htmlFor="show-members"
+            htmlFor="looking-for-players"
             className="text-sm text-muted-foreground"
           >
-            Display team members publicly (you can always change this later)
+            Looking for players
           </InputLabel>
         </div>
 
