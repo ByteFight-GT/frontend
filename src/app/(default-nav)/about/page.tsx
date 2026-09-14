@@ -27,6 +27,14 @@ export default async function AboutPage() {
 				<Button asChild className="flex-1">
 					<Link href="/devs" className="w-full">Developers</Link>
 				</Button>
+
+				<Button asChild variant="secondary" className="flex-1">
+					<Link href="/tos" className="w-full">Terms of Service</Link>
+				</Button>
+
+				<Button asChild variant="secondary" className="flex-1">
+					<Link href="/privacy" className="w-full">Privacy Policy</Link>
+				</Button>
 			</div>
 
 			<hr className="my-4" />
