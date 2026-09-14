@@ -6,29 +6,27 @@ import {
 } from "@tabler/icons-react";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 import styles from "./Footer.module.css";
+import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
 
 const FOOTER_LINKS = [
   { label: "Home", href: "/home" },
+  { label: "About", href: "/about" },
   { label: "Compete", href: DEFAULT_COMPETE_PATH },
-  // { label: "Leaderboard", href: "/leaderboard" },
-  // { label: "Schedule", href: "/schedule" },
-  { label: "Devs", href: "/devs" },
   { label: "Past Years", href: "/past_years" },
-  { label: "Feature Request", href: "https://discord.gg/QCndpT7tjv" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Sign Up", href: "/signup" },
-  // { label: "Sponsor", href: "mailto:" + email },
+  { label: "Discord", href: DISCORD_INVITE_URL },
+  { label: "TOS", href: "/tos" },
+  { label: "Privacy", href: "/privacy" }
 ];
 
 const FOOTER_SOCIALS = [
   {
     type: "instagram",
-    href: "https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr",
+    href: INSTAGRAM_URL,
     icon: <IconBrandInstagram className={styles["footer-social-icon"]} />,
   },
   {
     type: "discord",
-    href: "https://discord.gg/uakrHEcAaN",
+    href: DISCORD_INVITE_URL,
     icon: <IconBrandDiscordFilled className={styles["footer-social-icon"]} />,
   }
 ]

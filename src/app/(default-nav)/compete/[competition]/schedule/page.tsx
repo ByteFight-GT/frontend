@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import schedule from "@/content/schedule.json";
 import { useCompetition } from "../components/CompetitionProvider";
+import { DISCORD_INVITE_URL } from "@/constants";
 
 const getEventIcon = (type: string) => {
   switch (type) {
@@ -78,7 +79,7 @@ export default function SchedulePage() {
           <br />
           For more updates, join our&nbsp;
           <Link
-            href="https://discord.gg/uakrHEcAaN"
+            href={DISCORD_INVITE_URL}
             target="_blank"
             rel="noopener noreferrer"
           >

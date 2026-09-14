@@ -11,13 +11,13 @@ import { cn } from "@/utils/shadcn";
 import type { ComponentPropsWithoutRef } from "react";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 import Image from "next/image";
+import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
 
 const navItems = [
   { label: "Home", href: "/home" },
-  { label: "Compete", href: DEFAULT_COMPETE_PATH },
   { label: "About", href: "/about" },
+  { label: "Compete", href: DEFAULT_COMPETE_PATH },
   { label: "Past Years", href: "/past_years" },
-  { label: "Feature Request", href: "https://discord.gg/QCndpT7tjv" },
 ];
 
 type NavbarProps = ComponentPropsWithoutRef<"div">;
@@ -56,19 +56,11 @@ export default async function Navbar({ className, ...props }: NavbarProps) {
           </ul>
 
           <div className="items-center gap-4 text-muted-foreground lg:flex hidden">
-            <Link
-              href="https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
               <IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-primary transition" />
             </Link>
 
-            <Link
-              href="https://discord.gg/uakrHEcAaN"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
               <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
             </Link>
             <ProfileDropdown session={userSession} />

@@ -7,31 +7,27 @@ import { MenuIcon, XIcon } from "lucide-react";
 import { signout } from "@/app/(default-nav)/(auth-pages)/actions";
 import { toast } from "sonner";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
+import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
 
 
 const loggedOutMobileNav = [
 	{ label: 'Home', href: '/home' },
+	{ label: "About", href: "/about" },
 	{ label: 'Compete', href: DEFAULT_COMPETE_PATH },
-	// { label: 'Leaderboard', href: '/leaderboard' },
-	// { label: "Schedule", href: "/schedule" },
-	{ label: "Devs", href: "/devs" },
 	{ label: "Past Years", href: "/past_years" },
-	{ label: "FAQ", href: "/faq" },
-	{ label: 'Feature Request', href: 'https://discord.gg/QCndpT7tjv' },
-	{ label: 'Instagram', href: 'https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr' },
-	{ label: 'Discord', href: 'https://discord.gg/uakrHEcAaN' },
+	{ label: 'Instagram', href: INSTAGRAM_URL },
+	{ label: 'Discord', href: DISCORD_INVITE_URL },
 	{ label: 'Login', href: '/login' },
 	{ label: 'Signup', href: '/signup' },
 ];
 
 const loggedInMobileNav = [
 	{ label: 'Home', href: '/home' },
+	{ label: 'About', href: '/about' },
 	{ label: 'Compete', href: DEFAULT_COMPETE_PATH },
 	{ label: "Past Years", href: "/past_years" },
-	{ label: "FAQ", href: "/faq" },
-	{ label: 'Feature Request', href: 'https://discord.gg/QCndpT7tjv' },
-	{ label: 'Instagram', href: 'https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr' },
-	{ label: 'Discord', href: 'https://discord.gg/uakrHEcAaN' },
+	{ label: 'Instagram', href: INSTAGRAM_URL },
+	{ label: 'Discord', href: DISCORD_INVITE_URL },
 	{ label: 'Profile', href: '/profile' },
 ];
 
