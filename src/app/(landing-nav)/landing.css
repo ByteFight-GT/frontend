@@ -15,6 +15,8 @@
 }
 
 .landing-page-hero {
+	position: relative;
+	overflow-x: hidden;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
