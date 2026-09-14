@@ -1,38 +1,19 @@
-import type { Metadata } from "next";
-import "../globals.css";
-import { fontVariables } from "../fonts";
-import '@fortawesome/fontawesome-svg-core/styles.css';
-import { Toaster, Navbar, Footer, ThemeProvider } from "@/components";
+import { Toaster, Navbar, Footer } from "@/components";
+import { type LayoutProps } from "../layout";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://bytefight.org/"),
-  title: "ByteFight",
-  description: "Code for Glory",
-};
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function DefaultLayout(props: LayoutProps) {
   return (
-    <html lang="en" suppressHydrationWarning className={fontVariables}>
-      <body className="antialiased flex min-h-screen flex-col">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Navbar className="pt-[var(--navbar-topMargin)] mb-[var(--navbar-bottomMargin)]" />
-          <main className="flex-1">
-            {children}
-          </main>
-          <Toaster richColors />
+    <>
+      <Navbar className="pt-[var(--navbar-topMargin)] mb-[var(--navbar-bottomMargin)]" />
 
-          <Footer />
-        </ThemeProvider>
-      </body>
-    </html>
+      <main className="flex-1">
+        {props.children}
+      </main>
+
+      <Toaster richColors />
+
+      <Footer />
+    </>
   );
 }
