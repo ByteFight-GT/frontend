@@ -17,24 +17,28 @@ export function TOSPopup(props: TOSPopupProps) {
 	const [acceptLoading, setAcceptLoading] = React.useState(false);
 	const pathname = usePathname();
 	
-	const hasAcceptedLatest = props.currentUser?.lastAcceptedTos === LATEST_TOS_TIMESTAMP;
-	
+	const [shouldShow, setShouldShow] = React.useState(
+		!!props.currentUser &&
+		new Date(props.currentUser.lastAcceptedTos) < new Date(LATEST_TOS_TIMESTAMP)
+	);
+
 	// dont show if not logged in, or on TOS page itself
 	if (pathname === "/tos") return null;
-	if (!props.currentUser || hasAcceptedLatest) return null;
+	if (!shouldShow) return null;
 
 
 	async function handleAccept() {
 		setAcceptLoading(true);
 		try {
 			await acceptTos();
+			setShouldShow(false);
 		} finally {
 			setAcceptLoading(false);
 		}
 	}
 
 	return (
-		<Dialog open={!!props.currentUser && props.currentUser?.lastAcceptedTos !== LATEST_TOS_TIMESTAMP}>
+		<Dialog modal open={shouldShow}>
 			<DialogContent noCloseButton>
 
 				<DialogHeader>
@@ -57,13 +61,11 @@ export function TOSPopup(props: TOSPopupProps) {
 					to continue participating in ByteFight.
 				</DialogDescription>
 
-				<DialogFooter>
-					<div className="flex max-lg:flex-col lg:flex-row gap-2">
-						<Button asChild variant="secondary">
-							<Link href={DISCORD_INVITE_URL} target="_blank">Questions?</Link>
-						</Button>
-						<Button loading={acceptLoading} onClick={handleAccept}>Accept</Button>
-					</div>
+				<DialogFooter className="flex gap-2">
+					<Button className="flex-1" asChild variant="secondary">
+						<Link href={DISCORD_INVITE_URL} target="_blank">Questions?</Link>
+					</Button>
+					<Button className="flex-1" loading={acceptLoading} onClick={handleAccept}>Accept</Button>
 				</DialogFooter>
 
 			</DialogContent>
