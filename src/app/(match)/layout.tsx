@@ -1,36 +1,15 @@
-import type { Metadata } from "next";
-import "../globals.css";
-import { fontVariables } from "../fonts";
-import { ThemeProvider } from "@/components";
 import { Toaster } from "@/components";
+import { type LayoutProps } from "../layout";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://bytefight.org/"),
-  title: "ByteFight",
-  description: "Code for Glory",
-};
 
-export default async function MatchLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function MatchLayout(props: LayoutProps) {
   return (
-    <html lang="en" suppressHydrationWarning className={fontVariables}>
-      <body className="flex min-h-screen flex-col">
-        <ThemeProvider
-        attribute="class"
-        defaultTheme="dark"
-        enableSystem
-        disableTransitionOnChange>
+    <>
+      <main className="relative flex-1 flex items-center justify-center">
+        {props.children}
+      </main>
 
-          <main className="relative flex-1 flex items-center justify-center">
-            {children}
-          </main>
-
-          <Toaster richColors />
-        </ThemeProvider>
-      </body>
-    </html>
+      <Toaster richColors />
+    </>
   );
 }

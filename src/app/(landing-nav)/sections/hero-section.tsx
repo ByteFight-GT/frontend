@@ -127,7 +127,7 @@ function Button({ text, variant = "primary", href }: ButtonProps) {
 		"min-w-48 border  w-fit group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-md px-16 text-lg font-semibold duration-200 cursor-pointer";
 	const variantClasses =
 		variant === "primary"
-			? "bg-primary border-border text-primary-foreground"
+			? "bg-primary border-border text-negative-foreground"
 			: "bg-background border-gold-dark text-secondary-foreground";
 
 	return (

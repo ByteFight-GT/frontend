@@ -27,17 +27,12 @@ const loggedOutMobileNav = [
 const loggedInMobileNav = [
 	{ label: 'Home', href: '/home' },
 	{ label: 'Compete', href: DEFAULT_COMPETE_PATH },
-	// { label: 'Leaderboard', href: '/leaderboard' },
-	// { label: "Schedule", href: "/schedule" },
-	{ label: "Devs", href: "/devs" },
 	{ label: "Past Years", href: "/past_years" },
 	{ label: "FAQ", href: "/faq" },
 	{ label: 'Feature Request', href: 'https://discord.gg/QCndpT7tjv' },
 	{ label: 'Instagram', href: 'https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr' },
 	{ label: 'Discord', href: 'https://discord.gg/uakrHEcAaN' },
 	{ label: 'Profile', href: '/profile' },
-	// { label: 'Team', href: '/team' },
-	// { label: 'Find Team', href: '/team-management' },
 ];
 
 interface MobileMenuProps {
@@ -58,7 +53,7 @@ export function MobileMenu({ session }: MobileMenuProps) {
 		<>
 			<button
 				onClick={toggleMobileMenu}
-				className="xl:hidden bg-transparent text-[1.1em] border-0 hover:text-primary transition duration-100 hover:cursor-pointer">
+				className="lg:hidden bg-transparent text-[1.1em] border-0 hover:text-primary transition duration-100 hover:cursor-pointer">
 				<MenuIcon />
 			</button>
 			<div
@@ -67,7 +62,7 @@ export function MobileMenu({ session }: MobileMenuProps) {
 						? 'left-0 opacity-100 pointer-events-auto'
 						: '-left-full opacity-0 pointer-events-none'}`}
 			>
-				<ul className="w-full py-8 box-border h-screen flex flex-col gap-6 text-foreground items-center bg-zinc-900 overflow-y-auto">
+				<ul className="w-full py-8 box-border h-screen flex flex-col gap-6 text-foreground items-center bg-secondary border border-border overflow-y-auto">
 					{navItems.map(({ label, href }, index) => (
 						<li key={index} className="relative group">
 							<Link

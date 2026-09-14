@@ -83,7 +83,7 @@ export default async function CompeteResources(props: CompeteResourcesProps) {
             <Button
               asChild
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-md px-8 shrink-0"
+              className="bg-primary text-negative-foreground hover:bg-primary/90 shadow-md px-8 shrink-0"
             >
               <a href={docPath} target="_blank" rel="noopener noreferrer">
                 Open Docs

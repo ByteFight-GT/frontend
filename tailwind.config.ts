@@ -15,6 +15,7 @@ export default {
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        "negative-foreground": "hsl(var(--negative-foreground))",
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
@@ -25,11 +26,11 @@ export default {
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          foreground: "hsl(var(--negative-foreground))",
         },
         primary2: {
           DEFAULT: "hsl(var(--primary2))",
-          foreground: "hsl(var(--primary-foreground))",
+          foreground: "hsl(var(--negative-foreground))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -53,7 +54,7 @@ export default {
         },
         success: {
           DEFAULT: "hsl(var(--success))",
-          foreground: "hsl(var(--success-foreground))",
+          foreground: "hsl(var(--negative-foreground))",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

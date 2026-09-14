@@ -7,7 +7,7 @@ import {
 } from "@tabler/icons-react";
 import { MobileMenu, ProfileDropdown } from "@/components";
 import { getSession } from "@/api/get";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/shadcn";
 import type { ComponentPropsWithoutRef } from "react";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 import Image from "next/image";
@@ -15,11 +15,8 @@ import Image from "next/image";
 const navItems = [
   { label: "Home", href: "/home" },
   { label: "Compete", href: DEFAULT_COMPETE_PATH },
-  // { label: "Leaderboard", href: "/leaderboard" },
-  // { label: "Schedule", href: "/schedule" },
-  { label: "Devs", href: "/devs" },
+  { label: "About", href: "/about" },
   { label: "Past Years", href: "/past_years" },
-  { label: "FAQ", href: "/faq" },
   { label: "Feature Request", href: "https://discord.gg/QCndpT7tjv" },
 ];
 
@@ -34,19 +31,19 @@ export default async function Navbar({ className, ...props }: NavbarProps) {
       <header
       className={`
         bg-background/90 landing-navbar-shadow
-        border z-50 flex items-center rounded-xl backdrop-blur-md border-gold-gradient text-xl px-4 xl:px-2 py-4 xl:py-2 w-[95%] xl:w-[90%] mx-auto
+        border z-50 flex items-center rounded-xl backdrop-blur-md border-gold-gradient text-xl px-4 lg:px-2 py-4 lg:py-2 w-[95%] lg:w-[90%] mx-auto
 			`}
       >
         <nav className="flex items-center justify-between w-full">
 
           <Link
-          className="flex items-center gap-x-2 hover:brightness-200 font-bold transition duration-100 text-primary xl:px-4"
+          className="flex items-center gap-x-2 hover:brightness-200 font-bold transition duration-100 text-primary lg:px-4"
           href="/home">
             <Image src="/logo.png" alt="ByteFight Logo" width={24} height={24} />
             ByteFight
           </Link>
 
-          <ul className="xl:flex gap-x-4 text-foreground items-center justify-center hidden">
+          <ul className="lg:flex lg:gap-x-2 xl:gap-x-4 items-center justify-center hidden">
             {navItems.map(({ label, href }, index) => (
               <Link
                 key={index}
@@ -58,7 +55,7 @@ export default async function Navbar({ className, ...props }: NavbarProps) {
             ))}
           </ul>
 
-          <div className="items-center gap-4 text-muted-foreground xl:flex hidden">
+          <div className="items-center gap-4 text-muted-foreground lg:flex hidden">
             <Link
               href="https://www.instagram.com/bytefightgt?igsh=aDJiYnl2YWU1YTU1&utm_source=qr"
               target="_blank"
