@@ -2,25 +2,21 @@
 
 import React from 'react';
 
-import { LATEST_TOS_TIMESTAMP } from '@/constants';
 import { SelfAuthUserDto } from '@/api/model';
 
 
 type GlobalState = {
 	selectedCompetitionSlug: null | string; // if null, try to get a default
-	mustAcceptTos: boolean;
+	errors: string[]; // for any issues when fetching global state on init
 };
 
 type GlobalStateAction =
 	| { type: "SELECT_COMPETITION"; slug: string }
-	| { type: "ACCEPT_LATEST_TOS" };
 
 function reducer(state: GlobalState, action: GlobalStateAction): GlobalState {
 	switch (action.type) {
 		case "SELECT_COMPETITION":
 			return { ...state, selectedCompetitionSlug: action.slug };
-		case "ACCEPT_LATEST_TOS":
-			return { ...state, mustAcceptTos: false };
 	}
 }
 
@@ -38,9 +34,7 @@ type GlobalStateProviderProps = {
 export function GlobalStateProvider(props: GlobalStateProviderProps) {
 	const initial: GlobalState = {
 		selectedCompetitionSlug: null,
-
-		// IF logged in, then always force user to be up to date with TOS
-		mustAcceptTos: !!props.currentUser && (props.currentUser?.lastAcceptedTos !== LATEST_TOS_TIMESTAMP),
+		errors: props.errors,
 	};
 
 	const [state, dispatch] = React.useReducer(reducer, initial);
