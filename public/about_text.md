@@ -12,11 +12,13 @@ Once you submit your bot online, it will automatically be paired against other c
 There are two main events in the season. First is the midseason tournament, which is an online mini-event livestreamed roughly two weeks in. It is possible that balance/minor mechanics changes might be released following this one, so always make sure to stay updated via the [Discord](https://discord.gg/QCndpT7tjv). Finally, at the end of the month, every team in the competition is entered into a bracket, and the teams in the top 16 will have their games be played out live, in-person, somewhere on campus! **Everyone is welcome to attend this event!** (there's also usually free food). It will be [livestreamed](https://www.youtube.com/@bytefight-gt) as well for those who may not be able to make it. 
 
 ## Getting Started
-For now, participants must be Georgia Tech students (a student email is required to register). This is due to institute requirements and certain policy issues, but we would like to eventually expand to open registration for all. We will share updates as we work toward this on the Discord.
+For now, participants must be Georgia Tech students (a student email is required to register). This is due to institute requirements and certain policy issues, but **we have been working toward expanding to open registration for all**. We will share updates on this in the Discord.
 
-If you're eligible, participating is as easy as registering an account and creating a team! Your account will persist between competitions but a new team must be created each time. Up to one partner can be invited through a join code found on your team page.
+If you're eligible, participating is as easy as registering an account and creating a team! Your account will persist between competitions (and you can even earn badges and achievements to show off!), but teams are per-competition and new ones must be created each time. Up to one partner can be invited through a join code found on your team page.
 
 Each competition will come with full game API documentation, a local client, and a simple example bot (which usually just makes a random legal move) for getting familiar with everything.
+
+There is a practice competition for Connect-Four specially made for newcomers that's on perpetually. Once you're ready, head over to its [competition page]("/compete/connect4") to read the instructions and start playing!
 
 ## Developer Team
 ByteFight has over 20 developers and a registered student organization (RSO) with the institute. Feel free to come chat with us on the discord! We are also always open to feature requests and would love any feedback on any of our systems, as everything is custom-made.
