@@ -3,7 +3,7 @@
 import React from 'react';
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDaysIcon } from 'lucide-react';
-import { DEFAULT_COMPETE_PATH } from '@/utils/competition';
+
 
 const fadeUpContainer = {
 	hidden: { opacity: 1 },
@@ -109,7 +109,7 @@ export default function Hero() {
 			className="flex gap-4 flex-wrap items-center justify-center mt-8"
 			variants={fadeUpVariants}>
 				<Button text="Register" variant="primary" href="/signup" />
-				<Button text="More Info" variant="secondary" href={DEFAULT_COMPETE_PATH} />
+				<Button text="More Info" variant="secondary" href="/about" />
 			</motion.div>
 		</motion.div>
 	);
