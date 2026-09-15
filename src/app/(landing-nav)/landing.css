@@ -15,12 +15,12 @@
 }
 
 .landing-page-hero {
-	position: relative;
-	overflow-x: hidden;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
+	position: relative;
 	width: 100%;
+	overflow-x: clip;
 }
 
 .hero-phrase {
