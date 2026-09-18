@@ -28,6 +28,6 @@ Check out the current developer team [here](/devs).
 Also make sure to follow our [LinkedIn page](https://www.linkedin.com/company/bytefightgt)!!
 
 ## Sponsorship
-ByteFight is currently supported by Millenium, Palantir, Google, and the Georgia Tech Student Foundation. We often host events with sponsors throughout the competition, like meet-and-greets and sponsor fairs at tournaments.
+ByteFight is currently supported by Millennium, Lume Security, Palantir, Google, and the Georgia Tech Student Foundation. We often host events with sponsors throughout the competition, like meet-and-greets and sponsor fairs at tournaments.
 
 If you're interested in sponsoring ByteFight, we're always open to discussion! Please email [sponsorship@bytefight.org](mailto:sponsorship@bytefight.org) to get in touch, and we'd be happy to share more details or set up a meeting.
