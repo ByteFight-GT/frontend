@@ -55,7 +55,7 @@
       "linkedin": "https://www.linkedin.com/in/john-mermigkas-61997117b/"
     },
     {
-      "name": "Rohan Konaki",
+      "name": "Rohan Konanki",
       "role": "Engine Developer",
       "image": "/dev_photos/Rohan.jpg",
       "linkedin": "https://www.linkedin.com/in/rohan-s-konanki/"
@@ -72,6 +72,18 @@
       "image": "/dev_photos/Katie.jpg",
       "linkedin": "https://www.linkedin.com/in/kathleen-engel-gt/",
       "contributions": "Designed and built the developer cards and interactive UI pop-ups!"
+    },
+    {
+      "name": "Viet Bach Le",
+      "role": "Engine Team",
+      "image": "/dev_photos/Alistair.png",
+      "linkedin": "https://www.linkedin.com/in/vbachle/"
+    },
+    {
+      "name": "Anika Viswanathan",
+      "role": "Infrastructure Team",
+      "image": "/dev_photos/anika.jpg",
+      "linkedin": "https://www.linkedin.com/in/anika-viswanathan-499b06243/"
     }
   ],
   "alumni": [
