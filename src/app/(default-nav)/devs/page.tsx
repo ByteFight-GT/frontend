@@ -4,9 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-import { Card, CardContent, GenericPage } from "@/components";
+import { Button, Card, CardContent, GenericPage } from "@/components";
 
 import devsData from "@/content/devs.json";
+import { XIcon } from "lucide-react";
 
 export default function DevsPage() {
   return (
@@ -95,12 +96,13 @@ function ContributorCard({ person }) {
             className="bg-background border rounded-lg shadow-lg w-full max-w-sm p-6 relative flex flex-col items-center text-center cursor-default"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground font-bold"
-              onClick={() => setIsOpen(false)}
-            >
-              ✕
-            </button>
+            <Button
+            className="absolute top-4 right-4"
+            size="icon"
+            variant="ghost"
+            onClick={() => setIsOpen(false)}>
+              <XIcon />
+            </Button>
             <Image
               src={person.image ?? "/user_logo.png"}
               alt={person.name}
@@ -123,14 +125,11 @@ function ContributorCard({ person }) {
             )}
 
             {person.linkedin && (
-              <Link
-                href={person.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-primary text-negative-foreground hover:bg-primary/90 rounded-md py-2 px-4 text-sm font-semibold transition-colors"
-              >
-                LinkedIn
-              </Link>
+              <Button asChild className="w-full">
+                <Link href={person.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </Link>
+              </Button>
             )}
           </div>
         </div>
