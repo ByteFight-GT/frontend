@@ -48,6 +48,7 @@ import type {
   PagedModelAdminTeamWithMemberDto,
   PagedModelAdminUserWithPlayerAndResumeDto,
   PagedModelGameMatchDto,
+  PagedModelLeaderboardDto,
   PagedModelPublicTeamDto,
   Ping200,
   PlayerCompetitionDto,
@@ -1252,6 +1253,47 @@ export const getLadderLeaderboardByCompetition = async (
 ): Promise<LeaderboardDto[]> => {
   return orvalServerMutator<LeaderboardDto[]>(
     getGetLadderLeaderboardByCompetitionUrl(competitionSlug, ladderSlug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export type GetLadderLeaderboardPageParams = {
+  page?: number;
+  search?: string;
+};
+
+/**
+ * @summary Search one leaderboard page. Page size is the competition setting.
+ */
+export const getGetLadderLeaderboardPageUrl = (
+  competitionSlug: string,
+  ladderSlug: string,
+  params?: GetLadderLeaderboardPageParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+  if (params?.page !== undefined) {
+    normalizedParams.set("page", params.page.toString());
+  }
+  const search = params?.search?.trim();
+  if (search) {
+    normalizedParams.set("search", search);
+  }
+  const query = normalizedParams.toString();
+  const path = `/api/v1/public/leaderboard/${competitionSlug}/${ladderSlug}/page`;
+  return query ? `${path}?${query}` : path;
+};
+
+export const getLadderLeaderboardPage = async (
+  competitionSlug: string,
+  ladderSlug: string,
+  params?: GetLadderLeaderboardPageParams,
+  options?: RequestInit,
+): Promise<PagedModelLeaderboardDto> => {
+  return orvalServerMutator<PagedModelLeaderboardDto>(
+    getGetLadderLeaderboardPageUrl(competitionSlug, ladderSlug, params),
     {
       ...options,
       method: "GET",

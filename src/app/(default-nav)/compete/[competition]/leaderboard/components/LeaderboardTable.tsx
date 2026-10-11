@@ -2,66 +2,35 @@
 
 import React from "react";
 
-import useSWR from "swr";
 import { LeaderboardRow } from "./LeaderboardRow";
 import { useTeamStore } from "../../../../team-utils/teamStore";
-import { LoadingBlock } from "@/components";
-import { ErrorBlock } from "@/components";
 import { useCompetition } from "../../components/CompetitionProvider";
-
-import {
-  getGetLadderLeaderboardByCompetitionUrl,
-  getLadderLeaderboardByCompetition,
-} from "@/api/bytefight";
+import type { LeaderboardDto } from "@/api/model";
 
 type LeaderboardTableProps = {
-  ladderSlug: string;
-  searchTeamName: string;
+  rows: LeaderboardDto[];
 };
 
 export function LeaderboardTable(props: LeaderboardTableProps) {
   const competition = useCompetition();
   const competitionSlug = competition.slug;
   const teamStore = useTeamStore();
-
-  const { data, error } = useSWR(
-    competitionSlug && props.ladderSlug
-      ? [competitionSlug, props.ladderSlug]
-      : null,
-    ([competitionSlug, ladderSlug]) =>
-      getLadderLeaderboardByCompetition(competitionSlug, ladderSlug),
-  );
-
-  // filtering data client-side cuz why not lol
-  const renderedData = React.useMemo(() => {
-    if (!data) {
-      return [];
-    }
-    if (props.searchTeamName.trim() === "") {
-      return data;
-    }
-
-    return data.filter((team) =>
-      team.teamName.toLowerCase().includes(props.searchTeamName.toLowerCase()),
-    );
-  }, [data, props.searchTeamName]);
+  const rows = props.rows;
 
   const myTeamIdx = React.useMemo(() => {
-    if (!renderedData || !teamStore.teams[competitionSlug]) {
+    if (!teamStore.teams[competitionSlug]) {
       return -1;
     }
-    return renderedData.findIndex(
+    return rows.findIndex(
       (team) => team.teamUuid === teamStore.teams[competitionSlug]?.uuid,
     );
-  }, [competitionSlug, renderedData, teamStore.teams]);
+  }, [competitionSlug, rows, teamStore.teams]);
 
-  // 1=bottom (our row is downward) | 2=top (our row is upward) | 3=none (our row is onscreen)
   const [myRowLocation, setMyRowLocation] = React.useState<
     "bottom" | "top" | "none"
   >("none");
   const myRowElement = React.useRef<HTMLDivElement | null>(null);
 
-  // logic for making curr team's row sticky
   React.useEffect(() => {
     const handleScroll = () => {
       if (!myRowElement.current) {
@@ -70,19 +39,11 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 
       const myRowRect = myRowElement.current.getBoundingClientRect();
 
-      // if we are scrolled above it (sticky-bottom)
       if (myRowRect.top > window.innerHeight - myRowRect.height) {
-        //console.log(`sticking to bottom (rowTop=${rowTop}, rowBottom=${rowBottom}, rowHeight=${rowHeight})`);
         setMyRowLocation("bottom");
-
-        // if we are scrolled below it (sticky-top)
       } else if (myRowRect.bottom < myRowRect.height) {
-        //console.log(`sticking to top (rowTop=${rowTop}, rowBottom=${rowBottom}, rowHeight=${rowHeight})`);
         setMyRowLocation("top");
-
-        // we are actually at the correct range (do nothing special)
       } else {
-        //console.log(`not sticky (rowTop=${rowTop}, rowBottom=${rowBottom}, rowHeight=${rowHeight})`);
         setMyRowLocation("none");
       }
     };
@@ -90,21 +51,20 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
     handleScroll();
     document.addEventListener("scroll", handleScroll);
     return () => document.removeEventListener("scroll", handleScroll);
-  }, [error, renderedData, myRowElement]);
+  }, [rows]);
 
-  if (error) return <ErrorBlock />;
-  if (!data) return <LoadingBlock />;
+  const myTeam = myTeamIdx >= 0 ? rows[myTeamIdx] : null;
 
   return (
     <>
-      {myRowLocation === "top" && (
+      {myRowLocation === "top" && myTeam && (
         <div
           className={`
           leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
           sticky-lb-card sticky-top
         `}
         >
-          <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
+          <LeaderboardRow isMyTeam={true} team={myTeam} />
         </div>
       )}
 
@@ -116,8 +76,8 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
           <div>Quote</div>
           {teamStore.hasTeam(competitionSlug) && <div>Scrimmage</div>}
         </div>
-        {renderedData && renderedData.length > 0 ? (
-          renderedData.map((team, i) => (
+        {rows.length > 0 ? (
+          rows.map((team, i) => (
             <div
               key={team.teamUuid}
               ref={i === myTeamIdx ? myRowElement : null}
@@ -138,17 +98,16 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
         )}
       </div>
 
-      {myRowLocation === "bottom" && (
+      {myRowLocation === "bottom" && myTeam && (
         <div
           className={`
           leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
           sticky-lb-card sticky-bottom
         `}
         >
-          <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
+          <LeaderboardRow isMyTeam={true} team={myTeam} />
         </div>
       )}
     </>
   );
 }
-

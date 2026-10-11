@@ -4,6 +4,7 @@ import { CompetitionProvider } from "./components/CompetitionProvider";
 import { getCompetitionBySlug, getAllCompetitions } from "@/api/bytefight";
 import { getSession } from "@/api/get";
 import type { CompetitionDto } from "@/api/model";
+import { DEFAULT_LEADERBOARD_PAGE_SIZE } from "@/constants";
 import { toCompetitionOption } from "../competitionOptions";
 import { notFound } from "next/navigation";
 import "./layout.css";
@@ -34,6 +35,8 @@ function buildFallbackCompetition(slug: string): CompetitionDto | null {
     allowLeaveTeam: false,
     allowNewSubmission: false,
     allowSetSubmission: false,
+    leaderboardPageSize: DEFAULT_LEADERBOARD_PAGE_SIZE,
+    leaderboardPagination: false,
     whitelisted: false,
     timestamps: {
       createdAt: now,

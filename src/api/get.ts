@@ -1,6 +1,5 @@
 "use server";
 
-import { cookies } from "next/headers";
 import apiFetch from "./apiFetch";
 import { getCurrentUser } from "./bytefight";
 import { SelfUserDto } from "./model";
@@ -24,20 +23,6 @@ export async function getSession(): Promise<SessionInfo> {
       user: null
     };
   }
-}
-
-
-export async function getLeaderboardPublicAll() {
-  const data = await fetch(`${WEBSERVER}/api/v1/public/leaderboard/all`)
-  const leaderboard = await data.json()
-
-  return leaderboard
-}
-
-export async function getLeaderboardPublicPage(page: number, pageSize: number) {
-  const data = await fetch(`${WEBSERVER}/api/v1/public/leaderboard/all/paginated?page=${page}&size=${pageSize}`)
-  const leaderboard = await data.json()
-  return leaderboard
 }
 
 export async function getPlayer() {
