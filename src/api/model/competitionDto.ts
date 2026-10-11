@@ -18,6 +18,10 @@ export interface CompetitionDto {
   allowSetSubmission: boolean;
   description?: string;
   internal: boolean;
+  /** Rows returned per page when leaderboardPagination is on. */
+  leaderboardPageSize: number;
+  /** Off loads the full ladder and searches in the browser. On pages the ladder and searches on the server. */
+  leaderboardPagination: boolean;
   name: string;
   settings: CompetitionDtoSettings;
   slug: string;

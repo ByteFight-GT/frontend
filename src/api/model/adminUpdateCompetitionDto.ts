@@ -18,6 +18,12 @@ export interface AdminUpdateCompetitionDto {
   internal?: boolean;
   isActive?: boolean;
   isWhitelisted?: boolean;
+  /**
+   * @minimum 1
+   * @maximum 200
+   */
+  leaderboardPageSize?: number;
+  leaderboardPagination?: boolean;
   /** @minimum 1 */
   maxPlayersPerTeam?: number;
   name?: string;

@@ -81,6 +81,7 @@ export * from "./pagedModelAdminUserDto";
 export * from "./pagedModelAdminUserWithPlayerAndResumeDto";
 export * from "./pagedModelAdminUserWithPlayerDto";
 export * from "./pagedModelGameMatchDto";
+export * from "./pagedModelLeaderboardDto";
 export * from "./pagedModelPublicTeamDto";
 export * from "./ping200";
 export * from "./playerCompetitionDto";

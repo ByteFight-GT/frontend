@@ -19,6 +19,8 @@ export interface AdminCompetitionDto {
   id?: number;
   internal?: boolean;
   isActive?: boolean;
+  leaderboardPageSize?: number;
+  leaderboardPagination?: boolean;
   isWhitelisted?: boolean;
   maxPlayersPerTeam?: number;
   name?: string;
