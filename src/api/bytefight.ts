@@ -9,6 +9,7 @@ import type {
   AdminCreateCompetitionDto,
   AdminCreateLadderDto,
   AdminCreateMatchDto,
+  AdminCreateNotificationDto,
   AdminCreateSubmissionDto,
   AdminCreateTeamDto,
   AdminGameMatchDto,
@@ -17,13 +18,16 @@ import type {
   AdminListCompetitionsParams,
   AdminListGameMatchesParams,
   AdminListLaddersParams,
+  AdminListNotificationsParams,
   AdminListSubmissionsParams,
   AdminListTeamMembersParams,
   AdminListTeamsParams,
+  AdminNotificationDto,
   AdminSubmissionDto,
   AdminTeamDto,
   AdminUpdateCompetitionDto,
   AdminUpdateLadderDto,
+  AdminUpdateNotificationDto,
   AdminUpdateTeamDto,
   CheckPublicUsernameAvailability200,
   CompetitionDto,
@@ -36,18 +40,22 @@ import type {
   GameMatchFileDto,
   GameMatchFileUploadDto,
   GetCompetitionGameMatchQueueParams,
+  GetNotificationFeedParams,
   GetRoundsParams,
   ImpersonateUserDto,
   JoinTeamDto,
   LeaderboardDto,
+  NotificationDto,
   PagedModelAdminCompetitionDto,
   PagedModelAdminGameMatchDto,
   PagedModelAdminLadderDto,
+  PagedModelAdminNotificationDto,
   PagedModelAdminPlayerDto,
   PagedModelAdminSubmissionDto,
   PagedModelAdminTeamWithMemberDto,
   PagedModelAdminUserWithPlayerAndResumeDto,
   PagedModelGameMatchDto,
+  PagedModelNotificationDto,
   PagedModelPublicTeamDto,
   Ping200,
   PlayerCompetitionDto,
@@ -74,6 +82,7 @@ import type {
   TournamentEntryDto,
   TournamentMatchDto,
   TournamentRankingDto,
+  UnreadCountDto,
   UpdatePlayerProfileDto,
   UploadResumeBody,
   UploadSubmissionDto,
@@ -533,6 +542,125 @@ export const adminUpdateLadder = async (
 };
 
 /**
+ * @summary REST endpoint to list notifications, newest first by default
+ */
+export const getAdminListNotificationsUrl = (
+  params: AdminListNotificationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/admin/notification?${stringifiedParams}`
+    : `/api/v1/admin/notification`;
+};
+
+export const adminListNotifications = async (
+  params: AdminListNotificationsParams,
+  options?: RequestInit,
+): Promise<PagedModelAdminNotificationDto> => {
+  return orvalServerMutator<PagedModelAdminNotificationDto>(
+    getAdminListNotificationsUrl(params),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary REST endpoint to create a notification
+ */
+export const getAdminCreateNotificationUrl = () => {
+  return `/api/v1/admin/notification`;
+};
+
+export const adminCreateNotification = async (
+  adminCreateNotificationDto: AdminCreateNotificationDto,
+  options?: RequestInit,
+): Promise<AdminNotificationDto> => {
+  return orvalServerMutator<AdminNotificationDto>(
+    getAdminCreateNotificationUrl(),
+    {
+      ...options,
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(adminCreateNotificationDto),
+    },
+  );
+};
+
+/**
+ * @summary REST endpoint to delete a notification
+ */
+export const getAdminDeleteNotificationUrl = (id: number) => {
+  return `/api/v1/admin/notification/${id}`;
+};
+
+export const adminDeleteNotification = async (
+  id: number,
+  options?: RequestInit,
+): Promise<AdminNotificationDto> => {
+  return orvalServerMutator<AdminNotificationDto>(
+    getAdminDeleteNotificationUrl(id),
+    {
+      ...options,
+      method: "DELETE",
+    },
+  );
+};
+
+/**
+ * @summary REST endpoint to get a notification
+ */
+export const getAdminGetNotificationUrl = (id: number) => {
+  return `/api/v1/admin/notification/${id}`;
+};
+
+export const adminGetNotification = async (
+  id: number,
+  options?: RequestInit,
+): Promise<AdminNotificationDto> => {
+  return orvalServerMutator<AdminNotificationDto>(
+    getAdminGetNotificationUrl(id),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary REST endpoint to partially update a notification
+ */
+export const getAdminUpdateNotificationUrl = (id: number) => {
+  return `/api/v1/admin/notification/${id}`;
+};
+
+export const adminUpdateNotification = async (
+  id: number,
+  adminUpdateNotificationDto: AdminUpdateNotificationDto,
+  options?: RequestInit,
+): Promise<AdminNotificationDto> => {
+  return orvalServerMutator<AdminNotificationDto>(
+    getAdminUpdateNotificationUrl(id),
+    {
+      ...options,
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(adminUpdateNotificationDto),
+    },
+  );
+};
+
+/**
  * @summary REST endpoint to list all submissions
  */
 export const getAdminListSubmissionsUrl = (
@@ -987,6 +1115,91 @@ export const generateMatches = async (options?: RequestInit): Promise<void> => {
   });
 };
 
+/**
+ * @summary Site-wide notifications plus those for the user's competitions, unexpired, newest first
+ */
+export const getGetNotificationFeedUrl = (
+  params?: GetNotificationFeedParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/v1/notification?${stringifiedParams}`
+    : `/api/v1/notification`;
+};
+
+export const getNotificationFeed = async (
+  params?: GetNotificationFeedParams,
+  options?: RequestInit,
+): Promise<PagedModelNotificationDto> => {
+  return orvalServerMutator<PagedModelNotificationDto>(
+    getGetNotificationFeedUrl(params),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Mark all notifications as read
+ */
+export const getMarkNotificationsReadUrl = () => {
+  return `/api/v1/notification/mark-read`;
+};
+
+export const markNotificationsRead = async (
+  options?: RequestInit,
+): Promise<void> => {
+  return orvalServerMutator<void>(getMarkNotificationsReadUrl(), {
+    ...options,
+    method: "POST",
+  });
+};
+
+/**
+ * @summary Number of notifications created since the user last called mark-read
+ */
+export const getGetNotificationUnreadCountUrl = () => {
+  return `/api/v1/notification/unread-count`;
+};
+
+export const getNotificationUnreadCount = async (
+  options?: RequestInit,
+): Promise<UnreadCountDto> => {
+  return orvalServerMutator<UnreadCountDto>(
+    getGetNotificationUnreadCountUrl(),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Active urgent notifications for the user, for the site banner
+ */
+export const getGetUrgentNotificationsUrl = () => {
+  return `/api/v1/notification/urgent`;
+};
+
+export const getUrgentNotifications = async (
+  options?: RequestInit,
+): Promise<NotificationDto[]> => {
+  return orvalServerMutator<NotificationDto[]>(getGetUrgentNotificationsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
 export const getPingUrl = () => {
   return `/api/v1/ping`;
 };
@@ -1252,6 +1465,25 @@ export const getLadderLeaderboardByCompetition = async (
 ): Promise<LeaderboardDto[]> => {
   return orvalServerMutator<LeaderboardDto[]>(
     getGetLadderLeaderboardByCompetitionUrl(competitionSlug, ladderSlug),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
+ * @summary Active site-wide urgent notifications, for the banner shown to logged-out visitors
+ */
+export const getGetPublicUrgentNotificationsUrl = () => {
+  return `/api/v1/public/notification/urgent`;
+};
+
+export const getPublicUrgentNotifications = async (
+  options?: RequestInit,
+): Promise<NotificationDto[]> => {
+  return orvalServerMutator<NotificationDto[]>(
+    getGetPublicUrgentNotificationsUrl(),
     {
       ...options,
       method: "GET",
