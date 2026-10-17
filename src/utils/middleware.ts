@@ -7,7 +7,7 @@ import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 const PROTECTED_COMPETE_SUB_PATHS = ["/submissions", "/join-team", "/queue"];
 
 // Top-level routes that require authentication.
-const PROTECTED_ROUTE_PREFIXES = ["/profile", "/settings", "/private", "/queue", "/admin"];
+const PROTECTED_ROUTE_PREFIXES = ["/profile", "/settings", "/private", "/queue", "/admin", "/notifications"];
 
 function isAuthRequired(pathname: string): boolean {
   // The compete landing page (/compete/[comp]) is public,

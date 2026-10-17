@@ -5,7 +5,7 @@ import {
   IconBrandDiscordFilled,
   IconBrandInstagram,
 } from "@tabler/icons-react";
-import { MobileMenu, ProfileDropdown } from "@/components";
+import { MobileMenu, NotificationBell, ProfileDropdown } from "@/components";
 import { getSession } from "@/api/get";
 import { cn } from "@/utils/shadcn";
 import type { ComponentPropsWithoutRef } from "react";
@@ -63,10 +63,16 @@ export default async function Navbar({ className, ...props }: NavbarProps) {
             <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
               <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
             </Link>
+            {userSession.isAuthenticated && <NotificationBell />}
             <ProfileDropdown session={userSession} />
           </div>
 
-          <MobileMenu session={userSession} />
+          <div className="flex items-center gap-3 lg:hidden">
+            {userSession.isAuthenticated && (
+              <NotificationBell triggerClassName="bg-transparent hover:bg-transparent hover:text-primary" />
+            )}
+            <MobileMenu session={userSession} />
+          </div>
         </nav>
       </header>
     </div>

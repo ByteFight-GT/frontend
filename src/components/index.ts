@@ -18,6 +18,7 @@ export * from "./LoadingBlock";
 export * from "./LoadingSpinner";
 export * from "./MarkdownWrapper";
 export * from "./MobileMenu";
+export * from "./Notifications";
 export * from "./ProfileButton";
 export * from "./ProfileDropdown";
 export * from "./RankDisplay";
