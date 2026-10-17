@@ -9,7 +9,7 @@ export default async function RootLayout(props: LayoutProps) {
   return (
     <>
       <div className="tournament-navbar-container">
-        <Navbar className="pt-[var(--navbar-topMargin)]" />
+        <Navbar className="pt-[var(--navbar-topMargin)]" hideUrgentBanner />
       </div>
       <main className="font-mono">
         {props.children}
