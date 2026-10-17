@@ -5,7 +5,7 @@ import {
   IconBrandDiscordFilled,
   IconBrandInstagram,
 } from "@tabler/icons-react";
-import { MobileMenu, NotificationBell, ProfileDropdown } from "@/components";
+import { MobileMenu, NotificationBell, ProfileDropdown, UrgentBanner } from "@/components";
 import { getSession } from "@/api/get";
 import { cn } from "@/utils/shadcn";
 import type { ComponentPropsWithoutRef } from "react";
@@ -20,14 +20,28 @@ const navItems = [
   { label: "Past Years", href: "/past_years" },
 ];
 
-type NavbarProps = ComponentPropsWithoutRef<"div">;
+type NavbarProps = ComponentPropsWithoutRef<"div"> & {
+  /** For pages where the navbar floats over full-screen content (e.g. tournament brackets). */
+  hideUrgentBanner?: boolean;
+};
 
 /** sitewide top navbar. specify onLandingPage for stronger colors/styling that look better on the front page. */
-export default async function Navbar({ className, ...props }: NavbarProps) {
+export default async function Navbar({ className, hideUrgentBanner = false, ...props }: NavbarProps) {
   const userSession = await getSession();
 
   return (
-    <div className={cn(className)} {...props}>
+    // relative z-50 matches the header's own z-50, so the navbar sits at the same level on the
+    // page as before while the banner can be layered against the header inside it.
+    <div className={cn("relative z-50 flex flex-col", className)} {...props}>
+      {!hideUrgentBanner && (
+        // Desktop: above the navbar, layered over the header's glow shadow.
+        // Phones: below the navbar and under the header, because the mobile menu opens from the
+        // header's position and has to cover the banner.
+        <UrgentBanner
+          isAuthenticated={userSession.isAuthenticated}
+          className="relative z-0 order-last mt-2 lg:z-[51] lg:order-first lg:mt-0 lg:mb-2 w-[95%] lg:w-[90%] mx-auto"
+        />
+      )}
       <header
       className={`
         bg-background/90 landing-navbar-shadow
