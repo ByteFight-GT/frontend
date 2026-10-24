@@ -10,7 +10,7 @@ export function BadgesCard() {
 	const { data: player, error } = useSWR('/api/v1/player/me', () => getPlayer());
 
 	return (
-		<Card className="md:col-span-2">
+		<Card>
 			<CardHeader>
 				<h2>Badges</h2>
 			</CardHeader>
