@@ -19,6 +19,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components";
+import { ResumeDto } from "@/api/model";
+import Link from "next/link";
 
 const MAX_RESUME_SIZE_BYTES = 2 * 1024 * 1024;
 
@@ -29,17 +31,17 @@ export function ResumeCard() {
   const [isDeleting, setIsDeleting] = React.useState(false);
   const [isDragActive, setIsDragActive] = React.useState(false);
   const [selectedFile, setSelectedFile] = React.useState<File | null>(null);
-  const [hasResume, setHasResume] = React.useState<boolean | null>(null);
+  const [resumeDto, setResumeDto] = React.useState<ResumeDto | null>(null);
 
   const refreshResumeStatus = React.useCallback(async () => {
     try {
-      await getResume();
-      setHasResume(true);
+      const resume = await getResume();
+      setResumeDto(resume);
     } catch (error) {
       if (error instanceof ApiError && error.status !== 404) {
         toast.error("Failed to load resume status.");
       }
-      setHasResume(false);
+      setResumeDto(null);
     }
   }, []);
 
@@ -132,15 +134,23 @@ export function ResumeCard() {
         <div className="flex items-start gap-3">
           <FileTextIcon className="mt-0.5 size-5 text-muted-foreground" />
           <div>
-            <p className="font-medium">Uploaded resume</p>
-            {hasResume ? (
+            <p className="font-medium">
+              {resumeDto ? (
+                <Link href={resumeDto?.downloadLink?.uri ?? "#"} className="underline" target="_blank" rel="noopener noreferrer">
+                  Download Resume
+                </Link>
+              ) : (
+                "No resume uploaded"
+              )}
+            </p>
+            {resumeDto ? (
               <p className="mt-1 flex items-center gap-1.5 text-sm text-success">
                 <CheckCircle2Icon className="size-4" />
-                Resume uploaded
+                Resume successfully uploaded.
               </p>
-            ) : hasResume === false ? (
+            ) : resumeDto === null ? (
               <p className="mt-1 text-sm text-muted-foreground">
-                No resume uploaded yet.
+                No file uploaded yet.
               </p>
             ) : (
               <p className="mt-1 text-sm text-muted-foreground">
@@ -161,7 +171,7 @@ export function ResumeCard() {
             <DialogTrigger asChild>
               <Button type="button" disabled={isUploading}>
                 <UploadIcon />
-                {hasResume ? "Replace Resume" : "Upload your Resume"}
+                {resumeDto ? "Replace Resume" : "Upload your Resume"}
               </Button>
             </DialogTrigger>
             <DialogContent>
@@ -235,7 +245,7 @@ export function ResumeCard() {
             </DialogContent>
           </Dialog>
 
-          {hasResume && (
+          {resumeDto && (
             <Button
               type="button"
               variant="outline"
