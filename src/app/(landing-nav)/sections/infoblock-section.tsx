@@ -48,7 +48,7 @@ export const InfoBlockSection = () => {
           desc="Connect directly with top undergraduate computing talent. Sponsoring offers headline visibility, priority recruiting access, and the chance to support student-driven AI innovation."
           button={{
             label: "Contact Us",
-            href: "mailto:bytefightgt@gmail.com",
+            href: "mailto:sponsorship@bytefight.org",
           }}
         />
       </div>
