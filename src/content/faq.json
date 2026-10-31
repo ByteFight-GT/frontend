@@ -1,32 +1,28 @@
 {
   "faqs": [
     {
-      "question": "Till when can I register for the competition?",
-      "answer": "You can register until the submissions for the Final Tournament are locked which is April 2nd. Although registering that late would not be useful since since you wouldn't have enough time and you would miss the Mid-season tournament"
+      "question": "When does registration open for Bytefight?",
+      "answer": "Bytefight's main season typically runs from March to April. You can register and join at any time during the month, before the final tournament's submission lock time (see the specific schedule for the competition for details on when), and still be eligible to compete!"
     },
     {
-      "question": "Can people who do not study at Georgia Tech participate?",
-      "answer": "Undergrad and Graduate students from any college can participate in the competition. If a team is made only of students who are not from Georgia Tech, the team would only be eligible for the Mid-Season Tournament and not the Final Tournament. If a team has one Georgia Tech student, the team is eligible to participate in both tournaments."
+      "question": "Who is eligible to participate?",
+      "answer": "Undergrad and Graduate students from any college in any field of study can participate in the competition. However, at least one Georgia Tech student must be present on the team for eligibility for the final tournament. The midseason tournament is open to everyone."
     },
     {
       "question": "Can beginners realistically compete?",
-      "answer": "Yes, the winners of the previous competition were Freshmen who had little experience with AI and learnt everything during the competition or from the video resources we provide"
+      "answer": "Yes, the winners of the previous competition were Freshmen who had little experience with AI and learnt everything during the competition or from the video resources we provide!"
     },
     {
-      "question": "How do I register for the competition?",
-      "answer": "You can register by creating an account on our website and joining or creating a team."
+      "question": "How do I register for a competition?",
+      "answer": "You will only need an account on the website, and a team. You do not need to create a new account for each competition, but you will need to create a team every time. Head to the compete page, select which competition to participate in using the dropdown, and create a team on the sidebar!"
     },
     {
       "question": "What programming languages are supported?",
-      "answer": "Participants can only implement their bot in Python. But you may use other languages and then use Python wrappers over them when interacting with the board. A sample of this will be provided."
+      "answer": "Participants can only implement their bot interface in Python, and Bytefight currently only provides a Python implementation of the game engine. However, other languages ARE supported and can be used by creating a wrapper over, for example, a compiled binary."
     },
     {
       "question": "How many members can be on a team?",
       "answer": "You can either compete solo or in a team of 2."
-    },
-    {
-      "question": "Who can participate?",
-      "answer": "ByteFight is open to all students. It is especially designed for CS or CS aligned students, but anyone interested in AI and programming is welcome."
     },
     {
       "question": "Is there a cost to participate?",
@@ -38,19 +34,19 @@
     },
     {
       "question": "What information does my bot receive each turn?",
-      "answer": "The game is fully observable. So your bot would receive information like Positions of both players, positions of walls, the state at every tile on the board, etc."
+      "answer": "Bytefight's main season games are typically \"Perfect Information\", meaning all information is visible at all times to both players. Your play function will receive information like the positions of both players, map layout, player and goal states, etc."
     },
     {
-      "question": "Is reinforcement learning allowed?",
+      "question": "Is ML/RL allowed?",
       "answer": "Yes. However, training must be done offline. Every bot gets a total time for the entire game. Your submitted bot must operate within the total time limits."
     },
     {
       "question": "What happens if my bot crashes?",
-      "answer": "Sorry, you lose that game."
+      "answer": "If your bot errors, your team immediately loses that game. Make sure to try/catch any exceptions to avoid this!"
     },
     {
       "question": "Can I test locally?",
-      "answer": "Yes, we will provide a client that you can test your agent in. You can make your bot compete with itself or with any other bots you made, or a random move maker bot."
+      "answer": "Yes. Bytefight main season games provide a client that supports testing your agents against each other."
     },
     {
       "question": "Can we update our bot after submitting?",
@@ -58,11 +54,11 @@
     },
     {
       "question": "Till when can we submit the bot?",
-      "answer": "You should check the schedule as they have the dates when submissions will be locked. After submissions are locked, you may switch between the multiple bots you have submitted, but you can not submit a new bot."
+      "answer": "Submissons are locked twice, once before each tournament. After submissions are locked, you may switch between the multiple bots you have submitted, but you can not submit a new bot."
     },
     {
       "question": "How often is the leaderboard updated?",
-      "answer": "We conduct Ranked Matches between players with similar strength every 2 hours. This updates the leaderboard."
+      "answer": "We conduct elo-affecting ranked matches between players with similar strength every 2 hours."
     },
     {
       "question": "What are scrimmages?",
@@ -70,7 +66,7 @@
     },
     {
       "question": "Which tournaments give prizes and what is the role of ranked matches?",
-      "answer": "Prizes are given for the Mid-Season and the Final Tournament. The Ranked Matches are used to provide seeding for the tournaments. The tournaments are double elimination tournaments, and byes (which depend on the seeding, which depends on Leaderboard rankings) allow you to skip rounds and face an easier competitor."
+      "answer": "Prizes are given for the Mid-Season and the Final Tournament. The Ranked Matches are used to provide seeding for the tournaments. The tournaments conducted using the double elimination format."
     },
     {
       "question": "I have more questions, where can I ask them?",
