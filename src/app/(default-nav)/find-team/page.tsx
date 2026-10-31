@@ -37,7 +37,7 @@ function ProfileResult({
 }) {
   return (
     <Card>
-      <CardContent className="space-y-3 p-5">
+      <CardContent className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <Link
@@ -72,8 +72,14 @@ function ProfileResult({
 }
 
 function getApiMessage(error: unknown, fallback: string): string {
-  if (error instanceof ApiError && error.problem?.detail) {
-    return error.problem.detail;
+  if (error instanceof ApiError) {
+    if (error.problem?.detail) {
+      return `${fallback}: ${error.problem.detail}`;
+    } else if (error.problem) {
+      return `${fallback}: ${error.problem.status} ${error.problem.error}`;
+    } else {
+      return `${fallback}: ${error.status} ${error.name}`;
+    }
   }
   return fallback;
 }
@@ -130,7 +136,7 @@ export default function FindTeamPage() {
           setProfileError("Sign in to create or manage your teammate profile.");
         } else {
           setProfileError(
-            getApiMessage(error, "Unable to load your teammate profile."),
+            getApiMessage(error, "Unable to load your teammate profile"),
           );
         }
       })
@@ -150,7 +156,7 @@ export default function FindTeamPage() {
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         setSearchError(
-          getApiMessage(error, "Unable to search teammate profiles."),
+          getApiMessage(error, "Unable to search teammate profile"),
         );
       })
       .finally(() => {
@@ -176,7 +182,7 @@ export default function FindTeamPage() {
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         setSuggestionError(
-          getApiMessage(error, "Unable to load teammate suggestions."),
+          getApiMessage(error, "Unable to load teammate suggestions"),
         );
       })
       .finally(() => {
@@ -238,7 +244,7 @@ export default function FindTeamPage() {
       setNotice("Your teammate profile has been saved.");
     } catch (error) {
       setProfileError(
-        getApiMessage(error, "Unable to save your teammate profile."),
+        getApiMessage(error, "Unable to save your teammate profile"),
       );
     } finally {
       setIsSavingProfile(false);
@@ -257,7 +263,7 @@ export default function FindTeamPage() {
       setNotice("Your teammate profile has been deleted.");
     } catch (error) {
       setProfileError(
-        getApiMessage(error, "Unable to delete your teammate profile."),
+        getApiMessage(error, "Unable to delete your teammate profile"),
       );
     } finally {
       setIsSavingProfile(false);
@@ -271,9 +277,6 @@ export default function FindTeamPage() {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 pb-12">
       <header className="space-y-3">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-          Meet your next teammate
-        </p>
         <h1 className="text-4xl font-bold lg:text-5xl">Find a Teammate</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
           Discover players by name, major, school, or graduation year. Add your
@@ -292,7 +295,7 @@ export default function FindTeamPage() {
         </div>
         {profileError && (
           <Card role="alert" className="border-destructive/50">
-            <CardContent className="p-4 text-destructive-foreground">
+            <CardContent className="text-destructive-foreground">
               {profileError}
             </CardContent>
           </Card>
@@ -306,7 +309,7 @@ export default function FindTeamPage() {
           <p className="text-muted-foreground">Loading your profile...</p>
         ) : !profileError || profile ? (
           <Card>
-            <CardContent className="p-5">
+            <CardContent>
               <form className="space-y-4" onSubmit={handleSaveProfile}>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="space-y-1 text-sm">
@@ -404,7 +407,7 @@ export default function FindTeamPage() {
           </div>
           {suggestionError && (
             <Card role="alert" className="border-destructive/50">
-              <CardContent className="p-4 text-destructive-foreground">
+              <CardContent className="p-2 text-destructive-foreground">
                 {suggestionError}
               </CardContent>
             </Card>
@@ -440,7 +443,7 @@ export default function FindTeamPage() {
           </p>
         </div>
         <Card>
-          <CardContent className="p-5">
+          <CardContent>
             <form className="space-y-4" onSubmit={handleSearch}>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <label className="space-y-1 text-sm">
@@ -488,7 +491,7 @@ export default function FindTeamPage() {
 
         {searchError && (
           <Card role="alert" className="border-destructive/50">
-            <CardContent className="p-4 text-destructive-foreground">
+            <CardContent className="text-destructive-foreground">
               {searchError}
             </CardContent>
           </Card>
