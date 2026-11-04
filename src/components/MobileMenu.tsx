@@ -28,6 +28,7 @@ const loggedInMobileNav = [
 	{ label: "Past Years", href: "/past_years" },
 	{ label: 'Instagram', href: INSTAGRAM_URL },
 	{ label: 'Discord', href: DISCORD_INVITE_URL },
+	{ label: 'Find Team', href: '/find-team' },
 	{ label: 'Profile', href: '/profile' },
 ];
 

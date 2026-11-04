@@ -100,7 +100,7 @@ export default function Hero() {
 			variants={fadeUpVariants}>
 				<span className="flex items-center gap-2 group-hover:text-primary transition">
 					<CalendarDaysIcon />
-					<span>Fall Competition Coming Soon!</span>
+					<span>6601 Fall Competition November 23rd!</span>
 				</span>
 			</motion.p>
 

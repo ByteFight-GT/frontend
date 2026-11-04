@@ -47,15 +47,9 @@ export function ProfileDropdown({ session }: { session: SessionInfo }) {
             <Link href="/profile">
               <DropdownMenuItem>Profile</DropdownMenuItem>
             </Link>
-            {/* {hasTeam ? (
-              <Link href="/team">
-                <DropdownMenuItem>Team</DropdownMenuItem>
-              </Link>
-            ) : (
-              <Link href="/team-management">
-                <DropdownMenuItem>Find Team</DropdownMenuItem>
-              </Link>
-            )} */}
+            <Link href="/find-team">
+              <DropdownMenuItem>Find Team</DropdownMenuItem>
+            </Link>
             {
               session.user?.admin && <Link href="/admin">
                 <DropdownMenuItem>Admin</DropdownMenuItem>
