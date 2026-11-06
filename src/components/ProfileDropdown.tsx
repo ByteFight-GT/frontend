@@ -47,9 +47,9 @@ export function ProfileDropdown({ session }: { session: SessionInfo }) {
             <Link href="/profile">
               <DropdownMenuItem>Profile</DropdownMenuItem>
             </Link>
-            <Link href="/find-team">
+            {/*<Link href="/find-team">
               <DropdownMenuItem>Find Team</DropdownMenuItem>
-            </Link>
+            </Link>*/}
             {
               session.user?.admin && <Link href="/admin">
                 <DropdownMenuItem>Admin</DropdownMenuItem>
