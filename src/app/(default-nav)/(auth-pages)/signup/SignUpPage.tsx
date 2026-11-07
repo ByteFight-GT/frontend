@@ -6,7 +6,7 @@ import Link from "next/link"
 import { toast } from "sonner"
 import { Checkbox, SubmitButton, TurnstileWidget } from "@/components";
 import { Input } from '@/components';
-import { signup } from "../actions"
+import { login, signup } from "../actions"
 
 
 interface SignUpFrameProps {
@@ -59,9 +59,17 @@ export default function SignUpFrame({ messages: message }: SignUpFrameProps) {
       return;
     }
 
-    toast.success("Welcome to ByteFight! Your account has been created successfully.");
+    // success: auto log them in for convenience
+    const loginResult = await login(formData); // ignores everything but email/pswd
+    if (!loginResult.success) {
+      // could fail if email verification is needed, no need to show anything
+      console.warn("Signup suceeded, but auto-login failed: ", loginResult.error_code, loginResult.error_message);
+      router.push("/login");
+      return;
+    }
 
-    router.push("/login");
+    toast.success("Welcome to ByteFight! Your account has been created successfully.");
+    router.push("/profile");
   };
 
 
