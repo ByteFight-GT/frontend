@@ -106,7 +106,7 @@ export default function VerifyOtpFrame({ email }: { email: string }) {
 						</div>
 					</div>
 
-					<SubmitButton pendingText="Verifying..." formAction={handleVerify}>
+					<SubmitButton formAction={handleVerify}>
 						Verify
 					</SubmitButton>
 				</form>

@@ -1,23 +1,25 @@
 "use client";
 
-import { Button } from "@/components";
-import { type ComponentProps } from "react";
+import { ComponentProps } from "react";
 import { useFormStatus } from "react-dom";
+import { twMerge } from "tailwind-merge";
 
-type Props = ComponentProps<typeof Button> & {
-  pendingText?: string;
-};
+import { Button } from "@/components";
 
-export function SubmitButton({
-  children,
-  pendingText = "Submitting...",
-  ...props
-}: Props) {
+
+type SubmitButtonProps = ComponentProps<typeof Button>
+
+export function SubmitButton({children, className, ...rest}: SubmitButtonProps) {
   const { pending } = useFormStatus();
 
   return (
-    <Button type="submit" aria-disabled={pending} {...props} className="w-full">
-      {pending ? pendingText : children}
+    <Button
+    loading={pending}
+    type="submit"
+    aria-disabled={pending}
+    className={twMerge("w-full", className)}
+    {...rest}>
+      {children}
     </Button>
   );
 }
