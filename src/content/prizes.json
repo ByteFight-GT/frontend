@@ -1,66 +1,51 @@
 [
 	{
 		"title": "1st Place",
-		"titleClassNames": "text-primary font-bold",
+		"titleClassNames": "text-xl text-primary font-bold",
 		"content": [
-			"$600 Cash Prize",
-			"Early Application for Internship at Millenium",
-			"Mentorship by Millenium Engineers",
-			"Resume Sent Directly to Sponsors"
+			"$1500 Cash Prize"
 		]
 	},
 	{
 		"title": "2nd Place",
-		"titleClassNames": "font-bold",
+		"titleClassNames": "text-xl font-bold",
 		"content": [
-			"$350 Cash Prize",
-			"Early Application for Internship at Millenium",
-			"Resume Sent Directly to Sponsors"
+			"$1000 Cash Prize"
 		]
 	},
 	{
 		"title": "3rd Place",
-		"titleClassNames": "font-bold",
+		"titleClassNames": "text-xl font-bold",
 		"content": [
-			"$250 Cash Prize",
-			"Early Application for Internship at Millenium",
-			"Resume Sent Directly to Sponsors"
+			"$700 Cash Prize"
 		]
 	},
 	{
 		"title": "4th Place",
-		"titleClassNames": "text-secondary-foreground",
+		"titleClassNames": "text-lg",
 		"content": [
-			"$200 Cash Prize",
-			"Early Application for Internship at Millenium",
-			"Resume Sent Directly to Sponsors"
+			"$500 Cash Prize"
 		]
 	},
 	{
 		"title": "5th-6th Place",
-		"titleClassNames": "text-secondary-foreground",
+		"titleClassNames": "text-lg",
 		"content": [
-			"$150 Cash Prize",
-			"Early Application for Internship at Millenium",
-			"Resume Sent Directly to Sponsors"
+			"$300 Cash Prize"
 		]
 	},
 	{
 		"title": "7th-8th Place",
-		"titleClassNames": "text-secondary-foreground",
+		"titleClassNames": "text-lg",
 		"content": [
-			"$100 Cash Prize",
-			"Early Application for Internship at Millenium",
-			"Resume Sent Directly to Sponsors"
+			"$200 Cash Prize"
 		]
 	},
 	{
 		"title": "Midseason Tournament Champion",
-		"titleClassNames": "text-secondary-foreground",
+		"titleClassNames": "text-lg",
 		"content": [
-			"$100 Cash Prize",
-			"Early Application for Internship at Millenium",
-			"Resume Sent Directly to Sponsors"
+			"$300 Cash Prize"
 		]
 	}
 ]
