@@ -12,7 +12,7 @@ Once you submit your bot online, it will automatically be paired against other c
 There are two main events in the season. First is the midseason tournament, which is an online mini-event livestreamed roughly two weeks in. It is possible that balance/minor mechanics changes might be released following this one, so always make sure to stay updated via the [Discord](https://discord.gg/QCndpT7tjv). Finally, at the end of the month, every team in the competition is entered into a bracket, and the teams in the top 16 will have their games be played out live, in-person, somewhere on campus! **Everyone is welcome to attend this event!** (there's also usually free food). It will be [livestreamed](https://www.youtube.com/@bytefight-gt) as well for those who may not be able to make it. 
 
 ## Getting Started
-ByteFight's main competitions are open to everyone, with final tournamnet eligibility contingent on every member of the team being a current undergraduate university student. However, anyone, even non-students, may compete online and for the Midseason tournament prize. 
+ByteFight's main competitions are open to everyone, with final tournament eligibility contingent on at least one member of the team being a current Georgia Tech student. However, anyone, even non-students, may compete online and for the Midseason tournament prize. 
 
 Participating is as easy as registering an account and creating a team! Your account will persist between competitions (and you can even earn badges and achievements to show off!), but teams are per-competition and new ones must be created each time. Up to one partner can be invited through a join code found on your team page.
 

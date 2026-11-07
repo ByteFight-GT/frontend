@@ -9,28 +9,16 @@
       "answer": "Undergrad and Graduate students from any college in any field of study can participate in the competition. However, at least one Georgia Tech student must be present on the team for eligibility for the final tournament. The midseason tournament is open to everyone."
     },
     {
-      "question": "Can beginners realistically compete?",
-      "answer": "Yes, the winners of the previous competition were Freshmen who had little experience with AI and learnt everything during the competition or from the video resources we provide!"
-    },
-    {
       "question": "How do I register for a competition?",
-      "answer": "You will only need an account on the website, and a team. You do not need to create a new account for each competition, but you will need to create a team every time. Head to the compete page, select which competition to participate in using the dropdown, and create a team on the sidebar!"
-    },
-    {
-      "question": "What programming languages are supported?",
-      "answer": "Participants can only implement their bot interface in Python, and Bytefight currently only provides a Python implementation of the game engine. However, other languages ARE supported and can be used by creating a wrapper over, for example, a compiled binary."
+      "answer": "You will only need an account on the website, and a team. You do not need to create a new account for each competition, but you will need to create a team every time. Once a competition is announced and public, head to the compete page, select the competition using the dropdown, and create a team on the sidebar! (Or join a friend using their team code, which can be found on their team page)"
     },
     {
       "question": "How many members can be on a team?",
       "answer": "You can either compete solo or in a team of 2."
     },
     {
-      "question": "Is there a cost to participate?",
-      "answer": "No. ByteFight is free to enter. All you need is ambition and will-power."
-    },
-    {
-      "question": "What does the game code look like?",
-      "answer": "You should check out the past years page. It has the code for a sample agent as well as the game engine. It also provides you with documentation, video lectures, and final tournament links for those games (if available)."
+      "question": "What programming languages are supported?",
+      "answer": "Participants can only implement their bot interface in Python, and Bytefight currently only provides a Python implementation of the game engine. However, uploading arbitrary files ARE supported, and you ARE allowed to create a wrapper over, for example, a compiled binary."
     },
     {
       "question": "What information does my bot receive each turn?",
@@ -48,6 +36,10 @@
       "question": "Can I test locally?",
       "answer": "Yes. Bytefight main season games provide a client that supports testing your agents against each other."
     },
+    {
+      "question": "Can beginners realistically compete?",
+      "answer": "Yes, the winners of the previous competition were Freshmen who had little experience with AI and learnt everything during the competition or from the video resources we provide!"
+    },  
     {
       "question": "Can we update our bot after submitting?",
       "answer": "You may resubmit a new bot to update the bot."
