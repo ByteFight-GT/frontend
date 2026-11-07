@@ -4,7 +4,7 @@ import React from 'react'
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { toast } from "sonner"
-import { Checkbox, SubmitButton, TurnstileWidget } from "@/components";
+import { Checkbox, SubmitButton, TurnstileWidget, type TurnstileWidgetHandle } from "@/components";
 import { Input } from '@/components';
 import { login, signup } from "../actions"
 
@@ -31,6 +31,15 @@ export default function SignUpFrame({ messages: message }: SignUpFrameProps) {
   
   // for the captcha
   const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
+  const turnstileRef = React.useRef<TurnstileWidgetHandle | null>(null);
+
+  // Turnstile tokens are single-use: once sent to siteverify they cannot be
+  // replayed. After any submit attempt, discard the spent token and mint a
+  // fresh one so a retry doesn't fail with timeout-or-duplicate.
+  const refreshTurnstile = () => {
+    setTurnstileToken(null);
+    turnstileRef.current?.reset();
+  };
 
   const submitDisabled = 
     !name ||
@@ -56,6 +65,8 @@ export default function SignUpFrame({ messages: message }: SignUpFrameProps) {
       const first = Object.keys(result.fieldErrors ?? {})[0];
       if (first) document.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
 
+      // The token we just sent is now spent; mint a fresh one for the retry.
+      refreshTurnstile();
       return;
     }
 
@@ -180,6 +191,7 @@ export default function SignUpFrame({ messages: message }: SignUpFrameProps) {
         </div>
 
         <TurnstileWidget
+          ref={turnstileRef}
           action="signup"
           onVerify={(token) => setTurnstileToken(token)}
           onExpire={() => setTurnstileToken(null)}

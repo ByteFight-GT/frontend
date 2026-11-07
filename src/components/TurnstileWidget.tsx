@@ -17,6 +17,15 @@ export interface TurnstileWidgetProps {
   onError?: () => void;
 }
 
+export interface TurnstileWidgetHandle {
+  /**
+   * Discards the current token and re-runs the challenge so a fresh,
+   * single-use token is minted. Call after every submit attempt — a token
+   * already sent to Cloudflare's siteverify cannot be reused.
+   */
+  reset: () => void;
+}
+
 declare global {
   interface Window {
     turnstile?: {
@@ -58,17 +67,23 @@ const loadTurnstileScript = () => {
   return turnstileScriptPromise;
 };
 
-export function TurnstileWidget({
-  siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
-  action,
-  cData,
-  theme = "auto",
-  size = "normal",
-  className,
-  onVerify,
-  onExpire,
-  onError,
-}: TurnstileWidgetProps) {
+export const TurnstileWidget = React.forwardRef<
+  TurnstileWidgetHandle,
+  TurnstileWidgetProps
+>(function TurnstileWidget(
+  {
+    siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    action,
+    cData,
+    theme = "auto",
+    size = "normal",
+    className,
+    onVerify,
+    onExpire,
+    onError,
+  },
+  ref,
+) {
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const widgetIdRef = React.useRef<string | null>(null);
   const onVerifyRef = React.useRef<typeof onVerify>(onVerify);
@@ -88,6 +103,18 @@ export function TurnstileWidget({
   React.useEffect(() => {
     onErrorRef.current = onError;
   }, [onError]);
+
+  React.useImperativeHandle(
+    ref,
+    () => ({
+      reset: () => {
+        if (widgetIdRef.current && window.turnstile) {
+          window.turnstile.reset(widgetIdRef.current);
+        }
+      },
+    }),
+    [],
+  );
 
   React.useEffect(() => {
     let isMounted = true;
@@ -150,4 +177,4 @@ export function TurnstileWidget({
   }
 
   return <div ref={containerRef} className={className} />;
-}
+});
