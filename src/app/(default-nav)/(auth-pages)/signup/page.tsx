@@ -1,8 +1,9 @@
-import { createClient } from "@/utils/server";
 import { redirect } from "next/navigation";
-import SignUpFrame from "./components";
 import { cookies } from "next/headers";
+import { createClient } from "@/utils/server";
 import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
+import SignUpPage from "./SignUpPage";
+
 
 export default async function signUpPage({
   searchParams,
@@ -29,5 +30,5 @@ export default async function signUpPage({
     }
   }
 
-  return <SignUpFrame message={message} />;
+  return <SignUpPage messages={message} />;
 }
