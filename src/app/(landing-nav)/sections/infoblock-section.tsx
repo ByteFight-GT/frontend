@@ -31,7 +31,7 @@ export const InfoBlockSection = () => {
         <InfoBlock
           title="Can I Play?"
           subheading="Getting Started"
-          desc="ByteFight is currently open to all Georgia Tech students, from beginners to experts alike! We will be hosting workshops on essential techniques, algorithms, and concepts to help you craft your bots, so feel free to play even if you're new to coding!"
+          desc="ByteFight main competitions are open to everyone! Final tournament eligibility is currently restricted to teams with at least one GT student, however we are working toward lifting this restriction."
         />
       </div>
 
