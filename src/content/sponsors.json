@@ -1,42 +1,40 @@
-[
-	{
-		"name": "Millennium",
-		"link": "https://www.mlp.com/",
-		"logo": "logo-mlp.png",
-		"desc": "Millennium is a global, diversified alternative investment firm. With over $81 billion AUM, Millennium leverages cutting-edge quantitative and discretionary strategies across hundreds of independent investment teams.",
-		"tier": 3,
-		"imageBgColor": "#000000"
-	},
-	{
-		"name": "Palantir",
-		"link": "https://www.palantir.com/",
-		"logo": "logo-palantir.png",
-		"desc": "Palantir is a public American technology company whose software powers real-time, AI-driven decisions in critical government and commercial enterprises in the West, from the factory floors to the front lines.",
-		"tier": 2,
-		"imageBgColor": "#000000"
-	},
-	{
-		"name": "Georgia Tech Student Foundation",
-		"link": "https://gtsf.gatech.edu/",
-		"logo": "logo-gtsf.jpg",
-		"desc": "The Georgia Tech Alumni Association's Student Foundation provides up to $40,000 in funding for student initiatives each semester, offering opportunities for professional development, philanthropy, and strong leadership among its members.",
-		"tier": 2,
-		"imageBgColor": "#e5e5e5"
-	},
-	{
-		"name": "Google",
-		"link": "https://about.google",
-		"logo": "logo-google.jpg",
-		"desc": "Googlers build products that help create opportunities for everyone, whether down the street or across the globe.",
-		"tier": 1,
-		"imageBgColor": "#e5e5e5"
-	},
-	{
-		"name": "AI @ GT",
-		"link": "https://www.aigatech.org/",
-		"logo": "logo-aigt.png",
-		"desc": "AI@GT is Georgia Tech's premier student AI organization, fostering innovation through research, workshops, hackathons, and compute infrastructure for interested students of all levels!",
-		"tier": 0,
-		"imageBgColor": "#000000"
-	}
-]
+{
+	"3": [
+		{
+			"name": "Lume Security",
+			"link": "https://lumesecurity.com/",
+			"logo": "logo-lume.png"
+		},
+		{
+			"name": "Millennium",
+			"link": "https://www.mlp.com/",
+			"logo": "logo-mlp.png"
+		}
+	],
+	"2": [
+		{
+			"name": "Palantir",
+			"link": "https://www.palantir.com/",
+			"logo": "logo-palantir.png"
+		},
+		{
+			"name": "Georgia Tech Student Foundation",
+			"link": "https://gtsf.gatech.edu/",
+			"logo": "logo-gtsf.jpg"
+		}
+	],
+	"1": [
+		{
+			"name": "Google",
+			"link": "https://about.google",
+			"logo": "logo-google.png"
+		}
+	],
+	"0": [
+		{
+			"name": "AI @ GT",
+			"link": "https://www.aigatech.org/",
+			"logo": "logo-aigt.png"
+		}
+	]
+}
