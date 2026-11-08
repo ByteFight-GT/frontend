@@ -36,11 +36,23 @@
 	box-shadow: 0 -10px 50px 10px hsl(var(--themecolor)/0.9);
 }
 
-.sponsor-card {
-	display: flex;
-	flex-direction: column;
-	background-color: hsl(var(--background));
-	border: 1px solid hsl(var(--border));
-	border-radius: var(--radius);
-	overflow: hidden;
+.sponsors-tier-layer {
+	display: grid;
+	gap: 1.5rem;
+	padding: 1.5rem 0;
+	background-image: radial-gradient(50% 50% at 50% 50%,
+		hsl(var(--sponsor-tier-layer-color)/0.15),
+		transparent
+	);
+}
+@media (max-width: 767px) {
+	.sponsor-logo {
+		width: 100%;
+	}
+}
+@media (min-width: 768px) {
+	.sponsors-tier-layer {
+		grid-template-columns: 12rem 1fr;
+		align-items: center;
+	}
 }
