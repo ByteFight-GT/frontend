@@ -4,9 +4,9 @@ import React from "react";
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { ArrowRightIcon, BanIcon } from "lucide-react";
-import { Button } from "./Button/Button";
-import { Input, InputProps } from "./Input";
-import { useCompetition } from "@/app/(default-nav)/compete/[competition]/components/CompetitionProvider";
+import { Button } from "@/components";
+import { Input, InputProps } from "@/components";
+import { useCompetition } from "@/app/compete/[competition]/components/CompetitionProvider";
 
 type URLSearchFilterProps = {
 	initialValue?: string;

@@ -4,7 +4,7 @@ import React from "react";
 
 import useSWR from "swr";
 import { LeaderboardRow } from "./LeaderboardRow";
-import { useTeamStore } from "../../../../team-utils/teamStore";
+import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { LoadingBlock } from "@/components";
 import { ErrorBlock } from "@/components";
 import { useCompetition } from "../../components/CompetitionProvider";
@@ -151,4 +151,3 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
     </>
   );
 }
-
