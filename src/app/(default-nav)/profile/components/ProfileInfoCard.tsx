@@ -13,6 +13,27 @@ interface UserInfoCardProps {
 	session: SessionInfo;
 }
 
+function ProfileField({
+	label,
+	value,
+	className,
+}: {
+	label: string;
+	value: React.ReactNode;
+	className?: string;
+}) {
+	return (
+		<div className={className}>
+			<h4 className="text-sm text-muted-foreground">{label}</h4>
+			{value?
+				<p>{value}</p>
+			:
+				<p className="text-muted-foreground">Not provided</p>
+			}
+		</div>
+	);
+}
+
 const AVATARS_ENABLED = false;
 
 export function UserInfoCard(props: UserInfoCardProps) {
@@ -35,18 +56,55 @@ export function UserInfoCard(props: UserInfoCardProps) {
 						{player.username.charAt(0).toUpperCase()}
 					</div>
 				</div>
-				<div>
-					<p className="text-sm text-muted-foreground">Username</p>
-					<p className="text-lg font-medium">{player.username}</p>
+				<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+					<ProfileField label="Username" value={player.username} />
+					<ProfileField label="Email" value={props.session.user?.email} />
+					<ProfileField label="Full Name" value={player.fullName} />
+					<ProfileField label="Major" value={player.major} />
+					<ProfileField label="School" value={player.school} />
+					<ProfileField label="Account Created" value={fmtCreationDate} />
+					<ProfileField
+						label="Description"
+						value={<span className="whitespace-pre-wrap">{player.description}</span>}
+						className="lg:col-span-2"
+					/>
+					<ProfileField
+						label="GitHub"
+						value={
+							player.githubLink ? (
+								<Link href={player.githubLink} target="_blank" rel="noreferrer" className="underline">
+									{player.githubLink}
+								</Link>
+							) : undefined
+						}
+					/>
+					<ProfileField
+						label="LinkedIn"
+						value={
+							player.linkedinLink ? (
+								<Link href={player.linkedinLink} target="_blank" rel="noreferrer" className="underline">
+									{player.linkedinLink}
+								</Link>
+							) : undefined
+						}
+					/>
+					<ProfileField
+						label="Website"
+						value={
+							player.websiteLink ? (
+								<Link href={player.websiteLink} target="_blank" rel="noreferrer" className="underline">
+									{player.websiteLink}
+								</Link>
+							) : undefined
+						}
+					/>
 				</div>
-				<div>
-					<p className="text-sm text-muted-foreground">Email</p>
-					<p className="text-lg font-medium">{props.session.user?.email}</p>
+
+				<div className="font-mono flex gap-2 flex-wrap text-sm text-muted-foreground">
+					<p>uuid: {player.uuid}</p>
+					<p>profile last updated: {new Date(player.timestampsDto.updatedAt).toLocaleDateString()}</p>
 				</div>
-				<div>
-					<p className="text-sm text-muted-foreground">Account Created</p>
-					<p className="text-lg font-medium">{fmtCreationDate}</p>
-				</div>
+
 				<div className='flex flex-wrap flex-col md:flex-row gap-2 mt-4'>
 					<Button
 						disabled={!AVATARS_ENABLED}
