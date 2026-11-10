@@ -3,22 +3,26 @@
 import { redirect } from 'next/navigation';
 import { getPlayer, getSession } from '@/api/get';
 import { UserInfoCard } from './components/ProfileInfoCard';
-import { TeamInfoCard } from './components/TeamInfoCard';
 import { BadgesCard } from './components/BadgesCard';
 import { ResumeCard } from './components/ResumeCard';
 import { GenericPage } from "@/components";
 import Link from 'next/link';
 import { SelfPlayerDto } from '@/api/model';
+import { getProfileCompetitions } from '@/api/bytefight';
+import { CompetitionHistoryCard } from './[username]/components/CompetitionHistoryCard';
 
 
 export default async function ProfilePage() {
 	const userSession = await getSession();
-
 	if (!userSession.isAuthenticated) {
 		return redirect('/login');
 	}
 
 	const mePlayer: SelfPlayerDto = await getPlayer();
+	const competitions = await getProfileCompetitions(mePlayer.uuid).catch((error) => {
+		console.error(`Failed to fetch competition history: ${error}`);
+		return null;
+	});
 
 	return (
 		<GenericPage>
@@ -33,7 +37,7 @@ export default async function ProfilePage() {
 			</p>
 			<div className="grid gap-6 md:grid-cols-2">
 				<UserInfoCard player={mePlayer} session={userSession} />
-				<TeamInfoCard />
+				<CompetitionHistoryCard player={mePlayer} competitions={competitions} />
 				<ResumeCard />
 				<BadgesCard />
 			</div>
