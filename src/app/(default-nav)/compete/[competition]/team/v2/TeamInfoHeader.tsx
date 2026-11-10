@@ -52,7 +52,7 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
       {props.team.type != "ta_bot" && (
         <div className="team-info-subheader-item">
           <span className="font-bold">
-            {formatPlural(props.team.members?.length ?? 0, "Member", "Members")}:
+            {formatPlural(props.team.numMembers ?? 0, "Member", "Members")}:
           </span>
           <div className="inline-flex flex-wrap">
             {props.team.members && props.team.members.map((m, idx) => (
