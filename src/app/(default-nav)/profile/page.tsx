@@ -11,7 +11,6 @@ import { SelfPlayerDto } from '@/api/model';
 import { getProfileCompetitions } from '@/api/bytefight';
 import { CompetitionHistoryCard } from './[username]/components/CompetitionHistoryCard';
 
-
 export default async function ProfilePage() {
 	const userSession = await getSession();
 	if (!userSession.isAuthenticated) {
@@ -26,20 +25,29 @@ export default async function ProfilePage() {
 
 	return (
 		<GenericPage>
-			<div className="mb-6 flex items-center justify-between gap-3">
-				<h1 className="text-4xl lg:text-5xl font-bold">Profile</h1>
-			</div>
-			<p className="mb-6 text-sm text-muted-foreground">
+			<h1 className="text-4xl lg:text-5xl mb-4 font-bold">Your Profile</h1>
+
+			<p className="mb-8 text-muted-foreground">
 				This page is private. View your{" "}
 				<Link href={`/profile/${mePlayer.username}`} className="underline">
 					public profile here
 				</Link>.
 			</p>
-			<div className="grid gap-6 md:grid-cols-2">
-				<UserInfoCard player={mePlayer} session={userSession} />
-				<CompetitionHistoryCard player={mePlayer} competitions={competitions} />
-				<ResumeCard />
-				<BadgesCard />
+
+			<div className="columns-1 gap-6 md:columns-2">
+				<div className="mb-6 break-inside-avoid">
+					<UserInfoCard player={mePlayer} session={userSession} />
+				</div>
+				<div className="mb-6 break-inside-avoid">
+					<ResumeCard />
+				</div>
+
+				<div className="mb-6 break-inside-avoid">
+					<CompetitionHistoryCard player={mePlayer} competitions={competitions} />
+				</div>
+				<div className="mb-6 break-inside-avoid">
+					<BadgesCard />
+				</div>
 			</div>
 		</GenericPage>
 	);
