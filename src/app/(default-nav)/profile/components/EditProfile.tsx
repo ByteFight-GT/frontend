@@ -16,7 +16,10 @@ import {
 	Dialog,
 	DialogTrigger,
 	Textarea,
+	Combobox,
 } from "@/components";
+import majors from "@/content/majorsDropdown.json";
+import schools from "@/content/schoolsDropdown.json";
 
 
 const getDraft = (player: SelfPlayerDto): UpdatePlayerProfileDto => ({
@@ -30,12 +33,16 @@ const getDraft = (player: SelfPlayerDto): UpdatePlayerProfileDto => ({
 	websiteLink: player.websiteLink ?? '',
 });
 
+const majorOptions = majors.map((major) => ({ value: major, label: major }));
+const schoolOptions = schools.map((school) => ({ value: school, label: school }));
+
 type EditProfileProps = {
 	player: SelfPlayerDto;
 	onSaved?: (player: SelfPlayerDto) => void;
 };
 export function EditProfile({ player, onSaved }: EditProfileProps) {
 	const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+	const [dialogContentElement, setDialogContentElement] = React.useState<HTMLDivElement | null>(null);
 	const [draft, setDraft] = React.useState<UpdatePlayerProfileDto>(() => getDraft(player));
 	const [isSaving, setIsSaving] = React.useState(false);
 
@@ -80,7 +87,7 @@ export function EditProfile({ player, onSaved }: EditProfileProps) {
 			<DialogTrigger asChild>
 				<Button onClick={openDialog}>Edit Profile</Button>
 			</DialogTrigger>
-			<DialogContent>
+			<DialogContent ref={setDialogContentElement}>
 				<DialogHeader>
 					<DialogTitle>Edit your profile</DialogTitle>
 					<DialogDescription>
@@ -114,21 +121,31 @@ export function EditProfile({ player, onSaved }: EditProfileProps) {
 						placeholder="a quote or something..."
 						disabled={isSaving}
 					/>
-					<Input
+					<Combobox
 						label="Major"
 						id="profile-major"
 						value={draft.major ?? ''}
-						onChange={(event) => updateDraftField('major', event.target.value)}
-						placeholder="Enter your major"
-						disabled={isSaving}
+						onValueChange={(value) => updateDraftField('major', value)}
+						options={majorOptions}
+						inputProps={{
+							placeholder: "Major or area of study",
+							disabled: isSaving
+						}}
+						allowCustomValue
+						portalContainer={dialogContentElement}
 					/>
-					<Input
+					<Combobox
 						label="School"
 						id="profile-school"
 						value={draft.school ?? ''}
-						onChange={(event) => updateDraftField('school', event.target.value)}
-						placeholder="Enter your school"
-						disabled={isSaving}
+						onValueChange={(value) => updateDraftField('school', value)}
+						options={schoolOptions}
+						inputProps={{
+							placeholder: "Current university name",
+							disabled: isSaving
+						}}
+						allowCustomValue
+						portalContainer={dialogContentElement}
 					/>
 					<Input
 						label="GitHub URL"

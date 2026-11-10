@@ -32,6 +32,7 @@ export * from "./TeamName";
 export * from "./TeamTypeBadge";
 export * from "./Tooltip";
 export * from "./CodeBlock";
+export * from "./Combobox";
 export * from "./Separator";
 export * from "./Card";
 export * from "./Table";

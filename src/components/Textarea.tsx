@@ -31,9 +31,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     if (label) {
       return (
         <div className="flex flex-col gap-2">
-          <InputLabel required={required} htmlFor={id}>
-            <p className="mb-1 text-sm text-secondary-foreground">{label}</p>
-          </InputLabel>
+          <InputLabel required={required} htmlFor={id}>{label}</InputLabel>
           {textareaElement}
         </div>
       );
