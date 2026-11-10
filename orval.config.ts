@@ -10,7 +10,7 @@ export default defineConfig({
             target: "./src/api/bytefight.ts",
             schemas: "./src/api/model",
             client: "fetch",
-            prettier: true,
+            formatter: "prettier",
             override: {
                 mutator: {
                     path: './src/api/orvalServerMutator.ts',
