@@ -14,6 +14,7 @@ export * from "./GenericPage";
 export * from "./EventClock";
 export * from "./Input";
 export * from "./InputLabel";
+export * from "./Textarea";
 export * from "./LoadingBlock";
 export * from "./LoadingSpinner";
 export * from "./MarkdownWrapper";
