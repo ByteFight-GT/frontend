@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import { SelfPlayerDto, SelfUserDto } from '@/api/model';
+import { SelfPlayerDto } from '@/api/model';
 import { EditProfile } from './EditProfile';
 import { Button, Card, CardContent, CardHeader } from '@/components';
 import Link from 'next/link';
@@ -16,13 +16,13 @@ interface UserInfoCardProps {
 const AVATARS_ENABLED = false;
 
 export function UserInfoCard(props: UserInfoCardProps) {
-	const [displayName, setDisplayName] = React.useState<string>(props.player.username);
+	const [player, setPlayer] = React.useState(props.player);
 
 	React.useEffect(() => {
-		setDisplayName(props.player.username);
-	}, [props.player.username]);
+		setPlayer(props.player);
+	}, [props.player]);
 
-	const fmtCreationDate = new Date(props.player.timestampsDto.createdAt).toLocaleDateString();
+	const fmtCreationDate = new Date(player.timestampsDto.createdAt).toLocaleDateString();
 
 	return (
 		<Card>
@@ -32,12 +32,12 @@ export function UserInfoCard(props: UserInfoCardProps) {
 			<CardContent className="space-y-4 mt-4">
 				<div className="flex items-center gap-4">
 					<div className="w-20 h-20 rounded-full border bg-muted flex items-center justify-center text-2xl font-semibold text-muted-foreground">
-						{displayName.charAt(0).toUpperCase()}
+						{player.username.charAt(0).toUpperCase()}
 					</div>
 				</div>
 				<div>
 					<p className="text-sm text-muted-foreground">Username</p>
-					<p className="text-lg font-medium">{displayName}</p>
+					<p className="text-lg font-medium">{player.username}</p>
 				</div>
 				<div>
 					<p className="text-sm text-muted-foreground">Email</p>
@@ -54,7 +54,9 @@ export function UserInfoCard(props: UserInfoCardProps) {
 					>
 						Change Profile Picture
 					</Button>
-					<EditProfile currentName={displayName} onNameUpdate={setDisplayName}/>
+
+					<EditProfile player={player} onSaved={setPlayer}/>
+
 					<Button variant="destructive">
 						<Link href="/reset-password">Reset Password</Link>
 					</Button>
