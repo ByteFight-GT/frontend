@@ -1,18 +1,14 @@
 "use client"
 
-import React, { useState } from 'react'
+import React from 'react'
 import Link from "next/link";
 import { login } from "../actions";
 import { toast } from "sonner"
 import { useRouter } from "next/navigation";
-import VerifyOtpFrame from '../components';
 import { Button, Input } from '@/components';
 
 export default function LoginFrame() {
   const router = useRouter();
-
-  const [isVerifyOtp, setIsVerifyOtp] = useState<boolean>(false);
-  const [verifyOtpEmail, setVerifyOtpEmail] = useState<string | null>();
 
   const handleLogin = async (formData: FormData) => {
     const result = await login(formData);
@@ -21,8 +17,10 @@ export default function LoginFrame() {
       // Show error toast
 
       if(result.error_code === "email_not_confirmed") {
-        setVerifyOtpEmail(formData.get("email") as string);
-        setIsVerifyOtp(true);
+        const email = formData.get("email")?.toString();
+        if (email) {
+          router.push(`/verify-email?email=${encodeURIComponent(email)}`);
+        }
       } else {
         toast.error("Login Failed ", { description: result.error_message });
       }
@@ -37,10 +35,6 @@ export default function LoginFrame() {
     router.push("/profile");
     return;
   };
-
-  if(isVerifyOtp && verifyOtpEmail) {
-    return <VerifyOtpFrame email={verifyOtpEmail} />
-  }
 
   return (
     <div className="flex items-center justify-center p-4">
