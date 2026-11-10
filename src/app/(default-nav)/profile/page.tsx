@@ -26,7 +26,10 @@ export default async function ProfilePage() {
 				<h1 className="text-4xl lg:text-5xl font-bold">Profile</h1>
 			</div>
 			<p className="mb-6 text-sm text-muted-foreground">
-				This page is private. View your <Link href={`/profile/${mePlayer.username}`}>public profile here</Link>.
+				This page is private. View your{" "}
+				<Link href={`/profile/${mePlayer.username}`} className="underline">
+					public profile here
+				</Link>.
 			</p>
 			<div className="grid gap-6 md:grid-cols-2">
 				<UserInfoCard player={mePlayer} session={userSession} />
