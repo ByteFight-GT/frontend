@@ -1,6 +1,8 @@
 import React from 'react'
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from 'lucide-react';
-import { Button, Input, ButtonGroup } from '@/components';
+import { Button } from './Button/Button';
+import { Input } from './Input';
+import { ButtonGroup } from './ButtonGroup';
 import { clamp } from '@/app/util/util';
 
 interface ArrowNavProps {

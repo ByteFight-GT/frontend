@@ -7,12 +7,13 @@ import {
   IconBrandDiscordFilled,
   IconBrandInstagram,
 } from "@tabler/icons-react";
-import { MobileMenu, ProfileDropdown } from "@/components";
 import { getSession } from "@/api/get";
-import { cn } from "@/utils/shadcn";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
+import { ProfileDropdown } from "../ProfileDropdown";
+import { MobileNavMenu } from "./MobileNavMenu";
 import styles from "./Navbar.module.css";
+
 
 const navItems = [
   { label: "Home", href: "/home" },
@@ -24,11 +25,11 @@ const navItems = [
 type NavbarProps = ComponentPropsWithoutRef<"div">;
 
 /** sitewide top navbar */
-export default async function Navbar({ className, ...props }: NavbarProps) {
+export default async function Navbar(props: NavbarProps) {
   const userSession = await getSession();
 
   return (
-    <div className={cn(className)} {...props}>
+    <div {...props}>
       <header className={`${styles["navbar-container"]} border-gold-gradient`}>
         <nav className="flex items-center justify-between w-full">
 
@@ -62,7 +63,7 @@ export default async function Navbar({ className, ...props }: NavbarProps) {
             <ProfileDropdown session={userSession} />
           </div>
 
-          <MobileMenu session={userSession} />
+          <MobileNavMenu session={userSession} />
         </nav>
       </header>
     </div>

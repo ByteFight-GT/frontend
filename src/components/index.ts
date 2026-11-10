@@ -18,7 +18,6 @@ export * from "./Textarea";
 export * from "./LoadingBlock";
 export * from "./LoadingSpinner";
 export * from "./MarkdownWrapper";
-export * from "./MobileMenu";
 export * from "./ProfileButton";
 export * from "./ProfileDropdown";
 export * from "./RankDisplay";

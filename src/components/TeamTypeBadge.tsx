@@ -4,7 +4,7 @@ import React from 'react';
 
 import './team-type-badge.css';
 import { PublicTeamDtoType } from '@/api/model';
-import { WithTooltip } from '@/components';
+import { WithTooltip } from './WithTooltip';
 
 type TeamTypeBadgeProps = {
 	teamType: PublicTeamDtoType;

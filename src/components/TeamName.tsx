@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from "next/link";
-import { TeamTypeBadge } from '@/components';
+import { TeamTypeBadge } from './TeamTypeBadge';
 import { PublicTeamDtoType } from '@/api/model';
 
 interface TeamNameProps {

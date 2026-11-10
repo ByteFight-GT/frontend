@@ -1,29 +1,19 @@
 "use client"
 
+import Link from 'next/link'
+import { IconUserFilled } from "@tabler/icons-react";
+import { toast } from 'sonner'
+import { SessionInfo } from '@/api/get';
+import { signout } from '@/app/(default-nav)/(auth-pages)/actions';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components';
-import Link from 'next/link'
-import { signout } from '@/app/(default-nav)/(auth-pages)/actions';
-// import { useEffect } from 'react'
-// import { useTeamStore } from '@/app/(default-nav)/team/teamStore'
-import { IconUserFilled } from "@tabler/icons-react";
-import { toast } from 'sonner'
-import { SessionInfo } from '@/api/get';
+} from './DropdownMenu';
+
 
 export function ProfileDropdown({ session }: { session: SessionInfo }) {
-  // const { hasTeam } = useTeamStore();
-  // const fetchTeam = useTeamStore((state) => state.fetchTeam);
-
-  // useEffect(() => {
-  //   if (session.isAuthenticated) {
-  //     fetchTeam();
-  //   }
-  // }, [fetchTeam, session.isAuthenticated]);
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

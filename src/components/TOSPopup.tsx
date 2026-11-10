@@ -4,7 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 
 import { type SelfAuthUserDto } from '@/api/model';
-import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components';
+import { Button } from './Button/Button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './Dialog';
 import { DISCORD_INVITE_URL, LATEST_TOS_TIMESTAMP } from '@/constants';
 import { acceptTos } from '@/api/bytefight';
 import { usePathname } from 'next/navigation';

@@ -4,7 +4,7 @@ import React from "react"
 
 import { FolderIcon } from "lucide-react";
 import { InputLabel } from "./InputLabel";
-import { Button, ButtonProps } from "./";
+import { Button, ButtonProps } from "./Button/Button";
 
 export type FileInputProps = {
   label?: string;

@@ -36,7 +36,7 @@ interface MobileMenuProps {
 	session: SessionInfo;
 }
 
-export function MobileMenu({ session }: MobileMenuProps) {
+export function MobileNavMenu({ session }: MobileMenuProps) {
 
 	const [menuOpen, setMenuOpen] = useState(false);
 

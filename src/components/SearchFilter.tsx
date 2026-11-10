@@ -2,7 +2,8 @@
 
 import React from "react";
 
-import { Button, Input } from "@/components";
+import { Button } from "./Button/Button";
+import { Input } from "./Input";
 import { ArrowRightIcon, BanIcon } from "lucide-react";
 
 type SearchFilterProps = {
