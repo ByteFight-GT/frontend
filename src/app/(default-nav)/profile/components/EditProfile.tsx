@@ -100,7 +100,7 @@ export function EditProfile({ player, onSaved }: EditProfileProps) {
 						id="profile-username"
 						value={draft.username ?? ''}
 						onChange={(event) => updateDraftField('username', event.target.value)}
-						placeholder="Enter your username"
+						placeholder="Your display username on the website"
 						disabled={isSaving}
 						required
 					/>
@@ -109,7 +109,7 @@ export function EditProfile({ player, onSaved }: EditProfileProps) {
 						id="profile-fullName"
 						value={draft.fullName ?? ''}
 						onChange={(event) => updateDraftField('fullName', event.target.value)}
-						placeholder="Enter your full name"
+						placeholder="Full name (not shown publicly)"
 						disabled={isSaving}
 					/>
 					<Textarea
@@ -118,7 +118,7 @@ export function EditProfile({ player, onSaved }: EditProfileProps) {
 						className="resize-none"
 						value={draft.description ?? ''}
 						onChange={(event) => updateDraftField('description', event.target.value)}
-						placeholder="a quote or something..."
+						placeholder="say something... funny !!!"
 						disabled={isSaving}
 					/>
 					<Combobox
@@ -152,7 +152,7 @@ export function EditProfile({ player, onSaved }: EditProfileProps) {
 						id="profile-githubLink"
 						value={draft.githubLink ?? ''}
 						onChange={(event) => updateDraftField('githubLink', event.target.value)}
-						placeholder="Enter your GitHub URL"
+						placeholder="GitHub URL"
 						disabled={isSaving}
 					/>
 					<Input
@@ -160,7 +160,7 @@ export function EditProfile({ player, onSaved }: EditProfileProps) {
 						id="profile-linkedinLink"
 						value={draft.linkedinLink ?? ''}
 						onChange={(event) => updateDraftField('linkedinLink', event.target.value)}
-						placeholder="Enter your LinkedIn URL"
+						placeholder="LinkedIn URL"
 						disabled={isSaving}
 					/>
 					<Input
@@ -168,7 +168,7 @@ export function EditProfile({ player, onSaved }: EditProfileProps) {
 						id="profile-websiteLink"
 						value={draft.websiteLink ?? ''}
 						onChange={(event) => updateDraftField('websiteLink', event.target.value)}
-						placeholder="Enter your website URL"
+						placeholder="Website URL"
 						disabled={isSaving}
 					/>
 				</div>
