@@ -32,10 +32,6 @@
 	overflow: visible;
 }
 
-.landing-navbar-shadow {
-	box-shadow: 0 -10px 50px 10px hsl(var(--themecolor)/0.9);
-}
-
 .sponsors-tier-layer {
 	display: grid;
 	gap: 1.5rem;

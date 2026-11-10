@@ -1,6 +1,8 @@
 "use server";
 
+import type { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   IconBrandDiscordFilled,
   IconBrandInstagram,
@@ -8,10 +10,9 @@ import {
 import { MobileMenu, ProfileDropdown } from "@/components";
 import { getSession } from "@/api/get";
 import { cn } from "@/utils/shadcn";
-import type { ComponentPropsWithoutRef } from "react";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
-import Image from "next/image";
 import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
+import styles from "./Navbar.module.css";
 
 const navItems = [
   { label: "Home", href: "/home" },
@@ -22,18 +23,13 @@ const navItems = [
 
 type NavbarProps = ComponentPropsWithoutRef<"div">;
 
-/** sitewide top navbar. specify onLandingPage for stronger colors/styling that look better on the front page. */
+/** sitewide top navbar */
 export default async function Navbar({ className, ...props }: NavbarProps) {
   const userSession = await getSession();
 
   return (
     <div className={cn(className)} {...props}>
-      <header
-      className={`
-        bg-background/90 landing-navbar-shadow
-        border z-50 flex items-center rounded-xl backdrop-blur-md border-gold-gradient text-xl px-4 lg:px-2 py-4 lg:py-2 w-[95%] lg:w-[90%] mx-auto
-			`}
-      >
+      <header className={`${styles["navbar-container"]} border-gold-gradient`}>
         <nav className="flex items-center justify-between w-full">
 
           <Link

@@ -38,7 +38,7 @@ export * from "./Card";
 export * from "./Table";
 export * from "./DropdownMenu";
 export * from "./Footer/Footer";
-export { default as Navbar } from "./Navbar";
+export { default as Navbar } from "./Navbar/Navbar";
 export * from "./ThemeProvider";
 export * from "./TurnstileWidget";
 export * from "./URLSearchFilter";
