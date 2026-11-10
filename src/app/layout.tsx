@@ -6,8 +6,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components";
 import { TOSPopup } from "@/components/TOSPopup";
 import { GlobalStateProvider } from "@/hooks/GlobalState";
-import { getCurrentUser } from "@/api/bytefight";
-import { type SelfAuthUserDto } from "@/api/model";
+import { getAllCompetitions, getCurrentUser } from "@/api/bytefight";
+import { CompetitionDto, type SelfAuthUserDto } from "@/api/model";
 import { fontVariables } from "./fonts";
 
 
@@ -31,6 +31,14 @@ export default async function RootLayout(props: LayoutProps) {
     console.error(`Failed to fetch authentication: ${error}`);
   }
 
+  let competitions: CompetitionDto[] = [];
+  try {
+    competitions = await getAllCompetitions();
+  } catch (error) {
+    errors.push(`Failed to fetch competitions: ${error}`);
+    console.error(`Failed to fetch competitions: ${error}`);
+  }
+
   return (
     <html lang="en" suppressHydrationWarning className={fontVariables}>
       <body className="antialiased flex min-h-screen flex-col">
@@ -38,7 +46,7 @@ export default async function RootLayout(props: LayoutProps) {
 
           <TOSPopup currentUser={currentUser} />
 
-          <GlobalStateProvider currentUser={currentUser} errors={errors}>
+          <GlobalStateProvider currentUser={currentUser} errors={errors} allCompetitions={competitions}>
             {props.children}
           </GlobalStateProvider>
         </ThemeProvider>

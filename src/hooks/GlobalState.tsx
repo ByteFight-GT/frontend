@@ -2,12 +2,13 @@
 
 import React from 'react';
 
-import { SelfAuthUserDto } from '@/api/model';
+import { CompetitionDto, SelfAuthUserDto } from '@/api/model';
 
 
 type GlobalState = {
 	selectedCompetitionSlug: null | string; // if null, try to get a default
 	errors: string[]; // for any issues when fetching global state on init
+	allCompetitions: CompetitionDto[]; // list of all the competitions available
 };
 
 type GlobalStateAction =
@@ -28,13 +29,14 @@ const GlobalDispatchContext = React.createContext<React.Dispatch<GlobalStateActi
 type GlobalStateProviderProps = {
 	currentUser: SelfAuthUserDto | null; // whos logged in
 	errors: string[]; // for any issues when fetching global state on init
-
+	allCompetitions: CompetitionDto[]; // list of all the competition available
 	children: React.ReactNode;
 };
 export function GlobalStateProvider(props: GlobalStateProviderProps) {
 	const initial: GlobalState = {
 		selectedCompetitionSlug: null,
 		errors: props.errors,
+		allCompetitions: props.allCompetitions,
 	};
 
 	const [state, dispatch] = React.useReducer(reducer, initial);
