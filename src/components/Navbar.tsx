@@ -39,6 +39,7 @@ export default async function Navbar({ className, hideUrgentBanner = false, ...p
         // header's position and has to cover the banner.
         <UrgentBanner
           isAuthenticated={userSession.isAuthenticated}
+          currentUserId={userSession.user?.uuid}
           className="relative z-0 order-last mt-2 lg:z-[51] lg:order-first lg:mt-0 lg:mb-2 w-[95%] lg:w-[90%] mx-auto"
         />
       )}

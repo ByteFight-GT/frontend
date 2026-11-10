@@ -36,6 +36,7 @@ function saveDismissed(ids: number[]): void {
 type UrgentBannerProps = {
   /** Signed-in users get urgent notices for their competitions too; visitors get site-wide ones. */
   isAuthenticated: boolean;
+  currentUserId?: string;
   className?: string;
 };
 
@@ -43,9 +44,9 @@ type UrgentBannerProps = {
  * One strip per active urgent notification, newest first. Dismissing hides a strip in this
  * browser only; it does not touch the bell's read state.
  */
-export function UrgentBanner({ isAuthenticated, className }: UrgentBannerProps) {
+export function UrgentBanner({ isAuthenticated, currentUserId, className }: UrgentBannerProps) {
   const { data } = useSWR(
-    isAuthenticated ? getGetUrgentNotificationsUrl() : getGetPublicUrgentNotificationsUrl(),
+    isAuthenticated ? getGetUrgentNotificationsUrl()+currentUserId : getGetPublicUrgentNotificationsUrl(),
     () => (isAuthenticated ? getUrgentNotifications() : getPublicUrgentNotifications()),
     { refreshInterval: URGENT_REFRESH_MS, revalidateOnFocus: true },
   );
