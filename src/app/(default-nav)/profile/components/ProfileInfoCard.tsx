@@ -57,7 +57,7 @@ export function UserInfoCard(props: UserInfoCardProps) {
 
 					<EditProfile player={player} onSaved={setPlayer}/>
 
-					<Button variant="destructive">
+					<Button variant="secondary">
 						<Link href="/reset-password">Reset Password</Link>
 					</Button>
 				</div>
