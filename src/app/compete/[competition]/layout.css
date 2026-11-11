@@ -26,6 +26,10 @@
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
+  background-color: hsl(var(--background));
+  background-image: url("/compete_bg.webp");
+  background-repeat: repeat;
+  
 }
 .compete-main-inner-spacing {
   padding: 4rem 8rem;
