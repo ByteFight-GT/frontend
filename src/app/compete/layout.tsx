@@ -1,13 +1,14 @@
-import { Toaster, Navbar, Footer } from "@/components";
-import { type LayoutProps } from "../layout";
+"use server";
 
-export default async function CompeteLayout(props: LayoutProps) {
+import { Toaster } from "@/components";
+
+// very simple toplevel wrapper for the compete pages
+// the REAL stuff is in the /compete/[competition]/layout.tsx
+// since that one can access url params (navbar/sidebar need that)
+export default async function CompeteLayout(props: {children: React.ReactNode}) {
   return (
     <>
-      <main className="flex-1">
-        {props.children}
-      </main>
-
+      {props.children}
       <Toaster richColors />
     </>
   );

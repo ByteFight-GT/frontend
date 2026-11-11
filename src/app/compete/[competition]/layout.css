@@ -1,72 +1,81 @@
-.compete-container {
-  display: grid;
-  grid-template-columns: 15rem 1fr;
-  gap: 2rem;
-  margin-top: 1rem;
+:root {
+  --compete-sidebar-max-w: 16rem;
+}
+
+.compete-page {
+  display: flex;
+  flex: 1;
+  height: 100vh;
+  max-height: 100vh;
+  flex-direction: column;
+}
+
+.compete-body {
+  display: flex;
+  flex: 1;
   width: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.compete-main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4rem;
+  background-color: hsl(var(--secondary));
+}
+
+
+.compete-container {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
   font-size: 0.9em;
   font-family: var(--font-mono);
-  transition: grid-template-columns 0.1s;
-}
-.compete-container.collapsed {
-  grid-template-columns: 3rem 1fr;
-}
-.compete-container > *:last-child {
-  /* Ensure the children container takes full width */
-  min-width: 0; /* Prevents grid blowout */
-  width: 100%;
+  overflow: hidden;
 }
 
 .compete-container-mobile {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 1rem;
-  margin-top: 1rem;
+  min-height: 0;
   width: 100%;
   font-size: 0.9em;
   font-family: var(--font-mono);
 }
 
 .compete-content {
-  min-width: 0; /* Critical for grid */
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
   width: 100%;
+  overflow-y: auto;
 }
 
-.collapse-btn {
-  position: absolute;
-  top: 0%;
-  right: 0;
-  transform: translate(50%, -50%);
-
-  width: 24px;
-  height: 24px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: hsl(var(--secondary));
-  border: 1px solid hsl(var(--border));
-  border-radius: 999px;
-
-  z-index: 10;
-  cursor: pointer;
-}
 
 .compete-sidebar {
   display: flex;
   flex-direction: column;
-  position: sticky;
-  top: var(--navbar-topMargin);
-  background-color: hsl(var(--secondary));
-  border: 1px solid hsl(var(--border));
-  border-radius: var(--radius2);
-  padding: 0.5rem;
+  background-color: hsl(var(--background));
+  border-right: 1px solid hsl(var(--border));
   box-sizing: border-box;
-  height: fit-content;
-  width: 100%;
-  transition: width 0.1s;
+  width: var(--compete-sidebar-max-w);
+  transition: 0.1s;
+  padding: 0.5rem;
 }
+.compete-sidebar.collapsed {
+  width: auto;
+}
+@media screen and (max-width: 768px) {
+  .compete-sidebar.collapsed {
+    display: none;
+  }
+}
+
 
 .compete-sidebar a {
   overflow: hidden;
@@ -74,80 +83,44 @@
   text-overflow: ellipsis;
 }
 
-.compete-sidebar.collapsed {
-  width: 3rem; /* Add this - matches your collapsed grid column */
-}
 
 .compete-sidebar-link {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.5rem;
   border-radius: var(--radius2);
   color: hsl(var(--muted-foreground));
   text-decoration: none;
-  min-height: 2rem;
-  cursor: default;
+  font-size: 0.875rem;
+  padding: 0 0.5rem;
+  height: 2.25rem;
+  gap: 0.5rem;
 }
 .compete-sidebar-link:hover {
-  background-color: hsl(var(--foreground) / 0.05);
+  background-color: hsl(var(--secondary));
   color: hsl(var(--foreground));
 }
 .compete-sidebar-link svg {
   color: hsl(var(--muted-foreground));
+  font-size: 1.25rem;
 }
-
 .compete-sidebar-link.active {
-  background-color: hsl(var(--foreground) / 0.15);
+  background-color: hsl(var(--gold-dark));
   color: hsl(var(--foreground));
 }
 .compete-sidebar-link.active svg {
   color: hsl(var(--foreground));
 }
 
-.compete-sidebar-timer {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.5rem 0.6rem;
-  border-radius: var(--radius2);
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--background));
-  margin: 0 0.25rem 0.5rem;
-}
-
-.compete-sidebar-timer-label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: hsl(var(--muted-foreground));
-}
-
-.compete-sidebar-timer-countdown {
-  font-size: 1rem;
-  font-weight: 700;
-  color: hsl(var(--foreground));
-}
-
-.compete-sidebar-timer-date {
-  font-size: 0.7rem;
-  color: hsl(var(--muted-foreground));
-}
-
-.compete-mobile-header {
-  display: none;
-  position: sticky;
-  top: var(--navbar-topMargin);
-  z-index: 40;
-  height: fit-content;
-  background-color: hsl(var(--background) / 0.5);
-  box-shadow: 0 0 2rem 2rem hsl(var(--background) / 0.5);
-  margin-bottom: 1rem;
-}
-@media (max-width: 768px) {
-  .compete-mobile-header {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
+.compete-navbar-container {
+  /** padding / display defined in tailwind, diff for desktop/mobile */
+	background-color: hsl(var(--background) / 0.9);
+	background-image: radial-gradient(ellipse at bottom center, hsl(var(--complementary2) / 0.1) 0%, transparent 75%);
+	position: sticky;
+  z-index: 50;
+	align-items: center;
+	backdrop-filter: blur(12px);
+	font-size: 1.25rem;
+	line-height: 1.75rem;
+  width: 100%;
+  border-bottom: 1px solid hsl(var(--border));
 }

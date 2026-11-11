@@ -1,12 +1,15 @@
-import { Badge, GenericPage } from "@/components";
-import { CompeteWindow } from "./components/CompeteWindow";
 import { CompetitionProvider } from "./components/CompetitionProvider";
-import { getCompetitionBySlug, getAllCompetitions } from "@/api/bytefight";
+import { getCompetitionBySlug, getAllCompetitions, getMyCompetitionTeam, getTeamStatsByTeamUuidAndLadder } from "@/api/bytefight";
 import { getSession } from "@/api/get";
-import type { CompetitionDto } from "@/api/model";
+import type { CompetitionDto, SelfTeamDto, TeamStatsDto } from "@/api/model";
 import { toCompetitionOption } from "../competitionOptions";
 import { notFound } from "next/navigation";
 import "./layout.css";
+import { CompeteNavbar } from "./components/CompeteNavbar";
+import { CompeteSidebar2 } from "./components/CompeteSidebar2";
+import { CompeteMobileNavbar } from "./components/CompeteMobileNavbar";
+import { SidebarStateProvider } from "./components/SidebarState";
+import { DEFAULT_LADDER_SLUG } from "@/utils/competition";
 
 const FALLBACK_COMPETITION_NAMES: Record<string, string> = {
   bf2026: "ByteFight 2026",
@@ -95,28 +98,46 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
     competitionOptions.push(toCompetitionOption(competitionData));
   }
 
-  return (
-    <GenericPage
-      variant="wide"
-      titleEle={
-        competitionData.internal ? (
-          <span className="inline-flex flex-wrap items-center gap-3">
-            {competitionData.name}
-            <Badge variant="secondary">Internal</Badge>
-          </span>
-        ) : (
-          competitionData.name
-        )
+
+  let myTeam: SelfTeamDto | null = null;
+  let myTeamStats: TeamStatsDto | null = null;
+  let teamFetchError: boolean = false;
+  if (session?.isAuthenticated) {
+    try {
+      myTeam = await getMyCompetitionTeam(competitionData.slug);
+      if (myTeam) {
+        myTeamStats = await getTeamStatsByTeamUuidAndLadder(myTeam.uuid, DEFAULT_LADDER_SLUG);
       }
-    >
-      <CompetitionProvider competition={competitionData}>
-        <CompeteWindow
-          competitionOptions={competitionOptions}
-          session={session}
-        >
-          {children}
-        </CompeteWindow>
-      </CompetitionProvider>
-    </GenericPage>
+    } catch (error) {
+      console.error(
+        `[compete-layout] failed to fetch team data/stats for ${competitionData.slug}`,
+        error,
+      );
+      teamFetchError = true;
+    }
+  }
+
+
+  return (
+    <SidebarStateProvider>
+      <div className="compete-page">
+        <CompetitionProvider competition={competitionData}>
+          {/* only one of these is visible at a time */}
+          <CompeteNavbar competition={competitionData} competitionOptions={competitionOptions} />
+          <CompeteMobileNavbar competition={competitionData} competitionOptions={competitionOptions} />
+
+          <div className="compete-body">
+            <CompeteSidebar2
+            session={session}
+            myTeam={myTeam}
+            myTeamStats={myTeamStats}
+            teamFetchError={teamFetchError} />
+            <main className="compete-main-content">
+              {children}
+            </main>
+          </div>
+        </CompetitionProvider>
+      </div>
+    </SidebarStateProvider>
   );
 }
