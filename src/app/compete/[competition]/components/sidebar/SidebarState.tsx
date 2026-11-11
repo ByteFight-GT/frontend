@@ -1,36 +1,36 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useState,
-  type ReactNode,
-} from "react";
+
+import { useIsMobile } from "@/hooks/use-mobile";
+import React from "react";
 
 
 type SidebarState = {
   collapsed: boolean;
-  collapse: () => void;
-  toggleCollapsed: () => void;
+  setCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
 };
-const SidebarStateContext = createContext<SidebarState | null>(null);
+const SidebarStateContext = React.createContext<SidebarState | null>(null);
 
 
-export function SidebarStateProvider({ children }: { children: ReactNode }) {
-  const [collapsed, setCollapsed] = useState(true);
-  const collapse = useCallback(() => setCollapsed(true), []);
-  const toggleCollapsed = useCallback(
-    () => setCollapsed((current) => !current),
-    [],
-  );
+export function SidebarStateProvider({ children }: { children: React.ReactNode }) {
+  const isMobile = useIsMobile();
+  const initialized = React.useRef(false);
+  const [collapsed, setCollapsed] = React.useState(true);
+  
+  // react is trash and isMobile might take a bit
+  // to actually figure out its value, so update it once that happens
+  React.useEffect(() => {
+    if (isMobile !== undefined && !initialized.current) {
+      setCollapsed(isMobile); // collapse on mobile, expand on desktop
+      initialized.current = true;
+    }
+  }, [isMobile]);
 
   return (
     <SidebarStateContext.Provider
       value={{
         collapsed,
-        collapse,
-        toggleCollapsed,
+        setCollapsed,
       }}
     >
       {children}
@@ -39,7 +39,7 @@ export function SidebarStateProvider({ children }: { children: ReactNode }) {
 }
 
 export function useSidebarState() {
-  const state = useContext(SidebarStateContext);
+  const state = React.useContext(SidebarStateContext);
 
   if (!state) {
     throw new Error("useSidebarState must be used within SidebarStateProvider");

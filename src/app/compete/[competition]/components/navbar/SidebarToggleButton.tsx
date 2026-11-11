@@ -5,7 +5,7 @@ import { Button } from "@/components";
 import { useSidebarState } from "../sidebar/SidebarState";
 
 export function SidebarToggleButton() {
-  const { toggleCollapsed } = useSidebarState();
+  const { setCollapsed } = useSidebarState();
 
   return (
     <Button
@@ -14,7 +14,7 @@ export function SidebarToggleButton() {
       type="button"
       className="text-2xl"
       aria-label="Toggle sidebar"
-      onClick={toggleCollapsed}
+      onClick={() => setCollapsed((current) => !current)}
     >
       <MenuIcon />
     </Button>

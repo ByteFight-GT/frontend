@@ -13,12 +13,12 @@ import { useSidebarState } from "./SidebarState";
 export function CompeteSidebar(props: Omit<CompeteSidebarListProps, "collapsed">) {
   const isMobile = useIsMobile(768); // tailwind md
   const pathname = usePathname();
-  const { collapsed, collapse } = useSidebarState();
+  const { collapsed, setCollapsed } = useSidebarState();
 
   // collapse when link clicked ON MOBILE
   useEffect(() => {
-    if (isMobile) collapse();
-  }, [collapse, isMobile, pathname]);
+    if (isMobile) setCollapsed(true);
+  }, [isMobile, pathname, setCollapsed]);
 
   const collapsedClass = collapsed ? "collapsed" : "";
   const responsiveClass = `compete-${isMobile? "mobile" : "desktop"}-sidebar-container`;
