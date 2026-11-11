@@ -10,6 +10,7 @@ import { CompeteSidebar } from "./components/sidebar/CompeteSidebar";
 import { SidebarStateProvider } from "./components/sidebar/SidebarState";
 import { DEFAULT_LADDER_SLUG } from "@/utils/competition";
 import { CompeteMainWrapper } from "./components/CompeteMainWrapper";
+import { ApiError } from "@/app/types/api-error";
 
 const FALLBACK_COMPETITION_NAMES: Record<string, string> = {
   bf2026: "ByteFight 2026",
@@ -109,11 +110,15 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
         myTeamStats = await getTeamStatsByTeamUuidAndLadder(myTeam.uuid, DEFAULT_LADDER_SLUG);
       }
     } catch (error) {
-      console.error(
-        `[compete-layout] failed to fetch team data/stats for ${competitionData.slug}`,
-        error,
-      );
-      teamFetchError = true;
+      if (error instanceof ApiError && error.problem?.status === 404) {
+        // normal, prob they just dont have a team
+      } else {
+        console.error(
+          `[compete-layout] failed to fetch team data/stats for ${competitionData.slug}`,
+          error,
+        );
+        teamFetchError = true;
+      }
     }
   }
 
