@@ -35,9 +35,12 @@ export default async function TeamManagementPage({ params }: JoinTeamPageProps) 
   
   // 5. If they are logged in but have no team, show the cards
   return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <CreateTeamCard />
-      <JoinTeamCard />
+    <div>
+      <h1 className="compete-subpage-header">Join or Create Team</h1>
+      <div className="grid gap-6 md:grid-cols-2">
+        <CreateTeamCard />
+        <JoinTeamCard />
+      </div>
     </div>
   );
 }

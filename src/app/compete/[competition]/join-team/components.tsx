@@ -16,6 +16,7 @@ import { createCompetitionTeam, joinCompetitionTeam } from "@/api/bytefight";
 import { TeamSettingsDto, JoinTeamDto } from "@/api/model";
 import { ApiError } from "@/app/types/api-error";
 import { useCompetition } from "../components/CompetitionProvider";
+import { CompetePageCard } from "../components/CompetePageCard";
 
 export function CreateTeamCard() {
   const { competition } = useCompetition();
@@ -63,42 +64,37 @@ export function CreateTeamCard() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <h2>Create Team</h2>
-      </CardHeader>
-      <CardContent className="mt-4">
-        <Input
-          label="Team Name"
-          placeholder="Enter Team Name"
-          value={teamName}
-          onChange={(e) => setTeamName(e.target.value)}
-          disabled={isLoading}
+    <CompetePageCard header="Create a New Team">
+      <Input
+        label="Team Name"
+        placeholder="Enter Team Name"
+        value={teamName}
+        onChange={(e) => setTeamName(e.target.value)}
+        disabled={isLoading}
+      />
+
+      <div className="flex items-center gap-2 mt-2">
+        <Checkbox
+          id="show-members"
+          checked={showMembers}
+          onCheckedChange={(checked) => setShowMembers(checked === true)}
         />
-
-        <div className="flex items-center gap-2 mt-2">
-          <Checkbox
-            id="show-members"
-            checked={showMembers}
-            onCheckedChange={(checked) => setShowMembers(checked === true)}
-          />
-          <InputLabel
-            htmlFor="show-members"
-            className="text-sm text-muted-foreground"
-          >
-            Display team members publicly (you can always change this later)
-          </InputLabel>
-        </div>
-
-        <br />
-        <Button
-          onClick={handleCreateTeam}
-          disabled={isLoading || !teamName.trim()}
+        <InputLabel
+          htmlFor="show-members"
+          className="text-sm text-muted-foreground"
         >
-          {isLoading ? "Creating..." : "Create Team"}
-        </Button>
-      </CardContent>
-    </Card>
+          Display team members publicly (you can always change this later)
+        </InputLabel>
+      </div>
+
+      <br />
+      <Button
+        onClick={handleCreateTeam}
+        disabled={isLoading || !teamName.trim()}
+      >
+        {isLoading ? "Creating..." : "Create Team"}
+      </Button>
+    </CompetePageCard>
   );
 }
 
@@ -137,31 +133,26 @@ export function JoinTeamCard() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <h2>Join Team</h2>
-      </CardHeader>
-      <CardContent className="mt-4">
-        <Input
-          label="Team Code"
-          placeholder="Enter Team Code"
-          value={teamCode}
-          onChange={(e) => setTeamCode(e.target.value)}
-          disabled={isLoading}
-        />
+    <CompetePageCard header="Join Team">
+      <Input
+        label="Team Code"
+        placeholder="Enter Team Code"
+        value={teamCode}
+        onChange={(e) => setTeamCode(e.target.value)}
+        disabled={isLoading}
+      />
 
-        <p className="mt-2 text-sm text-muted-foreground">
-          Ask a team member for the code found at the top of their team page.
-        </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Ask a team member for the code found at the top of their team page.
+      </p>
 
-        <br />
-        <Button
-          onClick={handleJoinTeam}
-          disabled={isLoading || teamCode.trim().length !== 8}
-        >
-          {isLoading ? "Joining..." : "Join Team"}
-        </Button>
-      </CardContent>
-    </Card>
+      <br />
+      <Button
+        onClick={handleJoinTeam}
+        disabled={isLoading || teamCode.trim().length !== 8}
+      >
+        {isLoading ? "Joining..." : "Join Team"}
+      </Button>
+    </CompetePageCard>
   );
 }
