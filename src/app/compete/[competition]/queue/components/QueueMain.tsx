@@ -134,8 +134,9 @@ function QueueMatchRow({
         window.open(replayLink, "_blank");
       }}
     >
-      <td className="overflow-x-hidden ellipsis max-w-48">
+      <td className="overflow-x-hidden max-w-48">
         <TeamName
+          className="truncate"
           competitionSlug={competitionSlug}
           asLink={true}
           showTeamTypeBadge={false}
@@ -144,8 +145,9 @@ function QueueMatchRow({
         />
       </td>
 
-      <td className="overflow-x-hidden ellipsis max-w-48">
+      <td className="overflow-x-hidden max-w-48">
         <TeamName
+          className="truncate"
           competitionSlug={competitionSlug}
           asLink={true}
           showTeamTypeBadge={false}

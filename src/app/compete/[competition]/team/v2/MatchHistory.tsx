@@ -524,8 +524,9 @@ export function MatchHistoryCard({
         }
       }}
     >
-      <td className="overflow-x-hidden ellipsis max-w-48">
+      <td className="overflow-x-hidden max-w-48">
         <TeamName
+          className="truncate"
           competitionSlug={match.competitionSlug}
           asLink={true}
           showTeamTypeBadge={false}
