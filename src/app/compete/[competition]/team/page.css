@@ -13,11 +13,11 @@ h2 {
 }
 
 @media screen and (max-width: 1024px) {
-	.team-page-cards-layout {
+	.compete-page-cards-layout {
 		grid-template-columns: 100% !important;
 	}
 }
-.team-page-cards-layout {
+.compete-page-cards-layout {
 	width: 100%;
 	display: grid;
 	grid-template-columns: 1fr 1fr;

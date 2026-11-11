@@ -5,6 +5,7 @@ import Link from "next/link";
 import schedule from "@/content/schedule.json";
 import { useCompetition } from "../components/CompetitionProvider";
 import { DISCORD_INVITE_URL } from "@/constants";
+import { CitrusIcon } from "lucide-react";
 
 const getEventIcon = (type: string) => {
   switch (type) {
@@ -32,61 +33,65 @@ export default function SchedulePage() {
 
   return (
     <div>
+      <h1 className="compete-subpage-header">Schedule</h1>
+
       <div className="relative">
-        {/* the vertical line */}
-        <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-muted" />
-
-        <div className="space-y-8">
-          {schedule_comp.map((event, index) => (
-            <div key={index} className="relative flex items-start gap-6">
-              <div className="relative z-10 flex-shrink-0 w-12 h-12 bg-background border-2 border-primary rounded-full flex items-center justify-center">
-                <span className="text-lg">{getEventIcon(event.type)}</span>
-              </div>
-
-              <div
-                className={`
-                flex flex-col lg:flex-row justify-between gap-4 p-4 lg:p-6 rounded-lg bg-secondary flex-1 border shadow-sm 
-                ${event.emph ? "border-[hsl(var(--gold))]" : "border-border"}
-              `}
-              >
-                <div>
-                  <h3
-                    className={`font-mono text-2xl font-bold ${event.emph ? "text-primary" : ""}`}
-                  >
-                    {event.title}
-                  </h3>
-                  <p className="text-muted-foreground">{event.description}</p>
+        {schedule_comp?.length? (
+          <div className="space-y-8">
+            <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-muted" />
+            {schedule_comp.map((event, index) => (
+              <div key={index} className="relative flex items-start gap-6">
+                <div className="relative z-10 flex-shrink-0 w-12 h-12 bg-background border-2 border-primary rounded-full flex items-center justify-center">
+                  <span className="text-lg">{getEventIcon(event.type)}</span>
                 </div>
-                <span
-                  className={`font-mono text-nowrap text-xl ${event.emph ? "" : "text-muted-foreground"}`}
-                >
-                  {event.date}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
 
-      <div className="bg-secondary p-8 rounded-lg shadow-sm mt-8">
-        <h3 className="text-4xl font-bold text-center text-muted-foreground">
-          More... ByteFight...
-        </h3>
-        <p className="text-center text-muted-foreground mt-2">
-          ByteFight is here to stay! Stay tuned for competitions each year, as
-          well as any mini competitions we host in collaboration with GT
-          classes.
-          <br />
-          For more updates, join our&nbsp;
-          <Link
-            href={DISCORD_INVITE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="text-[hsl(var(--complementary))]">Discord</span>
-          </Link>
-          !
-        </p>
+                <div
+                  className={`
+                  flex flex-col lg:flex-row justify-between gap-4 p-4 lg:p-6 rounded-lg bg-secondary flex-1 border shadow-sm 
+                  ${event.emph ? "border-[hsl(var(--gold))]" : "border-border"}
+                `}
+                >
+                  <div>
+                    <h3
+                      className={`font-mono text-2xl font-bold ${event.emph ? "text-primary" : ""}`}
+                    >
+                      {event.title}
+                    </h3>
+                    <p className="text-muted-foreground">{event.description}</p>
+                  </div>
+                  <span
+                    className={`font-mono text-nowrap text-xl ${event.emph ? "" : "text-muted-foreground"}`}
+                  >
+                    {event.date}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center text-muted-foreground">
+            
+            <div className="flex flex-col justify-center gap-2 py-4">
+              <CitrusIcon className="text-4xl mx-auto text-primary" />
+              <p className="text-muted-foreground text-center">
+                No schedule published for this competition.
+              </p>
+            </div>
+
+            <p className="flex flex-col text-xs gap-2 mt-8 [&_i]:font-mono [&_i]:text-primary2">
+              <i>hey... you...</i>
+              <i>unfortunately, we dont have a schedule for this competition yet.</i>
+              <i>however,</i>
+              <i>with my eternal wisdom... I will grant you one answer to any question...</i>
+              <span>You: Any question?</span>
+              <i>Any. Origins of the universe, unprovable theorems, the price of bitcoin in ten years...</i>
+              <span className="italic">Your mind races as the possibilities unfold.</span>
+              <span>You: Okay...</span>
+              <span>You: is the {competition.name} competition still active?</span>
+              <i>{String(competition.active === true)}</i>
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

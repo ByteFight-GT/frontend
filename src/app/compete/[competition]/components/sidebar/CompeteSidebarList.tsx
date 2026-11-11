@@ -30,7 +30,7 @@ const LINKS = {
     { href: "leaderboard", name: "Leaderboard", icon: <ChartNoAxesCombinedIcon /> },
     { href: "resources", name: "Resources", icon: <InfoIcon /> },
     { href: "schedule", name: "Schedule", icon: <CalendarIcon /> },
-    { href: "results", name: "Tournaments", icon: <TrophyIcon /> },
+    { href: "tournaments", name: "Tournaments", icon: <TrophyIcon /> },
     { href: "queue", name: "Match Queue", icon: <TimerIcon /> },
   ],
   hasTeam: [

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import './WDLView.css';
 import { PublicTeamDto, SelfTeamDto} from "@/api/model";
-import { TeamPageCard } from "./Card";
+import { CompetePageCard } from "../../components/CompetePageCard";
 import useSWR from "swr";
 import { getAggregateTeamStatsByUuid, getLaddersByCompetition, getTeamStatsByTeamUuidAndLadder} from "@/api/bytefight";
 
@@ -49,7 +49,7 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 
 
 	return (
-		<TeamPageCard title="Record">
+		<CompetePageCard header="Record">
 			<div className="flex justify-between items-center mb-4">
                 <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
 
@@ -119,6 +119,6 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 					</div>
 				)}
 			</div>
-		</TeamPageCard>
+		</CompetePageCard>
 	);
 }

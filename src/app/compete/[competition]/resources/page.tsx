@@ -20,31 +20,13 @@ export default async function CompeteResources(props: CompeteResourcesProps) {
   const docsExist = existsSync(path.join(process.cwd(), "public", docPath));
   
   return (
-    <div className="flex flex-col max-w-4xl mx-auto px-8 gap-8">
-      
-      {/* 
-      // TODO: add back when we have a global competitions context
-      // otherwise we have to pull the name every time
-      <nav className="flex items-center text-sm text-muted-foreground gap-2">
-        <span className="hover:text-foreground cursor-default transition-colors">Resources</span>
-        <ChevronRight className="w-4 h-4" />
-        <span className="text-foreground capitalize font-medium">
-          {displayName}
-        </span>
-      </nav> */}
-
-      {/* Header Section */}
-      <header className="font-family-normal flex flex-col gap-4">
-        <h1 className="scroll-m-20 text-4xl font-bold lg:text-5xl">
-          Resources
-        </h1>
-        <p className="text-muted-foreground text-lg max-w-2xl">
-          Find full technical specifications, API references, and competition rules here!
-        </p>
-      </header>
+    <div>
+      <h1 className="compete-subpage-header">
+        Resources
+      </h1>
 
       {/* Additional External Resources */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ResourceCard 
           icon={FolderDown}
           title="Client Downloads"

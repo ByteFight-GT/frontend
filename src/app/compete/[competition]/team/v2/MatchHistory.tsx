@@ -18,7 +18,7 @@ import {
 
 import { MATCH_TYPES, MatchType_t } from "../types";
 import { MATCH_STATUS_COLORS, timeAgo } from "@/app/util/util";
-import { TeamPageCard } from "./Card";
+import { CompetePageCard } from "../../components/CompetePageCard";
 
 import useSWR from "swr";
 import { getAllSubmissionsByTeam, searchGameMatches } from "@/api/bytefight";
@@ -234,7 +234,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
   }
 
   return (
-    <TeamPageCard title="Match History">
+    <CompetePageCard header="Match History">
       <div className="flex md:flex-row flex-col items-center gap-1.5">
         <div className="md:flex-1 md:w-fit w-full flex-grow flex items-center gap-1.5">
           <Input
@@ -446,7 +446,7 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
         setIndex={setPageIndex}
         pages={totalPages}
       />
-    </TeamPageCard>
+    </CompetePageCard>
   );
 }
 

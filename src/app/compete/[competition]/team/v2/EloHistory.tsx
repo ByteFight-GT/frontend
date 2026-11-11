@@ -16,7 +16,7 @@ import {
 import useSWR from "swr";
 import { getGlickoHistoryByTeamUuidAndLadder } from "@/api/bytefight";
 import "./EloHistory.css";
-import { TeamPageCard } from "./Card";
+import { CompetePageCard } from "../../components/CompetePageCard";
 import {
   formatDateTime,
   getAxisTickmarks,
@@ -146,7 +146,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
   );
 
   return (
-    <TeamPageCard title="Elo History" className="lg:h-[32rem] h-96">
+    <CompetePageCard header="Elo History" className="lg:h-[32rem] h-96">
       {glickoHistory ? (
         <ResponsiveContainer>
           <AreaChart
@@ -264,7 +264,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
       ) : (
         /* else */ <LoadingBlock />
       )}
-    </TeamPageCard>
+    </CompetePageCard>
   );
 }
 

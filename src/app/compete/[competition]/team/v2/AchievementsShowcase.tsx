@@ -2,7 +2,7 @@
 
 import React from "react";
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
-import { TeamPageCard } from "./Card";
+import { CompetePageCard } from "../../components/CompetePageCard";
 
 export function AchievementsShowcase({team} : {team : PublicTeamDto | SelfTeamDto}) {
 
@@ -11,10 +11,10 @@ export function AchievementsShowcase({team} : {team : PublicTeamDto | SelfTeamDt
 	void team;
 
 	return (
-		<TeamPageCard title="Achievements">
+		<CompetePageCard header="Achievements">
 			<p className="text-muted-foreground text-center py-2">
 				No Highlighted Achievements
 			</p>
-		</TeamPageCard>
+		</CompetePageCard>
 	);
 }

@@ -58,27 +58,31 @@ export default function QueueMain() {
   if (isLoading && !data) return <LoadingBlock />;
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2 justify-end">
-        <Button variant="outline" onClick={() => mutate()}>
-          Refresh
-        </Button>
+    <div>
+      <h1 className="compete-subpage-header">Match Queue</h1>
+      
+      <div className="flex max-md:flex-col gap-2 justify-between items-center">
         <div className="text-sm text-muted-foreground">
-          {lastUpdatedAt ? `Updated ${timeAgo(lastUpdatedAt)} ago` : ""}
+          Showing{" "}
+          <span className="text-foreground font-medium">
+            {renderedMatches.length}
+          </span>{" "}
+          of <span className="text-foreground font-medium">{totalQueued}</span>{" "}
+          queued matches
+          {totalQueued > PAGE_SIZE ? <> (showing first {PAGE_SIZE})</> : null}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={() => mutate()}>
+            Refresh
+          </Button>
+          <div className="text-sm text-muted-foreground">
+            {lastUpdatedAt ? `Updated ${timeAgo(lastUpdatedAt)} ago` : ""}
+          </div>
         </div>
       </div>
 
-      <div className="text-sm text-muted-foreground">
-        Showing{" "}
-        <span className="text-foreground font-medium">
-          {renderedMatches.length}
-        </span>{" "}
-        of <span className="text-foreground font-medium">{totalQueued}</span>{" "}
-        queued matches
-        {totalQueued > PAGE_SIZE ? <> (showing first {PAGE_SIZE})</> : null}
-      </div>
-
-      <div className="w-full overflow-x-auto">
+      <div className="mt-4 w-full overflow-x-auto">
         {renderedMatches.length === 0 ? (
           <div className="flex flex-col justify-center gap-2 py-4">
             <CitrusIcon className="text-4xl mx-auto text-primary" />
