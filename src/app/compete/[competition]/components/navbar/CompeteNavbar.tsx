@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getSession } from "@/api/get";
-import { ProfileDropdown } from "@/components";
+import { Badge, ProfileDropdown } from "@/components";
 import { CompetitionSelector } from "./CompetitionSelector";
 import { SidebarToggleButton } from "./SidebarToggleButton";
 import { IconBrandDiscordFilled, IconBrandInstagram } from "@tabler/icons-react";
@@ -27,6 +27,22 @@ export async function CompeteNavbar(props: CompeteNavbarProps) {
         </Link>
 
         <CompetitionSelector competition={props.competition} competitionOptions={props.competitionOptions} />
+
+        {!props.competition.active && (
+          <Badge variant="secondary">
+            Inactive
+          </Badge>
+        )}
+        {!props.competition.allowNewSubmission && (
+          <Badge variant="secondary">
+            Submissions Closed
+          </Badge>
+        )}
+        {props.competition.internal && (
+          <Badge variant="complementary">
+            Internal Only
+          </Badge>
+        )}
 
         <div className="hidden items-center gap-4 text-muted-foreground lg:flex ml-auto">
           <Link href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
