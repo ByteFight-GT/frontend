@@ -1,6 +1,8 @@
 "use client";
 
 import { useIsMobile } from "@/hooks/use-mobile";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import type { CompeteSidebarListProps } from "./CompeteSidebarList";
 import { CompeteSidebarList } from "./CompeteSidebarList";
 import { useSidebarState } from "./SidebarState";
@@ -10,7 +12,13 @@ import { useSidebarState } from "./SidebarState";
 // FOR THE REAL SIDEBAR WHICH IS IN CompeteSidebarList
 export function CompeteSidebar(props: Omit<CompeteSidebarListProps, "collapsed">) {
   const isMobile = useIsMobile(768); // tailwind md
-  const { collapsed } = useSidebarState();
+  const pathname = usePathname();
+  const { collapsed, collapse } = useSidebarState();
+
+  // collapse when link clicked ON MOBILE
+  useEffect(() => {
+    if (isMobile) collapse();
+  }, [collapse, isMobile, pathname]);
 
   const collapsedClass = collapsed ? "collapsed" : "";
   const responsiveClass = `compete-${isMobile? "mobile" : "desktop"}-sidebar-container`;
