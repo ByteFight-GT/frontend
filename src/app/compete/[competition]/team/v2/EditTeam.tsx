@@ -99,7 +99,7 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
       <DialogTrigger asChild>
         <Button
-          variant="outline"
+          variant="secondary"
           onClick={() => {
             setError(null);
             setName(team.name ?? "");

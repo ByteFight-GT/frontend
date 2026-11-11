@@ -148,7 +148,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
   return (
     <CompetePageCard header="Elo History" className="lg:h-[32rem] h-96">
       {glickoHistory ? (
-        <ResponsiveContainer>
+        <ResponsiveContainer className="font-mono">
           <AreaChart
             onMouseDown={(e) => {
               if (e.activeLabel !== undefined) {
@@ -262,7 +262,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
       ) : error ? (
         <ErrorBlock />
       ) : (
-        /* else */ <LoadingBlock />
+        <LoadingBlock />
       )}
     </CompetePageCard>
   );

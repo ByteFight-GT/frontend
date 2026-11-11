@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { formatDateTime, formatPlural } from "@/app/util/util";
+import { formatDate, formatDateTime, formatPlural } from "@/app/util/util";
 
 import "./TeamInfoHeader.css";
 import { PublicTeamDto, SelfTeamDto } from "@/api/model";
@@ -11,7 +11,7 @@ import { EditTeam } from "./EditTeam";
 import { ScrimmageButton } from "./ScrimmageButton";
 import { ManageSubmissionButton } from "./ManageSubmissionButton";
 import { LeaveTeam } from "./LeaveTeam";
-import { UserName } from "@/components/UserName/UserName";
+import { PII, UserName } from "@/components";
 
 interface TeamInfoHeaderProps {
   session: SessionInfo;
@@ -37,15 +37,15 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
         <div className="team-info-subheader-item">
           <p>Team Created: </p>
           <p className="font-bold">
-            {formatDateTime(props.team.timestampsDto.createdAt)}
+            {formatDate(props.team.timestampsDto.createdAt)}
           </p>
         </div>
       )}
 
       {"joinCode" in props.team && (
         <div className="team-info-subheader-item">
-          <p>Team Code: </p>
-          <p className="font-bold">{props.team.joinCode}</p>
+          <p>Join Code: </p>
+          <PII className="font-bold">{props.team.joinCode}</PII>
         </div>
       )}
 

@@ -36,12 +36,12 @@ export function TeamName({
         <Link 
         onClick={e => e.stopPropagation()}
         href={`/compete/${competitionSlug}/team/${teamUuid}`} 
-        className='block max-w-full truncate hover:underline text-[hsl(var(--complementary))] font-semibold'>
+        className='block max-w-full hover:underline text-[hsl(var(--complementary))] font-semibold'>
           {teamName}
         </Link>
       ) : (
         <span 
-          className='block max-w-full truncate font-semibold'>
+          className='block max-w-full font-semibold'>
           {teamName}
         </span>
       )}

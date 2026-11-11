@@ -35,23 +35,23 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 			</Alert>}
 
 
-			<div className='flex lg:flex-row flex-col lg:items-center items-start'>
-				<h1 className='lg:text-5xl lg:mr-4 text-[2.5rem] font-bold'>
+			<div className='flex lg:flex-row flex-col lg:items-center items-start max-w-full'>
+				<h1 className='text-3xl lg:text-4xl xl:text-5xl lg:mr-4 text-wrap break-words font-bold'>
 					<TeamName competitionSlug={team.competition.slug} showTeamTypeBadge={true} teamName={team.name} teamType={team.type} />
 				</h1>
 
-				{thisTeamLbData && <div>
-					<h2 className='inline-block align-middle lg:text-5xl text-3xl mr-4'>
+				{thisTeamLbData && <div className='flex-shrink-0'>
+					<h2 className='inline-block align-middle text-3xl lg:text-4xl xl:text-5xl mr-4'>
 						<EloDisplay value={thisTeamLbData?.glicko} />
 					</h2>
-					<h2 className='inline-block align-middle lg:text-5xl text-3xl'>
+					<h2 className='inline-block align-middle text-3xl lg:text-4xl xl:text-5xl'>
 						<RankDisplay rank={((!thisTeamLbData?.rank) || thisTeamLbData?.glicko === GLICKO_UNRATED)? null : thisTeamLbData?.rank} />
 					</h2>
 				</div>}
 			</div>
 
 			{!team.deletionDto.deleted && <div className='team-info-subheader-item'>
-				<p className="lg:text-2xl text-lg mt-2 italic">
+				<p className="lg:text-xl mt-2 italic">
 					<MessageCircleMoreIcon className='inline' />
 					&nbsp;
 					<span>&quot;{team.quote}&quot;</span>

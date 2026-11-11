@@ -39,6 +39,7 @@
 }
 
 .match-history-card-statustext {
+  font-family: var(--font-mono);
   color: hsl(var(--color));
   background-color: hsla(var(--color) / 0.2);
   padding: 0.1rem 0rem;
