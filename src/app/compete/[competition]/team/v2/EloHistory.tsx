@@ -25,6 +25,7 @@ import {
 import { LoadingBlock } from "@/components";
 import { ErrorBlock } from "@/components";
 import { FormattedGlickoHistory } from "../types";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 /** how much the rating chart y-axis extends outward past min/max rating (in elo) */
 const Y_AXIS_PADDING = 50;
@@ -137,7 +138,11 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
     return getAxisTickmarks(yAxisRange[0], yAxisRange[1], ticksDist);
   }, [yAxisRange]);
 
+
+  const isMobile = useIsMobile();
+
   // stores numAgo labels. for dragging to show elo change over a timerange. both null = not currently dragging.
+  // ^^ dont do this on mobile
   const [mouseDragStartX, setMouseDragStartX] = React.useState<number | null>(
     null,
   );
@@ -151,6 +156,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
         <ResponsiveContainer className="font-mono">
           <AreaChart
             onMouseDown={(e) => {
+              if (!e) return; // happening in dev on mobile sometimes for some reason??? idk
               if (e.activeLabel !== undefined) {
                 // typescript thinks its a string even though its actually a number lmao
                 setMouseDragStartX(parseInt(e.activeLabel));
@@ -161,6 +167,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
               setMouseDragCurrX(null);
             }}
             onMouseMove={(e) => {
+              if (isMobile) return; // dont do this on mobile
               if (mouseDragStartX !== null && e.activeLabel) {
                 setMouseDragCurrX(parseInt(e.activeLabel));
               }

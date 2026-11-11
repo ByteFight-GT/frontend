@@ -235,36 +235,26 @@ export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
 
   return (
     <CompetePageCard header="Match History">
-      <div className="flex md:flex-row flex-col items-center gap-1.5">
+      <div className="flex md:flex-row md:flex-wrap flex-col items-center gap-1.5">
         <div className="md:flex-1 md:w-fit w-full flex-grow flex items-center gap-1.5">
           <Input
-            placeholder="Opponent..."
-            className="h-8 min-w-[9rem] text-xs"
-            value={_filterOtherTeamInputValue}
-            onChange={(e) => _setFilterOtherTeamInputValue(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                setPageIndex(0); // reset to first page on filter change
-                setFilterOtherTeam(_filterOtherTeamInputValue.trim());
-              }
-            }}
-          />
+          placeholder="Opponent..."
+          className="min-w-32 text-xs"
+          value={_filterOtherTeamInputValue}
+          onChange={(e) => _setFilterOtherTeamInputValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              setPageIndex(0); // reset to first page on filter change
+              setFilterOtherTeam(_filterOtherTeamInputValue.trim());
+            }
+          }} />
 
-          <div>
-            {" "}
-            {/* no div here = button shrinks. idfk lol */}
-            <Button
-              variant="default"
-              size="icon"
-              className="h-8 w-8"
-              onClick={() => {
-                setPageIndex(0); // reset to first page on filter change
-                setFilterOtherTeam(_filterOtherTeamInputValue.trim());
-              }}
-            >
-              <ArrowRightIcon />
-            </Button>
-          </div>
+          <Button size="icon" className="flex-shrink-0" onClick={() => {
+            setPageIndex(0); // reset to first page on filter change
+            setFilterOtherTeam(_filterOtherTeamInputValue.trim());
+          }}>
+            <ArrowRightIcon />
+          </Button>
         </div>
 
         <div className="flex items-center gap-1.5 md:w-fit w-full">

@@ -11,7 +11,7 @@ h2 {
 	margin-bottom: 4rem;
 }
 
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 1280px) {
 	.compete-page-cards-layout {
 		grid-template-columns: 100% !important;
 	}

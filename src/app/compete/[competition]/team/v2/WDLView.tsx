@@ -70,7 +70,7 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 			
 			<div className="font-mono flex lg:flex-row flex-col-reverse gap-2 justify-between mb-2">
 				<div className="lg:text-left text-center">
-					<div className="lg:text-3xl text-2xl font-bold">
+					<div className="lg:text-2xl text-xl font-bold">
 						<span className="wdl-label-text wins">{activeStats?.wins}W</span>
 						&nbsp;-&nbsp;
 						<span className="wdl-label-text draws">{activeStats?.draws}D</span>
@@ -88,7 +88,7 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 				</div>
 
 				<div className="lg:block lg:text-right text-center flex gap-2 items-center justify-center">
-					<div className="text-3xl font-bold">
+					<div className="text-2xl font-bold">
 						{matchesPlayed}
 					</div>
 

@@ -62,17 +62,17 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
         <br />
 
         <div className="compete-page-cards-layout">
-          <div className="lg:row-span-3 lg:row-start-1 row-start-3 lg:col-start-1 col-start-1">
+          <div className="xl:row-span-3 xl:row-start-1 row-start-3 xl:col-start-1 col-start-1">
             <MatchHistory teamUuid={targetUuid} isMyTeam={isMyTeam} />
           </div>
 
-          <div className="lg:row-start-1 row-start-1 lg:col-start-2 col-start-1">
+          <div className="xl:row-start-1 row-start-1 xl:col-start-2 col-start-1">
             <WDLView team={team} />
           </div>
-          <div className="lg:row-start-2 row-start-2 lg:col-start-2 col-start-1">
+          <div className="xl:row-start-2 row-start-2 xl:col-start-2 col-start-1">
             <EloGraph teamUuid={targetUuid} />
           </div>
-          <div className="lg:row-start-3 row-start-4 lg:col-start-2 col-start-1">
+          <div className="xl:row-start-3 row-start-4 xl:col-start-2 col-start-1">
             <AchievementsShowcase team={team} />
           </div>
         </div>
