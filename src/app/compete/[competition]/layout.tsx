@@ -5,10 +5,9 @@ import type { CompetitionDto, SelfTeamDto, TeamStatsDto } from "@/api/model";
 import { toCompetitionOption } from "../competitionOptions";
 import { notFound } from "next/navigation";
 import "./layout.css";
-import { CompeteNavbar } from "./components/CompeteNavbar";
-import { CompeteSidebar2 } from "./components/CompeteSidebar2";
-import { CompeteMobileNavbar } from "./components/CompeteMobileNavbar";
-import { SidebarStateProvider } from "./components/SidebarState";
+import { CompeteNavbarWrapper } from "./components/navbar/CompeteNavbarWrapper";
+import { CompeteSidebar } from "./components/sidebar/CompeteSidebar";
+import { SidebarStateProvider } from "./components/sidebar/SidebarState";
 import { DEFAULT_LADDER_SLUG } from "@/utils/competition";
 
 const FALLBACK_COMPETITION_NAMES: Record<string, string> = {
@@ -120,24 +119,19 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
 
   return (
     <SidebarStateProvider>
-      <div className="compete-page">
-        <CompetitionProvider competition={competitionData}>
-          {/* only one of these is visible at a time */}
-          <CompeteNavbar competition={competitionData} competitionOptions={competitionOptions} />
-          <CompeteMobileNavbar competition={competitionData} competitionOptions={competitionOptions} />
+      <CompetitionProvider competition={competitionData}>
+        <div className="compete-page">
+          <CompeteNavbarWrapper competition={competitionData} competitionOptions={competitionOptions} />
 
           <div className="compete-body">
-            <CompeteSidebar2
-            session={session}
-            myTeam={myTeam}
-            myTeamStats={myTeamStats}
-            teamFetchError={teamFetchError} />
+            <CompeteSidebar session={session} myTeam={myTeam} myTeamStats={myTeamStats} />
+
             <main className="compete-main-content">
               {children}
             </main>
           </div>
-        </CompetitionProvider>
-      </div>
+        </div>
+      </CompetitionProvider>
     </SidebarStateProvider>
   );
 }

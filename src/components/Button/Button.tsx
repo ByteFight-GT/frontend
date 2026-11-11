@@ -25,9 +25,9 @@ const buttonVariants = cva(
         success:
           styles["button-bevel"] + " bg-success text-success-foreground ",
         outline:
-          "border border-border bg-background hover:border-muted-foreground text-foreground [&_svg.lucide]:text-muted-foreground",
+          "border border-border bg-background text-foreground [&_svg.lucide]:text-muted-foreground",
         secondary:
-          "border border-border bg-secondary hover:border-muted-foreground text-foreground [&_svg.lucide]:text-muted-foreground",
+          "border border-border bg-secondary text-foreground [&_svg.lucide]:text-muted-foreground",
         ghost:
           "bg-transparent text-foreground",
         link:

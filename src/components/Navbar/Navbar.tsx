@@ -6,6 +6,7 @@ import Image from "next/image";
 import {
   IconBrandDiscordFilled,
   IconBrandInstagram,
+  IconUserFilled,
 } from "@tabler/icons-react";
 import { getSession } from "@/api/get";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
@@ -13,6 +14,7 @@ import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
 import { ProfileDropdown } from "../ProfileDropdown";
 import { MobileNavMenu } from "./MobileNavMenu";
 import styles from "./Navbar.module.css";
+import { Button } from "../Button/Button";
 
 
 const navItems = [

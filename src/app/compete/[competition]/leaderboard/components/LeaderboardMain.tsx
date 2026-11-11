@@ -12,6 +12,8 @@ export default function LeaderboardMain() {
 
   return (
     <div>
+      <h1 className="compete-subpage-header">Leaderboard</h1>
+
       <SearchFilter
         handleSearch={(val: string) => setSearchTeamName(val)}
         handleClearSearch={() => setSearchTeamName("")}

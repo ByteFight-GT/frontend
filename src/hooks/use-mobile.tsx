@@ -1,7 +1,7 @@
 import * as React from "react"
 
 // tailwind 'lg'
-const MOBILE_BREAKPOINT = 1024
+export const MOBILE_BREAKPOINT = 1024
 
 export function useIsMobile(breakpoint: number = MOBILE_BREAKPOINT): boolean {
   const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)

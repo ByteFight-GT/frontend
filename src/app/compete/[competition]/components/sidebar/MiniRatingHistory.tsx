@@ -10,6 +10,7 @@ import {
 import useSWR from "swr";
 import { getGlickoHistoryByTeamUuidAndLadder } from "@/api/bytefight";
 import { TeamGlickoHistoryDto } from "@/api/model";
+import { cn } from "@/utils/shadcn";
 
 
 type RatingPoint = {
@@ -18,6 +19,7 @@ type RatingPoint = {
 
 const DEFAULT_AXIS_RANGE = [1400, 1600];
 const Y_AXIS_PADDING = 50;
+const DEFAULT_CLASSES = "h-20 w-full";
 
 function getRatingPoints(history: unknown): RatingPoint[] {
   const entries: unknown[] = Array.isArray(history)
@@ -51,8 +53,14 @@ function getRatingPoints(history: unknown): RatingPoint[] {
 type MiniRatingHistoryProps = {
 	teamUuid: string;
 	mostRecent?: number; // if specified, only show max `mostRecent` of the most recent ones (otherwise all)
-};
-export function MiniRatingHistory({ teamUuid, mostRecent }: MiniRatingHistoryProps) {
+} & React.HTMLAttributes<HTMLDivElement>;
+
+export function MiniRatingHistory({
+  teamUuid,
+  mostRecent,
+  className = DEFAULT_CLASSES,
+  ...rest
+}: MiniRatingHistoryProps) {
   const { data: history } = useSWR<TeamGlickoHistoryDto>(
     teamUuid ? ["glicko-history", teamUuid] : null,
     ([, uuid]: [string, string]) =>
@@ -77,10 +85,12 @@ export function MiniRatingHistory({ teamUuid, mostRecent }: MiniRatingHistoryPro
     ];
   }, [data]);
 
-  if (data.length === 0) return null;
+  if (data.length === 0) {
+    return null;
+  };
 
   return (
-    <div className="h-20 w-full">
+    <div className={cn(DEFAULT_CLASSES, className)} {...rest}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: 0 }}>
           <Area

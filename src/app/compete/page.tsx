@@ -46,10 +46,8 @@ export default async function CompeteIndex() {
   }
 
   return (
-    <GenericPage variant="wide" titleEle="Compete">
-      <CompeteEmptyState
-        competitionOptions={competitions.map(toCompetitionOption)}
-      />
-    </GenericPage>
+    <CompeteEmptyState
+      competitionOptions={competitions.map(toCompetitionOption)}
+    />
   );
 }

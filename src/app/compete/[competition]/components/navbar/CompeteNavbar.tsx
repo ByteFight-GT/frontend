@@ -3,18 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getSession } from "@/api/get";
-import { CompetitionDto } from "@/api/model";
 import { ProfileDropdown } from "@/components";
-import { MobileNavMenu } from "@/components/Navbar/MobileNavMenu";
-import { CompetitionOption } from "../../competitionOptions";
 import { CompetitionSelector } from "./CompetitionSelector";
 import { SidebarToggleButton } from "./SidebarToggleButton";
+import { IconBrandDiscordFilled, IconBrandInstagram } from "@tabler/icons-react";
+import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
+import { type CompeteNavbarProps } from "./CompeteNavbarWrapper";
 
 
-type CompeteNavbarProps = {
-  competition: CompetitionDto;
-  competitionOptions: CompetitionOption[];
-};
 export async function CompeteNavbar(props: CompeteNavbarProps) {
   const userSession = await getSession();
 
@@ -33,10 +29,15 @@ export async function CompeteNavbar(props: CompeteNavbarProps) {
         <CompetitionSelector competition={props.competition} competitionOptions={props.competitionOptions} />
 
         <div className="hidden items-center gap-4 text-muted-foreground lg:flex ml-auto">
-          <ProfileDropdown session={userSession} />
-        </div>
+          <Link href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+            <IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-primary transition" />
+          </Link>
 
-        <MobileNavMenu session={userSession} />
+          <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+            <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
+          </Link>
+          <ProfileDropdown session={userSession} className="rounded-none" />
+        </div>
       </nav>
     </header>
   );

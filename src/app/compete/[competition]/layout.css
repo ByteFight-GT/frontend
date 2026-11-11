@@ -1,5 +1,6 @@
 :root {
   --compete-sidebar-max-w: 16rem;
+  --compete-sidebar-max-w-mobile: 28rem;
 }
 
 .compete-page {
@@ -9,24 +10,6 @@
   max-height: 100vh;
   flex-direction: column;
 }
-
-.compete-body {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  max-height: 100%;
-  overflow-y: auto;
-}
-
-.compete-main-content {
-  flex: 1;
-  overflow-y: auto;
-  padding: 4rem;
-  background-color: hsl(var(--secondary));
-}
-
-
 .compete-container {
   display: flex;
   flex: 1;
@@ -36,6 +19,31 @@
   font-family: var(--font-mono);
   overflow: hidden;
 }
+
+.compete-main-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4rem;
+}
+@media screen and (max-width: 1024px) {
+  .compete-main-content {
+    padding: 4rem 1.5rem;
+  }
+}
+
+.compete-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+
 
 .compete-container-mobile {
   display: flex;
@@ -57,23 +65,68 @@
 }
 
 
+.compete-subpage-header {
+  font-size: 2.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.compete-desktop-sidebar-container{
+  flex: 0 0 auto;
+  overflow-y: auto;
+  background-color: hsl(var(--secondary));
+  border-right: 1px solid hsl(var(--border));
+  width: var(--compete-sidebar-max-w);
+}
+.compete-desktop-sidebar-container.collapsed {
+  width: auto;
+}
+@media screen and (max-width: 1024px) {
+  .compete-desktop-sidebar-container {
+    display: none;
+    visibility: hidden;
+  }
+}
+
+.compete-mobile-sidebar-container{
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 50;
+  flex: 0 0 auto;
+  overflow-y: auto;
+  background-color: hsl(var(--secondary));
+  width: min(100%, var(--compete-sidebar-max-w-mobile));
+  border-right: 1px solid hsl(var(--border));
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+.compete-mobile-sidebar-container.collapsed {
+  pointer-events: none;
+  transform: translateX(-100%);
+  opacity: 0;
+}
+@media screen and (min-width: 1025px) {
+  .compete-mobile-sidebar-container {
+    display: none;
+    visibility: hidden;
+  }
+}
+
+
 .compete-sidebar {
   display: flex;
   flex-direction: column;
-  background-color: hsl(var(--background));
-  border-right: 1px solid hsl(var(--border));
   box-sizing: border-box;
-  width: var(--compete-sidebar-max-w);
   transition: 0.1s;
   padding: 0.5rem;
-}
-.compete-sidebar.collapsed {
-  width: auto;
-}
-@media screen and (max-width: 768px) {
-  .compete-sidebar.collapsed {
-    display: none;
-  }
+  min-height: 100%;
 }
 
 
@@ -87,13 +140,13 @@
 .compete-sidebar-link {
   display: flex;
   align-items: center;
-  border-radius: var(--radius2);
   color: hsl(var(--muted-foreground));
   text-decoration: none;
   font-size: 0.875rem;
   padding: 0 0.5rem;
   height: 2.25rem;
   gap: 0.5rem;
+  border: 1px solid transparent;
 }
 .compete-sidebar-link:hover {
   background-color: hsl(var(--secondary));
@@ -104,7 +157,8 @@
   font-size: 1.25rem;
 }
 .compete-sidebar-link.active {
-  background-color: hsl(var(--gold-dark));
+  background-color: hsl(var(--gold-dark)/0.5);
+  border-color: hsl(var(--primary)/0.5);
   color: hsl(var(--foreground));
 }
 .compete-sidebar-link.active svg {

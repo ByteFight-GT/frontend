@@ -12,7 +12,7 @@ import {
 import {
   splitCompetitionOptions,
   type CompetitionOption,
-} from "../../competitionOptions";
+} from "../../../competitionOptions";
 import { CompetitionDto } from "@/api/model";
 
 

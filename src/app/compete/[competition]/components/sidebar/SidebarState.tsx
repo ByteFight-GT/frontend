@@ -2,15 +2,16 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 
+
 type SidebarState = {
   collapsed: boolean;
   toggleCollapsed: () => void;
 };
-
 const SidebarStateContext = createContext<SidebarState | null>(null);
 
+
 export function SidebarStateProvider({ children }: { children: ReactNode }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
 
   return (
     <SidebarStateContext.Provider
