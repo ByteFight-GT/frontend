@@ -34,7 +34,7 @@
 .compete-main-inner-spacing {
   padding: 4rem 8rem;
 }
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 767px) {
   .compete-main-inner-spacing {
     padding: 4rem 1.5rem;
   }
@@ -88,7 +88,7 @@
 .compete-desktop-sidebar-container.collapsed {
   width: auto;
 }
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 767px) {
   .compete-desktop-sidebar-container {
     display: none;
     visibility: hidden;
@@ -115,7 +115,7 @@
   transform: translateX(-100%);
   opacity: 0;
 }
-@media screen and (min-width: 1025px) {
+@media screen and (min-width: 768px) {
   .compete-mobile-sidebar-container {
     display: none;
     visibility: hidden;

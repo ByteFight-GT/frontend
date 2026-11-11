@@ -116,8 +116,8 @@
 }
 
 
-/* --- DESKTOP (min-width: 1025px) --- */
-@media (min-width: 1025px) {
+/* --- DESKTOP (tailwind lg) --- */
+@media (min-width: 1024px) {
   .MatchPageContent {
     padding: 3rem;
     gap: 2rem;
@@ -136,8 +136,8 @@
   }
 }
 
-/* --- TABLET/MOBILE (max-width: 1024px) --- */
-@media (max-width: 1024px) {
+/* --- TABLET/MOBILE (max-width: 1023px) --- */
+@media (max-width: 1023px) {
   .MatchPageContent {
     padding: 1rem;
     gap: 1rem;
