@@ -18,7 +18,7 @@ import { ApiError } from "@/app/types/api-error";
 import { useCompetition } from "../components/CompetitionProvider";
 
 export function CreateTeamCard() {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const [teamName, setTeamName] = useState("");
   const [showMembers, setShowMembers] = useState(true);
@@ -103,7 +103,7 @@ export function CreateTeamCard() {
 }
 
 export function JoinTeamCard() {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const [teamCode, setTeamCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);

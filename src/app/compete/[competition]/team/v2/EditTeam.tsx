@@ -28,7 +28,7 @@ interface EditTeamProps {
 }
 
 export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const {
     data: team,

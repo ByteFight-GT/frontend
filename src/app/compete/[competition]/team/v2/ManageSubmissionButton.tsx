@@ -17,7 +17,7 @@ export function ManageSubmissionButton({
 	team?: SelfTeamDto;
 	session: SessionInfo;
 }) {
-	const competition = useCompetition();
+	const { competition } = useCompetition();
 	let hasSubmission = false;
 
 	if (team) {

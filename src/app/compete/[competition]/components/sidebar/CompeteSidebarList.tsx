@@ -57,7 +57,7 @@ export function CompeteSidebarList({
   myTeamStats,
   collapsed,
 }: CompeteSidebarListProps) {
-  const competitionSlug = useCompetition().slug;
+  const competitionSlug = useCompetition().competition.slug;
   const segment = useSelectedLayoutSegment();
 
   return (

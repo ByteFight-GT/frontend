@@ -81,7 +81,7 @@ interface MatchHistoryProps {
   isMyTeam: boolean;
 }
 export function MatchHistory({ teamUuid, isMyTeam }: MatchHistoryProps) {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const tableContainerRef = React.useRef<HTMLDivElement>(null);
   // to keep height of the left card consistent during loading/error states
@@ -590,4 +590,3 @@ export function MatchHistoryCard({
     </tr>
   );
 }
-

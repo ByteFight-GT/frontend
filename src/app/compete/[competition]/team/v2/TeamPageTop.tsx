@@ -22,7 +22,7 @@ export function TeamPageTop({
   isMyTeam,
   teamUuid,
 }: TeamPageTopProps) {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const [teamName, setTeamName] = useState<string>(team.name);
   const [teamQuote, setTeamQuote] = useState<string>(team.quote);

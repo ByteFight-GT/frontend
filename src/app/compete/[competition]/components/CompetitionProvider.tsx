@@ -1,21 +1,31 @@
 "use client";
 
-import React, { createContext, useContext } from "react";
-import { CompetitionDto } from "@/api/model";
+import React, { createContext, useContext, useRef } from "react";
+import type { CompetitionDto, SelfTeamDto } from "@/api/model";
 
-const CompetitionContext = createContext<CompetitionDto | null>(null);
+type CompetitionContextValue = {
+  competition: CompetitionDto;
+  myTeam: SelfTeamDto | null;
+  mainRef: React.RefObject<HTMLElement | null>;
+};
+
+const CompetitionContext = createContext<CompetitionContextValue | null>(null);
 
 type CompetitionProviderProps = {
   competition: CompetitionDto;
+  myTeam: SelfTeamDto | null;
   children: React.ReactNode;
 };
 
 export function CompetitionProvider({
   competition,
+  myTeam,
   children,
 }: CompetitionProviderProps) {
+  const mainRef = useRef<HTMLElement>(null);
+
   return (
-    <CompetitionContext.Provider value={competition}>
+    <CompetitionContext.Provider value={{ competition, myTeam, mainRef }}>
       {children}
     </CompetitionContext.Provider>
   );

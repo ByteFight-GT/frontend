@@ -20,7 +20,7 @@ export function URLSearchFilter({ initialValue, ...rest }: URLSearchFilterProps)
 	const [inputValue, setInputValue] = React.useState<string>(initialValue ?? "");
   const router = useRouter();
   const params = useSearchParams();
-  const competition = useCompetition();
+  const {competition} = useCompetition();
 	
 	function applySearch(q: string) {
     const next = new URLSearchParams(params);

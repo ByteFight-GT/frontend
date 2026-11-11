@@ -55,7 +55,7 @@ export function SubmissionHistory({
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const { fetchTeam, getTeam, hasTeam, teamIsLoading } = useTeamStore();
-  const competition = useCompetition();
+  const { competition } = useCompetition();
 
   const { data: submissions, error: submissionError } = useSWR(
     ["submissions", team.uuid],
@@ -263,4 +263,3 @@ export function SubmissionHistory({
     </>
   );
 }
-

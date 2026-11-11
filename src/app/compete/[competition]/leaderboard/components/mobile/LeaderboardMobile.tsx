@@ -3,7 +3,6 @@ import React from 'react';
 import useSWR from "swr";
 // import { getGetLeaderboardAllUrl } from "@/api/bytefight";
 import { getLeaderboardPublicAll } from '@/api/get';
-import { useTeamStore } from '@/app/(default-nav)/team-utils/teamStore';
 import { LoadingBlock, ErrorBlock } from '@/components';
 import { LeaderboardCardMobile } from './LeaderboardCardMobile';
 
@@ -19,11 +18,10 @@ type LeaderboardMobileProps = {
 	searchTeamName: string;
 };
 
-export const LeaderboardMobile = (props: LeaderboardMobileProps) => {
-	const teamStore = useTeamStore();
-	
-	const competition = useCompetition();
+export const LeaderboardMobile = (props: LeaderboardMobileProps) => {	
+	const { competition, mainRef, myTeam } = useCompetition();
 	const competitionSlug = competition.slug;
+	const myTeamUuid = myTeam?.uuid;
 
 	const { data, error } = useSWR(
     	competitionSlug && props.ladderSlug
@@ -48,11 +46,11 @@ export const LeaderboardMobile = (props: LeaderboardMobileProps) => {
 	}, [data, props.searchTeamName]);
 
 	const myTeamIdx = React.useMemo(() => {
-		if (!renderedData || !teamStore.teams[competitionSlug]) {
+		if (!renderedData || !myTeamUuid) {
 			return -1;
 		}
-		return renderedData.findIndex(team => team.teamUuid === teamStore.teams[competitionSlug]?.uuid);
-	}, [renderedData, teamStore.teams[competitionSlug]]);
+		return renderedData.findIndex(team => team.teamUuid === myTeamUuid);
+	}, [myTeamUuid, renderedData]);
 
 	// 1=bottom (our row is downward) | 2=top (our row is upward) | 3=none (our row is onscreen)
 	const [myRowLocation, setMyRowLocation] = React.useState<1 | 2 | 3>(3);
@@ -89,9 +87,10 @@ export const LeaderboardMobile = (props: LeaderboardMobileProps) => {
 			}
 		};
 		handleScroll();
-		document.addEventListener("scroll", handleScroll);
-		return () => document.removeEventListener("scroll", handleScroll);
-  }, [error, renderedData, myRowElement]);
+		const scrollContainer = mainRef.current;
+		scrollContainer?.addEventListener("scroll", handleScroll);
+		return () => scrollContainer?.removeEventListener("scroll", handleScroll);
+  }, [error, mainRef, renderedData, myRowElement]);
 
 	if (error) return <ErrorBlock />;
 	if (!data) return <LoadingBlock />;

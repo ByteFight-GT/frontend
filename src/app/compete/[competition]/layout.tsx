@@ -9,6 +9,7 @@ import { CompeteNavbarWrapper } from "./components/navbar/CompeteNavbarWrapper";
 import { CompeteSidebar } from "./components/sidebar/CompeteSidebar";
 import { SidebarStateProvider } from "./components/sidebar/SidebarState";
 import { DEFAULT_LADDER_SLUG } from "@/utils/competition";
+import { CompeteMainWrapper } from "./components/CompeteMainWrapper";
 
 const FALLBACK_COMPETITION_NAMES: Record<string, string> = {
   bf2026: "ByteFight 2026",
@@ -119,16 +120,16 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
 
   return (
     <SidebarStateProvider>
-      <CompetitionProvider competition={competitionData}>
+      <CompetitionProvider competition={competitionData} myTeam={myTeam}>
         <div className="compete-page">
           <CompeteNavbarWrapper competition={competitionData} competitionOptions={competitionOptions} />
 
           <div className="compete-body">
             <CompeteSidebar session={session} myTeam={myTeam} myTeamStats={myTeamStats} />
 
-            <main className="compete-main-content">
+            <CompeteMainWrapper>
               {children}
-            </main>
+            </CompeteMainWrapper>
           </div>
         </div>
       </CompetitionProvider>

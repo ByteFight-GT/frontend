@@ -60,7 +60,7 @@
 .sticky-lb-card.sticky-bottom {
 	position: sticky;
 	z-index: 20;
-	bottom: var(--navbar-topMargin);
+	bottom: 1rem;
 	box-shadow: 0 2px 30px 20px hsl(var(--background) / 0.8);
 	animation: slideInFromBottom 0.2s ease forwards;
 }
@@ -68,7 +68,7 @@
 .sticky-lb-card.sticky-top {
 	position: sticky;
 	z-index: 20;
-  top: var(--navbar-topMargin);
+  top: 1rem;
 	box-shadow: 0 -2px 30px 20px hsl(var(--background) / 0.8);
 	animation: slideInFromTop 0.2s ease forwards;
 }

@@ -26,7 +26,7 @@ const PAGE_SIZE = 500;
 const REFRESH_INTERVAL_MS = 10_000;
 
 export default function QueueMain() {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const [lastUpdatedAt, setLastUpdatedAt] = React.useState<Date | null>(null);
 
@@ -182,4 +182,3 @@ function QueueMatchRow({
     </tr>
   );
 }
-

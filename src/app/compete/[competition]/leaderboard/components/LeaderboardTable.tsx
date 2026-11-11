@@ -4,13 +4,11 @@ import React from "react";
 
 import useSWR from "swr";
 import { LeaderboardRow } from "./LeaderboardRow";
-import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { LoadingBlock } from "@/components";
 import { ErrorBlock } from "@/components";
 import { useCompetition } from "../../components/CompetitionProvider";
 
 import {
-  getGetLadderLeaderboardByCompetitionUrl,
   getLadderLeaderboardByCompetition,
 } from "@/api/bytefight";
 
@@ -20,13 +18,12 @@ type LeaderboardTableProps = {
 };
 
 export function LeaderboardTable(props: LeaderboardTableProps) {
-  const competition = useCompetition();
-  const competitionSlug = competition.slug;
-  const teamStore = useTeamStore();
+  const { competition, mainRef, myTeam } = useCompetition();
+  const myTeamUuid = myTeam?.uuid;
 
   const { data, error } = useSWR(
-    competitionSlug && props.ladderSlug
-      ? [competitionSlug, props.ladderSlug]
+    competition.slug && props.ladderSlug
+      ? [competition.slug, props.ladderSlug]
       : null,
     ([competitionSlug, ladderSlug]) =>
       getLadderLeaderboardByCompetition(competitionSlug, ladderSlug),
@@ -47,13 +44,13 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
   }, [data, props.searchTeamName]);
 
   const myTeamIdx = React.useMemo(() => {
-    if (!renderedData || !teamStore.teams[competitionSlug]) {
+    if (!renderedData || !myTeamUuid) {
       return -1;
     }
     return renderedData.findIndex(
-      (team) => team.teamUuid === teamStore.teams[competitionSlug]?.uuid,
+      (team) => team.teamUuid === myTeamUuid,
     );
-  }, [competitionSlug, renderedData, teamStore.teams]);
+  }, [myTeamUuid, renderedData]);
 
   // 1=bottom (our row is downward) | 2=top (our row is upward) | 3=none (our row is onscreen)
   const [myRowLocation, setMyRowLocation] = React.useState<
@@ -88,9 +85,10 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
     };
 
     handleScroll();
-    document.addEventListener("scroll", handleScroll);
-    return () => document.removeEventListener("scroll", handleScroll);
-  }, [error, renderedData, myRowElement]);
+    const scrollContainer = mainRef.current;
+    scrollContainer?.addEventListener("scroll", handleScroll);
+    return () => scrollContainer?.removeEventListener("scroll", handleScroll);
+  }, [error, mainRef, renderedData, myRowElement]);
 
   if (error) return <ErrorBlock />;
   if (!data) return <LoadingBlock />;
@@ -100,7 +98,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
       {myRowLocation === "top" && (
         <div
           className={`
-          leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
+          leaderboard-table-row${myTeam? "" : "-no-scrim"}
           sticky-lb-card sticky-top
         `}
         >
@@ -114,7 +112,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
           <div>Elo</div>
           <div>Team</div>
           <div>Quote</div>
-          {teamStore.hasTeam(competitionSlug) && <div>Scrimmage</div>}
+          {myTeam && <div>Scrimmage</div>}
         </div>
         {renderedData && renderedData.length > 0 ? (
           renderedData.map((team, i) => (
@@ -122,7 +120,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
               key={team.teamUuid}
               ref={i === myTeamIdx ? myRowElement : null}
               className={`
-              leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
+              leaderboard-table-row${myTeam? "" : "-no-scrim"}
               ${i === myTeamIdx ? "my-lb-card " : ""}
               ${team.type === "ta_bot" ? "ta-lb-card" : ""}
               border-t border-border
@@ -141,7 +139,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
       {myRowLocation === "bottom" && (
         <div
           className={`
-          leaderboard-table-row${teamStore.hasTeam(competitionSlug) ? "" : "-no-scrim"}
+          leaderboard-table-row${myTeam? "" : "-no-scrim"}
           sticky-lb-card sticky-bottom
         `}
         >

@@ -21,14 +21,17 @@
 }
 
 .compete-main-content {
+  position: relative;
   flex: 1;
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
+}
+.compete-main-inner-spacing {
   padding: 4rem 8rem;
 }
 @media screen and (max-width: 1024px) {
-  .compete-main-content {
+  .compete-main-inner-spacing {
     padding: 4rem 1.5rem;
   }
 }

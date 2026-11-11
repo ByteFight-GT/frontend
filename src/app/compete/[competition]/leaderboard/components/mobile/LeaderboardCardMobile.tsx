@@ -20,7 +20,7 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 	
 	
 	({ team, isMyTeam }, ref) => {
-	const competition = useCompetition();
+	const { competition } = useCompetition();
 	return (
 		<div 
 		ref={ref} 
@@ -30,28 +30,27 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 			${team.type == 'ta_bot' ? 'ta-lb-card' : ''}
 		`}>
 			<div className='flex items-center'>
-				<div className='text-2xl'>
+				<div className='text-xl'>
 					<RankDisplay rank={team.rank} />
 				</div>
 				&ensp;
-				<div className='font-mono text-2xl'>
+				<div className='font-mono text-xl'>
 					<EloDisplay value={team.glicko} />
 				</div>
 				&ensp;
-				<h2 className='ellipsis text-xl'>
-					<TeamName 
-					competitionSlug={competition.slug}
-					asLink={true}
-					showTeamTypeBadge={true} 
-					teamType={team.type} 
-					teamName={team.teamName} 
-					teamUuid={team.teamUuid} />
-				</h2>
+				<TeamName 
+				className='text-xl truncate'
+				competitionSlug={competition.slug}
+				asLink={true}
+				showTeamTypeBadge={true} 
+				teamType={team.type} 
+				teamName={team.teamName} 
+				teamUuid={team.teamUuid} />
 			</div>
 
 			<div className='w-full text-base'>
 				{team.teamQuote?
-					<p className='text-secondary-foreground'>
+					<p className='text-muted-foreground'>
 						<MessageCircleMoreIcon className='inline align-middle' />&nbsp;
 						{team.teamQuote}
 					</p>

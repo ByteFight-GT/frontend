@@ -29,7 +29,7 @@ type SubmissionFormProps = {
   team: SelfTeamDto;
 };
 export function SubmissionForm({ session, team }: SubmissionFormProps) {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const [file, setFile] = React.useState<File | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
@@ -199,4 +199,3 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
     </>
   );
 }
-

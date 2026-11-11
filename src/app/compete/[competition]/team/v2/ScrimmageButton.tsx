@@ -46,7 +46,7 @@ export function ScrimmageButton({
   isSelf,
   className,
 }: ScrimmageButtonProps) {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
@@ -280,4 +280,3 @@ export function ScrimmageButton({
     </>
   );
 }
-

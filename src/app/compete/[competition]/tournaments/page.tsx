@@ -10,7 +10,7 @@ import { CitrusIcon } from "lucide-react";
 
 export default function CompeteResults() {
 
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const tournaments = TOURNAMENT_INDEX[competitionSlug] ?? [];
 

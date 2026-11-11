@@ -27,7 +27,7 @@ const getEventIcon = (type: string) => {
 };
 
 export default function SchedulePage() {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const schedule_comp = schedule[competitionSlug] ?? [];
 

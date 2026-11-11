@@ -22,7 +22,7 @@ type LeaderboardRowProps = {
 };
 
 export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
-  const competition = useCompetition();
+  const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const teamStore = useTeamStore();
 
@@ -36,17 +36,16 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
         <EloDisplay value={team.glicko} />
       </div>
 
-      <div className="ellipsis">
-        <h2>
-          <TeamName
-            asLink={true}
-            showTeamTypeBadge={true}
-            competitionSlug={competitionSlug}
-            teamType={team.type}
-            teamName={team.teamName}
-            teamUuid={team.teamUuid}
-          />
-        </h2>
+      <div>
+        <TeamName
+          className="truncate"
+          asLink={true}
+          showTeamTypeBadge={true}
+          competitionSlug={competitionSlug}
+          teamType={team.type}
+          teamName={team.teamName}
+          teamUuid={team.teamUuid}
+        />
         {team.type !== "ta_bot" &&
           (team.members ? (
             <p className="text-xs">
@@ -96,4 +95,3 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
     </>
   );
 };
-
