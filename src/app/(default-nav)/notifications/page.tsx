@@ -17,7 +17,7 @@ export default async function NotificationsPage() {
 			titleEle="Notifications"
 			subtitleEle="Announcements for the whole site and for competitions you're on a team in."
 		>
-			<NotificationHistory />
+			<NotificationHistory userId={userSession.user?.uuid} />
 		</GenericPage>
 	);
 }

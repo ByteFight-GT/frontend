@@ -14,16 +14,16 @@ import { useMarkNotificationsRead } from "./useNotifications";
 const PAGE_SIZE = 20;
 
 /** Paginated notification history for the /notifications page. Viewing it marks everything read. */
-export function NotificationHistory() {
+export function NotificationHistory({ userId }: { userId: string | undefined }) {
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<NotificationDto | null>(null);
-  const markAllRead = useMarkNotificationsRead();
+  const markAllRead = useMarkNotificationsRead(userId);
   const markedRead = useRef(false);
 
   const params = { page, size: PAGE_SIZE };
   // No focus revalidation: a refetch after mark-read would clear the unread highlights.
-  const { data, error, isLoading } = useSWR(
-    getGetNotificationFeedUrl(params),
+  const { data, error, isLoading, isValidating } = useSWR(
+    [getGetNotificationFeedUrl(params), userId],
     () => getNotificationFeed(params),
     { revalidateOnFocus: false, keepPreviousData: true },
   );
@@ -37,15 +37,17 @@ export function NotificationHistory() {
     window.scrollTo({ top: 0 });
   }
 
+  // Waits for the fetch to finish: data cached from an earlier visit can show nothing unread
+  // even though new notifications have arrived since.
   useEffect(() => {
-    if (markedRead.current || !data) return;
+    if (markedRead.current || !data || isValidating) return;
     markedRead.current = true;
     if ((data.content ?? []).some((notification) => notification.unread)) {
       markAllRead().catch(() => {
         markedRead.current = false;
       });
     }
-  }, [data, markAllRead]);
+  }, [data, isValidating, markAllRead]);
 
   if (error) return <ErrorBlock>Couldn&apos;t load notifications.</ErrorBlock>;
   if (isLoading && !data) return <LoadingBlock />;

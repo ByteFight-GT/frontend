@@ -39,6 +39,7 @@ export default async function Navbar({ className, hideUrgentBanner = false, ...p
         // header's position and has to cover the banner.
         <UrgentBanner
           isAuthenticated={userSession.isAuthenticated}
+          userId={userSession.user?.uuid}
           className="relative z-0 order-last mt-2 lg:z-[51] lg:order-first lg:mt-0 lg:mb-2 w-[95%] lg:w-[90%] mx-auto"
         />
       )}
@@ -77,13 +78,13 @@ export default async function Navbar({ className, hideUrgentBanner = false, ...p
             <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
               <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
             </Link>
-            {userSession.isAuthenticated && <NotificationBell />}
+            {userSession.isAuthenticated && <NotificationBell userId={userSession.user?.uuid} />}
             <ProfileDropdown session={userSession} />
           </div>
 
           <div className="flex items-center gap-3 lg:hidden">
             {userSession.isAuthenticated && (
-              <NotificationBell triggerClassName="bg-transparent hover:bg-transparent hover:text-primary" />
+              <NotificationBell userId={userSession.user?.uuid} triggerClassName="bg-transparent hover:bg-transparent hover:text-primary" />
             )}
             <MobileMenu session={userSession} />
           </div>

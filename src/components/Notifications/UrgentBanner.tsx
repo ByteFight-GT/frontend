@@ -14,6 +14,9 @@ import { cn } from "@/utils/shadcn";
 import { NotificationDialog } from "./NotificationDialog";
 
 const DISMISSED_STORAGE_KEY = "bytefight:notifications:dismissedUrgent";
+// Only the most recent dismissals are kept so storage can't grow without bound. Old ones aren't
+// pruned by what's currently active, because a signed-out or other-account view only shows some.
+const MAX_DISMISSED = 100;
 const URGENT_REFRESH_MS = 60_000;
 
 function readDismissed(): number[] {
@@ -36,6 +39,8 @@ function saveDismissed(ids: number[]): void {
 type UrgentBannerProps = {
   /** Signed-in users get urgent notices for their competitions too; visitors get site-wide ones. */
   isAuthenticated: boolean;
+  /** Signed-in user's uuid, used to keep cached notification data per account. */
+  userId: string | undefined;
   className?: string;
 };
 
@@ -43,9 +48,9 @@ type UrgentBannerProps = {
  * One strip per active urgent notification, newest first. Dismissing hides a strip in this
  * browser only; it does not touch the bell's read state.
  */
-export function UrgentBanner({ isAuthenticated, className }: UrgentBannerProps) {
+export function UrgentBanner({ isAuthenticated, userId, className }: UrgentBannerProps) {
   const { data } = useSWR(
-    isAuthenticated ? getGetUrgentNotificationsUrl() : getGetPublicUrgentNotificationsUrl(),
+    isAuthenticated ? [getGetUrgentNotificationsUrl(), userId] : getGetPublicUrgentNotificationsUrl(),
     () => (isAuthenticated ? getUrgentNotifications() : getPublicUrgentNotifications()),
     { refreshInterval: URGENT_REFRESH_MS, revalidateOnFocus: true },
   );
@@ -56,17 +61,6 @@ export function UrgentBanner({ isAuthenticated, className }: UrgentBannerProps) 
   useEffect(() => {
     setDismissed(readDismissed());
   }, []);
-
-  // Forget dismissals for notifications that are no longer active, so storage doesn't grow.
-  useEffect(() => {
-    if (!data || dismissed === null) return;
-    const activeIds = new Set(data.map((notification) => notification.id));
-    const stillActive = dismissed.filter((id) => activeIds.has(id));
-    if (stillActive.length !== dismissed.length) {
-      setDismissed(stillActive);
-      saveDismissed(stillActive);
-    }
-  }, [data, dismissed]);
 
   if (!data || dismissed === null) return null;
 
@@ -79,7 +73,7 @@ export function UrgentBanner({ isAuthenticated, className }: UrgentBannerProps) 
   );
 
   function dismiss(id: number) {
-    const next = [...(dismissed ?? []), id];
+    const next = [...(dismissed ?? []), id].slice(-MAX_DISMISSED);
     setDismissed(next);
     saveDismissed(next);
   }

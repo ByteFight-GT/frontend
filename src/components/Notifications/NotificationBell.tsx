@@ -21,6 +21,8 @@ import { useMarkNotificationsRead, useUnreadNotificationCount } from "./useNotif
 const FEED_SIZE = 8;
 
 type NotificationBellProps = {
+  /** Signed-in user's uuid, used to keep cached notification data per account. */
+  userId: string | undefined;
   /** Styles for the bell button, e.g. a plainer look next to the mobile menu icon. */
   triggerClassName?: string;
 };
@@ -30,9 +32,9 @@ type NotificationBellProps = {
  * the newest notifications and then marks everything read, so the rows that were unread stay
  * highlighted for this viewing.
  */
-export function NotificationBell({ triggerClassName }: NotificationBellProps) {
-  const unreadCount = useUnreadNotificationCount();
-  const markAllRead = useMarkNotificationsRead();
+export function NotificationBell({ userId, triggerClassName }: NotificationBellProps) {
+  const unreadCount = useUnreadNotificationCount(userId);
+  const markAllRead = useMarkNotificationsRead(userId);
   const [items, setItems] = useState<NotificationDto[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<NotificationDto | null>(null);

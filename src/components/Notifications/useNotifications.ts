@@ -9,9 +9,17 @@ import {
 
 const UNREAD_REFRESH_MS = 60_000;
 
+/**
+ * The SWR cache outlives sign-out (it's a client-side navigation), so per-user notification keys
+ * include the user id to stop one account seeing another's cached data.
+ */
+function unreadCountKey(userId: string | undefined) {
+  return [getGetNotificationUnreadCountUrl(), userId] as const;
+}
+
 /** Unread count for the bell badge, refreshed every minute and when the tab regains focus. */
-export function useUnreadNotificationCount(): number {
-  const { data } = useSWR(getGetNotificationUnreadCountUrl(), () => getNotificationUnreadCount(), {
+export function useUnreadNotificationCount(userId: string | undefined): number {
+  const { data } = useSWR(unreadCountKey(userId), () => getNotificationUnreadCount(), {
     refreshInterval: UNREAD_REFRESH_MS,
     revalidateOnFocus: true,
   });
@@ -19,10 +27,10 @@ export function useUnreadNotificationCount(): number {
 }
 
 /** Marks everything read on the server and zeroes every mounted badge right away. */
-export function useMarkNotificationsRead(): () => Promise<void> {
+export function useMarkNotificationsRead(userId: string | undefined): () => Promise<void> {
   const { mutate } = useSWRConfig();
   return async () => {
     await markNotificationsRead();
-    await mutate(getGetNotificationUnreadCountUrl(), { count: 0 }, { revalidate: false });
+    await mutate(unreadCountKey(userId), { count: 0 }, { revalidate: false });
   };
 }
