@@ -1,21 +1,15 @@
-"use server";
+"use client";
 
 import React from 'react';
+import { useParams } from 'next/navigation';
 import { ArrowLeftIcon } from 'lucide-react';
 
 import { ErrorBlock } from '@/components';
 import { Button } from '@/components';
 
 
-type MatchNotFoundPageProps = {
-  params: Promise<{
-    matchUuid: string;
-  }>;
-};
-
-export default async function MatchNotFoundPage(props: MatchNotFoundPageProps) {
-
-  const { matchUuid } = await props.params;
+export default function MatchNotFoundPage() {
+  const { matchUuid } = useParams<{ matchUuid: string }>();
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
