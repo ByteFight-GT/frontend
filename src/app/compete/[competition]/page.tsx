@@ -1,10 +1,14 @@
 import { readFile } from "node:fs/promises";
 
 import ReactMarkdown from "react-markdown";
-import remarkBreaks from "remark-breaks";
-import remarkGfm from 'remark-gfm';
 
 import { getCompetitionBySlug } from "@/api/bytefight";
+import {
+  extractMarkdownOutline,
+  outlineRehypePlugins,
+  outlineRemarkPlugins,
+} from "@/utils/markdownOutline";
+import { MarkdownOutline } from "./components/MarkdownOutline";
 
 const DEFAULT_COMPETITION_DESCRIPTION =
   "Competition rules are not published yet. Please check back later.";
@@ -61,11 +65,18 @@ export default async function CompeteOverview({ params }: CompeteOverviewProps) 
   const rulesMarkdown = await loadRulesMarkdown(competition) 
     ?? (await loadCompetitionSummary(competition)).description;
 
+  const outline = extractMarkdownOutline(rulesMarkdown);
+
   return (
-    <article className="font-family-normal prose prose-sm dark:prose-invert max-w-none">
-      <ReactMarkdown remarkPlugins={[remarkBreaks, remarkGfm]}>
-        {rulesMarkdown}
-      </ReactMarkdown>
-    </article>
+    <div className="flex gap-10">
+      <article className="font-family-normal prose prose-sm dark:prose-invert max-w-none min-w-0 flex-1 [&_:is(h1,h2,h3,h4,h5,h6)]:scroll-mt-6">
+        <ReactMarkdown remarkPlugins={outlineRemarkPlugins} rehypePlugins={outlineRehypePlugins}>
+          {rulesMarkdown}
+        </ReactMarkdown>
+      </article>
+
+      {/* desktop only for now */}
+      <MarkdownOutline headings={outline} className="hidden lg:block" />
+    </div>
   );
 }
