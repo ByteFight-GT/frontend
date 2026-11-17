@@ -106,22 +106,24 @@ export function CompeteSidebarList({
         />
       )}
 
-      {!collapsed && myTeam && myTeamStats && (
-        <>
-          <hr className="my-2" />
-          <SidebarMyTeamCard team={myTeam} teamStats={myTeamStats} />
-        </>
+      {myTeam && myTeamStats && (
+        <div className={`compete-sidebar-collapsible ${collapsed ? "collapsed" : ""}`} inert={collapsed}>
+          <div>
+            <hr className="my-2" />
+            <SidebarMyTeamCard team={myTeam} teamStats={myTeamStats} />
+          </div>
+        </div>
       )}
 
-      {!collapsed && (
-        <>
+      <div className={`compete-sidebar-collapsible ${collapsed ? "collapsed" : ""}`} inert={collapsed}>
+        <div>
           <hr className="my-2" />
           <RankedMatchTimer competitionSlug={competitionSlug} />
-        </>
-      )}
+        </div>
+      </div>
 
       <hr className="mt-auto my-2" />
-      <div className={`flex items-center justify-center text-muted-foreground ${collapsed ? "flex-col" : ""}`}>
+      <div className="flex flex-wrap items-center justify-center text-muted-foreground">
         {LINKS.bottom.map((link) => (
           <CompeteSidebarBottomLink
             key={link.tooltip}
@@ -170,7 +172,7 @@ function CompeteSidebarLink({
         className={`compete-sidebar-link ${active ? "active" : ""} ${collapsed ? "collapsed" : ""}`}
       >
         <span className="icon">{icon}</span>
-        {!collapsed && <span className="label">{name}</span>}
+        <span className="label">{name}</span>
       </Link>
     </Tooltipped>
   );

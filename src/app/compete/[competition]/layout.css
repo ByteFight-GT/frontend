@@ -1,5 +1,8 @@
 :root {
   --compete-sidebar-max-w: 16rem;
+  --compete-sidebar-icon-size: 1.25rem;
+  /* icon + link padding (1rem) + sidebar padding (1rem) + link borders (2px) + sidebar border (1px) */
+  --compete-sidebar-collapsed-w: calc(var(--compete-sidebar-icon-size) + 2rem + 3px);
   --compete-sidebar-max-w-mobile: 28rem;
 }
 
@@ -81,12 +84,17 @@
 .compete-desktop-sidebar-container{
   flex: 0 0 auto;
   overflow-y: auto;
+  overflow-x: hidden;
   background-color: hsl(var(--secondary));
   border-right: 1px solid hsl(var(--border));
   width: var(--compete-sidebar-max-w);
 }
 .compete-desktop-sidebar-container.collapsed {
-  width: auto;
+  width: var(--compete-sidebar-collapsed-w);
+}
+/* added after first paint, so the initial expand on page load doesn't animate */
+.compete-desktop-sidebar-container.animated {
+  transition: width 200ms ease;
 }
 @media screen and (max-width: 767px) {
   .compete-desktop-sidebar-container {
@@ -157,7 +165,7 @@
 }
 .compete-sidebar-link svg {
   color: hsl(var(--muted-foreground));
-  font-size: 1.25rem;
+  font-size: var(--compete-sidebar-icon-size);
 }
 .compete-sidebar-link.active {
   background-color: hsl(var(--gold-dark)/0.5);
@@ -166,6 +174,43 @@
 }
 .compete-sidebar-link.active svg {
   color: hsl(var(--foreground));
+}
+.compete-sidebar-link .icon {
+  flex-shrink: 0;
+}
+.compete-sidebar-link .label {
+  transition: opacity 150ms ease;
+}
+.compete-sidebar-link.collapsed .label {
+  opacity: 0;
+}
+
+/* sections that fold away when the sidebar is collapsed (team card, timer) */
+.compete-sidebar-collapsible {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 200ms ease, opacity 150ms ease;
+}
+.compete-sidebar-collapsible.collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.compete-sidebar-collapsible > div {
+  overflow: hidden;
+  min-height: 0;
+}
+/* fixed width so contents don't re-wrap while the sidebar width animates */
+.compete-desktop-sidebar-container .compete-sidebar-collapsible > div {
+  width: calc(var(--compete-sidebar-max-w) - 1rem - 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compete-desktop-sidebar-container.animated,
+  .compete-sidebar-link .label,
+  .compete-sidebar-collapsible {
+    transition: none;
+  }
 }
 
 .compete-navbar-container {
