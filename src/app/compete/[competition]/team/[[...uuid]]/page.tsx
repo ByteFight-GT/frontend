@@ -60,13 +60,11 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
           isMyTeam={isMyTeam}
           teamUuid={targetUuid}
         />
+        <WDLView team={team} />
 
-        <br />
-
-        <div className="compete-page-cards-layout">
+        <div className="compete-page-cards-layout mt-4">
           <div className="flex min-w-0 flex-col gap-3">
             <MatchHistory teamUuid={targetUuid} isMyTeam={isMyTeam} />
-            <WDLView team={team} />
             <AchievementsShowcase team={team} />
           </div>
 

@@ -1,42 +1,38 @@
 'use client';
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import './WDLView.css';
 import { PublicTeamDto, SelfTeamDto} from "@/api/model";
-import { CompetePageCard } from "../../components/CompetePageCard";
 import useSWR from "swr";
-import { getAggregateTeamStatsByUuid, getLaddersByCompetition, getTeamStatsByTeamUuidAndLadder} from "@/api/bytefight";
-
+import { getAggregateTeamStatsByUuid, getLaddersByCompetition, getTeamStatsByTeamUuidAndLadder } from "@/api/bytefight";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
 } from "@/components";
 
 
 export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 	const [ladder, setLadder] = useState<string>("all");
 
-	const { data: ladders, isLoading: getLaddersLoading } = useSWR(
-		[team.competition.slug], 
+	const { data: ladders } = useSWR(
+		[team.competition.slug],
 		([competitionSlug]) => getLaddersByCompetition(competitionSlug)
 	);
 
-	
-	const { data: aggregateStats, isLoading: aggregateLoading } = useSWR(
+	const { data: aggregateStats } = useSWR(
 		[team.uuid], 
 		([uuid]) => getAggregateTeamStatsByUuid(uuid)
 		);
 
-	const { data: ladderStats, isLoading: ladderLoading } = useSWR(
-		team?.uuid && ladder !== "all" ? [team.uuid, ladder] : null, 
+	const { data: ladderStats } = useSWR(
+		ladder !== "all" ? [team.uuid, ladder] : null,
 		([uuid, ldr]) => getTeamStatsByTeamUuidAndLadder(uuid, ldr)
 	);
 
-	
-    const activeStats = ladder === "all" ? aggregateStats : ladderStats;
+	const activeStats = ladder === "all" ? aggregateStats : ladderStats;
 
     const wins = activeStats?.wins ?? 0;
     const draws = activeStats?.draws ?? 0;
@@ -49,31 +45,15 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 
 
 	return (
-		<CompetePageCard header="Record">
-			<Select value={ladder} onValueChange={(e) => setLadder(e)}>
-				<SelectTrigger className="text-sm mb-4 w-48 overflow-x-hidden truncate">
-					<SelectValue placeholder={ladder || "Type..."} />
-				</SelectTrigger>
-				<SelectContent className="text-sm">
-					<SelectItem key={"all"} value={"all"}>
-						{"all"}
-					</SelectItem>
-					{ladders?.map((l) => (
-						<SelectItem key={l.ladder} value={l.ladder}>
-						{l.ladder}
-						</SelectItem>
-					))}
-				</SelectContent>
-			</Select>
-			
+		<div className="w-full">
 			<div className="font-mono flex lg:flex-row flex-col-reverse gap-2 justify-between mb-2">
-				<div className="lg:text-left text-center">
+				<div className="lg:text-left text-center text-muted-foreground">
 					<div className="lg:text-2xl text-xl font-bold">
-						<span className="wdl-label-text wins">{activeStats?.wins}W</span>
+						<span className="wdl-label-text wins">{wins}W</span>
 						&nbsp;-&nbsp;
-						<span className="wdl-label-text draws">{activeStats?.draws}D</span>
+						<span className="wdl-label-text draws">{draws}D</span>
 						&nbsp;-&nbsp;
-						<span className="wdl-label-text losses">{activeStats?.losses}L</span>
+						<span className="wdl-label-text losses">{losses}L</span>
 					</div>
 
 					<div className="lg:text-xl text-lg font-medium">
@@ -85,14 +65,25 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 					</div>
 				</div>
 
-				<div className="lg:block lg:text-right text-center flex gap-2 items-center justify-center">
-					<div className="text-2xl font-bold">
-						{matchesPlayed}
-					</div>
-
-					<div className="text-xl font-medium text-muted-foreground">
-						Matches
-					</div>
+				<div className="flex lg:flex-col lg:justify-end justify-center lg:items-end items-center gap-x-2">
+					<Select value={ladder} onValueChange={(e) => setLadder(e)}>
+						<SelectTrigger className="text-xs w-48 overflow-x-hidden truncate">
+							<SelectValue placeholder={ladder || "Type..."} />
+						</SelectTrigger>
+						<SelectContent className="text-xs">
+							<SelectItem key={"all"} value={"all"}>
+								{"All matches"}
+							</SelectItem>
+							{ladders?.map((l) => (
+								<SelectItem key={l.ladder} value={l.ladder}>
+									{l.ladder}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+					<span className="text-sm text-muted-foreground">
+						{activeStats?.matchesPlayed ?? 0} matches
+					</span>
 				</div>
 			</div>
 			
@@ -109,6 +100,6 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 					</div>
 				)}
 			</div>
-		</CompetePageCard>
+		</div>
 	);
 }
