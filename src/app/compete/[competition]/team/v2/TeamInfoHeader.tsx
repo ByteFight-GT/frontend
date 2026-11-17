@@ -18,8 +18,6 @@ interface TeamInfoHeaderProps {
   isMyTeam: boolean;
   teamUuid: string;
   team: PublicTeamDto | SelfTeamDto;
-  onNameUpdate?: (name: string) => void;
-  onQuoteUpdate?: (quote: string) => void;
 }
 
 export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
@@ -75,10 +73,7 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
               session={props.session}
               team={props.team as SelfTeamDto}
             />
-            <EditTeam
-              onNameUpdate={props.onNameUpdate}
-              onQuoteUpdate={props.onQuoteUpdate}
-            />
+            <EditTeam />
             <LeaveTeam team={props.team as SelfTeamDto} />
           </>
         )}

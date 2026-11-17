@@ -3,7 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { EloGraph } from "../v2/EloHistory";
 
 import "../page.css";
-import { TeamPageTop } from "../v2/TeamPageTop";
+import { TeamTitleLine } from "../v2/TeamTitleLine";
+import { TeamInfoHeader } from "../v2/TeamInfoHeader";
 import { WDLView } from "../v2/WDLView";
 import { getMyCompetitionTeam, getPublicTeamByUuid } from "@/api/bytefight";
 import { getSession } from "@/api/get";
@@ -52,7 +53,8 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
           &larr; View Leaderboard
         </Link> */}
 
-        <TeamPageTop
+        <TeamTitleLine team={team} />
+        <TeamInfoHeader
           team={team}
           session={session}
           isMyTeam={isMyTeam}
@@ -62,18 +64,15 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
         <br />
 
         <div className="compete-page-cards-layout">
-          <div className="xl:row-span-3 xl:row-start-1 row-start-3 xl:col-start-1 col-start-1">
+          <div className="flex min-w-0 flex-col gap-3">
             <MatchHistory teamUuid={targetUuid} isMyTeam={isMyTeam} />
+            <WDLView team={team} />
+            <AchievementsShowcase team={team} />
           </div>
 
-          <div className="xl:row-start-1 row-start-1 xl:col-start-2 col-start-1">
-            <WDLView team={team} />
-          </div>
-          <div className="xl:row-start-2 row-start-2 xl:col-start-2 col-start-1">
+          {/* right column on desktop. when the layout is a single column, it goes above the cards */}
+          <div className="order-first min-w-0 xl:order-last">
             <EloGraph teamUuid={targetUuid} />
-          </div>
-          <div className="xl:row-start-3 row-start-4 xl:col-start-2 col-start-1">
-            <AchievementsShowcase team={team} />
           </div>
         </div>
       </div>

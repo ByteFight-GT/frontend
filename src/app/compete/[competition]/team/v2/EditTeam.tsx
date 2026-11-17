@@ -4,6 +4,7 @@ import React from "react";
 import { PencilIcon } from "lucide-react";
 import { toast } from "sonner";
 import useSWR, { mutate } from "swr";
+import { useRouter } from "next/navigation";
 
 import { editTeam, getMyCompetitionTeam } from "@/api/bytefight";
 import {
@@ -22,12 +23,8 @@ import { useCompetition } from "../../components/CompetitionProvider";
 
 const QUOTE_MAX_LENGTH = 100;
 
-interface EditTeamProps {
-  onNameUpdate?: (name: string) => void;
-  onQuoteUpdate?: (quote: string) => void;
-}
-
-export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
+export function EditTeam() {
+  const router = useRouter();
   const { competition } = useCompetition();
   const competitionSlug = competition.slug;
   const {
@@ -78,10 +75,9 @@ export function EditTeam({ onNameUpdate, onQuoteUpdate }: EditTeamProps) {
       toast.success("Team updated successfully");
       setIsDialogOpen(false);
 
-      onNameUpdate?.(name);
-      onQuoteUpdate?.(quote);
-
+      // this dialog's form reads the team from swr, the rest of the page reads it from the server component
       mutate(`/api/v1/competition/${competitionSlug}/teams/my-team`);
+      router.refresh();
     } catch (e) {
       if (e instanceof ApiError) {
         toast.error(e.problem?.detail || e.message);

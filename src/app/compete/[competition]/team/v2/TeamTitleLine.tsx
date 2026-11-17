@@ -1,13 +1,13 @@
 'use client';
 
-import React from 'react';
 import './TeamInfoHeader.css';
-import { InfoIcon, MessageCircleMoreIcon } from 'lucide-react';
+import { InfoIcon } from 'lucide-react';
 import { PublicTeamDto } from '@/api/model';
 import { Alert, AlertDescription, AlertTitle, EloDisplay, GLICKO_UNRATED, RankDisplay, TeamName } from '@/components';
 import { getGetLadderLeaderboardByCompetitionUrl, getLadderLeaderboardByCompetition } from '@/api/bytefight';
 import useSWR from 'swr';
 import { DEFAULT_LADDER_SLUG } from '@/utils/competition';
+
 
 export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 
@@ -52,9 +52,7 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 
 			{!team.deletionDto.deleted && <div className='team-info-subheader-item'>
 				<p className="lg:text-xl mt-2 italic">
-					<MessageCircleMoreIcon className='inline' />
-					&nbsp;
-					<span>&quot;{team.quote}&quot;</span>
+					&quot;{team.quote}&quot;
 				</p>
 			</div>}
 

@@ -6,7 +6,6 @@ import {
   BanIcon,
   CitrusIcon,
   ClockIcon,
-  ExternalLink,
 } from "lucide-react";
 
 import "./MatchHistory.css";
@@ -558,26 +557,6 @@ export function MatchHistoryCard({
           <ClockIcon className="mx-auto opacity-50" />
         )}
       </td>
-
-      {shouldDisplayReplay && (
-        <td
-          onClick={(e) => e.stopPropagation()}
-          className="match-history-card-info"
-        >
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={(e) => {
-              e.stopPropagation();
-              window.open(replayLink, "_blank");
-            }}
-            className="h-6 w-6 p-0 opacity-70 hover:opacity-100"
-            title="Open replay in new tab"
-          >
-            <ExternalLink />
-          </Button>
-        </td>
-      )}
     </tr>
   );
 }

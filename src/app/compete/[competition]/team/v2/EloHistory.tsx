@@ -15,7 +15,6 @@ import {
 import useSWR from "swr";
 import { getGlickoHistoryByTeamUuidAndLadder } from "@/api/bytefight";
 import "./EloHistory.css";
-import { CompetePageCard } from "../../components/CompetePageCard";
 import {
   clamp,
   formatDateTime,
@@ -29,7 +28,7 @@ import { TeamGlickoHistoryDto } from "@/api/model";
 import { cn } from "@/utils/shadcn";
 
 /** how much the rating chart y-axis extends outward past min/max rating (in elo) */
-const Y_AXIS_PADDING = 50;
+const Y_AXIS_PADDING = 100;
 
 const DEFAULT_ELO = 1500;
 
@@ -332,7 +331,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
   }, [yAxisRange]);
 
   return (
-    <CompetePageCard header="Elo History" className="lg:h-[32rem] h-96">
+    <div className="flex flex-col max-lg:h-[20rem] lg:h-[36rem]">
       {glickoHistory ? (
         <div
           ref={setChartWrapper}
@@ -381,10 +380,12 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
                 domain={xDomain}
                 allowDataOverflow
                 ticks={xAxisTicks}
+                fontSize={12}
               >
                 <Label
                   value="# of Matches Ago"
                   position="insideBottom"
+                  fontSize={12}
                   offset={-10}
                 />
               </XAxis>
@@ -407,7 +408,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
                   fontSize: 12,
                   fill: "hsl(var(--muted-foreground))",
                   style: {
-                    textShadow: "0 0 3px hsl(var(--background))",
+                    textShadow: "0 0 4px hsl(var(--background))",
                   },
                 }}
               />
@@ -434,7 +435,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
       ) : (
         <LoadingBlock />
       )}
-    </CompetePageCard>
+    </div>
   );
 }
 
