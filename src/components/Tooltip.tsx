@@ -15,14 +15,14 @@ const tooltipContentVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-negative-foreground",
+        default: "bg-primary text-negative-foreground font-semibold",
         secondary:
           "border border-border bg-secondary text-foreground hover:border-muted-foreground [&_svg.lucide]:text-muted-foreground",
         outline: "border border-border bg-background hover:border-muted-foreground text-foreground [&_svg.lucide]:text-muted-foreground",
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "secondary",
     },
   }
 )
