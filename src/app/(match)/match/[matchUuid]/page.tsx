@@ -100,9 +100,6 @@ export default async function MatchPage({ params }: MatchPageProps) {
   const teamAStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamAUuid);
   const teamBStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamBUuid);
 
-  const MatchPageComponent =
-    getMatchPage(matchMetadata.competitionSlug) ?? NoRendererPage;
-
   return (
     <main className="flex flex-col flex-grow lg:h-screen lg:overflow-hidden font-mono">
       <div className="hidden lg:block">
@@ -113,12 +110,16 @@ export default async function MatchPage({ params }: MatchPageProps) {
       </div>
 
       <div className="flex-grow min-h-0 flex-1">
-        <MatchPageComponent
-        gamePGN={gamePGN}
-        matchMetadata={matchMetadata}
-        pgnDownloadUrl={pgnDownloadUrl}
-        teamAStats={teamAStats}
-        teamBStats={teamBStats} />
+        {React.createElement(
+          getMatchPage(matchMetadata.competitionSlug) ?? NoRendererPage,
+          {
+            gamePGN,
+            matchMetadata,
+            pgnDownloadUrl,
+            teamAStats,
+            teamBStats,
+          },
+        )}
       </div>
     </main>
   );
