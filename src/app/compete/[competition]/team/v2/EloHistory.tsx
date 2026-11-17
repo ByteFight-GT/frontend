@@ -357,7 +357,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
                 hoveredXRef.current =
                   e?.activeLabel !== undefined ? parseInt(e.activeLabel) : null;
               }}
-              margin={{ left: -60, top: 10, bottom: 20 }}
+              margin={{ left: -60, bottom: 20 }}
               data={formattedData}
             >
               <Area
@@ -408,7 +408,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
                   fontSize: 12,
                   fill: "hsl(var(--muted-foreground))",
                   style: {
-                    textShadow: "0 0 4px hsl(var(--background))",
+                    textShadow: "0 0 2px hsl(var(--themecolor)), 0 0 4px hsl(var(--background))",
                   },
                 }}
               />
