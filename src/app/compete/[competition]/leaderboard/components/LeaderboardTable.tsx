@@ -95,7 +95,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
 
   return (
     <>
-      {myRowLocation === "top" && (
+      {myRowLocation === "top" && myTeamIdx !== -1 && (
         <div
           className={`
           leaderboard-table-row${myTeam? "" : "-no-scrim"}
@@ -136,7 +136,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
         )}
       </div>
 
-      {myRowLocation === "bottom" && (
+      {myRowLocation === "bottom" && myTeamIdx !== -1 && (
         <div
           className={`
           leaderboard-table-row${myTeam? "" : "-no-scrim"}
