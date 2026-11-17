@@ -47,21 +47,24 @@ export const CompetitionSelector = (props: CompetitionSelectorProps) => {
         sideOffset={8}
         className="shadow-lg min-w-48"
       >
-        {activeOptions.map((option) => (
-          <CompetitionMenuItem
-            key={option.slug}
-            option={option}
-            current={option.slug === props.competition.slug}
-            onSelect={() => router.push(`/compete/${option.slug}`)}
-          />
-        ))}
+        <CompetitionMenuGroup
+          label="Active"
+          options={activeOptions}
+          currentSlug={props.competition.slug}
+          onSelect={(slug) => router.push(`/compete/${slug}`)}
+        />
+
+        <hr className="my-1" />
 
         <CompetitionMenuGroup
-          label="Past Competitions"
+          label="Past"
           options={pastOptions}
           currentSlug={props.competition.slug}
           onSelect={(slug) => router.push(`/compete/${slug}`)}
         />
+
+        <hr className="my-1" />
+
         <CompetitionMenuGroup
           label="Internal"
           options={internalOptions}
@@ -90,7 +93,7 @@ const CompetitionMenuGroup = ({
 
   return (
     <>
-      <p className="text-[0.7rem] text-center text-muted-foreground py-2 my-2">
+      <p className="text-xs text-center text-muted-foreground my-1">
         {label}
       </p>
       {options.map((option) => (
