@@ -11,13 +11,13 @@ import {
   TooltipProps,
   Area,
   CartesianGrid,
-  ReferenceArea,
 } from "recharts";
 import useSWR from "swr";
 import { getGlickoHistoryByTeamUuidAndLadder } from "@/api/bytefight";
 import "./EloHistory.css";
 import { CompetePageCard } from "../../components/CompetePageCard";
 import {
+  clamp,
   formatDateTime,
   getAxisTickmarks,
   toNiceNumber,
@@ -25,7 +25,8 @@ import {
 import { LoadingBlock } from "@/components";
 import { ErrorBlock } from "@/components";
 import { FormattedGlickoHistory } from "../types";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { TeamGlickoHistoryDto } from "@/api/model";
+import { cn } from "@/utils/shadcn";
 
 /** how much the rating chart y-axis extends outward past min/max rating (in elo) */
 const Y_AXIS_PADDING = 50;
@@ -35,9 +36,22 @@ const DEFAULT_ELO = 1500;
 /** idk lmao, just setting this for if theres no matches ig. (doesnt rlly matter) */
 const DEFAULT_AXIS_RANGE = [DEFAULT_ELO - 100, DEFAULT_ELO + 100];
 
+/** fewest matches the x-axis can be zoomed in to show */
+const MIN_ZOOM_SPAN = 5;
+
+/** how fast scrolling zooms the x-axis. one mouse wheel notch (~100px) is about a 1.2x zoom */
+const ZOOM_SENSITIVITY = 0.002;
+
+/** time constant (ms) of the zoom easing. zoom is ~95% of the way to its target after 3x this */
+const ZOOM_EASING_MS = 60;
+
+/** zoom isnt animated for charts with more points than this, since the chart rerenders every frame while easing */
+const MAX_ANIMATED_ZOOM_POINTS = 5000;
+
 export function EloGraph({ teamUuid }: { teamUuid: string }) {
-  const { data: glickoHistory, error } = useSWR<unknown>(teamUuid, () =>
-    getGlickoHistoryByTeamUuidAndLadder(teamUuid, "ranked"),
+  const { data: glickoHistory, error } = useSWR<TeamGlickoHistoryDto>(
+    teamUuid,
+    () => getGlickoHistoryByTeamUuidAndLadder(teamUuid, "ranked"),
   );
   const formattedData: FormattedGlickoHistory[] = React.useMemo(() => {
     if (!glickoHistory) return [];
@@ -64,21 +78,10 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
         points.push({ glicko: glickoValue, saveDate });
       }
     } else if (glickoHistory && typeof glickoHistory === "object") {
-      const historyRecord = glickoHistory as Record<string, unknown>;
-      const glickoValues = Array.isArray(historyRecord.glicko)
-        ? historyRecord.glicko
-        : Array.isArray(historyRecord.glickos)
-          ? historyRecord.glickos
-          : [];
-      const epochSeconds = Array.isArray(historyRecord.epochSecond)
-        ? historyRecord.epochSecond
-        : [];
-      const timestamps = Array.isArray(historyRecord.timestamps)
-        ? historyRecord.timestamps
-        : [];
+      const glickoValues = glickoHistory.glicko;
+      const epochSeconds = glickoHistory.epochSecond;
 
-      const timeLength =
-        epochSeconds.length || timestamps.length || glickoValues.length;
+      const timeLength = epochSeconds.length || glickoValues.length;
       const count = Math.min(glickoValues.length, timeLength);
       for (let i = 0; i < count; i++) {
         const glickoValue = glickoValues[i];
@@ -87,14 +90,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
         let saveDate: string | undefined;
         if (epochSeconds.length > 0) {
           const epochValue = epochSeconds[i];
-          if (typeof epochValue === "number") {
-            saveDate = new Date(epochValue * 1000).toISOString();
-          }
-        } else if (timestamps.length > 0) {
-          const timestampValue = timestamps[i];
-          if (typeof timestampValue === "string") {
-            saveDate = timestampValue;
-          }
+          saveDate = new Date(epochValue * 1000).toISOString();
         }
 
         points.push({ glicko: glickoValue, saveDate });
@@ -114,13 +110,210 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
     });
   }, [glickoHistory]);
 
+  /** x-axis range (in numAgo) when fully zoomed out */
+  const fullXMax = Math.max(formattedData.length, 1);
+
+  // visible x-axis range (in numAgo) set by scroll-zooming and drag-panning. null = fully zoomed out.
+  const [zoomDomain, setZoomDomain] = React.useState<[number, number] | null>(
+    null,
+  );
+  // the area's entry animation would replay on every zoom step, so its turned off after the first zoom
+  const [hasZoomed, setHasZoomed] = React.useState(false);
+  /** numAgo label currently under the cursor, which is the point zooming is anchored on */
+  const hoveredXRef = React.useRef<number | null>(null);
+
+  // clamped in case the data changed (and got shorter) while zoomed in
+  const xDomain: [number, number] = React.useMemo(() => {
+    if (!zoomDomain) return [0, fullXMax];
+    const span = Math.min(zoomDomain[1] - zoomDomain[0], fullXMax);
+    const min = clamp(zoomDomain[0], 0, fullXMax - span);
+    return [min, min + span];
+  }, [zoomDomain, fullXMax]);
+
+  const xAxisTicks = React.useMemo(
+    () =>
+      getAxisTickmarks(
+        xDomain[0],
+        xDomain[1],
+        // rounded up so zoomed in ticks dont land on fractional matches
+        Math.ceil(toNiceNumber((xDomain[1] - xDomain[0]) / 10)),
+      ),
+    [xDomain],
+  );
+
+  // scroll-zooming eases the displayed range towards a target range instead of jumping straight to it.
+  /** range the zoom is easing towards. null = not currently animating */
+  const zoomTargetRef = React.useRef<[number, number] | null>(null);
+  /** the range currently on screen, readable from event handlers and animation frames */
+  const displayedXDomainRef = React.useRef<[number, number]>(xDomain);
+  const zoomFrameRef = React.useRef(0);
+  const lastZoomFrameTimeRef = React.useRef(0);
+  React.useEffect(() => {
+    // while animating, the animation frames keep this up to date themselves (a late render could set it back a frame)
+    if (zoomTargetRef.current === null) displayedXDomainRef.current = xDomain;
+  }, [xDomain]);
+  const stopZoomAnimation = React.useCallback(() => {
+    cancelAnimationFrame(zoomFrameRef.current);
+    zoomTargetRef.current = null;
+  }, []);
+  const pointCount = formattedData.length;
+
+  // wheel listener has to be attached manually since react's onWheel is passive (cant preventDefault page scroll)
+  const [chartWrapper, setChartWrapper] = React.useState<HTMLDivElement | null>(
+    null,
+  );
+  React.useEffect(() => {
+    if (!chartWrapper) return;
+
+    const animate = () => {
+      zoomFrameRef.current = requestAnimationFrame((now) => {
+        const target = zoomTargetRef.current;
+        if (!target) return;
+
+        const elapsed = now - lastZoomFrameTimeRef.current;
+        lastZoomFrameTimeRef.current = now;
+        const progress = 1 - Math.exp(-elapsed / ZOOM_EASING_MS);
+        const [min, max] = displayedXDomainRef.current;
+        const next: [number, number] = [
+          min + (target[0] - min) * progress,
+          max + (target[1] - max) * progress,
+        ];
+
+        // close enough that the difference isnt visible, so snap to the target and stop
+        const tolerance = (target[1] - target[0]) * 0.001;
+        if (
+          Math.abs(target[0] - next[0]) < tolerance &&
+          Math.abs(target[1] - next[1]) < tolerance
+        ) {
+          zoomTargetRef.current = null;
+          displayedXDomainRef.current = target;
+          setZoomDomain(target[1] - target[0] >= fullXMax ? null : target);
+          return;
+        }
+
+        displayedXDomainRef.current = next;
+        setZoomDomain(next);
+        animate();
+      });
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.deltaY === 0) return;
+      e.preventDefault();
+
+      // deltaMode 1 = scroll amount is in lines instead of pixels (firefox w/ mouse wheel)
+      const deltaPx = clamp(e.deltaY * (e.deltaMode === 1 ? 33 : 1), -300, 300);
+      const zoomFactor = Math.exp(deltaPx * ZOOM_SENSITIVITY);
+
+      // zooms compound on the range currently being eased towards (if any), not the one on screen
+      const displayed = displayedXDomainRef.current;
+      const base = zoomTargetRef.current ?? displayed;
+      const newSpan = clamp(
+        (base[1] - base[0]) * zoomFactor,
+        Math.min(MIN_ZOOM_SPAN, fullXMax),
+        fullXMax,
+      );
+
+      // keep the anchor at the same horizontal position on the chart (center if not hovering a point)
+      const [min, max] = displayed;
+      const anchor = hoveredXRef.current;
+      const anchorX =
+        anchor !== null && anchor >= min && anchor <= max
+          ? anchor
+          : (min + max) / 2;
+      const anchorFraction = (anchorX - min) / (max - min);
+      const newMin = clamp(
+        anchorX - anchorFraction * newSpan,
+        0,
+        fullXMax - newSpan,
+      );
+      const target: [number, number] = [newMin, newMin + newSpan];
+
+      setHasZoomed(true);
+
+      const shouldAnimate =
+        pointCount <= MAX_ANIMATED_ZOOM_POINTS &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!shouldAnimate) {
+        displayedXDomainRef.current = target;
+        setZoomDomain(newSpan >= fullXMax ? null : target);
+        return;
+      }
+
+      const alreadyAnimating = zoomTargetRef.current !== null;
+      zoomTargetRef.current = target;
+      if (!alreadyAnimating) {
+        lastZoomFrameTimeRef.current = performance.now();
+        animate();
+      }
+    };
+
+    chartWrapper.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      chartWrapper.removeEventListener("wheel", onWheel);
+      stopZoomAnimation();
+    };
+  }, [chartWrapper, fullXMax, pointCount, stopZoomAnimation]);
+
+  // dragging pans the x-axis while zoomed in. mouse only, since touch dragging is for scrolling the page
+  const [isPanning, setIsPanning] = React.useState(false);
+  const lastPanClientXRef = React.useRef(0);
+  React.useEffect(() => {
+    if (!isPanning || !chartWrapper) return;
+
+    // listening on window so the pan keeps going (and can end) when the cursor leaves the chart
+    const onPointerMove = (e: PointerEvent) => {
+      const deltaPx = e.clientX - lastPanClientXRef.current;
+      lastPanClientXRef.current = e.clientX;
+      // the grid spans exactly the plot area, which is slightly narrower than the wrapper
+      const plotWidth =
+        chartWrapper
+          .querySelector(".recharts-cartesian-grid")
+          ?.getBoundingClientRect().width || chartWrapper.clientWidth;
+      if (!plotWidth) return;
+
+      setZoomDomain((prev) => {
+        if (!prev) return prev;
+        const span = prev[1] - prev[0];
+        // x-axis is reversed, so dragging right brings in older (higher numAgo) matches
+        const newMin = clamp(
+          prev[0] + (deltaPx / plotWidth) * span,
+          0,
+          fullXMax - span,
+        );
+        return [newMin, newMin + span];
+      });
+    };
+    const stopPanning = () => setIsPanning(false);
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", stopPanning);
+    window.addEventListener("pointercancel", stopPanning);
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", stopPanning);
+      window.removeEventListener("pointercancel", stopPanning);
+    };
+  }, [isPanning, chartWrapper, fullXMax]);
+
+  // y-axis fits only whats visible, plus one point past each edge since the line continues to them
+  const visibleData = React.useMemo(
+    () =>
+      formattedData.filter(
+        (entry) =>
+          entry.numAgo >= Math.floor(xDomain[0]) &&
+          entry.numAgo <= Math.ceil(xDomain[1]),
+      ),
+    [formattedData, xDomain],
+  );
+
   const yAxisRange = React.useMemo(() => {
-    if (!formattedData || formattedData.length === 0) {
+    if (visibleData.length === 0) {
       return DEFAULT_AXIS_RANGE;
     }
-    let minRating = formattedData[0].glicko;
-    let maxRating = formattedData[0].glicko;
-    formattedData.forEach((entry) => {
+    let minRating = visibleData[0].glicko;
+    let maxRating = visibleData[0].glicko;
+    visibleData.forEach((entry) => {
       if (entry.glicko !== undefined) {
         if (minRating === undefined || entry.glicko < minRating)
           minRating = entry.glicko;
@@ -132,140 +325,110 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
     return minRating === undefined || maxRating === undefined
       ? DEFAULT_AXIS_RANGE
       : [minRating - Y_AXIS_PADDING, maxRating + Y_AXIS_PADDING];
-  }, [formattedData]);
+  }, [visibleData]);
   const yAxisTicks = React.useMemo(() => {
     const ticksDist = toNiceNumber((yAxisRange[1] - yAxisRange[0]) / 8);
     return getAxisTickmarks(yAxisRange[0], yAxisRange[1], ticksDist);
   }, [yAxisRange]);
 
-
-  const isMobile = useIsMobile();
-
-  // stores numAgo labels. for dragging to show elo change over a timerange. both null = not currently dragging.
-  // ^^ dont do this on mobile
-  const [mouseDragStartX, setMouseDragStartX] = React.useState<number | null>(
-    null,
-  );
-  const [mouseDragCurrX, setMouseDragCurrX] = React.useState<number | null>(
-    null,
-  );
-
   return (
     <CompetePageCard header="Elo History" className="lg:h-[32rem] h-96">
       {glickoHistory ? (
-        <ResponsiveContainer className="font-mono">
-          <AreaChart
-            onMouseDown={(e) => {
-              if (!e) return; // happening in dev on mobile sometimes for some reason??? idk
-              if (e.activeLabel !== undefined) {
-                // typescript thinks its a string even though its actually a number lmao
-                setMouseDragStartX(parseInt(e.activeLabel));
-              }
-            }}
-            onMouseUp={() => {
-              setMouseDragStartX(null);
-              setMouseDragCurrX(null);
-            }}
-            onMouseMove={(e) => {
-              if (isMobile) return; // dont do this on mobile
-              if (mouseDragStartX !== null && e.activeLabel) {
-                setMouseDragCurrX(parseInt(e.activeLabel));
-              }
-            }}
-            margin={{ left: -60, top: 10, bottom: 20 }}
-            data={formattedData}
-          >
-            <Area
-              animationDuration={500}
-              type="linear"
-              dataKey="glicko"
-              fill="hsl(var(--primary))"
-              stroke="hsl(var(--primary))"
-              fillOpacity={0.1}
-              strokeWidth={2}
-              dot={false}
-            />
-
-            <XAxis
-              dataKey="numAgo"
-              reversed={true}
-              type="number"
-              className="select-none"
-              domain={[0, formattedData.length - 1]}
-              ticks={getAxisTickmarks(
-                0,
-                formattedData.length - 1,
-                toNiceNumber(formattedData.length / 10),
-              )}
+        <div
+          ref={setChartWrapper}
+          className={cn(
+            "min-h-0 flex-1 select-none",
+            zoomDomain && (isPanning ? "cursor-grabbing" : "cursor-grab"),
+          )}
+          onPointerDown={(e) => {
+            if (e.pointerType === "touch" || e.button !== 0 || !zoomDomain)
+              return;
+            stopZoomAnimation(); // otherwise the zoom would keep easing and fight the pan
+            lastPanClientXRef.current = e.clientX;
+            setIsPanning(true);
+          }}
+        >
+          <ResponsiveContainer className="font-mono">
+            <AreaChart
+              onMouseLeave={() => {
+                hoveredXRef.current = null;
+              }}
+              onMouseMove={(e) => {
+                // typescript thinks activeLabel is a string even though its actually a number lmao
+                hoveredXRef.current =
+                  e?.activeLabel !== undefined ? parseInt(e.activeLabel) : null;
+              }}
+              margin={{ left: -60, top: 10, bottom: 20 }}
+              data={formattedData}
             >
-              <Label
-                value="# of Matches Ago"
-                position="insideBottom"
-                offset={-10}
-              />
-            </XAxis>
-
-            <CartesianGrid
-              vertical={false}
-              stroke="hsl(var(--muted-foreground))"
-              strokeOpacity={0.15}
-            />
-
-            <YAxis
-              type="number"
-              className="select-none"
-              domain={yAxisRange}
-              ticks={yAxisTicks}
-              tick={{
-                dx: 40,
-                dy: -10,
-                fontSize: 12,
-                fill: "hsl(var(--muted-foreground))",
-                style: {
-                  textShadow: "0 0 3px hsl(var(--background))",
-                },
-              }}
-            />
-
-            {mouseDragStartX !== null && mouseDragCurrX !== null && (
-              <ReferenceArea
-                x1={mouseDragStartX}
-                x2={mouseDragCurrX}
+              <Area
+                isAnimationActive={!hasZoomed}
+                animationDuration={500}
+                type="linear"
+                dataKey="glicko"
                 fill="hsl(var(--primary))"
+                stroke="hsl(var(--primary))"
                 fillOpacity={0.1}
+                strokeWidth={2}
+                dot={false}
               />
-            )}
 
-            <Tooltip
-              cursor={{
-                stroke: "hsl(var(--primary))",
-                strokeWidth: 1,
-                opacity: 0.3,
-                pointerEvents: "none",
-              }}
-              animationDuration={0}
-              animationEasing="linear"
-              content={
-                <CustomTooltip
-                  dragStartData={
-                    mouseDragStartX !== null && mouseDragCurrX !== null
-                      ? formattedData.at(
-                          -Math.max(mouseDragStartX, mouseDragCurrX),
-                        )
-                      : undefined
-                  }
-                  dragEndData={
-                    mouseDragStartX !== null && mouseDragCurrX !== null
-                      ? formattedData.at(
-                          -Math.min(mouseDragStartX, mouseDragCurrX),
-                        )
-                      : undefined
-                  }
+              <XAxis
+                dataKey="numAgo"
+                reversed={true}
+                type="number"
+                className="select-none"
+                domain={xDomain}
+                allowDataOverflow
+                ticks={xAxisTicks}
+              >
+                <Label
+                  value="# of Matches Ago"
+                  position="insideBottom"
+                  offset={-10}
                 />
-              }
-            />
-          </AreaChart>
-        </ResponsiveContainer>
+              </XAxis>
+
+              <CartesianGrid
+                vertical={false}
+                stroke="hsl(var(--muted-foreground))"
+                strokeOpacity={0.15}
+              />
+
+              <YAxis
+                type="number"
+                className="select-none"
+                domain={yAxisRange}
+                allowDataOverflow
+                ticks={yAxisTicks}
+                tick={{
+                  dx: 40,
+                  dy: -10,
+                  fontSize: 12,
+                  fill: "hsl(var(--muted-foreground))",
+                  style: {
+                    textShadow: "0 0 3px hsl(var(--background))",
+                  },
+                }}
+              />
+
+              {/* hidden while panning so it doesnt flicker between points as they slide under the cursor */}
+              {!isPanning && (
+                <Tooltip
+                  cursor={{
+                    stroke: "hsl(var(--primary))",
+                    strokeWidth: 1,
+                    opacity: 0.3,
+                    pointerEvents: "none",
+                  }}
+                  animationDuration={0}
+                  animationEasing="linear"
+                  content={<CustomTooltip />}
+                />
+              )}
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
       ) : error ? (
         <ErrorBlock />
       ) : (
@@ -275,26 +438,16 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
   );
 }
 
-interface CustomTooltipProps extends TooltipProps<string, string> {
-  dragStartData?: FormattedGlickoHistory;
-  dragEndData?: FormattedGlickoHistory;
-}
 /**
  * Thing that shows up when you hover over the elo graph
  */
-function CustomTooltip(props: CustomTooltipProps): React.ReactNode {
+function CustomTooltip(props: TooltipProps<string, string>): React.ReactNode {
   if (props.active && props.payload?.length) {
     const realPayload = props.payload[0].payload;
 
     let ratingChangeStr;
     let ratingChangeColor;
-    if (props.dragStartData && props.dragEndData) {
-      const change = props.dragEndData.glicko - props.dragStartData.glicko;
-      ratingChangeStr =
-        change >= 0 ? `+${Math.round(change)}` : `${Math.round(change)}`;
-      ratingChangeColor =
-        change >= 0 ? "hsl(var(--win-color))" : "hsl(var(--loss-color))";
-    } else if (realPayload.i === 0) {
+    if (realPayload.i === 0) {
       // first entry
       ratingChangeStr = "initial";
       ratingChangeColor = "hsl(var(--draw-color))";
@@ -326,13 +479,7 @@ function CustomTooltip(props: CustomTooltipProps): React.ReactNode {
           </span>
         </p>
         <p className="text-muted-foreground text-sm">
-          {props.dragStartData && props.dragEndData ? (
-            <>
-              {props.dragStartData.numAgo} &rarr; {props.dragEndData.numAgo}
-            </>
-          ) : (
-            realPayload.numAgo
-          )}
+          {realPayload.numAgo}
           &nbsp;
           {realPayload.numAgo === 1 ? "match" : "matches"} ago
         </p>
@@ -346,4 +493,3 @@ function CustomTooltip(props: CustomTooltipProps): React.ReactNode {
   }
   return null;
 }
-
