@@ -50,23 +50,21 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 
 	return (
 		<CompetePageCard header="Record">
-			<div className="flex justify-between items-center mb-4">
-				<Select value={ladder}  onValueChange={(e) => setLadder(e)}>
-					<SelectTrigger className="md:w-36 overflow-x-hidden text-ellipsis text-nowrap">
+			<Select value={ladder} onValueChange={(e) => setLadder(e)}>
+				<SelectTrigger className="text-sm mb-4 w-48 overflow-x-hidden truncate">
 					<SelectValue placeholder={ladder || "Type..."} />
-					</SelectTrigger>
-					<SelectContent>
+				</SelectTrigger>
+				<SelectContent className="text-sm">
 					<SelectItem key={"all"} value={"all"}>
 						{"all"}
 					</SelectItem>
 					{ladders?.map((l) => (
-                        <SelectItem key={l.ladder} value={l.ladder}>
+						<SelectItem key={l.ladder} value={l.ladder}>
 						{l.ladder}
 						</SelectItem>
-                    ))}
-					</SelectContent>
-				</Select>
-			</div>
+					))}
+				</SelectContent>
+			</Select>
 			
 			<div className="font-mono flex lg:flex-row flex-col-reverse gap-2 justify-between mb-2">
 				<div className="lg:text-left text-center">

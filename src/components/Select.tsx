@@ -19,7 +19,7 @@ const SelectTrigger = React.forwardRef<
 	<SelectPrimitive.Trigger
 		ref={ref}
 		className={cn(
-			"bg-background flex w-full items-center justify-between border border-input px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 [&[data-placeholder]_>span]:text-muted-foreground",
+			"bg-background flex w-full items-center justify-between text-sm border border-input px-3 py-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 [&[data-placeholder]_>span]:text-muted-foreground",
 			className
 		)}
 		{...props}
@@ -39,7 +39,7 @@ const SelectScrollUpButton = React.forwardRef<
 	<SelectPrimitive.ScrollUpButton
 		ref={ref}
 		className={cn(
-			"flex items-center justify-center py-2 border-b border-[hsl(var(--complementary)/0.25)] bg-[hsl(var(--complementary)/0.1)]",
+			"flex items-center justify-center py-2 border-b border-[hsl(var(--muted-foreground)/0.25)] bg-[hsl(var(--muted)/0.1)]",
 			className
 		)}
 		{...props}
@@ -56,7 +56,7 @@ const SelectScrollDownButton = React.forwardRef<
 	<SelectPrimitive.ScrollDownButton
 		ref={ref}
 		className={cn(
-			"flex items-center justify-center py-2 border-t border-[hsl(var(--complementary)/0.25)] bg-[hsl(var(--complementary)/0.1)]",
+			"flex items-center justify-center py-2 border-t border-[hsl(var(--muted-foreground)/0.25)] bg-[hsl(var(--muted)/0.1)]",
 			className
 		)}
 		{...props}
@@ -75,21 +75,21 @@ const SelectContent = React.forwardRef<
 		<SelectPrimitive.Content
 			ref={ref}
 			className={cn(
-				"bg-secondary gap-1 relative z-50 max-h-96 min-w-[6rem] overflow-hidden border border-[hsl(var(--complementary)/0.5)] text-popover-foreground shadow-md",
+				"bg-background py-1 gap-1 relative z-50 max-h-96 min-w-[6rem] overflow-hidden text-sm border border-border text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 motion-reduce:animate-none",
 				position === "popper" &&
-					"data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
+					"data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
 				className
 			)}
 			position={position}
+			sideOffset={position === "popper" ? 4 : undefined}
 			{...props}
 		>
 			<SelectScrollUpButton />
 			<SelectPrimitive.Viewport
-				className={cn(
-					"p-1",
-					position === "popper" &&
-						"h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
-				)}
+				className={position === "popper"?
+					"h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+					: undefined
+				}
 			>
 				{(!children || (children instanceof Array && children.length === 0))?
 					<p className="text-center text-xs text-muted-foreground">So empty...</p>
@@ -109,7 +109,7 @@ const SelectLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
 	<SelectPrimitive.Label
 		ref={ref}
-		className={cn("py-2 pl-8 pr-2 text-sm font-semibold", className)}
+		className={cn("py-2 pl-8 pr-2 font-semibold", className)}
 		{...props}
 	/>
 ))
@@ -122,7 +122,7 @@ const SelectItem = React.forwardRef<
 	<SelectPrimitive.Item
 		ref={ref}
 		className={cn(
-			"font-mono bg-background relative flex w-full hover:outline-none focus:outline-none border border-transparent focus:border-complementary select-none items-center py-1 pl-6 pr-2 text-sm focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+			"bg-background relative flex w-full hover:outline-none focus:outline-none border border-transparent focus:border-muted-foreground select-none items-center py-1.5 pl-6 pr-2 focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
 			className
 		)}
 		{...props}
@@ -132,7 +132,6 @@ const SelectItem = React.forwardRef<
 				<span>+</span>
 			</SelectPrimitive.ItemIndicator>
 		</span>
-
 		<SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
 	</SelectPrimitive.Item>
 ))
