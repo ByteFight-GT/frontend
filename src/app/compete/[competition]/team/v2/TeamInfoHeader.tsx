@@ -37,7 +37,7 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
     );
   }
   return (
-    <div>
+    <div className="mb-4">
       {props.team.type != "ta_bot" && (
         <div className="team-info-subheader-item">
           <p>Team Created: </p>
