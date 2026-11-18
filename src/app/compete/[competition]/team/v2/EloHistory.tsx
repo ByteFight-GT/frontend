@@ -35,17 +35,12 @@ const DEFAULT_ELO = 1500;
 /** idk lmao, just setting this for if theres no matches ig. (doesnt rlly matter) */
 const DEFAULT_AXIS_RANGE = [DEFAULT_ELO - 100, DEFAULT_ELO + 100];
 
-/** fewest matches the x-axis can be zoomed in to show */
-const MIN_ZOOM_SPAN = 5;
-
-/** how fast scrolling zooms the x-axis. one mouse wheel notch (~100px) is about a 1.2x zoom */
+const DEEPEST_ZOOM_X_POINTS = 5; // min # of points when zoomed in
 const ZOOM_SENSITIVITY = 0.002;
+const ZOOM_EASING_MS = 60; // exp constant for zoom easing
+const MAX_ANIMATED_ZOOM_POINTS = 5000; // do not animate past this many datapoints cuz lag
 
-/** time constant (ms) of the zoom easing. zoom is ~95% of the way to its target after 3x this */
-const ZOOM_EASING_MS = 60;
-
-/** zoom isnt animated for charts with more points than this, since the chart rerenders every frame while easing */
-const MAX_ANIMATED_ZOOM_POINTS = 5000;
+const XL_MEDIA_QUERY = "(min-width: 1280px)";
 
 export function EloGraph({ teamUuid }: { teamUuid: string }) {
   const { data: glickoHistory, error } = useSWR<TeamGlickoHistoryDto>(
@@ -197,6 +192,10 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
     };
 
     const onWheel = (e: WheelEvent) => {
+      // below xl = mobile layout so its rlly hard to scroll
+      // down the page when this giant scroll yoinker is in the way
+      if (!window.matchMedia(XL_MEDIA_QUERY).matches) return;
+
       if (e.deltaY === 0) return;
       e.preventDefault();
 
@@ -209,7 +208,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
       const base = zoomTargetRef.current ?? displayed;
       const newSpan = clamp(
         (base[1] - base[0]) * zoomFactor,
-        Math.min(MIN_ZOOM_SPAN, fullXMax),
+        Math.min(DEEPEST_ZOOM_X_POINTS, fullXMax),
         fullXMax,
       );
 
