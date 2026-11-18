@@ -69,7 +69,7 @@ export default async function CompeteOverview({ params }: CompeteOverviewProps) 
 
   return (
     <div className="flex gap-10">
-      <article className="font-family-normal prose prose-sm dark:prose-invert max-w-none min-w-0 flex-1 [&_:is(h1,h2,h3,h4,h5,h6)]:scroll-mt-6">
+      <article className="font-family-normal prose prose-sm dark:prose-invert max-w-none min-w-0 flex-1 [&_:is(h1,h2,h3,h4,h5,h6)]:scroll-mt-6 prose-code:before:content-none prose-code:after:content-none prose-code:text-[1em] prose-code:text-[hsl(var(--gold-light))]">
         <ReactMarkdown remarkPlugins={outlineRemarkPlugins} rehypePlugins={outlineRehypePlugins}>
           {rulesMarkdown}
         </ReactMarkdown>
