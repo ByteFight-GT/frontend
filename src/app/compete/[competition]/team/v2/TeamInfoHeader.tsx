@@ -19,6 +19,7 @@ interface TeamInfoHeaderProps {
   session: SessionInfo;
   isMyTeam: boolean;
   teamUuid: string;
+  myTeam: SelfTeamDto | null;
   team: PublicTeamDto | SelfTeamDto;
 }
 
@@ -78,7 +79,7 @@ export const TeamInfoHeader = (props: TeamInfoHeaderProps) => {
 
       <div className="flex flex-wrap flex-col md:flex-row gap-2 mt-4">
         {!props.team?.deletionDto.deleted && (
-          <ScrimmageButton isSelf={props.isMyTeam} teamUuid={props.teamUuid} />
+          <ScrimmageButton myTeam={props.myTeam} team={props.team} />
         )}
         {props.isMyTeam && (
           <>

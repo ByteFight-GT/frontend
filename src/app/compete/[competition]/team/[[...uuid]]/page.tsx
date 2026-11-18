@@ -55,6 +55,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
 
         <TeamTitleLine team={team} />
         <TeamInfoHeader
+          myTeam={myTeam}
           team={team}
           session={session}
           isMyTeam={isMyTeam}

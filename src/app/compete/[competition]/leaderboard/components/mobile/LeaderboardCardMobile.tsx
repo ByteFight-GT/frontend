@@ -20,7 +20,7 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 	
 	
 	({ team, isMyTeam }, ref) => {
-	const { competition } = useCompetition();
+	const { competition, myTeam } = useCompetition();
 	return (
 		<div 
 		ref={ref} 
@@ -83,7 +83,7 @@ export const LeaderboardCardMobile = React.forwardRef<HTMLTableRowElement, Leade
 				}
 			</div>
 
-			<ScrimmageButton variant="secondary" isSelf={isMyTeam} teamUuid={team.teamUuid} className='w-full my-2' />
+			<ScrimmageButton variant="secondary" myTeam={myTeam} team={{ uuid: team.teamUuid, competition }} className='w-full my-2' />
 		</div>
 	);
 });

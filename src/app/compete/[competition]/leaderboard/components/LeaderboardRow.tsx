@@ -12,7 +12,6 @@ import {
 } from "@/components";
 import { ScrimmageButton } from "../../team/v2/ScrimmageButton";
 import { EloDisplay, GLICKO_UNRATED, RankDisplay } from "@/components";
-import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useCompetition } from "../../components/CompetitionProvider";
 import { UserName } from "@/components/UserName/UserName";
 
@@ -22,9 +21,8 @@ type LeaderboardRowProps = {
 };
 
 export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
-  const { competition } = useCompetition();
+  const { competition, myTeam } = useCompetition();
   const competitionSlug = competition.slug;
-  const teamStore = useTeamStore();
 
   return (
     <>
@@ -84,12 +82,12 @@ export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
         )}
       </div>
 
-      {teamStore.hasTeam(competitionSlug) && (
+      {myTeam && (
         <ScrimmageButton
           noButtonText
           variant="secondary"
-          isSelf={isMyTeam}
-          teamUuid={team.teamUuid}
+          myTeam={myTeam}
+          team={{ uuid: team.teamUuid, competition }}
         />
       )}
     </>

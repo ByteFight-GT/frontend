@@ -1,6 +1,8 @@
 ﻿"use client";
 
 import React from "react";
+import { SwordsIcon } from "lucide-react";
+import { toast } from "sonner";
 
 import {
   Button, ButtonProps, Input, InputLabel,
@@ -11,16 +13,6 @@ import {
   DialogTitle,
   Dialog,
   DialogTrigger,
-} from "@/components";
-
-import { SwordsIcon } from "lucide-react";
-import { toast } from "sonner";
-import { createGameMatch } from "@/api/bytefight";
-import { CreateMatchDto } from "@/api/model";
-import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
-import { ApiError } from "@/app/types/api-error";
-import { useCompetition } from "../../components/CompetitionProvider";
-import {
   Select,
   SelectContent,
   SelectGroup,
@@ -29,25 +21,31 @@ import {
   SelectValue,
 } from "@/components";
 
-interface ScrimmageButtonProps {
-  teamUuid?: string;
-  noButtonText?: boolean;
-  variant?: ButtonProps["variant"];
-  isSelf: boolean;
-  className?: string;
-}
+import { createGameMatch } from "@/api/bytefight";
+import { CreateMatchDto, PublicTeamDto, SelfTeamDto } from "@/api/model";
+import { ApiError } from "@/app/types/api-error";
+
 
 type SideSelection = "A" | "B";
 
+interface ScrimmageButtonProps {
+  myTeam: SelfTeamDto | null;
+  /** (claude wtf) only needs the uuid + competition, so leaderboard rows can pass a minimal object */
+  team: Pick<PublicTeamDto | SelfTeamDto, "uuid" | "competition">;
+  noButtonText?: boolean;
+  variant?: ButtonProps["variant"];
+  className?: string;
+}
 export function ScrimmageButton({
-  teamUuid,
+  myTeam,
+  team,
   noButtonText,
   variant,
-  isSelf,
   className,
 }: ScrimmageButtonProps) {
-  const { competition } = useCompetition();
-  const competitionSlug = competition.slug;
+  const competition = team.competition;
+
+  const isSelf = myTeam?.uuid === team.uuid;
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
@@ -56,6 +54,7 @@ export function ScrimmageButton({
   const [selectedMap, setSelectedMap] = React.useState<string | null>(null);
   const [numScrimmages, setNumScrimmages] = React.useState<number>(1);
   const [sideSelection, setSideSelection] = React.useState<SideSelection>("A");
+
   const configuredMaps = React.useMemo(() => {
     if (!competition.settings || typeof competition.settings !== "object") {
       return [];
@@ -65,18 +64,11 @@ export function ScrimmageButton({
     if (!Array.isArray(maybeMaps)) {
       return [];
     }
-    console.log("maybeMaps", maybeMaps);
     return maybeMaps.filter(
       (mapName): mapName is string =>
         typeof mapName === "string" && mapName.length > 0,
     );
   }, [competition.settings]);
-
-  const teamStore = useTeamStore();
-
-  if (!teamUuid) {
-    teamUuid = teamStore.teams[competitionSlug].uuid?.toString();
-  }
 
   const handleCancel = () => {
     setError(null);
@@ -87,12 +79,12 @@ export function ScrimmageButton({
   };
 
   const handleSubmit = async () => {
-    if (!teamStore.teams) {
-      setError("Please ensure you have a team.");
-      return;
-    }
     if (configuredMaps.length > 0 && !selectedMap) {
       setError("Please select a map.");
+      return;
+    }
+    if (!myTeam) {
+      setError("You must be on a team to submit a scrimmage.");
       return;
     }
 
@@ -116,12 +108,10 @@ export function ScrimmageButton({
       return `Submission ${index + 1} failed`;
     };
 
-    const myTeamUuid = teamStore.teams[competitionSlug].uuid?.toString();
-
     const playAsTeamA = sideSelection === "A";
 
-    const finalTeamAUuid = playAsTeamA ? myTeamUuid : teamUuid;
-    const finalTeamBUuid = playAsTeamA ? teamUuid : myTeamUuid;
+    const finalTeamAUuid = playAsTeamA ? myTeam.uuid : team.uuid;
+    const finalTeamBUuid = playAsTeamA ? team.uuid : myTeam.uuid;
 
     const data: CreateMatchDto = {
       competitionSlug: competition.slug,
@@ -167,7 +157,7 @@ export function ScrimmageButton({
 
   return (
     <>
-      {teamStore.teams[competitionSlug] && !teamStore.error && (
+      {myTeam && (
         <Dialog
           open={isDialogOpen}
           onOpenChange={(open) => {
