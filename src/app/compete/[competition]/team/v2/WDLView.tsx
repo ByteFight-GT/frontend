@@ -94,11 +94,7 @@ export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
 						<div className="wdl-line-segment draws" style={{width: `${drawrate}%`}} />
 						<div className="wdl-line-segment losses" style={{width: `${lossrate}%`}} />
 					</> 
-				) : (
-					<div>
-						No matches played yet!
-					</div>
-				)}
+				) : null}
 			</div>
 		</div>
 	);
