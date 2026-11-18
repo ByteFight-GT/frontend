@@ -10,7 +10,6 @@ import {
   CardContent, 
   CardHeader
 } from "@/components";
-import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { toast } from "sonner";
 import { createCompetitionTeam, joinCompetitionTeam } from "@/api/bytefight";
 import { TeamSettingsDto, JoinTeamDto } from "@/api/model";
@@ -25,7 +24,6 @@ export function CreateTeamCard() {
   const [showMembers, setShowMembers] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  const fetchTeam = useTeamStore((state) => state.fetchTeam);
 
 
   useEffect(() => {
@@ -46,7 +44,6 @@ export function CreateTeamCard() {
     await toast.promise(
       async () => {
         await createCompetitionTeam(competitionSlug, dto);
-        await fetchTeam(competitionSlug);
         router.push(`/compete/${competitionSlug}/team`);
       },
       {
@@ -104,7 +101,6 @@ export function JoinTeamCard() {
   const [teamCode, setTeamCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  const fetchTeam = useTeamStore((state) => state.fetchTeam);
 
   const handleJoinTeam = async () => {
     if (!teamCode.trim()) return;
@@ -114,7 +110,6 @@ export function JoinTeamCard() {
     await toast.promise(
       async () => {
         await joinCompetitionTeam(competitionSlug, dto);
-        await fetchTeam(competitionSlug);
         router.push(`/compete/${competitionSlug}/team`);
       },
       {

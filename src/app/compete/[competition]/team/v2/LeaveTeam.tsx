@@ -14,7 +14,6 @@ import {
   AlertDialogTrigger,
 } from "@/components";
 import { useRouter } from "next/navigation";
-import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { leaveCompetitionTeam } from "@/api/bytefight";
 import { SelfTeamDto } from "@/api/model";
 import { toast } from "sonner";
@@ -26,14 +25,12 @@ import { ApiError } from "@/app/types/api-error";
 export function LeaveTeam({ team }: { team: SelfTeamDto }) {
   const router = useRouter();
   const [isLoading, setIsLoading] = React.useState(false);
-  const clearTeam = useTeamStore((state) => state.clearTeam);
 
   const onLeaveTeam = async () => {
     const slug: string = team.competition.slug;
     setIsLoading(true);
     try {
       await leaveCompetitionTeam(slug);
-      clearTeam(slug);
       toast.info("Left team.");
       console.log(slug);
       router.push(`/compete/${slug}/join-team`);

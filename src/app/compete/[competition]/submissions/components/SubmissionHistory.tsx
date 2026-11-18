@@ -35,7 +35,6 @@ import { ApiError } from "@/app/types/api-error";
 // import { DeleteDialog } from "./DeleteDialog";
 import { WithTooltip } from "@/components";
 import { LoadingBlock } from "@/components";
-import { useTeamStore } from "@/app/(default-nav)/team-utils/teamStore";
 import { useCompetition } from "../../components/CompetitionProvider";
 import { DeleteDialog } from "./DeleteDialog";
 
@@ -54,7 +53,6 @@ export function SubmissionHistory({
   const [newCurrent, setNewCurrent] = React.useState<string>();
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const { fetchTeam, getTeam, hasTeam, teamIsLoading } = useTeamStore();
   const { competition } = useCompetition();
 
   const { data: submissions, error: submissionError } = useSWR(
