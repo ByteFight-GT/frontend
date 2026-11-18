@@ -331,7 +331,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
   }, [yAxisRange]);
 
   return (
-    <div className="flex flex-col max-lg:h-[20rem] lg:h-[36rem]">
+    <div className="flex flex-col max-xl:h-[20rem] xl:h-[36rem]">
       {glickoHistory ? (
         <div
           ref={setChartWrapper}
