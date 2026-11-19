@@ -1,11 +1,10 @@
 import React from "react";
 
-import path from "path";
-import { existsSync } from "fs";
-import { BookIcon, FolderDown, PlaySquareIcon } from "lucide-react";
-
 import ResourceCard from "./components/ResourceCard";
-import { GOOGLE_DRIVE_URL, YOUTUBE_URL } from "@/constants";
+import { getResources } from "./MAPPING";
+import { CitrusIcon } from "lucide-react";
+import Link from "next/link";
+import { DISCORD_INVITE_URL } from "@/constants";
 
 
 type CompeteResourcesProps = {
@@ -15,45 +14,36 @@ type CompeteResourcesProps = {
 export default async function CompeteResources(props: CompeteResourcesProps) {
 
   const { competition } = await props.params;
+  const resources = getResources(competition);
 
-  const docPath = `/comps/${competition}/docs/resources/index.html`;
-  const docsExist = existsSync(path.join(process.cwd(), "public", docPath));
-  
   return (
     <div>
       <h1 className="compete-subpage-header">
         Resources
       </h1>
 
-      <section className="space-y-4">
-        <ResourceCard 
-          icon={FolderDown}
-          title="Client Downloads"
-          description="Desktop client for locally testing your bots against each other!"
-          linkText="Open Google Drive"
-          href={GOOGLE_DRIVE_URL}
-        />
-
-        <ResourceCard 
-          icon={PlaySquareIcon}
-          title="YouTube Channel"
-          description="Watch tutorials, stream VODs, and catch the latest match highlights."
-          linkText="Open YouTube"
-          href={YOUTUBE_URL}
-        />
-
-        {docsExist && (
-          <ResourceCard 
-            icon={BookIcon}
-            title="Game Documentation"
-            description="Read the complete guide for the current season, including technical specs and rules."
-            linkText="Open Documentation"
-            href={docPath}
-          />
-        )}
-      </section>
-
-
+      {resources.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-2 py-4">
+          <CitrusIcon className="text-4xl mx-auto text-primary" />
+          <p className="text-muted-foreground text-center">
+            No resources published yet.
+            <br />
+            <i>NO ONE IS HERE TO HELP YOU.</i>
+            <br />
+            Except for the friendly people on our{" "}
+            <Link href={DISCORD_INVITE_URL} className="underline" target="_blank" rel="noopener noreferrer">
+              Discord
+            </Link>
+            {" "}:3
+          </p>
+        </div>
+      ) : (
+        <section className="space-y-4">
+          {resources.map((resource) => (
+            <ResourceCard key={resource.title} {...resource} />
+          ))}
+        </section>
+      )}
     </div>
   );
 }

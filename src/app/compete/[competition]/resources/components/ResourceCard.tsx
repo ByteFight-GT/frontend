@@ -8,7 +8,7 @@ import { Button, Card, CardContent } from "@/components";
 import { CompetePageCard } from "../../components/CompetePageCard";
 
 
-type ResourceCardProps = {
+export type ResourceCardProps = {
 	icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 	iconColor?: string;
 	title: string;
