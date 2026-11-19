@@ -2,7 +2,9 @@
 
 import type { SelfTeamDto, TeamStatsDto } from "@/api/model";
 import { EloDisplay, TeamName } from "@/components";
+import Link from "next/link";
 import { MiniRatingHistory } from "./MiniRatingHistory";
+import { useRouter } from "next/router";
 
 type SidebarMyTeamCardProps = {
   team: SelfTeamDto;
@@ -12,8 +14,8 @@ type SidebarMyTeamCardProps = {
 export const SidebarMyTeamCard = ({
   team,
   teamStats,
-}: SidebarMyTeamCardProps) => (
-  <section className="p-2">
+}: SidebarMyTeamCardProps) => {
+	return <section className="p-2">
 		<h3 className="text-sm text-muted-foreground">Team Information</h3>
 
 		<TeamName
@@ -39,8 +41,14 @@ export const SidebarMyTeamCard = ({
 
 		<p className="truncate text-sm text-muted-foreground">
       Bot: <b>{team.currentSubmissionDTO?.name ?? "No Submission"}</b>
+			{!team.currentSubmissionDTO && (
+				<Link className="block text-xs text-muted-foreground underline" href={`/compete/${team.competition.slug}/submissions`}>
+					Submit a bot
+				</Link>
+			)}
     </p>
+
 
     <MiniRatingHistory mostRecent={50} teamUuid={team.uuid} />
   </section>
-);
+};
