@@ -176,6 +176,7 @@ export function ScrimmageButton({
                 setError(null);
                 setIsDialogOpen(true);
               }}
+              tooltip={competition.allowCreateUserMatch ? undefined : "Scrimmages are disabled"}
               disabled={!competition.allowCreateUserMatch}
             >
               <SwordsIcon className={noButtonText ? "" : "mr-2 h-4 w-4"} />
