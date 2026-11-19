@@ -81,11 +81,17 @@ export default function SchedulePage() {
             <p className="flex flex-col text-xs gap-2 mt-8 [&_i]:font-mono [&_i]:text-primary2">
               <i>hey... you...</i>
               <i>unfortunately, we dont have a schedule for this competition yet.</i>
-              <i>however,</i>
+              <i>but I will make it up to you.</i>
               <i>with my eternal wisdom... I will grant you one answer to any question...</i>
-              <span>You: Any question?</span>
-              <i>Any. Origins of the universe, unprovable theorems, the price of bitcoin in ten years...</i>
+              <span>You: Really any question?</span>
+              <i>any question. origins of reality and unprovable theorems, or all truth in existence.</i>
               <span className="italic">Your mind races as the possibilities unfold.</span>
+              <span className="italic">The voices fall silent in the darkness.</span>
+              <span className="italic">...</span>
+              <span className="italic">Finally, you land upon a wonder which has echoed across humanity for millennia.</span>
+              <span className="italic">Its resolution would be profound.</span>
+              <span className="italic">The future of all mankind is about to change.</span>
+              <span className="italic">This must be the one.</span>
               <span>You: Okay...</span>
               <span>You: is the {competition.name} competition still active?</span>
               <i>{String(competition.active === true)}</i>
