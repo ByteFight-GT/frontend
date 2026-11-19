@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
-
 import schedule from "@/content/schedule.json";
 import { useCompetition } from "../components/CompetitionProvider";
-import { DISCORD_INVITE_URL } from "@/constants";
 import { CitrusIcon } from "lucide-react";
+
 
 const getEventIcon = (type: string) => {
   switch (type) {
@@ -38,32 +36,27 @@ export default function SchedulePage() {
       <div className="relative">
         {schedule_comp?.length? (
           <div className="space-y-8">
+            {/* the vertical line thing */}
             <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-muted" />
             {schedule_comp.map((event, index) => (
               <div key={index} className="relative flex items-start gap-6">
-                <div className="relative z-10 flex-shrink-0 w-12 h-12 bg-background border-2 border-primary rounded-full flex items-center justify-center">
-                  <span className="text-lg">{getEventIcon(event.type)}</span>
+                <div className={`text-xl flex-shrink-0 w-12 h-12 bg-background border-2 ${event.emph ? "border-primary" : "border-muted-foreground"} rounded-full flex items-center justify-center`}>
+                  {getEventIcon(event.type)}
                 </div>
 
                 <div
                   className={`
-                  flex flex-col lg:flex-row justify-between gap-4 p-4 lg:p-6 rounded-lg bg-secondary flex-1 border shadow-sm 
+                  flex flex-col py-4 px-6 rounded-lg bg-secondary flex-1 border shadow-sm
                   ${event.emph ? "border-[hsl(var(--gold))]" : "border-border"}
                 `}
                 >
-                  <div>
-                    <h3
-                      className={`font-mono text-2xl font-bold ${event.emph ? "text-primary" : ""}`}
-                    >
-                      {event.title}
-                    </h3>
-                    <p className="text-muted-foreground">{event.description}</p>
-                  </div>
-                  <span
-                    className={`font-mono text-nowrap text-xl ${event.emph ? "" : "text-muted-foreground"}`}
-                  >
+                  <span className={`text-sm ${event.emph ? "" : "text-muted-foreground"}`}>
                     {event.date}
                   </span>
+                  <h3 className={`text-xl font-bold ${event.emph ? "text-primary" : ""}`}>
+                    {event.title}
+                  </h3>
+                  <p className="text-muted-foreground">{event.description}</p>
                 </div>
               </div>
             ))}
@@ -78,7 +71,7 @@ export default function SchedulePage() {
               </p>
             </div>
 
-            <p className="flex flex-col text-xs gap-2 mt-8 [&_i]:font-mono [&_i]:text-primary2">
+            <p className="flex flex-col text-xs gap-2 mt-8 [&_i]:[&_i]:text-primary2">
               <i>hey... you...</i>
               <i>unfortunately, we dont have a schedule for this competition yet.</i>
               <i>but I will make it up to you.</i>
