@@ -1,8 +1,8 @@
-# **CS 6601 Fall 2026 Tournament Rules**
+# **CS 6601 Fall 2026 Class Tournament**
 
 ![Top banner](/comps/cs6601_fa2026/docs/rules_imgs/top_banner.png)
 
-## **Overview & TLDR**
+# **Overview & TLDR**
 
 The game is a variant of [Gomoku](https://en.wikipedia.org/wiki/Gomoku): _Connect-6 Mines_.
 
@@ -19,7 +19,7 @@ On each turn, you may **optionally** attempt to defuse a mine, by selecting a si
 
 Winning: If a winner is not decided earlier, the game ends immediately after the 50th turn by the second player (a total of 100 turns) has been fully processed (mines and wins checked). Note that this means that even with the defuse bonuses, the board can never be filled. Once this rule applies, the **player with more stones placed down wins**. If the count is tied, then the game is declared a draw.
 
-## **Additional Gameplay Details**
+# **Additional Gameplay Details**
 
 - The 20 mines are all in distinct cells. Explosions do not remove opponent stones, they only remove the stones of the person who exploded a mine.
 - Stone placements and defuse attempts must target empty cells. An illegal move immediately forfeits the game. The two stones must be placed at distinct cells.
@@ -27,7 +27,7 @@ Winning: If a winner is not decided earlier, the game ends immediately after the
 - Both players can observe stone locations, revealed defused-mine locations, the current turn number, and whose turn it is. Hidden mines remain invisible.
 - Only where mines are placed and detector generation are random; all other mechanics are deterministic. Both players know the rules and detector probabilities.
 
-# **Mines & Signals**
+## **Mines & Signals**
 
 ![Image of a mine on the board](/comps/cs6601_fa2026/docs/rules_imgs/mine.png#w=128)
 
@@ -71,14 +71,14 @@ Note that the None signal is not noisy; it is guaranteed to only be received if 
 
 ---
 
-## **Time Limit and Runtime**
+# **Time Limit and Runtime**
 
 - Each team has **180 seconds total** across its **50 or fewer turns**, not per turn.
 - To track the remaining time during a call, record `time.time()` when `play()` starts and subtract elapsed time from `obs.time_left`.
 - Tournament platform: **x86-64 Linux**, **Python 3.12**, with **NumPy, PyTorch, Numba, and Scikit-learn** installed. Compiled code in other languages may be called from the Python agent.
 - Agents must not make network requests or read/write outside their working directory.
 
-## **Agent Interface**
+# **Agent Interface**
 
 The agent subclasses `PlayerController[Action, GameState]`; see `sample_agent.py` when it is released (on or before Nov 23). Do not rename these entry points:
 
@@ -87,7 +87,7 @@ The agent subclasses `PlayerController[Action, GameState]`; see `sample_agent.py
 
 Import the API with `from game import Action, GameState`. Representation details are in `game/game_structs.py`.
 
-### **GameState Fields**
+## **GameState Fields**
 
 Coordinates are `(row, col)` tuples, with `(0, 0)` at the upper-left corner.
 
@@ -106,7 +106,7 @@ Coordinates are `(row, col)` tuples, with `(0, 0)` at the upper-left corner.
 
 `last_signals` always contains **at least two entries**. Missing readings are padded with both `loc` and `signal` set to Python `None`, including on the first turn and after a failed defuse. Padding is distinct from a `none` signal associated with an actual placement.
 
-### **Returned Action**
+## **Returned Action**
 
 Return `Action(defuse=..., moves=[...])`:
 
