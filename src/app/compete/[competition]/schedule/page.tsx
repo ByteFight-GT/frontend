@@ -71,7 +71,7 @@ export default function SchedulePage() {
               </p>
             </div>
 
-            <p className="flex flex-col text-xs gap-2 mt-8 [&_i]:[&_i]:text-primary2">
+            <p className="flex flex-col text-xs gap-2 mt-8 [&_i]:font-mono [&_i]:text-primary2">
               <i>hey... you...</i>
               <i>unfortunately, we dont have a schedule for this competition yet.</i>
               <i>but I will make it up to you.</i>
