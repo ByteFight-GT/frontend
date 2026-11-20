@@ -117,7 +117,7 @@ Return `Action(defuse=..., moves=[...])`:
 
 Python has rules about what directory you can import files from. If you partition your agent into several .py files, you will probably bump into these rules.
 
-Your bot directory is imported as a Python package, so put an empty \_\_init\_\_.py file in the same directory as your controller.py file. controller.py must define exactly one PlayerController subclass, and that class is your agent.
+Your bot directory is imported as a Python package, so put an empty `__init__.py` file in the same directory as your controller.py file. controller.py must define exactly one PlayerController subclass, and that class is your agent.
 
 For example, if my controller.py file wanted to import the MineBelief class from my mine_belief.py file, I could write either of these in controller.py:
 
@@ -125,7 +125,7 @@ from .mine_belief import MineBelief
 
 from mine_belief import MineBelief
 
-Files in subdirectories work the same way, as long as each subdirectory also has an \_\_init\_\_.py file.
+Files in subdirectories work the same way, as long as each subdirectory also has an `__init__.py` file.
 
 # **LLM Usage and Plagiarism**
 
@@ -143,7 +143,7 @@ If you prefer a graphical representation, we will provide a desktop app availabl
 
 ![Preview of the desktop client interface](/comps/cs6601_fa2026/docs/rules_imgs/client_preview.png)
 
-Starting Nov. 23, the app will be available for download from https://bytefight.org/compete/cs6601_fa2026/resources. The app offers a graphical visualization interface (in contrast to the usual terminal interface) for testing and analyzing games, as well as some helpful utilities for organizing bots, running games, and viewing match history. Note If you prefer the terminal visualization, there is no requirement to use the desktop app.
+Starting Nov. 23, the app will be available for download from [bytefight.org/compete/cs6601_fa2026/resources](https://bytefight.org/compete/cs6601_fa2026/resources). The app offers a graphical visualization interface (in contrast to the usual terminal interface) for testing and analyzing games, as well as some helpful utilities for organizing bots, running games, and viewing match history. Note If you prefer the terminal visualization, there is no requirement to use the desktop app.
 
 Specific documentation on app features and how to use it will also be released on the page linked above when the competition begins.
 
@@ -151,8 +151,9 @@ Specific documentation on app features and how to use it will also be released o
 
 You feel ready to see how your agent will do in competition? Zip up the agent directory.
 
-To participate in the competition, first complete the pre-survey ([https\://gatech.co1.qualtrics.com/jfe/form/SV_eqZ4yGDRoBTzUvc](https://gatech.co1.qualtrics.com/jfe/form/SV_eqZ4yGDRoBTzUvc)) if you choose that option. Go to [https\://bytefight.org/](https://bytefight.org/) Register. (Please use your GT email. There is a decent chance the “Verify Code” email will be sent to your Spam folder.)
-
-On Nov 23, Join the competition on [https\://bytefight.org/compete/cs6601_fa2026/join-team](https://bytefight.org/compete/cs6601_fa2026/join-team) (it may not exist yet)
+To participate in the competition:
+1. If you chose the surveys option for credit, complete the pre-survey ([gatech.co1.qualtrics.com/jfe/form/SV_eqZ4yGDRoBTzUvc](https://gatech.co1.qualtrics.com/jfe/form/SV_eqZ4yGDRoBTzUvc))
+2. Go to [bytefight.org](https://bytefight.org/) and register. (Please use your GT email. There is a decent chance the “Verify Code” email will be sent to your Spam folder.)
+3. On Nov 23, Join the competition on [bytefight.org/compete/cs6601_fa2026/join-team](https://bytefight.org/compete/cs6601_fa2026/join-team) (it may not exist yet)
 
 Upload the zipfile. Pick an agent to scrimmage against. Good luck\!

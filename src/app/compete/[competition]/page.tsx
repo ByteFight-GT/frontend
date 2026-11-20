@@ -1,14 +1,9 @@
 import { readFile } from "node:fs/promises";
 
-import ReactMarkdown from "react-markdown";
-
 import { getCompetitionBySlug } from "@/api/bytefight";
-import {
-  extractMarkdownOutline,
-  outlineRehypePlugins,
-  outlineRemarkPlugins,
-} from "@/utils/markdownOutline";
+import { extractMarkdownOutline } from "@/utils/markdownOutline";
 import { MarkdownOutline } from "./components/MarkdownOutline";
+import { RulesMarkdown } from "./components/RulesMarkdown";
 
 const DEFAULT_COMPETITION_DESCRIPTION =
   "Competition rules are not published yet. Please check back later.";
@@ -69,33 +64,9 @@ export default async function CompeteOverview({ params }: CompeteOverviewProps) 
 
   return (
     <div className="flex gap-10">
-      <article className="font-family-normal prose prose-sm dark:prose-invert max-w-none min-w-0 flex-1 [&_:is(h1,h2,h3,h4,h5,h6)]:scroll-mt-6 prose-code:before:content-none prose-code:after:content-none prose-code:text-[1em] prose-code:text-[hsl(var(--gold-light))]">
-        <ReactMarkdown
-          remarkPlugins={outlineRemarkPlugins}
-          rehypePlugins={outlineRehypePlugins}
-          components={{
-            // optional max width via url hash, e.g. ![alt](/img.png#w=128)
-            img: ({ node: _node, src, alt, ...props }) => {
-              const str = typeof src === "string" ? src : "";
-              const match = str.match(/#w=(\d+)$/);
-              const maxWidth = match ? Number(match[1]) : undefined;
-              return (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  {...props}
-                  src={match ? str.slice(0, match.index) : str}
-                  alt={alt ?? ""}
-                  style={maxWidth ? { maxWidth: `${maxWidth}px` } : undefined}
-                />
-              );
-            },
-          }}
-        >
-          {rulesMarkdown}
-        </ReactMarkdown>
-      </article>
+      <RulesMarkdown>{rulesMarkdown}</RulesMarkdown>
 
-      {/* desktop only for now */}
+      {/* note: desktop only for now */}
       <MarkdownOutline headings={outline} className="hidden lg:block" />
     </div>
   );

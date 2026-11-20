@@ -150,9 +150,9 @@ export function MarkdownOutline({ headings, className }: MarkdownOutlineProps) {
                 onClick={(event) => handleClick(event, heading.id)}
                 style={{ paddingLeft: `${0.75 + (heading.depth - minDepth) * 0.75}rem` }}
                 className={cn(
-                  "-ml-px block border-l py-1 pr-2 leading-snug transition-colors",
+                  "-ml-px block border-l py-1 pr-2 leading-snug transition-colors duration-100",
                   active
-                    ? "border-primary text-primary"
+                    ? "border-foreground text-foreground"
                     : "border-transparent text-muted-foreground hover:text-foreground",
                   heading.depth === minDepth && "font-medium",
                 )}
