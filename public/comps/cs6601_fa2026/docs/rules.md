@@ -1,5 +1,7 @@
 # **CS 6601 Fall 2026 Tournament Rules**
 
+![Top banner](/comps/cs6601_fa2026/docs/rules_imgs/top_banner.png)
+
 ## **Overview & TLDR**
 
 The game is a variant of [Gomoku](https://en.wikipedia.org/wiki/Gomoku): _Connect-6 Mines_.
@@ -27,6 +29,8 @@ Winning: If a winner is not decided earlier, the game ends immediately after the
 
 # **Mines & Signals**
 
+![Image of a mine on the board](/comps/cs6601_fa2026/docs/rules_imgs/mine.png#w=128)
+
 Before a new turn, the player receives up to two detector signals for each move in the previous turn, if any. A special None signal is guaranteed to be provided for a placed stone if and only if that placement was unsuccessful (hit a mine).
 
 The signal is determined by the number of mines in a 5x5 area around the successfully placed stone. The mine count reflects the state of the board immediately before the current turn, i.e. any mines triggered on the player or other player’s previous turns will not be included.
@@ -36,6 +40,9 @@ The detector then generates one of three signals:
 - Low
 - Medium
 - High
+
+No signal is generated for an unsuccessful move (a special None signal which is never noisy)
+![Visual representations of each detector signal strength](/comps/cs6601_fa2026/docs/rules_imgs/signals.png)
 
 The underlying mine counts are categorized as:
 
@@ -56,9 +63,9 @@ Opponent detector readings are not visible.
 
 | Actual Signal | P(Observed Low) | P(Observed Medium) | P(Observed High) |
 | ------------- | --------------- | ------------------ | ---------------- |
-| Low           | 0.75            | 0.20               | 0.05             |
-| Medium        | 0.15            | 0.70               | 0.15             |
-| High          | 0.05            | 0.20               | 0.75             |
+| Low           | **0.75**        | 0.20               | 0.05             |
+| Medium        | 0.15            | **0.70**           | 0.15             |
+| High          | 0.05            | 0.20               | **0.75**         |
 
 Note that the None signal is not noisy; it is guaranteed to only be received if a move was unsuccessful.
 
@@ -133,6 +140,8 @@ Collaborating with human collaborators outside your team is not permitted.
 The game download will include a basic terminal interface for basic rendering of the game. It will also include a sample bot and documentation for the game API.
 
 If you prefer a graphical representation, we will provide a desktop app available on Windows, Mac, and Linux once the competition begins:
+
+![Preview of the desktop client interface](/comps/cs6601_fa2026/docs/rules_imgs/client_preview.png)
 
 Starting Nov. 23, the app will be available for download from https://bytefight.org/compete/cs6601_fa2026/resources. The app offers a graphical visualization interface (in contrast to the usual terminal interface) for testing and analyzing games, as well as some helpful utilities for organizing bots, running games, and viewing match history. Note If you prefer the terminal visualization, there is no requirement to use the desktop app.
 
