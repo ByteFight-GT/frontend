@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ClockIcon } from "lucide-react";
 import { MATCH_STATUS_COLORS, timeAgo } from "@/app/util/util";
 import { GameMatchDto, GameMatchDtoReason } from "@/api/model";
@@ -68,23 +69,20 @@ export function MatchHistoryRow({
       thisTeamResult = "UNKNOWN";
   }
 
-  const replayLink = `/match/${match.uuid}`;
+  let replayLink = `/match/${match.uuid}`;
+  if (match.reason === GameMatchDtoReason.validation) {
+    replayLink += "?validation=true"; // tells /match to shows validation logs instead
+  }
 
   // display all matches for logged-in team
   // display all except validation matches publicly
   const shouldDisplayReplay = (match.reason != GameMatchDtoReason.validation) || isMyTeam;
 
   return (
-    <tr
-      onClick={() => {
-        if (shouldDisplayReplay) {
-          window.open(replayLink, "_blank");
-        }
-      }}
-    >
+    <tr className="relative">
       <td className="overflow-x-hidden max-w-48">
         <TeamName
-          className="text-sm truncate"
+          className="text-sm truncate relative z-10"
           competitionSlug={match.competitionSlug}
           asLink={true}
           showTeamTypeBadge={false}
@@ -102,7 +100,18 @@ export function MatchHistoryRow({
             } as React.CSSProperties
           }
         >
-          {thisTeamResult}
+          {shouldDisplayReplay ? (
+            // stretched link: the ::after overlay makes the whole <tr> clickable
+            <Link
+              href={replayLink}
+              target="_blank"
+              className="after:absolute after:inset-0"
+            >
+              {thisTeamResult}
+            </Link>
+          ) : (
+            thisTeamResult
+          )}
         </div>
       </td>
 
