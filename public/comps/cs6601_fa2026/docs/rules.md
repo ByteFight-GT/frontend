@@ -8,7 +8,7 @@ The game is a variant of [Gomoku](https://en.wikipedia.org/wiki/Gomoku): _Connec
 
 Two players, Black and White, play on a **16x16 grid**, and the objective of each is to **connect 6 or more of their stones in a row** (horizontally, vertically, or diagonally). **Black moves first.** Players must place **exactly 2 stones per turn**, except that Black places exactly 1 stone on the first turn and a successful defuse grants a third stone on the player's next turn.
 
-The board also contains 20 randomly placed **explosive mines**, determined before every game, and whose locations are not provided. If you place a stone on a mine, all stones of **your color only, including the new stone,** in the 3x3 area surrounding that mine are removed. The mine also disappears permanently. When processing a turn, **both stones are placed first, mines are triggered after, and wins are calculated last**. For instance, if your moves are next to each other and look like they form 6-in-a-row, but one triggers a mine, the explosion affects both stones (and any others in the area) regardless of the order in which you returned the moves in the turn, and you don’t win the game either.
+The board also contains 20 randomly placed **explosive mines**, determined before every game, and whose locations are not provided. If you place a stone on a mine, all stones of **your color only, including the new stone,** in the 5x5 area surrounding that mine are removed. The mine also disappears permanently. When processing a turn, **both stones are placed first, mines are triggered after, and wins are calculated last**. For instance, if your moves are next to each other and look like they form 6-in-a-row, but one triggers a mine, the explosion affects both stones (and any others in the area) regardless of the order in which you returned the moves in the turn, and you don’t win the game either.
 
 On each turn, you receive **one detector signal per stone placed on your previous turn**, associated with its location and returned move order. Stones that did not survive that turn receive a special **none** signal. Other signals are **low, medium, or high**, based on nearby mines, but may be incorrect according to the fixed. The none signal is never noisy. Readings are private; neither player sees the opponent's readings.
 
@@ -31,7 +31,7 @@ Winning: If a winner is not decided earlier, the game ends immediately after the
 
 ![Image of a mine on the board](/comps/cs6601_fa2026/docs/rules_imgs/mine.png#w=128)
 
-Before a new turn, the player receives up to two detector signals for each move in the previous turn, if any. A special None signal is guaranteed to be provided for a placed stone if and only if that placement was unsuccessful (hit a mine).
+Before a new turn, the player receives up to three detector signals (one for each stone you placed) for each move in the previous turn, if any. A special None signal is guaranteed to be provided for a placed stone if and only if that placement was unsuccessful (hit a mine).
 
 The signal is determined by the number of mines in a 5x5 area around the successfully placed stone. The mine count reflects the state of the board immediately before the current turn, i.e. any mines triggered on the player or other player’s previous turns will not be included.
 
