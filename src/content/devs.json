@@ -147,25 +147,31 @@
       "name": "Abrahim Ladha",
       "role": "Main Advisor",
       "image": "/dev_photos/Ladha.jpg",
-      "linkedin": "https://faculty.cc.gatech.edu/~ladha/"
+      "website": "https://faculty.cc.gatech.edu/~ladha/"
     },
     {
-      "name": "Dr. Feijóo-García",
-      "role": "Research Mentor",
+      "name": "Pedro Feijóo-García",
+      "role": "Advisor",
       "image": "/dev_photos/PFeijooGarcia.jpeg",
-      "linkedin": "https://www.pfeijoo.com/"
+      "website": "https://www.cc.gatech.edu/people/pedro-guillermo-feijoo-garcia"
     },
     {
       "name": "Aaron Hillegass",
-      "role": "Academic Collaborator",
+      "role": "Advisor",
       "image": "/dev_photos/hillegass.jpg",
-      "linkedin": "https://www.linkedin.com/in/aaronhillegass/"
+      "website": "https://www.cc.gatech.edu/people/aaron-hillegass"
     },
     {
       "name": "Thad Starner",
-      "role": "Academic Collaborator",
+      "role": "Advisor",
       "image": "/dev_photos/starner.jpg",
-      "linkedin": "https://faculty.cc.gatech.edu/~thad/"
+      "website": "https://faculty.cc.gatech.edu/~thad/"
+    },
+    {
+      "name": "Thomas Ploetz",
+      "role": "Advisor",
+      "image": "/dev_photos/ThomasPloetz.jpg",
+      "website": "https://www.cc.gatech.edu/people/thomas-ploetz"
     }
   ]
 }

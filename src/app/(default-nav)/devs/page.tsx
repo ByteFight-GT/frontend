@@ -131,6 +131,13 @@ function ContributorCard({ person }) {
                 </Link>
               </Button>
             )}
+            {person.website && (
+              <Button asChild className="w-full">
+                <Link href={person.website} target="_blank" rel="noopener noreferrer">
+                  Website
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
       )}
