@@ -85,7 +85,7 @@ The agent subclasses `PlayerController[Action, GameState]`; see `sample_agent.py
 - `__init__(self)`: called once before the match. The same instance persists throughout the match, so instance state can retain beliefs or other information between turns.
 - `play(self, obs)`: called once per turn with a `GameState`; must return an `Action`.
 
-Import the API with `from game import Action, GameState`. Representation details are in `game/game_structs.py`.
+Import the API with `from game import Action, GameState` and `from bytefight_core import PlayerController`. Representation details are in `game/game_structs.py`.
 
 ### **GameState Fields**
 
