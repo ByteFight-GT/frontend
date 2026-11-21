@@ -8,9 +8,9 @@ The game is a variant of [Gomoku](https://en.wikipedia.org/wiki/Gomoku): _Connec
 
 Two players, Black and White, play on a **16x16 grid**, and the objective of each is to **connect 6 or more of their stones in a row** (horizontally, vertically, or diagonally). **Black moves first.** Players must place **exactly 2 stones per turn**, except that Black places exactly 1 stone on the first turn and a successful defuse grants a third stone on the player's next turn.
 
-The board also contains 20 randomly placed **explosive mines**, determined before every game, and whose locations are not provided. If you place a stone on a mine, all stones of **your color only, including the new stone,** in the 3x3 area surrounding that mine are removed. The mine also disappears permanently. When processing a turn, **both stones are placed first, mines are triggered after, and wins are calculated last**. For instance, if your moves are next to each other and look like they form 6-in-a-row, but one triggers a mine, the explosion affects both stones (and any others in the area) regardless of the order in which you returned the moves in the turn, and you don’t win the game either.
+The board also contains 20 randomly placed **explosive mines**, determined before every game, and whose locations are not provided. If you place a stone on a mine, all stones of **your color only, including the new stone,** in the 5x5 area surrounding that mine are removed. The mine also disappears permanently. When processing a turn, **both stones are placed first, mines are triggered after, and wins are calculated last**. For instance, if your moves are next to each other and look like they form 6-in-a-row, but one triggers a mine, the explosion affects both stones (and any others in the area) regardless of the order in which you returned the moves in the turn, and you don’t win the game either.
 
-On each turn, you receive **one detector signal per stone placed on your previous turn**, associated with its location and returned move order. Stones that did not survive that turn receive a special **none** signal. Other signals are **low, medium, or high**, based on nearby mines, but may be incorrect according to the fixed. The none signal is never noisy. Readings are private; neither player sees the opponent's readings.
+On each turn, you receive **one detector signal per stone placed on your previous turn**, associated with its location and returned move order. Stones that did not survive that turn receive a special **none** signal. Other signals are **low, medium, or high**, based on nearby mines, but may be incorrect according to the fixed noise matrix below. The none signal is never noisy. Readings are private; neither player sees the opponent's readings.
 
 On each turn, you may **optionally** attempt to defuse a mine, by selecting a single empty square on the board. You return both a defuse attempt and moves together, so the **result of your defuse is not known while you are deciding** **on moves**. The following consequences of the defuse will occur **before your moves are processed:**
 
@@ -31,9 +31,9 @@ Winning: If a winner is not decided earlier, the game ends immediately after the
 
 ![Image of a mine on the board](/comps/cs6601_fa2026/docs/rules_imgs/mine.png#w=128)
 
-Before a new turn, the player receives up to two detector signals for each move in the previous turn, if any. A special None signal is guaranteed to be provided for a placed stone if and only if that placement was unsuccessful (hit a mine).
+Before a new turn, the player receives up to three detector signals (one for each stone you placed) for each move in the previous turn, if any. A special None signal is given for a placed stone if and only if it did not survive the turn, either because it landed on a mine or because it was caught in the blast from your other stone's mine.
 
-The signal is determined by the number of mines in a 5x5 area around the successfully placed stone. The mine count reflects the state of the board immediately before the current turn, i.e. any mines triggered on the player or other player’s previous turns will not be included.
+The signal is determined by the number of mines in a 3x3 area around the successfully placed stone. The mine count reflects the state of the board immediately before the current turn, i.e. any mines triggered on the player or other player’s previous turns will not be included.
 
 The detector then generates one of three signals:
 
@@ -49,9 +49,9 @@ The underlying mine counts are categorized as:
 | Nearby Mines            | Signal |
 | ----------------------- | ------ |
 | _Move was unsuccessful_ | _None_ |
-| 0 or 1                  | Low    |
-| 2 or 3                  | Medium |
-| 4 or more               | High   |
+| 0                       | Low    |
+| 1                       | Medium |
+| 2 or more               | High   |
 
 The detector is noisy and may report an incorrect category according to the published detector probability table, which is constant.
 
@@ -63,9 +63,9 @@ Opponent detector readings are not visible.
 
 | Actual Signal | P(Observed Low) | P(Observed Medium) | P(Observed High) |
 | ------------- | --------------- | ------------------ | ---------------- |
-| Low           | **0.75**        | 0.20               | 0.05             |
-| Medium        | 0.15            | **0.70**           | 0.15             |
-| High          | 0.05            | 0.20               | **0.75**         |
+| Low           | **0.95**        | 0.04               | 0.01             |
+| Medium        | 0.02            | **0.95**           | 0.03             |
+| High          | 0.01            | 0.04               | **0.95**         |
 
 Note that the None signal is not noisy; it is guaranteed to only be received if a move was unsuccessful.
 
@@ -85,7 +85,7 @@ The agent subclasses `PlayerController[Action, GameState]`; see `sample_agent.py
 - `__init__(self)`: called once before the match. The same instance persists throughout the match, so instance state can retain beliefs or other information between turns.
 - `play(self, obs)`: called once per turn with a `GameState`; must return an `Action`.
 
-Import the API with `from game import Action, GameState`. Representation details are in `game/game_structs.py`.
+Import the API with `from game import Action, GameState` and `from bytefight_core import PlayerController`. Representation details are in `game/game_structs.py`.
 
 ## **GameState Fields**
 

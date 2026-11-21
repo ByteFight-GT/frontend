@@ -3,7 +3,7 @@ import { type CommonMatchPageProps } from '../types';
 import { MatchPage as MatchPage__bf2026 } from './bf2026/MatchPage';
 import { MatchPage as MatchPage__cs3600_sp2026 } from './cs3600_sp2026/MatchPage';
 import { MatchPage as MatchPage__connect4 } from './connect4/MatchPage';
-//import { MatchPage as MatchPage__cs6601_fa2026 } from './cs6601_fa2026/MatchPage';
+import { MatchPage as MatchPage__cs6601_fa2026 } from './cs6601_fa2026/MatchPage';
 
 
 /** 
@@ -35,7 +35,8 @@ const GAME_REGISTRY = {
 	bf2026: MatchPage__bf2026,
 	cs3600_sp2026: MatchPage__cs3600_sp2026,
 	connect4: MatchPage__connect4,
-	//cs6601_fa2026: MatchPage__cs6601_fa2026,
+	cs6601_fa2026: MatchPage__cs6601_fa2026,
+	gomoku_internal: MatchPage__cs6601_fa2026,
 } as const;
 
 /** 
