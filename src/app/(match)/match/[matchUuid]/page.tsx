@@ -1,5 +1,5 @@
 import React from 'react';
-import { getGameMatchByUuid, getLadderLeaderboardByCompetition, getPublicGameMatchFile } from '@/api/bytefight';
+import { getGameMatchByUuid, getLadderLeaderboardByCompetition, getMyCompetitionTeam, getPublicGameMatchFile, getTeamGameMatchFile } from '@/api/bytefight';
 import { ApiError } from '@/app/types/api-error';
 import { notFound } from 'next/navigation';
 import { GameMatchDto, LeaderboardDto } from '@/api/model';
@@ -15,17 +15,50 @@ type MatchPageProps = {
   params: Promise<{
     matchUuid: string;
   }>;
+  searchParams: Promise<{
+    validation?: string;
+  }>;
 };
 
 const RANKED_LADDER = DEFAULT_LADDER_SLUG;
 
-export default async function MatchPage({ params }: MatchPageProps) {
+export default async function MatchPage({ params, searchParams }: MatchPageProps) {
   const { matchUuid } = await params;
+  const isValidationMatch = (await searchParams).validation === "true";
+
+  let matchMetadata: GameMatchDto;
+  try {
+    matchMetadata = await getGameMatchByUuid(matchUuid);
+  } catch (err: unknown) {
+    if (err instanceof ApiError && err.status === 404) {
+      notFound();
+    }
+
+    if (err instanceof Error) {
+      throw new Error(`Failed to fetch match metadata: ${err.message}`);
+    } else {
+      throw new Error(`Unknown error while fetching match metadata: ${err}`);
+    }
+  }
+
+  let myTeamUuid: string | undefined;
+  if (isValidationMatch) {
+    const myTeam = await getMyCompetitionTeam(
+      matchMetadata.competitionSlug,
+    ).catch(() => null);
+    myTeamUuid = myTeam?.uuid;
+    if (!myTeamUuid) {
+      notFound();
+    }
+  }
 
   // fetching match data
   let pgnDownloadUrl: string;
   try {
-    pgnDownloadUrl = (await getPublicGameMatchFile(matchUuid, "game_log")).downloadLink?.uri ?? "";
+    const matchFile = myTeamUuid
+      ? await getTeamGameMatchFile(matchUuid, "stdout", myTeamUuid)
+      : await getPublicGameMatchFile(matchUuid, "game_log");
+    pgnDownloadUrl = matchFile.downloadLink?.uri ?? "";
     if (!pgnDownloadUrl) {
       throw new Error("Missing PGN download URL in API response.");
     }
@@ -48,37 +81,18 @@ export default async function MatchPage({ params }: MatchPageProps) {
       throw new Error(`PGN download failed with status ${pgnResponse.status}.`);
     }
 
-    // this could be either an actual game PGN, or validation logs
-    // if validation logs we'll just use a separate page that has only a download button
-    // TODO - implement some sort of auth for validation logs so not just anyone can view them
-    // since they could leak sensitive info about the bot
-    const resJson = await pgnResponse.json();
-    if (resJson?.type === "validation") {
-      return <ValidationDownloadPage data={resJson} />
-    } else {
-      gamePGN = resJson;
+    // validation matches have plain-text logs instead of a game PGN,
+    // so we show a separate page that only has the logs + a download button
+    if (isValidationMatch) {
+      return <ValidationDownloadPage match={matchMetadata} logs={await pgnResponse.text()} />;
     }
-    
+    gamePGN = await pgnResponse.json();
+
   } catch (err: unknown) {
     if (err instanceof Error) {
       throw new Error(`Failed to download PGN payload: ${err.message}`);
     } else {
       throw new Error(`Unknown error while downloading PGN payload: ${err}`);
-    }
-  }
-
-  let matchMetadata: GameMatchDto;
-  try {
-    matchMetadata = await getGameMatchByUuid(matchUuid);
-  } catch (err: unknown) {
-    if (err instanceof ApiError && err.status === 404) {
-      notFound();
-    }
-
-    if (err instanceof Error) {
-      throw new Error(`Failed to fetch match metadata: ${err.message}`);
-    } else {
-      throw new Error(`Unknown error while fetching match metadata: ${err}`);
     }
   }
 

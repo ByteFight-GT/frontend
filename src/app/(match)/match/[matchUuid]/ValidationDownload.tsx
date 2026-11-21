@@ -5,40 +5,37 @@ import { ArrowLeftIcon, DownloadIcon } from 'lucide-react';
 
 import { Button } from '@/components';
 import { downloadStringData } from '@/app/util/util';
+import { GameMatchDto } from '@/api/model';
 
-import { ValidationJsonType } from './types';
 
+const STATUS_COLOR_CLASSES: Record<string, string> = {
+  submission_valid: 'text-success',
+  submission_invalid: 'text-destructive',
+};
 
 type ValidationDownloadPageProps = {
-  data: ValidationJsonType,
+  match: GameMatchDto;
+  logs: string,
 }
 
 export function ValidationDownloadPage(props: ValidationDownloadPageProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-4">
-      <h1 className='text-xl font-bold'>Validation</h1>
-      <p className="text-muted-foreground text-center">
-        Submission UUID: <span className="text-foreground">{props.data.submission_a_uuid}</span>
-        <br />
-        Result: {props.data.is_valid?
-          <span className='text-foreground'>Valid</span> :
-          <span className="text-destructive">Invalid</span>
-        }
-      </p>
+      <h1 className='text-xl font-bold'>
+        Validation Match
+      </h1>
+      <h2 className={STATUS_COLOR_CLASSES[props.match.status ?? ''] ?? ''}>
+        {props.match.status}
+      </h2>
+      <p className="text-muted-foreground">{props.match.uuid}</p>
 
-      
-      {props.data.error && 
-        <pre className='p-2 bg-secondary border border-border rounded max-w-[90vw] lg:max-w-xl overflow-auto'>
-          {props.data.error}
-        </pre>
-      }
+      <pre className='p-2 bg-secondary border border-border rounded max-w-[90vw] lg:max-w-4xl max-h-[60vh] overflow-auto'>
+        {props.logs || "(no logs)"}
+      </pre>
 
       <div className='flex gap-2 items-center'>
-        <Button variant="secondary" onClick={() => window.history.back()}>
-          <ArrowLeftIcon /> Go Back
-        </Button>
-        <Button onClick={() => downloadStringData(JSON.stringify(props.data), "validation.json")}>
-          <DownloadIcon /> Download JSON
+        <Button onClick={() => downloadStringData(props.logs, "validation.txt")}>
+          <DownloadIcon /> Download Logs
         </Button>
       </div>
     </div>
