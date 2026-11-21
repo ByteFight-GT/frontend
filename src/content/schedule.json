@@ -80,6 +80,12 @@
   ],
   "cs6601_fa2026": [
     {
+      "date": "Thursday, Nov 19",
+      "title": "Pre-survey opens",
+      "description": "If you chose to do the pre/post surveys for credit, the pre-survey will open on November 19.",
+      "type": "deadline"
+    },
+    {
       "date": "Monday, Nov 23",
       "title": "Competition starts",
       "description": "Competition officially starts. The desktop app will be released, submissions open, and ranked matches begin!",
@@ -87,10 +93,11 @@
       "emph": true
     },
     {
-      "date": "Thursday, Nov 26",
-      "title": "Thanksgiving",
-      "description": "Good children work on bytefight instead of spending time with their families frfr",
-      "type": "info_session"
+      "date": "Thursday, Dec 3",
+      "title": "Competition Ends",
+      "description": "Leaderboard positions will lock after the final round of ranked matches.",
+      "type": "tournament",
+      "emph": true
     },
     {
       "date": "Thursday, Dec 3",
@@ -99,10 +106,10 @@
       "type": "deadline"
     },
     {
-      "date": "Thursday, Dec 3",
-      "title": "Competition Ends",
-      "description": "Leaderboard positions will lock after the final round of ranked matches.",
-      "type": "tournament",
+      "date": "Thursday, Dec 7",
+      "title": "Post-survey ends",
+      "description": "If you chose to do the pre/post surveys for credit, the post-survey will end on December 7th.",
+      "type": "deadline",
       "emph": true
     }
   ]
