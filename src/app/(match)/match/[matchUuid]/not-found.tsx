@@ -17,12 +17,6 @@ export default function MatchNotFoundPage() {
       <p className="text-muted-foreground">
         Match not found: {matchUuid}
       </p>
-
-      <div className='flex gap-2 items-center'>
-        <Button variant="secondary" onClick={() => window.history.back()}>
-          <ArrowLeftIcon /> Go Back
-        </Button>
-      </div>
     </div>
   );
 }
