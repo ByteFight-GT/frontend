@@ -14,16 +14,3 @@ export type CommonMatchPageProps<PGNType = Record<string, unknown>> = {
 	teamAStats?: LeaderboardDto;
 	teamBStats?: LeaderboardDto;
 };
-
-/**
- * Generic validation match file format. 
- * im PRETTY sure this is what it looks like
- */
-export type ValidationJsonType = {
-  type: string,
-  game_match_uuid: string,
-  submission_a_uuid: string,
-  status: string,
-  is_valid: boolean,
-  error: string,
-}
