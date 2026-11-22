@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Button } from '@/components';
+import { Badge, Button, ProfileDropdown } from '@/components';
+import { getCompetitionBySlug } from '@/api/bytefight';
 import {
   ChartNoAxesCombinedIcon,
   HomeIcon,
@@ -14,13 +15,10 @@ import Image from 'next/image';
 import { DEFAULT_COMPETITION_SLUG } from '@/utils/competition';
 
 import styles from './MatchPageNav.module.css';
+import { IconBrandDiscordFilled, IconBrandInstagram } from '@tabler/icons-react';
+import { DISCORD_INVITE_URL, INSTAGRAM_URL } from '@/constants';
+import { getSession } from '@/api/get';
 
-
-type MatchPageNavLink = {
-  href: string;
-  label: string;
-  icon: React.ReactNode;
-};
 
 type MatchPageNavProps = {
   competitionSlug: string;
@@ -30,51 +28,52 @@ type MatchPageNavProps = {
 
 export default async function MatchPageNav({ competitionSlug, teamAUuid, teamBUuid }: MatchPageNavProps) {
   const resolvedCompetitionSlug = competitionSlug || DEFAULT_COMPETITION_SLUG;
+  const competition = await getCompetitionBySlug(resolvedCompetitionSlug);
   const teamALink = `/compete/${resolvedCompetitionSlug}/team/${teamAUuid}`;
   const teamBLink = `/compete/${resolvedCompetitionSlug}/team/${teamBUuid}`;
 
-  const MATCH_SIDE_NAV_LINKS: MatchPageNavLink[] = [
-    { href: '/', label: 'Home', icon: <HomeIcon /> },
-    { href: `/compete/${resolvedCompetitionSlug}`, label: 'Compete', icon: <TrophyIcon /> },
-    { href: `/compete/${resolvedCompetitionSlug}/leaderboard`, label: 'Leaderboard', icon: <ChartNoAxesCombinedIcon /> },
-    { href: `/compete/${resolvedCompetitionSlug}/resources`, label: 'Competition Resources', icon: <FileIcon /> },
-  ];
+  const userSession = await getSession();
 
   return (
-    <nav className={styles.container}>
+    <nav className={`${styles.container} gap-4`}>
+      <Link
+        className="flex items-center gap-x-2 font-bold text-primary transition duration-100 hover:brightness-200"
+        href="/home"
+      >
+        <Image src="/logo.png" alt="ByteFight Logo" width={24} height={24} />
+        ByteFight
+      </Link>
 
-      <div className='w-full flex items-center gap-2'>
-        <Image src="/logo.png" alt="ByteFight Logo" width={32} height={32} className='mr-2' />
-        <h1>
-          <span className='text-primary font-bold'>BYTEFIGHT</span>
-          <span className='text-muted-foreground'> &gt; Viewing Match</span>
-        </h1>      
-      </div>
+      <span className="max-w-full truncate text-sm font-medium">
+        {competition.name}
+      </span>
 
-      <div className='flex items-center'>
-        {MATCH_SIDE_NAV_LINKS.map(({ href, label, icon }) => 
-          <Button key={href} asChild className='relative' variant="ghost" size="icon">
-            <Link href={href} aria-label={label} title={label}>
-              {icon}
-              <span className="sr-only">{label}</span>
-            </Link>
-          </Button>
-        )}
 
-        <Button asChild className='relative' variant="ghost" size="icon">
-          <Link href={teamALink} target="_blank" aria-label="View team A" title="View team A">
-            <Image src="/comps/cs3600_sp2026/team_a.svg" alt="Team A" width={16} height={16} />
-            <span className="sr-only">Team A</span>
-          </Link>
-        </Button>
+      {!competition.active && (
+        <Badge variant="secondary">
+          Inactive
+        </Badge>
+      )}
+      {!competition.allowNewSubmission && (
+        <Badge variant="secondary">
+          Submissions Closed
+        </Badge>
+      )}
+      {competition.internal && (
+        <Badge variant="complementary">
+          Internal Only
+        </Badge>
+      )}
 
-        <Button asChild className='relative' variant="ghost" size="icon">
-          <Link href={teamBLink} target="_blank" aria-label="View team B" title="View team B">
-            <Image src="/comps/cs3600_sp2026/team_b.svg" alt="Team B" width={16} height={16} />
-            <span className="sr-only">Team B</span>
-          </Link>
-        </Button>
+      <div className="hidden items-center gap-4 text-muted-foreground lg:flex ml-auto">
+        <Link href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+          <IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-primary transition" />
+        </Link>
 
+        <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+          <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
+        </Link>
+        <ProfileDropdown session={userSession} className="rounded-none" />
       </div>
     </nav>
   );

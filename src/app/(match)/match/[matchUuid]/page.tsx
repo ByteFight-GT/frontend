@@ -115,7 +115,7 @@ export default async function MatchPage({ params, searchParams }: MatchPageProps
   const teamBStats = leaderboardData.find(team => team.teamUuid === matchMetadata.teamBUuid);
 
   return (
-    <main className="flex flex-col flex-grow lg:h-screen lg:overflow-hidden font-mono">
+    <main className="flex flex-col flex-grow lg:h-screen lg:overflow-hidden">
       <div className="hidden lg:block">
         <MatchPageNav
         competitionSlug={matchMetadata.competitionSlug}
@@ -123,7 +123,7 @@ export default async function MatchPage({ params, searchParams }: MatchPageProps
         teamBUuid={matchMetadata.teamBUuid} />
       </div>
 
-      <div className="flex-grow min-h-0 flex-1">
+      <div className="flex-grow min-h-0 flex-1 font-mono">
         {React.createElement(
           getMatchPage(matchMetadata.competitionSlug) ?? NoRendererPage,
           {
