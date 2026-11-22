@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 const IMAGE_DIRECTORY = path.join(
   process.cwd(),
-  "src/app/compete/[competition]/images",
+  "src/app/(compete)/compete/[competition]/images",
 );
 
 const CONTENT_TYPES: Record<string, string> = {

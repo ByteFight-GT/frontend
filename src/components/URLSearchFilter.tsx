@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { ArrowRightIcon, BanIcon } from "lucide-react";
 import { Button } from "@/components";
 import { Input, InputProps } from "@/components";
-import { useCompetition } from "@/app/compete/[competition]/components/CompetitionProvider";
+import { useCompetition } from "@/app/(compete)/compete/[competition]/components/CompetitionProvider";
 
 type URLSearchFilterProps = {
 	initialValue?: string;
