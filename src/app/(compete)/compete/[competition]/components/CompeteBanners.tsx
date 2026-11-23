@@ -75,10 +75,10 @@ export function CompeteBanners({ notifications, className }: CompeteBannersProps
             <button
               type="button"
               onClick={() => setSelected(n)}
-              className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left hover:underline"
+              className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left hover:brightness-125 transition-all duration-100"
             >
               <span className="font-semibold">{n.title}</span>
-              {n.body && <span className="min-w-0 flex-1 truncate text-muted-foreground">{n.body}</span>}
+              {n.body && <span className="min-w-0 flex-1 truncate text-secondary-foreground">{n.body}</span>}
             </button>
             <button
               type="button"

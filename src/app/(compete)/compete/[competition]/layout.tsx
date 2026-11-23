@@ -10,6 +10,7 @@ import { CompeteSidebar } from "./components/sidebar/CompeteSidebar";
 import { SidebarStateProvider } from "./components/sidebar/SidebarState";
 import { DEFAULT_LADDER_SLUG } from "@/utils/competition";
 import { CompeteMainWrapper } from "./components/CompeteMainWrapper";
+import hardcodedNotifications from "@/content/notifications.json";
 import { ApiError } from "@/app/types/api-error";
 
 const FALLBACK_COMPETITION_NAMES: Record<string, string> = {
@@ -110,9 +111,13 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
           })
       : Promise.resolve([] as NotificationDto[]),
   ]);
+  // Hardcoded in src/content/notifications.json. Ids must be negative so they never collide with backend ids.
+  const frontendNotifications: NotificationDto[] = (hardcodedNotifications as Omit<NotificationDto, "unread">[]).map(
+    (n) => ({ ...n, unread: false }),
+  );
   const now = Date.now();
   const competitionNotifications = [
-    ...new Map([...feedNotifications, ...urgentNotifications].map((n) => [n.id, n])).values(),
+    ...new Map([...feedNotifications, ...urgentNotifications, ...frontendNotifications].map((n) => [n.id, n])).values(),
   ]
     .filter(
       (n) =>
