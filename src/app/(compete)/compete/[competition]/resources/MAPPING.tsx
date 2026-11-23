@@ -1,6 +1,6 @@
 import path from "path";
 import { existsSync } from "fs";
-import { BookIcon, FolderDown, PlaySquareIcon } from "lucide-react";
+import { BookIcon, FileTextIcon, PlaySquareIcon } from "lucide-react";
 
 import type { ResourceCardProps } from "./components/ResourceCard";
 import { GOOGLE_DRIVE_URL, YOUTUBE_URL } from "@/constants";
@@ -14,6 +14,10 @@ export type ResourcesConfig =
 export const DEFAULT_RESOURCES: ResourcesConfig = (competition) => {
   const docPath = `/comps/${competition}/docs/resources/index.html`;
   const docsExist = existsSync(path.join(process.cwd(), "public", docPath));
+  const rulesPath = `/comps/${competition}/docs/rules.md`;
+  const gameStructsPath = `/comps/${competition}/docs/game_structs.md`;
+  const rulesExist = existsSync(path.join(process.cwd(), "public", rulesPath));
+  const gameStructsExist = existsSync(path.join(process.cwd(), "public", gameStructsPath));
 
   const cards: ResourceCardProps[] = [
     {
@@ -29,9 +33,29 @@ export const DEFAULT_RESOURCES: ResourcesConfig = (competition) => {
     cards.push({
       icon: BookIcon,
       title: "Game Documentation",
-      description: "Read the complete guide for the current season, including technical specs and rules.",
+      description: "Read the complete guide for the the game api and the technical specs.",
       linkText: "Open Documentation",
       href: docPath,
+    });
+  }
+
+  if (rulesExist) {
+    cards.push({
+      icon: FileTextIcon,
+      title: "Game rules.md",
+      description: "Game rules markdown file for use with LLMs",
+      linkText: "Open Game Rules",
+      href: rulesPath,
+    });
+  }
+
+  if (gameStructsExist) {
+    cards.push({
+      icon: FileTextIcon,
+      title: "Game Structs.md",
+      description: "Game API markdown file for use with LLMs",
+      linkText: "Open Game API",
+      href: gameStructsPath,
     });
   }
 
