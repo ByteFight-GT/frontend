@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getSession } from "@/api/get";
 import { Badge, ProfileDropdown } from "@/components";
+import { NotificationBell } from "@/components/Notifications";
 import { CompetitionSelector } from "./CompetitionSelector";
 import { SidebarToggleButton } from "./SidebarToggleButton";
 import { IconBrandDiscordFilled, IconBrandInstagram } from "@tabler/icons-react";
@@ -52,6 +53,7 @@ export async function CompeteNavbar(props: CompeteNavbarProps) {
           <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
             <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
           </Link>
+          {userSession.isAuthenticated && <NotificationBell />}
           <ProfileDropdown session={userSession} className="rounded-none" />
         </div>
       </nav>
