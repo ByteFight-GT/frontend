@@ -2,24 +2,29 @@
 
 import * as React from "react"
 import * as LabelPrimitive from "@radix-ui/react-label"
-import { cva, type VariantProps } from "class-variance-authority"
-
+import { cva } from "class-variance-authority"
 import { cn } from "@/utils/shadcn"
+
 
 const labelVariants = cva(
   "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
 )
 
+type InputLabelProps = React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> & {
+  required?: boolean;
+}
 const InputLabel = React.forwardRef<
-  React.ElementRef<typeof LabelPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> &
-    VariantProps<typeof labelVariants>
->(({ className, ...props }, ref) => (
+  React.ComponentRef<typeof LabelPrimitive.Root>,
+  InputLabelProps
+>(({ className, children, ...props }, ref) => (
   <LabelPrimitive.Root
     ref={ref}
     className={cn(labelVariants(), className)}
     {...props}
-  />
+  >
+    {children}
+    {props.required && <span title="Field is required" className="text-destructive pl-1">*</span>}
+  </LabelPrimitive.Root>
 ))
 InputLabel.displayName = LabelPrimitive.Root.displayName
 

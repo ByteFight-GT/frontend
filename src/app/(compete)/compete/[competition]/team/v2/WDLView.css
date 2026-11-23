@@ -1,0 +1,35 @@
+.wdl-line-container {
+	height: 1rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: row;
+	background-color: hsl(var(--secondary)); /* shows in case 0 matches played */
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius2);
+	overflow: hidden;
+}
+.wdl-line-segment {
+	position: relative;
+	overflow: visible;
+	height: 100%;
+}
+.wdl-line-segment.wins {
+	background-color: hsl(var(--win-color));
+}
+.wdl-line-segment.draws {
+	background-color: hsl(var(--draw-color));
+}
+.wdl-line-segment.losses {
+	background-color: hsl(var(--loss-color));
+}
+
+.wdl-label-text.wins {
+	color: hsl(var(--win-color));
+}
+.wdl-label-text.draws {
+	color: hsl(var(--draw-color));
+}
+.wdl-label-text.losses {
+	color: hsl(var(--loss-color));
+}

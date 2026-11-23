@@ -1,0 +1,26 @@
+h2 {
+	font-weight: 700;
+}
+
+.team-info-page {
+	font-weight: 500;
+
+	min-height: 100%;
+	width: 100%;
+	margin: 0 auto;
+	margin-bottom: 4rem;
+}
+
+@media screen and (max-width: 1280px) {
+	.compete-page-cards-layout {
+		grid-template-columns: 100% !important;
+	}
+}
+.compete-page-cards-layout {
+	width: 100%;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: auto;
+	gap: 1rem;
+	overflow: hidden;
+}

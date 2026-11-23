@@ -97,7 +97,7 @@ body {
   background: hsl(var(--themecolor) / 0.6);
   backdrop-filter: blur(2px);
 }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .tournament-menubar {
     flex-direction: column;
   }
@@ -187,7 +187,7 @@ body {
   align-items: center;
   gap: 1rem;
 }
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .mdi-score-row {
     grid-template-columns: 1fr !important;
     grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) !important;

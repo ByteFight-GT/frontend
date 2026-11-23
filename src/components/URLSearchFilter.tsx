@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { ArrowRightIcon, BanIcon } from "lucide-react";
 import { Button } from "@/components";
 import { Input, InputProps } from "@/components";
-import { useCompetition } from "@/app/(default-nav)/compete/[competition]/components/CompetitionProvider";
+import { useCompetition } from "@/app/(compete)/compete/[competition]/components/CompetitionProvider";
 
 type URLSearchFilterProps = {
 	initialValue?: string;
@@ -20,7 +20,7 @@ export function URLSearchFilter({ initialValue, ...rest }: URLSearchFilterProps)
 	const [inputValue, setInputValue] = React.useState<string>(initialValue ?? "");
   const router = useRouter();
   const params = useSearchParams();
-  const competition = useCompetition();
+  const {competition} = useCompetition();
 	
 	function applySearch(q: string) {
     const next = new URLSearchParams(params);

@@ -17,6 +17,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(({
 	onFocus, 
 	label,
 	name,
+	required,
 	dontSelectNumbersOnFocus = false,
 	...rest
 }, ref) => {
@@ -35,15 +36,16 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(({
 			className={cn(COMMON_INPUT_CLASSES, className)}
 			id={name || uniqueName}
 			name={name || uniqueName}
+			required={required}
 			ref={ref}
 			{...rest} />
 		);
 
 		if (label) {
       return (
-        <div>
-          <InputLabel htmlFor={name || uniqueName}>
-            <p className='text-sm text-secondary-foreground mb-1'>{label}</p>
+        <div className="flex flex-col gap-2">
+          <InputLabel required={required} htmlFor={name || uniqueName}>
+            {label}
           </InputLabel>
           {inputEle}
         </div>

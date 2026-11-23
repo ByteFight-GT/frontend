@@ -30,7 +30,7 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
     setVisualizerState(props.gamePGN);
   }, [props.gamePGN, setVisualizerState]);
 
-  const isMobile = useIsMobile(768); // 768 = tailwind sm
+  const isMobile = useIsMobile(768); // 768 = tailwind md
   const [matchResult, setMatchResult] = React.useState<GameResult | null>(null);
 
   const mainBgClass = 

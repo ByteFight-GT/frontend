@@ -1,0 +1,95 @@
+﻿"use client";
+
+import React from "react";
+import "../page.css";
+import { LeaderboardDto } from "@/api/model";
+import { TeamName } from "@/components";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components";
+import { ScrimmageButton } from "../../team/v2/ScrimmageButton";
+import { EloDisplay, GLICKO_UNRATED, RankDisplay } from "@/components";
+import { useCompetition } from "../../components/CompetitionProvider";
+import { UserName } from "@/components/UserName/UserName";
+
+type LeaderboardRowProps = {
+  isMyTeam: boolean;
+  team: LeaderboardDto;
+};
+
+export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
+  const { competition, myTeam } = useCompetition();
+  const competitionSlug = competition.slug;
+
+  return (
+    <>
+      <div className="text-xl flex items-center">
+        <RankDisplay rank={team.rank} />
+      </div>
+
+      <div className="text-xl flex items-center">
+        <EloDisplay value={team.glicko} />
+      </div>
+
+      <div>
+        <TeamName
+          className="truncate"
+          asLink={true}
+          showTeamTypeBadge={true}
+          competitionSlug={competitionSlug}
+          teamType={team.type}
+          teamName={team.teamName}
+          teamUuid={team.teamUuid}
+        />
+        {team.type !== "ta_bot" &&
+          (team.members ? (
+            <p className="text-xs">
+              {team.members.map((m, idx) => (
+                <span key={m.username}>
+                  {idx > 0 && <>,&nbsp;</>}
+                  <UserName username={m.username || ""} isDev={m.dev} />
+                </span>
+              )) || "No members"}
+            </p>
+          ) : (
+            <p className="text-xs italic text-muted-foreground">
+              Members Hidden
+            </p>
+          ))}
+      </div>
+
+      <div className="overflow-x-hidden flex items-center">
+        {team.teamQuote ? (
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger className="max-w-full cursor-default">
+                <p className="text-left ellipsis text-muted-foreground">
+                  {team.teamQuote}
+                </p>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p className="max-w-xl">{team.teamQuote}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        ) : (
+          <p className="text-left italic text-muted-foreground">
+            No team quote set
+          </p>
+        )}
+      </div>
+
+      {myTeam && (
+        <ScrimmageButton
+          noButtonText
+          variant="secondary"
+          myTeam={myTeam}
+          team={{ uuid: team.teamUuid, competition }}
+        />
+      )}
+    </>
+  );
+};

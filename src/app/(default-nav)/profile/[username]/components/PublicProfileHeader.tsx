@@ -26,8 +26,6 @@ export function PublicProfileHeader({ player }: PublicProfileHeaderProps) {
 		day: 'numeric',
 	});
 
-	const fullName = cleanText(player.fullName);
-
 	const school = cleanText(player.school);
 	const major = cleanText(player.major);
 
@@ -49,9 +47,6 @@ export function PublicProfileHeader({ player }: PublicProfileHeaderProps) {
 					/>
 				</h1>
 
-				{fullName && (
-					<p className="text-lg text-secondary-foreground mt-1">{fullName}</p>
-				)}
 				{affiliation && (
 					<p className="text-sm text-muted-foreground mt-1">{affiliation}</p>
 				)}

@@ -32,14 +32,10 @@
 	overflow: visible;
 }
 
-.landing-navbar-shadow {
-	box-shadow: 0 -10px 50px 10px hsl(var(--themecolor)/0.9);
-}
-
 .sponsors-tier-layer {
 	display: grid;
-	gap: 1.5rem;
-	padding: 1.5rem 0;
+	gap: 2rem;
+	padding: 2.5rem 0;
 	background-image: radial-gradient(50% 50% at 50% 50%,
 		hsl(var(--sponsor-tier-layer-color)/0.15),
 		transparent
@@ -54,5 +50,6 @@
 	.sponsors-tier-layer {
 		grid-template-columns: 12rem 1fr;
 		align-items: center;
+		padding: 1.5rem 0;
 	}
 }

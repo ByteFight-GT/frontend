@@ -4,7 +4,7 @@ import { ComponentProps } from "react";
 import { useFormStatus } from "react-dom";
 import { twMerge } from "tailwind-merge";
 
-import { Button } from "@/components";
+import { Button } from "./Button/Button";
 
 
 type SubmitButtonProps = ComponentProps<typeof Button>

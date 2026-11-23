@@ -52,6 +52,7 @@ function CompetitionEntry({ entry, ownerUuid }: { entry: PlayerCompetitionDto; o
 					</Link>
 					<div className="text-lg">
 						<TeamName
+							className="truncate"
 							competitionSlug={entry.competitionSlug}
 							teamName={entry.teamName}
 							teamUuid={entry.teamUuid}

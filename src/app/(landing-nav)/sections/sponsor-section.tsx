@@ -79,7 +79,7 @@ const SponsorLogo = (props: SponsorLogoProps) => {
 export const SponsorSection = () => {
 	return (
 		<section title="Sponsors" className="w-full z-10">
-			<h2 className="font-semibold text-5xl text-center text-foreground mb-8">Meet our Sponsors</h2>
+			<h2 className="font-semibold text-4xl text-center text-foreground mb-8">Meet our Sponsors</h2>
 
 			<div className="mx-auto flex max-w-6xl flex-col">
 				{Object.entries(sponsors)
@@ -93,8 +93,8 @@ export const SponsorSection = () => {
 							<div className="sponsors-tier-layer" style={{ '--sponsor-tier-layer-color': `var(${tierConfig.color})` } as React.CSSProperties}>
 								<div className="flex flex-col items-center justify-center gap-2">
 									<Image
-										width={tierConfig.scale * 40}
-										height={tierConfig.scale * 40}
+										width={tierConfig.scale * 32}
+										height={tierConfig.scale * 32}
 										alt={`${tierConfig.name} sponsor tier`}
 										src={tierConfig.iconPath}
 									/>
@@ -102,7 +102,7 @@ export const SponsorSection = () => {
 										className={`font-mono uppercase font-medium text-lg`}
 										style={{ color: `hsl(var(${tierConfig.color}))` }}
 									>
-										{tierConfig.name} Tier
+										{tierConfig.name}
 									</span>
 								</div>
 

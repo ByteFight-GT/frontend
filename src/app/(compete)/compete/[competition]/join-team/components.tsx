@@ -1,0 +1,153 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { 
+  Button, 
+  Checkbox, 
+  Input, 
+  InputLabel, 
+  Card, 
+  CardContent, 
+  CardHeader
+} from "@/components";
+import { toast } from "sonner";
+import { createCompetitionTeam, joinCompetitionTeam } from "@/api/bytefight";
+import { TeamSettingsDto, JoinTeamDto } from "@/api/model";
+import { ApiError } from "@/app/types/api-error";
+import { useCompetition } from "../components/CompetitionProvider";
+import { CompetePageCard } from "../components/CompetePageCard";
+
+export function CreateTeamCard() {
+  const { competition } = useCompetition();
+  const competitionSlug = competition.slug;
+  const [teamName, setTeamName] = useState("");
+  const [showMembers, setShowMembers] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+
+  useEffect(() => {
+      const spritesheet = new Image();
+      const boardImage = new Image();
+  
+    
+    }, []);
+
+  const handleCreateTeam = async () => {
+    setIsLoading(true);
+
+    const dto: TeamSettingsDto = {
+      name: teamName,
+      displayMembers: showMembers,
+    };
+
+    await toast.promise(
+      async () => {
+        await createCompetitionTeam(competitionSlug, dto);
+        router.push(`/compete/${competitionSlug}/team`);
+      },
+      {
+        loading: "Creating team...",
+        success: "Team created!",
+        error: (err) => {
+          if (err instanceof ApiError) {
+            return err.problem?.detail;
+          }
+          return "Network Error";
+        },
+      },
+    );
+    setIsLoading(false);
+  };
+
+  return (
+    <CompetePageCard header="Create a New Team">
+      <Input
+        label="Team Name"
+        placeholder="Enter Team Name"
+        value={teamName}
+        onChange={(e) => setTeamName(e.target.value)}
+        disabled={isLoading}
+      />
+
+      <div className="flex items-center gap-2 mt-2">
+        <Checkbox
+          id="show-members"
+          checked={showMembers}
+          onCheckedChange={(checked) => setShowMembers(checked === true)}
+        />
+        <InputLabel
+          htmlFor="show-members"
+          className="text-sm text-muted-foreground"
+        >
+          Display team members publicly (you can always change this later)
+        </InputLabel>
+      </div>
+
+      <br />
+      <Button
+        onClick={handleCreateTeam}
+        disabled={isLoading || !teamName.trim()}
+      >
+        {isLoading ? "Creating..." : "Create Team"}
+      </Button>
+    </CompetePageCard>
+  );
+}
+
+export function JoinTeamCard() {
+  const { competition } = useCompetition();
+  const competitionSlug = competition.slug;
+  const [teamCode, setTeamCode] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  const handleJoinTeam = async () => {
+    if (!teamCode.trim()) return;
+
+    const dto: JoinTeamDto = { joinCode: teamCode };
+    setIsLoading(true);
+    await toast.promise(
+      async () => {
+        await joinCompetitionTeam(competitionSlug, dto);
+        router.push(`/compete/${competitionSlug}/team`);
+      },
+      {
+        loading: "Joining team...",
+        success: "Team joined successfully!",
+        error: (err) => {
+          if (err instanceof ApiError) {
+            return err.problem?.detail;
+          }
+
+          return "Network Error";
+        },
+      },
+    );
+    setIsLoading(false);
+  };
+
+  return (
+    <CompetePageCard header="Join Team">
+      <Input
+        label="Team Code"
+        placeholder="Enter Team Code"
+        value={teamCode}
+        onChange={(e) => setTeamCode(e.target.value)}
+        disabled={isLoading}
+      />
+
+      <p className="mt-2 text-sm text-muted-foreground">
+        Ask a team member for the code found at the top of their team page.
+      </p>
+
+      <br />
+      <Button
+        onClick={handleJoinTeam}
+        disabled={isLoading || teamCode.trim().length !== 8}
+      >
+        {isLoading ? "Joining..." : "Join Team"}
+      </Button>
+    </CompetePageCard>
+  );
+}

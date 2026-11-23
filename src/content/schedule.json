@@ -77,5 +77,40 @@
       "description": "Competition starts! Good Luck!!",
       "type": "ceremony"
     }
+  ],
+  "cs6601_fa2026": [
+    {
+      "date": "Thursday, Nov 19",
+      "title": "Pre-survey opens",
+      "description": "If you chose to do the pre/post surveys for credit, the pre-survey will open on November 19.",
+      "type": "deadline"
+    },
+    {
+      "date": "Monday, Nov 23",
+      "title": "Competition starts",
+      "description": "Competition officially starts. The desktop app will be released, submissions open, and ranked matches begin!",
+      "type": "ceremony",
+      "emph": true
+    },
+    {
+      "date": "Thursday, Dec 3",
+      "title": "Competition Ends",
+      "description": "Leaderboard positions will lock after the final round of ranked matches.",
+      "type": "tournament",
+      "emph": true
+    },
+    {
+      "date": "Thursday, Dec 3",
+      "title": "Post-survey opens",
+      "description": "If you chose to do the pre/post surveys for credit, the post-survey will open on December 3rd.",
+      "type": "deadline"
+    },
+    {
+      "date": "Thursday, Dec 7",
+      "title": "Post-survey ends",
+      "description": "If you chose to do the pre/post surveys for credit, the post-survey will end on December 7th.",
+      "type": "deadline",
+      "emph": true
+    }
   ]
 }

@@ -112,7 +112,7 @@
   flex-direction: column;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .MatchPageContent {
     padding: min(5rem, 5vh) min(10rem, 5vw);
     gap: 2rem;
@@ -131,8 +131,8 @@
   }
 }
 
-/* --- tailwind "sm" breakpoint (max-width: 768px) --- */
-@media (max-width: 768px) {
+/* --- tailwind "md" breakpoint (max-width: 767px) --- */
+@media (max-width: 767px) {
   .MatchPageContent {
     padding: 2rem 0;
     gap: 1rem;

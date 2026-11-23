@@ -24,6 +24,7 @@ export const TeamNameHolder = (props: TeamNameHolderWithScoreProps) => {
       {props.type === "matched"?
         <div className='flex w-full items-center gap-2'>
           <TeamName
+          className="truncate"
           competitionSlug={DEFAULT_COMPETITION_SLUG /*tournament.competitionSlug*/}
           teamUuid={props.teamUuid}
           teamName={props.teamName}

@@ -169,7 +169,7 @@ export function ResumeCard() {
             }}
           >
             <DialogTrigger asChild>
-              <Button type="button" disabled={isUploading}>
+              <Button type="button" variant="secondary" disabled={isUploading}>
                 <UploadIcon />
                 {resumeDto ? "Replace Resume" : "Upload your Resume"}
               </Button>
@@ -248,7 +248,7 @@ export function ResumeCard() {
           {resumeDto && (
             <Button
               type="button"
-              variant="outline"
+              variant="destructive"
               onClick={handleDelete}
               disabled={isDeleting || isUploading}
             >

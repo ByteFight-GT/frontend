@@ -46,7 +46,7 @@ export const GameInfo = () => {
 			<div className='flex flex-col items-center gap-2'>
 				<div className={styles['game-info-row']}>
 					<div>{currGameFrame?.aPoints ?? '-'}</div>
-					<Image unoptimized src="/comps/bf2026/cs3600_sp2026/territory.png" alt="territory" width={64} height={64} />
+					<Image unoptimized src="/comps/cs3600_sp2026/territory.png" alt="territory" width={64} height={64} />
 					<div>{currGameFrame?.bPoints ?? '-'}</div>
 				</div>
 
@@ -73,7 +73,7 @@ export const GameInfo = () => {
 						} />
 					</div>
 
-					<Image unoptimized src="/comps/bf2026/cs3600_sp2026/time.png" alt="time" width={64} height={64} />
+					<Image unoptimized src="/comps/cs3600_sp2026/time.png" alt="time" width={64} height={64} />
 
 					<div>
 						{currGameFrame?.bTimeLeft?.toFixed(2) ?? '-'}

@@ -73,9 +73,13 @@ export default function SignUpFrame({ messages: message }: SignUpFrameProps) {
     // success: auto log them in for convenience
     const loginResult = await login(formData); // ignores everything but email/pswd
     if (!loginResult.success) {
-      // could fail if email verification is needed, no need to show anything
-      console.warn("Signup suceeded, but auto-login failed: ", loginResult.error_code, loginResult.error_message);
-      router.push("/login");
+      if (loginResult.error_code === "email_not_confirmed") {
+        toast.success("Account creation succeeded! Please verify your email.");
+        router.push(`/verify-email?email=${encodeURIComponent(email)}`);
+      } else {
+        console.warn("Signup succeeded, but auto-login failed: ", loginResult.error_code, loginResult.error_message);
+        router.push("/login");
+      }
       return;
     }
 

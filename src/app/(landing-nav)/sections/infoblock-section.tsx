@@ -31,7 +31,7 @@ export const InfoBlockSection = () => {
         <InfoBlock
           title="Can I Play?"
           subheading="Getting Started"
-          desc="ByteFight main competitions are open to everyone! Final tournament eligibility is currently restricted to teams with at least one GT student, however we are working toward lifting this restriction."
+          desc="ByteFight main competitions are open to everyone! All participants are eligible to win midseason/sprint prizes, and finals are open to undergraduate students only. Beginners are absolutely welcome too! We provide tutorials, sample bots, and a supportive community to help you get started. It's fun, trust"
         />
       </div>
 

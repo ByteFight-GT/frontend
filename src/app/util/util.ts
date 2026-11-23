@@ -25,6 +25,16 @@ export function formatDateTime(dateTimeString: string) {
   return date.toLocaleString(undefined, options);
 }
 
+export function formatDate(dateTimeString: string) {
+  const options: Intl.DateTimeFormatOptions = {
+    month: "short",
+    year: "numeric",
+    day: "numeric"
+  };
+  const date = new Date(dateTimeString);
+  return date.toLocaleString(undefined, options);
+}
+
 export function formatPlural(count: number, singular: string, plural: string) {
   const noun = count === 1 ? singular : plural;
   return `${count} ${noun}`;

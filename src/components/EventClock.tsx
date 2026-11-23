@@ -5,7 +5,8 @@ import useSWR from 'swr';
 import moment from 'moment-timezone';
 // import { getMatchMakingStatus } from '@/api/bytefight';
 // import { MatchMakingStatusDto } from '@/api/model';
-import { LoadingBlock, ErrorBlock } from '@/components';
+import { LoadingBlock } from './LoadingBlock';
+import { ErrorBlock } from './ErrorBlock';
 
 interface CountdownTimeLeft {
   days: number;

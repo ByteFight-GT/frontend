@@ -1,38 +1,43 @@
 "use client"
 
+import Link from 'next/link'
+import { IconUserFilled } from "@tabler/icons-react";
+import { toast } from 'sonner'
+import { SessionInfo } from '@/api/get';
+import { signout } from '@/app/(default-nav)/(auth-pages)/actions';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components';
-import Link from 'next/link'
-import { signout } from '@/app/(default-nav)/(auth-pages)/actions';
-// import { useEffect } from 'react'
-// import { useTeamStore } from '@/app/(default-nav)/team/teamStore'
-import { IconUserFilled } from "@tabler/icons-react";
-import { toast } from 'sonner'
-import { SessionInfo } from '@/api/get';
+} from './DropdownMenu';
+import { Button } from './Button/Button';
+import { cn } from '@/utils/shadcn';
 
-export function ProfileDropdown({ session }: { session: SessionInfo }) {
-  // const { hasTeam } = useTeamStore();
-  // const fetchTeam = useTeamStore((state) => state.fetchTeam);
 
-  // useEffect(() => {
-  //   if (session.isAuthenticated) {
-  //     fetchTeam();
-  //   }
-  // }, [fetchTeam, session.isAuthenticated]);
+const DEFAULT_CLASSES = "rounded-md h-10 w-10";
 
+type ProfileDropdownProps = {
+  session: SessionInfo;
+} & React.ComponentPropsWithoutRef<"button">;
+export function ProfileDropdown({
+  session,
+  className,
+  ...props
+}: ProfileDropdownProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="text-foreground cursor-pointer bg-zinc-800 hover:bg-zinc-700 transition rounded-md w-10 h-10 p-2 flex items-center justify-center">
-          <IconUserFilled className="w-5 h-5" />
-          <span className="sr-only">User menu</span>
-        </button>
+        <Button
+        aria-label="User menu"
+        variant="secondary"
+        size="icon"
+        className={cn(DEFAULT_CLASSES, className)}
+        {...props}>
+          <IconUserFilled />
+        </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className='w-fit'>
         {!session.isAuthenticated ? (
           <>
             <Link href="/login">
