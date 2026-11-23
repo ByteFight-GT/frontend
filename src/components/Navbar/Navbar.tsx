@@ -6,7 +6,6 @@ import Image from "next/image";
 import {
   IconBrandDiscordFilled,
   IconBrandInstagram,
-  IconUserFilled,
 } from "@tabler/icons-react";
 import { NotificationBell, UrgentBanner } from "../Notifications";
 import { getSession } from "@/api/get";
@@ -86,9 +85,8 @@ export default async function Navbar({ className, hideUrgentBanner = false, ...p
             {userSession.isAuthenticated && (
               <NotificationBell triggerClassName="bg-transparent hover:bg-transparent hover:text-primary" />
             )}
-            <MobileMenu session={userSession} />
+            <MobileNavMenu session={userSession} />
           </div>
-          <MobileNavMenu session={userSession} />
         </nav>
       </header>
     </div>
