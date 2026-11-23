@@ -9,7 +9,6 @@ import styles from './sidepanel.module.css';
 
 const OPTIONS = [
   { value: "none", label: "Hide" },
-  { value: "revealed", label: "Revealed" },
   { value: "all", label: "All" },
 ] as const;
 
