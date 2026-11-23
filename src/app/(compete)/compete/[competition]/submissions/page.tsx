@@ -10,7 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components";
 import "./page.css";
 
 import { redirect } from "next/navigation";
-import { getMyCompetitionTeam, getTeamSubmissionStatus } from "@/api/bytefight";
+import { getAllSubmissionsByTeam, getMyCompetitionTeam, getTeamSubmissionStatus } from "@/api/bytefight";
 import { URLSearchFilter } from "@/components/URLSearchFilter";
 import { cookies } from "next/headers";
 import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
@@ -62,7 +62,18 @@ export default async function SubmissionPage({
     redirect(`/compete/${competition}/join-team`);
   }
 
-  const submissionStatus = await getTeamSubmissionStatus(team.uuid);
+  // don't crash the page if these fail; the client components fall back to
+  // fetching themselves and show their own error state if that fails too
+  const [submissionStatus, submissions] = await Promise.all([
+    getTeamSubmissionStatus(team.uuid).catch((error) => {
+      console.error("[submissions-page] failed to fetch submission status", error);
+      return undefined;
+    }),
+    getAllSubmissionsByTeam(team.uuid).catch((error) => {
+      console.error("[submissions-page] failed to fetch submissions", error);
+      return undefined;
+    }),
+  ]);
 
   return (
     <div>
@@ -107,7 +118,11 @@ export default async function SubmissionPage({
         />
       </div>
       <br />
-      <SubmissionHistory team={team} searchSubmissionName={q ?? ""} />
+      <SubmissionHistory
+        team={team}
+        initialSubmissions={submissions}
+        searchSubmissionName={q ?? ""}
+      />
     </div>
   );
 }

@@ -6,7 +6,8 @@ import { getTeamSubmissionStatus } from "@/api/bytefight";
 
 type SubmissionStorageUsageProps = {
   teamUuid: string;
-  initialStatus: {
+  // undefined if the server fetch failed
+  initialStatus?: {
     usedStorageSize: number;
     totalStorageSize: number;
   };
@@ -29,7 +30,10 @@ export function SubmissionStorageUsage({
   const { data: submissionStatus } = useSWR(
     ["submission-status", teamUuid],
     ([, uuid]) => getTeamSubmissionStatus(uuid),
-    { fallbackData: initialStatus },
+    {
+      fallbackData: initialStatus,
+      revalidateOnMount: initialStatus ? false : undefined,
+    },
   );
 
   if (!submissionStatus) {

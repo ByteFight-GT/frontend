@@ -29,21 +29,24 @@ import {
 import {
   SelfTeamDto,
   SetSubmissionDto,
+  SubmissionDto,
   SubmissionDtoValidity,
 } from "@/api/model";
 import { ApiError } from "@/app/types/api-error";
 // import { DeleteDialog } from "./DeleteDialog";
 import { WithTooltip } from "@/components";
-import { LoadingBlock } from "@/components";
+import { LoadingBlock, ErrorBlock } from "@/components";
 import { useCompetition } from "../../components/CompetitionProvider";
 import { DeleteDialog } from "./DeleteDialog";
 
 type SubmissionHistoryProps = {
   team: SelfTeamDto;
+  initialSubmissions?: SubmissionDto[]; // undefined if the server fetch failed
   searchSubmissionName?: string;
 };
 export function SubmissionHistory({
   team,
+  initialSubmissions,
   searchSubmissionName,
 }: SubmissionHistoryProps) {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
@@ -58,6 +61,12 @@ export function SubmissionHistory({
   const { data: submissions, error: submissionError } = useSWR(
     ["submissions", team.uuid],
     ([, teamUuid]) => getAllSubmissionsByTeam(teamUuid),
+    // server-fetched list; mutate(["submissions", teamUuid]) still refreshes it
+    {
+      fallbackData: initialSubmissions,
+      // only skip the mount fetch if the server actually gave us data
+      revalidateOnMount: initialSubmissions ? false : undefined,
+    },
   );
 
   //const { data: submissions, error: submissionsError } = useSWR('/api/v1/submission/team', getTeamSubmissions);
@@ -86,8 +95,7 @@ export function SubmissionHistory({
     );
   }, [searchSubmissionName, submissions]);
 
-  //if (submissionsError) return <div>Error loading submissions</div>;
-  if (!submissions) return <LoadingBlock />;
+  if (!submissions && !submissionError) return <LoadingBlock />;
 
   function handleCheckboxClick(uuid: string) {
     if (uuid === current) {
@@ -173,7 +181,13 @@ export function SubmissionHistory({
         </TableHeader>
 
         <TableBody>
-          {renderedData && renderedData.length > 0 ? (
+          {submissionError && !submissions ? (
+            <TableRow>
+              <TableCell colSpan={5}>
+                <ErrorBlock>Failed to load submissions.</ErrorBlock>
+              </TableCell>
+            </TableRow>
+          ) : renderedData && renderedData.length > 0 ? (
             renderedData.map((submission) => (
               <TableRow
                 key={submission.uuid}
