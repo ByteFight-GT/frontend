@@ -5,6 +5,7 @@ import { TriangleAlertIcon, InfoIcon, XIcon } from "lucide-react";
 import type { NotificationDto } from "@/api/model";
 import { NotificationDtoPriority } from "@/api/model";
 import { cn } from "@/utils/shadcn";
+import { NotificationDialog } from "@/components/Notifications/NotificationDialog";
 
 const DISMISSED_STORAGE_KEY = "bytefight:notifications:dismissedCompeteBanners";
 
@@ -37,6 +38,7 @@ type CompeteBannersProps = {
 export function CompeteBanners({ notifications, className }: CompeteBannersProps) {
   // null until read from storage, so dismissed banners don't flash in before then.
   const [dismissed, setDismissed] = useState<number[] | null>(null);
+  const [selected, setSelected] = useState<NotificationDto | null>(null);
 
   useEffect(() => {
     setDismissed(readDismissed());
@@ -54,6 +56,7 @@ export function CompeteBanners({ notifications, className }: CompeteBannersProps
   }
 
   return (
+    <>
     <div className={cn("flex w-full flex-col", className)} role="region" aria-label="Competition announcements">
       {visible.map((n) => {
         const urgent = n.priority === NotificationDtoPriority.URGENT;
@@ -69,12 +72,18 @@ export function CompeteBanners({ notifications, className }: CompeteBannersProps
             )}
           >
             <Icon aria-hidden className="h-4 w-4 shrink-0" />
-            <span className="font-semibold">{n.title}</span>
-            {n.body && <span className="min-w-0 flex-1 truncate text-muted-foreground">{n.body}</span>}
+            <button
+              type="button"
+              onClick={() => setSelected(n)}
+              className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left hover:underline"
+            >
+              <span className="font-semibold">{n.title}</span>
+              {n.body && <span className="min-w-0 flex-1 truncate text-muted-foreground">{n.body}</span>}
+            </button>
             <button
               type="button"
               onClick={() => dismiss(n.id)}
-              className="ml-auto shrink-0 cursor-pointer rounded p-1 opacity-70 transition hover:opacity-100"
+              className="shrink-0 cursor-pointer rounded p-1 opacity-70 transition hover:opacity-100"
               aria-label={`Dismiss "${n.title}"`}
             >
               <XIcon className="h-4 w-4" />
@@ -83,5 +92,7 @@ export function CompeteBanners({ notifications, className }: CompeteBannersProps
         );
       })}
     </div>
+    <NotificationDialog notification={selected} onClose={() => setSelected(null)} />
+    </>
   );
 }
