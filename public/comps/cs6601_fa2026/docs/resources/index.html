@@ -107,7 +107,7 @@
     <li><code>"none"</code>: the stone did not survive, either because it landed on a mine or because another placement's blast removed it. This reading is never noisy.</li>
   </ul>
   <p>Low, medium, and high readings are correct <strong>95% of the time</strong> with the default rules; otherwise they report a different level.</p>
-  <p><code>last_signals</code> has one reading per stone and always at least two entries. Unused entries have <code>loc=None</code> and <code>signal=None</code>. Both are blank on your first turn; the second is blank on black's second turn, after its one-stone opening. Skip entries whose <code>loc</code> is <code>None</code>.</p>
+  <p><code>last_signals</code> has one reading per chosen move and always two entries. A stone placed only by a successful defuse does not add a reading. Unused entries have <code>loc=None</code> and <code>signal=None</code>. Both are blank on your first turn; the second is blank on black's second turn, after its one-stone opening. Skip entries whose <code>loc</code> is <code>None</code>.</p>
 
   <h2 id="StoneCounts"><code><span class="keyword">class</span> <span class="name">StoneCounts</span></code></h2>
   <p>Number of stones each player currently has on the board: <code>stone_counts.black</code> and <code>stone_counts.white</code>.</p>
@@ -123,8 +123,8 @@
       <tr><td><code>turn_number</code></td><td>Turn about to be played, counting both players' turns from 1. Black plays odd turns; white plays even turns.</td></tr>
       <tr><td><code>turns_remaining</code></td><td>Your turns left, including this one. Each player gets 50 by default.</td></tr>
       <tr><td><code>opponent_turns_remaining</code></td><td>Your opponent's turns left.</td></tr>
-      <tr><td><code>moves_required</code></td><td>Exactly how many stones to place: 1 on black's first turn, 3 on the turn after a successful defuse, and 2 otherwise.</td></tr>
-      <tr><td><code>opponent_moves_required</code></td><td>Stones your opponent must place next turn, including a successful-defuse bonus.</td></tr>
+      <tr><td><code>moves_required</code></td><td>Exactly how many moves to submit: 1 on black's first turn and 2 otherwise.</td></tr>
+      <tr><td><code>opponent_moves_required</code></td><td>Moves your opponent must submit next turn: 1 on black's first turn and 2 otherwise.</td></tr>
       <tr><td><code>defuses_remaining</code></td><td>Your attempts left. Start with 1 and gain 1 after every 3 of your own turns. Unused attempts carry over without a limit.</td></tr>
       <tr><td><code>opponent_defuses_remaining</code></td><td>Your opponent's defuse attempts left.</td></tr>
       <tr><td><code>time_left</code></td><td>Seconds left on your game clock. It runs during your turns; reaching 0 loses the game.</td></tr>
@@ -167,13 +167,15 @@
   <table>
     <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
     <tbody>
-      <tr><td><code>defuse</code></td><td><code>(row, col)</code> of an empty cell to try defusing, or <code>None</code> to skip (the default). Requires at least one attempt left. Uses one attempt whether or not a mine is found; stones are placed either way.</td></tr>
-      <tr><td><code>moves</code></td><td>Exactly <code>obs.moves_required</code> different, empty cells as <code>(row, col)</code>. One may be the defuse target, which is safe afterwards regardless of the defuse result.</td></tr>
+      <tr><td><code>defuse</code></td><td><code>(row, col)</code> of an empty cell to try defusing, or <code>None</code> to skip (the default). Requires at least one attempt left. Uses one attempt whether or not a mine is found; moves are placed either way. Success places your stone at the defuse target immediately</td></tr>
+      <tr><td><code>moves</code></td><td>Exactly <code>obs.moves_required</code> different, empty cells as <code>(row, col)</code>. One may be the defuse target: failure still places that move, and success places only one stone at that cell.</td></tr>
     </tbody>
   </table>
+  <p>All stones, including a successful defuse's stone, are placed before resolving any mines triggered by the moves, so another move's blast can remove them.</p>
   <p>For a two-stone turn, assuming both cells are empty and a defuse attempt is left:</p>
   <pre><code class="language-python">return Action(defuse=(3, 4), moves=[(3, 4), (5, 5)])</code></pre>
-  <p>The models automatically limit actions and signal lists to at most three entries with the default rules. The engine also checks that your action contains exactly the required number of legal placements. A malformed or illegal action forfeits the game.</p>
+  <p>The models automatically limit actions and signal lists to at most two entries. The engine also checks that your action contains exactly the required number of legal placements. A malformed or illegal action forfeits the game.</p>
 </main>
 </body>
 </html>
+ 

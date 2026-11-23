@@ -51,7 +51,8 @@ the mines as they were at the start of that turn, before any defuse or placement
 Low, medium, and high readings are correct **95% of the time** with the default
 rules; otherwise they report a different level.
 
-`last_signals` has one reading per stone and always at least two entries.
+`last_signals` has one reading per chosen move and always two entries.
+A stone placed only by a successful defuse does not add a reading.
 Unused entries have `loc=None` and `signal=None`. Both are blank on your first
 turn; the second is blank on black's second turn, after its one-stone opening.
 Skip entries whose `loc` is `None`.
@@ -73,8 +74,8 @@ Everything your bot can see at the start of its turn, passed to `play(obs)`.
 | `turn_number` | Turn about to be played, counting both players' turns from 1. Black plays odd turns; white plays even turns. |
 | `turns_remaining` | Your turns left, including this one. Each player gets 50 by default. |
 | `opponent_turns_remaining` | Your opponent's turns left. |
-| `moves_required` | Exactly how many stones to place: 1 on black's first turn, 3 on the turn after a successful defuse, and 2 otherwise. |
-| `opponent_moves_required` | Stones your opponent must place next turn, including a successful-defuse bonus. |
+| `moves_required` | Exactly how many moves to submit: 1 on black's first turn and 2 otherwise. |
+| `opponent_moves_required` | Moves your opponent must submit next turn: 1 on black's first turn and 2 otherwise. |
 | `defuses_remaining` | Your attempts left. Start with 1 and gain 1 after every 3 of your own turns. Unused attempts carry over without a limit. |
 | `opponent_defuses_remaining` | Your opponent's defuse attempts left. |
 | `time_left` | Seconds left on your game clock. It runs during your turns; reaching 0 loses the game. |
@@ -112,15 +113,14 @@ optional defuse first, then places your stones.
 
 | Field | Meaning |
 | --- | --- |
-| `defuse` | `(row, col)` of an empty cell to try defusing, or `None` to skip (the default). Requires at least one attempt left. Uses one attempt whether or not a mine is found; stones are placed either way. |
-| `moves` | Exactly `obs.moves_required` different, empty cells as `(row, col)`. One may be the defuse target, which is safe afterwards regardless of the defuse result. |
-
+| `defuse` | `(row, col)` of an empty cell to try defusing, or `None` to skip (the default). Requires at least one attempt left. Uses one attempt whether or not a mine is found; moves are placed either way. Success places your stone at the defuse target immediately. |
+| `moves` | Exactly `obs.moves_required` different, empty cells as `(row, col)`. One may be the defuse target: failure still places that move, and success places only one stone at that cell. |
 For a two-stone turn, assuming both cells are empty and a defuse attempt is left:
 
 ```python
 return Action(defuse=(3, 4), moves=[(3, 4), (5, 5)])
 ```
 
-The models automatically limit actions and signal lists to at most three entries. The engine also checks that your action contains exactly
+The models automatically limit actions and signal lists to at most two entries. The engine also checks that your action contains exactly
 the required number of legal placements. A malformed or illegal action forfeits
 the game.

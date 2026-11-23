@@ -1,6 +1,6 @@
 import path from "path";
 import { existsSync, readFileSync } from "fs";
-import { BookIcon, FileTextIcon, PlaySquareIcon } from "lucide-react";
+import { BookIcon, FileTextIcon, FolderDown, PlaySquareIcon } from "lucide-react";
 
 import type { ResourceCardProps } from "./components/ResourceCard";
 import type { AppDownloads } from "./components/AppDownloadCard";
@@ -17,18 +17,32 @@ export const DEFAULT_RESOURCES: ResourcesConfig = (competition) => {
   const docsExist = existsSync(path.join(process.cwd(), "public", docPath));
   const rulesPath = `/comps/${competition}/docs/rules.md`;
   const gameStructsPath = `/comps/${competition}/docs/game_structs.md`;
+  const sampleAgentsPath = `/comps/${competition}/docs/sample_agents.zip`;
+  const playerFilesPath = `/comps/${competition}/docs/player_files.zip`;
   const rulesExist = existsSync(path.join(process.cwd(), "public", rulesPath));
   const gameStructsExist = existsSync(path.join(process.cwd(), "public", gameStructsPath));
+  const sampleAgentsExist = existsSync(path.join(process.cwd(), "public", sampleAgentsPath));
+  const playerFilesExist = existsSync(path.join(process.cwd(), "public", playerFilesPath));
 
-  const cards: ResourceCardProps[] = [
-    {
-      icon: PlaySquareIcon,
-      title: "YouTube Channel",
-      description: "Watch algorithm tutorials and livestreams from past tournaments",
-      linkText: "Open YouTube",
-      href: YOUTUBE_URL,
-    },
-  ];
+  const cards: ResourceCardProps[] = [];
+
+  if (playerFilesExist) {
+    cards.push({
+      icon: FolderDown,
+      title: "Player Files",
+      description: "This is the local Terminal Client. This also downloads the rules, game api, ans sample agents with it.",
+      linkText: "Download Player Files",
+      href: playerFilesPath,
+    });
+  }
+
+  cards.push({
+    icon: PlaySquareIcon,
+    title: "YouTube Channel",
+    description: "Watch algorithm tutorials and livestreams from past tournaments",
+    linkText: "Open YouTube",
+    href: YOUTUBE_URL,
+  });
 
   if (docsExist) {
     cards.push({
@@ -57,6 +71,16 @@ export const DEFAULT_RESOURCES: ResourcesConfig = (competition) => {
       description: "Game API markdown file for use with LLMs",
       linkText: "Open Game API",
       href: gameStructsPath,
+    });
+  }
+
+  if (sampleAgentsExist) {
+    cards.push({
+      icon: FolderDown,
+      title: "Sample Agents",
+      description: "Sample agents to understand agent development. Use this to start out development",
+      linkText: "Download Sample Agents",
+      href: sampleAgentsPath,
     });
   }
 

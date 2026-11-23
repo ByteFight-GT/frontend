@@ -6,24 +6,36 @@
 
 The game is a variant of [Gomoku](https://en.wikipedia.org/wiki/Gomoku): _Connect-6 Mines_.
 
-Two players, Black and White, play on a **16x16 grid**, and the objective of each is to **connect 6 or more of their stones in a row** (horizontally, vertically, or diagonally). **Black moves first.** Players must place **exactly 2 stones per turn**, except that Black places exactly 1 stone on the first turn and a successful defuse grants a third stone on the player's next turn.
+Two players, Black and White, play on a **16x16 grid**, and the objective of each is to **connect 6 or more of their stones in a row** (horizontally, vertically, or diagonally). **Black moves first.** Players must place **exactly 2 stones per turn**, except that Black places exactly 1 stone on the first turn.
 
-The board also contains 20 randomly placed **explosive mines**, determined before every game, and whose locations are not provided. If you place a stone on a mine, all stones of **your color only, including the new stone,** in the 5x5 area surrounding that mine are removed. The mine also disappears permanently. When processing a turn, **both stones are placed first, mines are triggered after, and wins are calculated last**. For instance, if your moves are next to each other and look like they form 6-in-a-row, but one triggers a mine, the explosion affects both stones (and any others in the area) regardless of the order in which you returned the moves in the turn, and you don’t win the game either.
+The board also contains 10 randomly placed **explosive mines**, determined before every game, and whose locations are not provided. If you place a stone on a mine, all stones of **your color only, including the new stone,** in the **3x3 area centered on that mine** are removed. The mine also disappears permanently. When processing a turn, **the optional defuse is resolved first, all stone placements are processed before mines are triggered, and wins are calculated last**. For instance, if your moves are next to each other and look like they form 6-in-a-row, but one triggers a mine, the explosion affects both stones (and any others in the area) regardless of the order in which you returned the moves in the turn, and you don’t win the game either.
 
 On each turn, you receive **one detector signal per stone placed on your previous turn**, associated with its location and returned move order. Stones that did not survive that turn receive a special **none** signal. Other signals are **low, medium, or high**, based on nearby mines, but may be incorrect according to the fixed noise matrix below. The none signal is never noisy. Readings are private; neither player sees the opponent's readings.
 
-On each turn, you may **optionally** attempt to defuse a mine, by selecting a single empty square on the board. You return both a defuse attempt and moves together, so the **result of your defuse is not known while you are deciding** **on moves**. The following consequences of the defuse will occur **before your moves are processed:**
+On each turn, if you have a defuse attempt available, you may **optionally** attempt to defuse a mine, by selecting a single empty square on the board. **Each player starts with 1 defuse attempt and gains 1 after every 3 of their own turns.** Unused attempts carry over without a limit. Each defuse uses 1 attempt whether or not a mine is found. You return both a defuse attempt and moves together, so the **result of your defuse is not known while you are deciding** **on moves**. The following consequences of the defuse will occur **before your moves are processed:**
 
-- If you guessed correctly, the defused mine is removed permanently, and you will get an extra move on the next turn. So 3 moves on the next turn.
-- If you guessed wrong, then you may no longer place stones on this turn, and the moves you returned will be ignored, even if they are illegal or on mines.
+- If you guessed correctly, the defused mine is removed permanently, and **a stone of your color is placed at the defuse target immediately**.
+- If you guessed wrong, there is **no punishment**: your submitted stone placements are still processed normally on this turn, including move validation, mine triggers, and detector readings.
+- A submitted placement may target the same cell as the defuse attempt. If the defuse fails, that placement proceeds normally. If the defuse succeeds, the overlapping placement is legal and the cell contains **just one stone**, not two.
 
 Winning: If a winner is not decided earlier, the game ends immediately after the 50th turn by the second player (a total of 100 turns) has been fully processed (mines and wins checked). Note that this means that even with the defuse bonuses, the board can never be filled. Once this rule applies, the **player with more stones placed down wins**. If the count is tied, then the game is declared a draw.
 
+**To start, check out the resources channel for the game api and the sample agents.**
+
+# **Rules change Nov 22**
+
+- **A successful defuse now places a stone of your color at the defuse target on the current turn**, instead of granting a third move on your next turn.
+- **A submitted placement may overlap the defuse target.** If the defuse fails, the placement proceeds normally; if it succeeds, only one stone is placed at that cell.
+- **The explosion area is now 3x3**, centered on the triggered mine.
+- **Defusing no longer has a failure penalty.** Your stone placements still go through if the defuse fails.
+- **Each player starts with 1 defuse attempt** and gains **1 additional attempt after every 3 of their own turns**. Each attempt is consumed whether it succeeds or fails; unused attempts carry over without a limit.
+- **The number of mines has decreased from 20 to 10.**
+
 # **Additional Gameplay Details**
 
-- The 20 mines are all in distinct cells. Explosions do not remove opponent stones, they only remove the stones of the person who exploded a mine.
-- Stone placements and defuse attempts must target empty cells. An illegal move immediately forfeits the game. The two stones must be placed at distinct cells.
-- Defusing is allowed on every turn, including Black's first. A successful defuse publicly reveals the removed mine's location and your two stones in the current turn still do get placed. A failed defuse produces no detector readings, and normal play resumes next turn.
+- The 10 mines are all in distinct cells. Explosions do not remove opponent stones, they only remove the stones of the person who exploded a mine.
+- Stone placements and defuse attempts must target cells that are empty at the start of the turn. An illegal move immediately forfeits the game. Your submitted stone placements must target distinct cells, but one may share the defuse target.
+- Defusing is allowed on any turn, including Black's first, provided you have at least 1 defuse attempt remaining.
 - Both players can observe stone locations, revealed defused-mine locations, the current turn number, and whose turn it is. Hidden mines remain invisible.
 - Only where mines are placed and detector generation are random; all other mechanics are deterministic. Both players know the rules and detector probabilities.
 
@@ -75,8 +87,9 @@ Note that the None signal is not noisy; it is guaranteed to only be received if 
 
 - Each team has **180 seconds total** across its **50 or fewer turns**, not per turn.
 - To track the remaining time during a call, record `time.time()` when `play()` starts and subtract elapsed time from `obs.time_left`.
-- Tournament platform: **x86-64 Linux**, **Python 3.12**, with **NumPy, PyTorch, Numba, and Scikit-learn** installed. Compiled code in other languages may be called from the Python agent.
+- Tournament platform: **x86-64 Linux**, **Python 3.12**, with **NumPy, PyTorch, and Scikit-learn** installed. Compiled code in other languages may be called from the Python agent.
 - Agents must not make network requests or read/write outside their working directory.
+- Each person's agent would have two cores and 1 GB of RAM
 
 # **Agent Interface**
 
@@ -97,20 +110,22 @@ Coordinates are `(row, col)` tuples, with `(0, 0)` at the upper-left corner.
 | `you`, `opponent`                             | Color strings: `"black"` or `"white"`.                                                                      |
 | `turn_number`                                 | Turn about to be played, counting both players' turns from `1`.                                             |
 | `turns_remaining`, `opponent_turns_remaining` | Each player's turns left, including the pending turn.                                                       |
-| `moves_required`                              | Exact number of stones required this turn, incorporating the first-turn exception and defuse bonus.         |
+| `moves_required`                              | Exact number of submitted stone placements required this turn: 2, except 1 on Black's first turn. Successful defuses do not change this count. |
 | `opponent_moves_required`                     | Required stone count on the opponent's next turn.                                                           |
+| `defuses_remaining`                           | Your available defuse attempts: start with 1 and gain 1 after every 3 of your own turns; unused attempts carry over. |
+| `opponent_defuses_remaining`                  | Your opponent's available defuse attempts.                                                                  |
 | `time_left`, `opponent_time_left`             | Each player's remaining seconds at the start of this turn.                                                  |
 | `revealed_mines`                              | Locations successfully defused by either player.                                                            |
 | `stone_counts.black`, `stone_counts.white`    | Current on-board stone counts.                                                                              |
 | `last_signals`                                | Previous-turn readings, each with `loc` and `signal`; signal values are `low`, `medium`, `high`, or `none`. |
 
-`last_signals` always contains **at least two entries**. Missing readings are padded with both `loc` and `signal` set to Python `None`, including on the first turn and after a failed defuse. Padding is distinct from a `none` signal associated with an actual placement.
+`last_signals` always contains **at least two entries**. Missing readings are padded with both `loc` and `signal` set to Python `None`, including on the first turn and after Black's one-stone opening turn. Padding is distinct from a `none` signal associated with an actual placement.
 
 ## **Returned Action**
 
 Return `Action(defuse=..., moves=[...])`:
 
-- `defuse`: `None` or a single `(row, col)` target.
+- `defuse`: `None` or a single empty `(row, col)` target. Requires `obs.defuses_remaining > 0`
 - `moves`: a list of exactly `obs.moves_required` distinct `(row, col)` locations, submitted together with the optional defuse target.
 
 # **Multiple Files**
