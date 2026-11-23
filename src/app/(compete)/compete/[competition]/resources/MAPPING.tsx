@@ -1,8 +1,9 @@
 import path from "path";
-import { existsSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import { BookIcon, FileTextIcon, PlaySquareIcon } from "lucide-react";
 
 import type { ResourceCardProps } from "./components/ResourceCard";
+import type { AppDownloads } from "./components/AppDownloadCard";
 import { GOOGLE_DRIVE_URL, YOUTUBE_URL } from "@/constants";
 
 /** Either a static list of resource cards, or a function computing them from the competition id. */
@@ -23,7 +24,7 @@ export const DEFAULT_RESOURCES: ResourcesConfig = (competition) => {
     {
       icon: PlaySquareIcon,
       title: "YouTube Channel",
-      description: "Watch tutorials, stream VODs, and catch the latest match highlights.",
+      description: "Watch algorithm tutorials and livestreams from past tournaments",
       linkText: "Open YouTube",
       href: YOUTUBE_URL,
     },
@@ -65,6 +66,27 @@ export const DEFAULT_RESOURCES: ResourcesConfig = (competition) => {
 /** Per-competition overrides, keyed by competition id. */
 export const RESOURCES_MAPPING: Record<string, ResourcesConfig> = {
 };
+
+/**
+ * Reads `public/comps/<competition>/docs/resources/app_downloads.json` (platform -> download URL).
+ * Returns null if the file doesn't exist, is malformed, or has no entries.
+ */
+export function getAppDownloads(competition: string): AppDownloads | null {
+  const filePath = path.join(process.cwd(), "public", "comps", competition, "docs", "resources", "app_downloads.json");
+  if (!existsSync(filePath)) return null;
+
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(filePath, "utf-8"));
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return null;
+    const downloads = Object.fromEntries(
+      Object.entries(parsed).filter(([, url]) => typeof url === "string" && url.length > 0),
+    ) as AppDownloads;
+    return Object.keys(downloads).length > 0 ? downloads : null;
+  } catch (err) {
+    console.error(`Failed to read app_downloads.json for ${competition}:`, err);
+    return null;
+  }
+}
 
 export function getResources(competition: string): ResourceCardProps[] {
   const config = Object.hasOwn(RESOURCES_MAPPING, competition)
