@@ -17,13 +17,6 @@ export const DEFAULT_RESOURCES: ResourcesConfig = (competition) => {
 
   const cards: ResourceCardProps[] = [
     {
-      icon: FolderDown,
-      title: "Client Downloads",
-      description: "Desktop client for locally testing your bots against each other!",
-      linkText: "Open Google Drive",
-      href: GOOGLE_DRIVE_URL,
-    },
-    {
       icon: PlaySquareIcon,
       title: "YouTube Channel",
       description: "Watch tutorials, stream VODs, and catch the latest match highlights.",
@@ -47,7 +40,6 @@ export const DEFAULT_RESOURCES: ResourcesConfig = (competition) => {
 
 /** Per-competition overrides, keyed by competition id. */
 export const RESOURCES_MAPPING: Record<string, ResourcesConfig> = {
-  cs6601_fa2026: [],
 };
 
 export function getResources(competition: string): ResourceCardProps[] {
