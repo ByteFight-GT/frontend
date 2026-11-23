@@ -23,6 +23,8 @@ const TEMP_SHOW_SURVEY_ALERT_SLUGS = [
   "gomoku_internal"
 ]
 
+const SURVEY_URL = "gatech.co1.qualtrics.com/jfe/form/SV_eqZ4yGDRoBTzUvc";
+
 interface SubmissionPageProps {
   params: Promise<{ competition: string }>;
   searchParams: Promise<{
@@ -87,12 +89,12 @@ export default async function SubmissionPage({
             the{" "}
             <Link
             className="underline"
-            href="https://gatech.co1.qualtrics.com/jfe/form/SV_eqZ4yGDRoBTzUvc"
+            href={SURVEY_URL}
             target="_blank"
             rel="noopener noreferrer">
               pre-survey
-            </Link>
-            , unless you have elected to do the post-writeup option for credit.
+            </Link> ({SURVEY_URL}),
+            unless you have elected to do the post-writeup option for credit.
           </AlertDescription>
         </Alert>
       )}
@@ -106,7 +108,14 @@ export default async function SubmissionPage({
         .
       </p>
       <div className="flex items-center gap-4 flex-wrap">
-        <SubmissionForm session={session} team={team} />
+        <SubmissionForm
+          session={session}
+          team={team}
+          initialSubmissions={submissions}
+          surveyUrl={
+            TEMP_SHOW_SURVEY_ALERT_SLUGS.includes(competition) ? SURVEY_URL : undefined
+          }
+        />
         <URLSearchFilter
           className="w-64"
           placeholder="Search for a submission..."

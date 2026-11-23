@@ -9,17 +9,16 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components";
 import { Button, Input, InputLabel } from "@/components";
 import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components";
-import { mutate } from "swr";
-import { uploadSubmission } from "@/api/bytefight";
+import useSWR, { mutate } from "swr";
+import { getAllSubmissionsByTeam, uploadSubmission } from "@/api/bytefight";
 import { toast } from "sonner";
 import { LockIcon } from "lucide-react";
 import { SessionInfo } from "@/api/get";
-import { SelfTeamDto, UploadSubmissionDto } from "@/api/model";
+import { SelfTeamDto, SubmissionDto, UploadSubmissionDto } from "@/api/model";
 import Link from "next/link";
 import { useCompetition } from "../../components/CompetitionProvider";
 import { ApiError } from "@/app/types/api-error";
@@ -27,12 +26,33 @@ import { ApiError } from "@/app/types/api-error";
 type SubmissionFormProps = {
   session: SessionInfo;
   team: SelfTeamDto;
+  // if set, clicking Submit first shows a survey reminder dialog,
+  // but only for teams that have no submissions yet
+  surveyUrl?: string;
+  initialSubmissions?: SubmissionDto[]; // undefined if the server fetch failed
 };
-export function SubmissionForm({ session, team }: SubmissionFormProps) {
+export function SubmissionForm({
+  session,
+  team,
+  surveyUrl,
+  initialSubmissions,
+}: SubmissionFormProps) {
   const { competition } = useCompetition();
+  // same key as SubmissionHistory, so this stays in sync with mutate() after uploads/deletes
+  const { data: submissions } = useSWR(
+    ["submissions", team.uuid],
+    ([, teamUuid]) => getAllSubmissionsByTeam(teamUuid),
+    {
+      fallbackData: initialSubmissions,
+      revalidateOnMount: initialSubmissions ? false : undefined,
+    },
+  );
+  // if we don't know yet (or the fetch failed), show the reminder to be safe
+  const showSurveyReminder = !!surveyUrl && (!submissions || submissions.length === 0);
   const [file, setFile] = React.useState<File | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+  const [isSurveyDialogOpen, setIsSurveyDialogOpen] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
   const router = useRouter();
   const [currentCheck, setCurrentCheck] = React.useState(true);
@@ -96,8 +116,63 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
     setIsDialogOpen(false);
   };
 
+  const openSubmitDialog = () => {
+    setError(null);
+    setFile(null);
+    setIsDialogOpen(true);
+  };
+
   return (
     <>
+      <Button
+        onClick={() =>
+          showSurveyReminder ? setIsSurveyDialogOpen(true) : openSubmitDialog()
+        }
+        disabled={!competition.allowNewSubmission}
+      >
+        {!competition.allowNewSubmission && <LockIcon />} Submit Bot
+      </Button>
+
+      {showSurveyReminder && (
+        <Dialog open={isSurveyDialogOpen} onOpenChange={setIsSurveyDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Have you completed the pre-survey?</DialogTitle>
+              <DialogDescription>
+                Before submitting, please make sure to complete the{" "}
+                <Link
+                  className="underline"
+                  href={surveyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  pre-survey ({surveyUrl})
+                </Link> ({surveyUrl}),
+                unless you have elected to do the post-writeup option for credit.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <div className="flex flex-row gap-4 justify-end">
+                <Button
+                  variant="outline"
+                  onClick={() => setIsSurveyDialogOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={() => {
+                    setIsSurveyDialogOpen(false);
+                    openSubmitDialog();
+                  }}
+                >
+                  I understand, continue
+                </Button>
+              </div>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+
       {
         /* {team ? */
         <Dialog
@@ -110,18 +185,6 @@ export function SubmissionForm({ session, team }: SubmissionFormProps) {
             }
           }}
         >
-          <DialogTrigger asChild>
-            <Button
-              onClick={() => {
-                setError(null);
-                setFile(null);
-                setIsDialogOpen(true);
-              }}
-              disabled={!competition.allowNewSubmission}
-            >
-              {!competition.allowNewSubmission && <LockIcon />} Submit Bot
-            </Button>
-          </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
