@@ -23,7 +23,7 @@ const TEMP_SHOW_SURVEY_ALERT_SLUGS = [
   "gomoku_internal"
 ]
 
-const SURVEY_URL = "gatech.co1.qualtrics.com/jfe/form/SV_eqZ4yGDRoBTzUvc";
+const SURVEY_URL = "https://gatech.co1.qualtrics.com/jfe/form/SV_eqZ4yGDRoBTzUvc";
 
 interface SubmissionPageProps {
   params: Promise<{ competition: string }>;

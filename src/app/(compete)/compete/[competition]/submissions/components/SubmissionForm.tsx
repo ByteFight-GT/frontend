@@ -146,7 +146,7 @@ export function SubmissionForm({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  pre-survey ({surveyUrl})
+                  pre-survey
                 </Link> ({surveyUrl}),
                 unless you have elected to do the post-writeup option for credit.
               </DialogDescription>
