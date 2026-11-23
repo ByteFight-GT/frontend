@@ -5,6 +5,7 @@ import { SubmissionHistory } from "./components/SubmissionHistory";
 import { SubmissionStorageUsage } from "./components/SubmissionStorageUsage";
 import { getSession } from "@/api/get";
 import Link from "next/link";
+import { Alert, AlertDescription, AlertTitle } from "@/components";
 
 import "./page.css";
 
@@ -14,6 +15,13 @@ import { URLSearchFilter } from "@/components/URLSearchFilter";
 import { cookies } from "next/headers";
 import { GOAUTH_JWT_COOKIE, isGoAuth } from "@/utils/authProvider";
 import { createClient } from "@/utils/server";
+
+
+// show the "do the survey" reminder for these (TEMP)
+const TEMP_SHOW_SURVEY_ALERT_SLUGS = [
+  "cs6601_fa2026",
+  "gomoku_internal"
+]
 
 interface SubmissionPageProps {
   params: Promise<{ competition: string }>;
@@ -59,6 +67,24 @@ export default async function SubmissionPage({
   return (
     <div>
       <h1 className="compete-subpage-header">Submissions</h1>
+
+      {TEMP_SHOW_SURVEY_ALERT_SLUGS.includes(competition) && (
+        <Alert variant="complementary" className="mb-6">
+          <AlertTitle>Survey Reminder</AlertTitle>
+          <AlertDescription>
+            Before submitting, please make sure to complete
+            the{" "}
+            <Link
+            className="underline"
+            href="https://gatech.co1.qualtrics.com/jfe/form/SV_eqZ4yGDRoBTzUvc"
+            target="_blank"
+            rel="noopener noreferrer">
+              pre-survey
+            </Link>
+            , unless you have elected to do the post-writeup option for credit.
+          </AlertDescription>
+        </Alert>
+      )}
 
       <p className="mb-6 text-sm text-muted-foreground">
         By submitting a bot and participating in the competition, you agree to
