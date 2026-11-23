@@ -1,11 +1,10 @@
-﻿"use server";
+"use server";
 
 import { SubmissionForm } from "./components/SubmissionForm";
 import { SubmissionHistory } from "./components/SubmissionHistory";
 import { SubmissionStorageUsage } from "./components/SubmissionStorageUsage";
 import { getSession } from "@/api/get";
-import { CodeOfConductContent } from "@/app/(default-nav)/code_of_conduct/CodeOfConductContent";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components";
+import Link from "next/link";
 
 import "./page.css";
 
@@ -58,44 +57,31 @@ export default async function SubmissionPage({
   const submissionStatus = await getTeamSubmissionStatus(team.uuid);
 
   return (
-    <Tabs defaultValue="submissions" className="w-full">
-      <TabsList className="mb-6 rounded-[var(--radius2)] border border-border overflow-hidden">
-        <TabsTrigger value="submissions" className="rounded-[var(--radius2)] px-4">
-          Submissions
-        </TabsTrigger>
-        <TabsTrigger
-          value="code-of-conduct"
-          className="rounded-[var(--radius2)] px-4"
-        >
+    <div>
+      <h1 className="compete-subpage-header">Submissions</h1>
+
+      <p className="mb-6 text-sm text-muted-foreground">
+        By submitting a bot and participating in the competition, you agree to
+        abide by our{" "}
+        <Link href={`/compete/${competition}/code-of-conduct`} className="underline">
           Code of Conduct
-        </TabsTrigger>
-      </TabsList>
-
-      <TabsContent value="submissions">
-        <div>
-          <div className="flex items-center gap-4 flex-wrap">
-            <SubmissionForm session={session} team={team} />
-            <URLSearchFilter
-              className="w-64"
-              placeholder="Search for a submission..."
-              initialValue={q ?? ""}
-            />
-            <SubmissionStorageUsage
-              teamUuid={team.uuid}
-              initialStatus={submissionStatus}
-            />
-          </div>
-          <br />
-          <SubmissionHistory team={team} searchSubmissionName={q ?? ""} />
-        </div>
-      </TabsContent>
-
-      <TabsContent value="code-of-conduct">
-        <div className="max-w-3xl">
-          <h2 className="text-2xl font-semibold">Code of Conduct</h2>
-          <CodeOfConductContent />
-        </div>
-      </TabsContent>
-    </Tabs>
+        </Link>
+        .
+      </p>
+      <div className="flex items-center gap-4 flex-wrap">
+        <SubmissionForm session={session} team={team} />
+        <URLSearchFilter
+          className="w-64"
+          placeholder="Search for a submission..."
+          initialValue={q ?? ""}
+        />
+        <SubmissionStorageUsage
+          teamUuid={team.uuid}
+          initialStatus={submissionStatus}
+        />
+      </div>
+      <br />
+      <SubmissionHistory team={team} searchSubmissionName={q ?? ""} />
+    </div>
   );
 }

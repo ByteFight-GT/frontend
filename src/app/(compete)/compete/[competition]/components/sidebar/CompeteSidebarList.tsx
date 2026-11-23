@@ -13,6 +13,7 @@ import {
   TimerIcon,
   UserIcon,
   InfoIcon,
+  ScaleIcon,
   ArrowLeftIcon,
 } from "lucide-react";
 import { IconBrandDiscordFilled, IconBrandInstagram } from "@tabler/icons-react";
@@ -32,6 +33,7 @@ const LINKS = {
     { href: "schedule", name: "Schedule", icon: <CalendarIcon /> },
     { href: "tournaments", name: "Tournaments", icon: <TrophyIcon /> },
     { href: "queue", name: "Match Queue", icon: <TimerIcon /> },
+    { href: "code-of-conduct", name: "Code of Conduct", icon: <ScaleIcon /> },
   ],
   hasTeam: [
     { href: "team", name: "My Team", icon: <UsersRoundIcon /> },
