@@ -34,19 +34,18 @@ export default async function Navbar({ className, hideUrgentBanner = false, ...p
   const userSession = await getSession();
 
   return (
-    <div {...props}>
-      <header className={`${styles["navbar-container"]} border-gold-gradient`}>
+    <div className={className} {...props}>
+      {!hideUrgentBanner && (
+        // Sits above the header (a flex row), not inside it. The mobile menu is fixed with a high
+        // z-index, so it still covers the banner when open.
+        <UrgentBanner
+          isAuthenticated={userSession.isAuthenticated}
+          currentUserId={userSession.user?.uuid}
+          className="relative z-[51] mb-2 w-[95%] lg:w-[90%] mx-auto"
+        />
+      )}
 
-        {!hideUrgentBanner && (
-          // Desktop: above the navbar, layered over the header's glow shadow.
-          // Phones: below the navbar and under the header, because the mobile menu opens from the
-          // header's position and has to cover the banner.
-          <UrgentBanner
-            isAuthenticated={userSession.isAuthenticated}
-            currentUserId={userSession.user?.uuid}
-            className="relative z-0 order-last mt-2 lg:z-[51] lg:order-first lg:mt-0 lg:mb-2 w-[95%] lg:w-[90%] mx-auto"
-          />
-        )}
+      <header className={`${styles["navbar-container"]} border-gold-gradient`}>
 
         <nav className="flex items-center justify-between w-full">
 
