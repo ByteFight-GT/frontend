@@ -1,6 +1,6 @@
 {
-	"Windows x64": "https://github.com/ByteFight-GT/app_releases/releases/download/v1.0.6/Bytefight.App_1.0.6_x64-setup.exe",
-	"x86_64 .rpm": "https://github.com/ByteFight-GT/app_releases/releases/download/v1.0.6/Bytefight.App-1.0.6-1.x86_64.rpm",
-	"amd64 .deb": "https://github.com/ByteFight-GT/app_releases/releases/download/v1.0.6/Bytefight.App_1.0.6_amd64.deb",
-	"MacOS": "https://github.com/ByteFight-GT/app_releases/releases/download/v1.0.6/Bytefight.App_1.0.6_Mac_Apple_Silicon.app.tar.gz"
+	"Windows x64": "https://github.com/ByteFight-GT/app_releases/releases/download/v1.0.7/Bytefight.App_1.0.7_x64-setup.exe",
+	"x86_64 .rpm": "https://github.com/ByteFight-GT/app_releases/releases/download/v1.0.7/Bytefight.App-1.0.7-1.x86_64.rpm",
+	"amd64 .deb": "https://github.com/ByteFight-GT/app_releases/releases/download/v1.0.7/Bytefight.App_1.0.7_amd64.deb",
+	"MacOS": "https://github.com/ByteFight-GT/app_releases/releases/download/v1.0.7/Bytefight.App_1.0.7_Mac_Apple_Silicon.app.tar.gz"
 }
