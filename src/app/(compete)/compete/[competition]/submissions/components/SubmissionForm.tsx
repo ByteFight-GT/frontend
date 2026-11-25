@@ -63,7 +63,7 @@ export function SubmissionForm({
 
     if (uploadedFile) {
       if (uploadedFile.size > maxFileSize) {
-        setError("The file is too large. Maximum allowed size is 1 GB.");
+        setError("The file is too large. Maximum allowed size is 200 MB.");
         setFile(null);
       } else {
         setError(null);
@@ -197,9 +197,9 @@ export function SubmissionForm({
               </DialogDescription>
             </DialogHeader>
             <div className="grid w-full items-center gap-1.5">
-              <InputLabel htmlFor="submission">
+              <p className="text-sm text-muted-foreground">
                 Upload a zip file for submission (200MB max file size)
-              </InputLabel>
+              </p>
               <Input
                 id="submission"
                 type="file"
