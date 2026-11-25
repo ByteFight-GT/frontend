@@ -57,6 +57,7 @@ export function RulesMarkdown({ children, className }: RulesMarkdownProps) {
         "font-family-normal prose prose-sm dark:prose-invert max-w-none min-w-0 flex-1",
         "[&_:is(h1,h2,h3,h4,h5,h6)]:scroll-mt-6",
         "prose-a:text-foreground prose-a:font-normal",
+        "break-words",
         className,
       )}
     >
