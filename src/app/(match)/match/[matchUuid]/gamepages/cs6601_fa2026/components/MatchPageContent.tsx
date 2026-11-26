@@ -5,7 +5,7 @@ import { VerticalFadeScroll } from '@/components';
 import { GameInfo } from './sidepanel/GameInfo';
 import { CommentaryPanel } from './sidepanel/ErrorLogPanel';
 import { GameResultPanel } from './sidepanel/ResultBar';
-import { MineVisibilityCard } from './sidepanel/MineVisibilityCard';
+import { DisplayOptionsCard } from './sidepanel/DisplayOptionsCard';
 import { GameWindow } from './GameWindow';
 import { TopSection } from './TopSection';
 import { useVisualizer } from '@/gamerenderer/competitions/cs6601_fa2026';
@@ -52,7 +52,7 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
           teamBStats={props.teamBStats} />
           <GameInfo />
           <GameWindow setMatchResult={setMatchResult} />
-          <MineVisibilityCard />
+          <DisplayOptionsCard />
           <GameResultPanel 
           gamePGN={props.gamePGN} 
           matchMetadata={props.matchMetadata}
@@ -72,7 +72,9 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
             <hr />
 
             <GameInfo />
-            <MineVisibilityCard />
+            
+            <DisplayOptionsCard />
+            
             <GameResultPanel
             gamePGN={props.gamePGN}
             matchMetadata={props.matchMetadata}
