@@ -18,9 +18,9 @@ type TopSectionProps = {
 // scuffed ik but idc lmao.
 // keys are upper bound of each size
 const FONT_SIZE_THRESHOLDS = {
-  20: "2.5rem",
-  30: "2rem",
-  40: "1.5rem",
+  20: "max(2rem, 1.5vw)",
+  30: "max(1.6rem, 1.25vw)",
+  40: "max(1.3rem, 1vw)",
 } as const; // everything else uses 1rem
 
 export function getFontSize(str: string): string {
@@ -30,7 +30,7 @@ export function getFontSize(str: string): string {
       return FONT_SIZE_THRESHOLDS[threshold];
     }
   }
-  return "1rem";
+  return "max(1rem, 0.8vw)";
 }
 
 export const TopSection = (props: TopSectionProps) => {
@@ -41,22 +41,22 @@ export const TopSection = (props: TopSectionProps) => {
   return (
     <div className={styles.TopSectionBar}>
       <div className={`${styles.TopSectionTeam} ${styles.TopSectionTeamA} truncate`} style={{ fontSize: AFontSize }}>
-        <Image unoptimized className="[image-rendering:pixelated]" src="/comps/cs6601_fa2026/team_black.png" alt="Black" width={16} height={16} />
+        <Image unoptimized className="[image-rendering:pixelated]" src="/comps/cs6601_fa2026/team_black.png" alt="Black" width={32} height={32} />
         <h2 className='truncate'>
           {props.matchMetadata.teamAName}
         </h2>
-        <div className='flex items-center gap-2 text-[0.75em]'>
+        <div className='flex items-center gap-2 text-[0.6em]'>
           <EloDisplay value={props.teamAStats?.glicko ?? null} />
           <RankDisplay rank={props.teamAStats?.rank} />
         </div>
       </div>
 
       <div className={`${styles.TopSectionTeam} ${styles.TopSectionTeamB} truncate`} style={{ fontSize: BFontSize }}>
-        <Image unoptimized className="[image-rendering:pixelated]" src="/comps/cs6601_fa2026/team_white.png" alt="White" width={16} height={16} />
+        <Image unoptimized className="[image-rendering:pixelated]" src="/comps/cs6601_fa2026/team_white.png" alt="White" width={32} height={32} />
         <h2 className='truncate'>
           {props.matchMetadata.teamBName}
         </h2>
-        <div className='flex items-center gap-2 text-[0.75em]'>
+        <div className='flex items-center gap-2 text-[0.6em]'>
           <EloDisplay value={props.teamBStats?.glicko ?? null} />
           <RankDisplay rank={props.teamBStats?.rank} />
         </div>

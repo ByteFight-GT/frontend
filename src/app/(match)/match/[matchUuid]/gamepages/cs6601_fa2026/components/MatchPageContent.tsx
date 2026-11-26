@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { PanelRightClose, PanelRightOpen } from 'lucide-react';
+import { PanelRightCloseIcon, PanelRightOpenIcon } from 'lucide-react';
 import { GameInfo } from './sidepanel/GameInfo';
 import { CommentaryPanel } from './sidepanel/ErrorLogPanel';
 import { GameResultPanel } from './sidepanel/ResultBar';
@@ -32,7 +32,7 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
     setVisualizerState(props.gamePGN);
   }, [props.gamePGN, setVisualizerState]);
 
-  const isMobile = useIsMobile(768); // 768 = tailwind md
+  const isMobile = useIsMobile(1024); // 1024 = tailwind lg
   const [sidebarOpen, setSidebarOpen] = React.useState(true);
   const [matchResult, setMatchResult] = React.useState<GameWinner | null>(null);
 
@@ -44,29 +44,40 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
   : 
     'MatchPageContent-bg-neutral';
 
+  const sidebar = (
+    <div className={styles.MatchSideColumnScroller}>
+      <TopSection 
+      matchMetadata={props.matchMetadata} 
+      teamAStats={props.teamAStats} 
+      teamBStats={props.teamBStats} />
+
+      <hr />
+
+      <GameInfo />
+      
+      <DisplayOptionsCard />
+      
+      <GameResultPanel
+      gamePGN={props.gamePGN}
+      matchMetadata={props.matchMetadata}
+      pgnDownloadUrl={props.pgnDownloadUrl}
+      matchResult={matchResult}
+      setMatchResult={setMatchResult} />
+      <CommentaryPanel gamePGN={props.gamePGN} />
+      
+    </div>
+  );
+
   return (
     <div className={`${styles.MatchPageContent} ${styles[mainBgClass]}`}>
       {isMobile?
         <div className={styles.MatchPageMobile}>
-          <TopSection 
-          matchMetadata={props.matchMetadata} 
-          teamAStats={props.teamAStats} 
-          teamBStats={props.teamBStats} />
-          <GameInfo />
-          <GameWindow setMatchResult={setMatchResult} />
-          <DisplayOptionsCard />
-          <GameResultPanel 
-          gamePGN={props.gamePGN} 
-          matchMetadata={props.matchMetadata}
-          pgnDownloadUrl={props.pgnDownloadUrl}
-          matchResult={matchResult}
-          setMatchResult={setMatchResult} />
-          <CommentaryPanel gamePGN={props.gamePGN} />
+          <GameWindow setMatchResult={setMatchResult} initialScale={1} />
+          {sidebar}
         </div>
       :
         <div className={`${styles.MatchPageDesktop} ${sidebarOpen? '' : styles.SidebarCollapsed}`}>
-          <div className={styles.GameWindowWrapper}>
-            <GameWindow setMatchResult={setMatchResult} pannable />
+          <GameWindow setMatchResult={setMatchResult}>
             <Button
             variant="secondary"
             size="icon"
@@ -74,30 +85,10 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
             tooltip={sidebarOpen? 'Collapse sidebar' : 'Expand sidebar'}
             aria-label={sidebarOpen? 'Collapse sidebar' : 'Expand sidebar'}
             onClick={() => setSidebarOpen(o => !o)}>
-              {sidebarOpen? <PanelRightClose size={18} /> : <PanelRightOpen size={18} />}
+              {sidebarOpen? <PanelRightCloseIcon /> : <PanelRightOpenIcon />}
             </Button>
-          </div>
-          <div className={styles.MatchSideColumnScroller}>
-            <TopSection 
-            matchMetadata={props.matchMetadata} 
-            teamAStats={props.teamAStats} 
-            teamBStats={props.teamBStats} />
-
-            <hr />
-
-            <GameInfo />
-            
-            <DisplayOptionsCard />
-            
-            <GameResultPanel
-            gamePGN={props.gamePGN}
-            matchMetadata={props.matchMetadata}
-            pgnDownloadUrl={props.pgnDownloadUrl}
-            matchResult={matchResult}
-            setMatchResult={setMatchResult} />
-            <CommentaryPanel gamePGN={props.gamePGN} />
-            
-          </div>
+          </GameWindow>
+          {sidebar}
         </div>        
       }
     </div>

@@ -41,7 +41,7 @@ export default async function MatchPageNav({ competitionSlug, teamAUuid, teamBUu
         href="/home"
       >
         <Image src="/logo.png" alt="ByteFight Logo" width={24} height={24} />
-        ByteFight
+        <span className="hidden lg:inline">ByteFight</span>
       </Link>
 
       <span className="max-w-full truncate text-sm font-medium">
@@ -50,17 +50,17 @@ export default async function MatchPageNav({ competitionSlug, teamAUuid, teamBUu
 
 
       {!competition.active && (
-        <Badge variant="secondary">
+        <Badge className="hidden lg:inline-flex" variant="secondary">
           Inactive
         </Badge>
       )}
       {!competition.allowNewSubmission && (
-        <Badge variant="secondary">
+        <Badge className="hidden lg:inline-flex" variant="secondary">
           Submissions Closed
         </Badge>
       )}
       {competition.internal && (
-        <Badge variant="complementary">
+        <Badge className="hidden lg:inline-flex" variant="complementary">
           Internal Only
         </Badge>
       )}
