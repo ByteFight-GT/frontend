@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { PanelRightCloseIcon, PanelRightOpenIcon } from 'lucide-react';
+import { PanelBottomCloseIcon, PanelBottomOpenIcon, PanelRightCloseIcon, PanelRightOpenIcon } from 'lucide-react';
 import { GameInfo } from './sidepanel/GameInfo';
 import { CommentaryPanel } from './sidepanel/ErrorLogPanel';
 import { GameResultPanel } from './sidepanel/ResultBar';
@@ -71,8 +71,18 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
   return (
     <div className={`${styles.MatchPageContent} ${styles[mainBgClass]}`}>
       {isMobile?
-        <div className={styles.MatchPageMobile}>
-          <GameWindow setMatchResult={setMatchResult} initialScale={1} />
+        <div className={`${styles.MatchPageMobile} ${sidebarOpen? '' : styles.SidebarCollapsed}`}>
+          <GameWindow setMatchResult={setMatchResult} initialScale={1}>
+            <Button
+            variant="secondary"
+            size="icon"
+            className={styles.SidebarToggle}
+            tooltip={sidebarOpen? 'Collapse panel' : 'Expand panel'}
+            aria-label={sidebarOpen? 'Collapse panel' : 'Expand panel'}
+            onClick={() => setSidebarOpen(o => !o)}>
+              {sidebarOpen? <PanelBottomCloseIcon /> : <PanelBottomOpenIcon />}
+            </Button>
+          </GameWindow>
           {sidebar}
         </div>
       :
