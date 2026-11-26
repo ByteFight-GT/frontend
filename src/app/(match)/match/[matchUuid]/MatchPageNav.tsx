@@ -44,9 +44,11 @@ export default async function MatchPageNav({ competitionSlug, teamAUuid, teamBUu
         <span className="hidden lg:inline">ByteFight</span>
       </Link>
 
-      <span className="max-w-full truncate text-sm font-medium">
-        {competition.name}
-      </span>
+      <Button asChild variant="secondary" tooltip="View Leaderboard" className="min-w-0">
+        <Link href={`/compete/${resolvedCompetitionSlug}/leaderboard`}>
+          <span className="truncate">{competition.name}</span>
+        </Link>
+      </Button>
 
 
       {!competition.active && (
