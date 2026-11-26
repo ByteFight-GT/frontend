@@ -47,11 +47,10 @@
 }
 .MatchPageDesktop {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2rem;
+  grid-template-columns: 1fr min(36rem, 50vw);
+  transition: grid-template-columns 100ms ease;
   flex: 1;
-  max-width: 95%;
-  margin: 0 auto;
+  width: 100%;
   min-height: 0;
   overflow: hidden;
 }
@@ -107,14 +106,49 @@
 
 @media (min-width: 768px) {
   .MatchPageContent {
-    padding: min(5rem, 5vh) min(10rem, 5vw);
-    gap: 2rem;
+    padding: 0;
+  }
+
+  .SidebarCollapsed {
+    grid-template-columns: 1fr 0px;
+  }
+
+  .GameWindowWrapper {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+  .GameWindowWrapper > :first-child {
+    flex: 1;
+  }
+
+  .SidebarToggle {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 10;
+  }
+  .SidebarToggle:hover {
+    filter: brightness(1.3);
   }
 
   .MatchSideColumnScroller {
-    width: 100%;
+    width: min(36rem, 50vw); /* fixed so content slides out instead of reflowing */
     height: 100%;
     min-height: 0;
+    overflow-y: auto;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    background-color: hsl(var(--secondary));
+    border-left: 1px solid hsl(var(--border));
+  }
+
+  .GameViewport {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .GameWindow {

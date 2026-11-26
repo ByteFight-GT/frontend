@@ -57,12 +57,13 @@ export interface ButtonProps extends
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, tooltip, asChild = false, loading = false, children, ...props }, ref) => {
+  ({ className, variant, size, tooltip, type = "button", asChild = false, loading = false, children, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
 
     const innerNode = loading? (
       <Comp
       ref={ref}
+      type={type}
       disabled
       className={cn("relative", buttonVariants({ variant, size, className }))}
       {...props}>

@@ -3,20 +3,13 @@
 import React from 'react';
 import Image from 'next/image';
 import { useVisualizer } from '@/gamerenderer/competitions/cs6601_fa2026';
-import { type GamePGN, type GameFrame, type DetectorSignal } from '@/gamerenderer/competitions/cs6601_fa2026';
+import { type GamePGN, type GameFrame } from '@/gamerenderer/competitions/cs6601_fa2026';
 import { FilledBar } from '@/components';
 
 import styles from './sidepanel.module.css';
 
 
 const FALLBACK_MAX_TIME_PER_BOT = 180; // seconds, used if we cant get a max time from the PGN for some reason
-
-const SIGNAL_TO_IMAGE: Record<DetectorSignal, string> = {
-	none: "/comps/cs6601_fa2026/signal_none.png",
-	low: "/comps/cs6601_fa2026/signal_low.png",
-	medium: "/comps/cs6601_fa2026/signal_med.png",
-	high: "/comps/cs6601_fa2026/signal_hi.png",
-};
 
 // team A = black (left), team B = white (right)
 export const GameInfo = () => {
@@ -39,7 +32,6 @@ export const GameInfo = () => {
 
 	const blackTime = currGameFrame?.blackTimeLeft;
 	const whiteTime = currGameFrame?.whiteTimeLeft;
-	const signals = currGameFrame?.detectorSignals ?? [];
 
 	return (
 		<div className='flex flex-col gap-4'>
@@ -74,27 +66,6 @@ export const GameInfo = () => {
 					<div>{currGameFrame?.whiteStoneCount ?? '-'}</div>
 				</div>
 				<span className='text-xs text-muted-foreground'>STONES</span>
-			</div>
-
-			<div className={`${styles['SidePanel-card']} flex flex-col gap-2 items-center`}>
-				{signals.length > 0 ?
-					signals.map((sig) => (
-						<div key={sig.loc.toString()} className='flex items-center justify-center gap-2'>
-							<span className='font-bold text-lg tabular-nums'>{sig.loc[0]}, {sig.loc[1]}</span>
-							<span className='text-secondary-foreground'>: {sig.signal}</span>
-							<Image
-							unoptimized
-							className='[image-rendering:pixelated]'
-							src={SIGNAL_TO_IMAGE[sig.signal]}
-							alt={sig.signal}
-							width={64}
-							height={32} />
-						</div>
-					))
-				:
-					<span className='text-secondary-foreground'>No signals</span>
-				}
-				<span className='text-xs text-muted-foreground'>PREVIOUS MOVES&apos; SIGNALS</span>
 			</div>
 
 		</div>

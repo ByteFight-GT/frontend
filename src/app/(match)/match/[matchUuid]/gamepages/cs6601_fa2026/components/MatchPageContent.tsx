@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { VerticalFadeScroll } from '@/components';
+import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { GameInfo } from './sidepanel/GameInfo';
 import { CommentaryPanel } from './sidepanel/ErrorLogPanel';
 import { GameResultPanel } from './sidepanel/ResultBar';
@@ -14,6 +14,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { type GamePGN, type GameWinner } from '@/gamerenderer/competitions/cs6601_fa2026';
 
 import styles from '../styles.module.css';
+import { Button } from '@/components';
 
 export type MatchPageContentProps = {
   gamePGN: GamePGN;
@@ -32,6 +33,7 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
   }, [props.gamePGN, setVisualizerState]);
 
   const isMobile = useIsMobile(768); // 768 = tailwind md
+  const [sidebarOpen, setSidebarOpen] = React.useState(true);
   const [matchResult, setMatchResult] = React.useState<GameWinner | null>(null);
 
   const mainBgClass = 
@@ -62,8 +64,20 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
           <CommentaryPanel gamePGN={props.gamePGN} />
         </div>
       :
-        <div className={styles.MatchPageDesktop}>
-          <VerticalFadeScroll fadeSize={64} className={styles.MatchSideColumnScroller}>
+        <div className={`${styles.MatchPageDesktop} ${sidebarOpen? '' : styles.SidebarCollapsed}`}>
+          <div className={styles.GameWindowWrapper}>
+            <GameWindow setMatchResult={setMatchResult} pannable />
+            <Button
+            variant="secondary"
+            size="icon"
+            className={styles.SidebarToggle}
+            tooltip={sidebarOpen? 'Collapse sidebar' : 'Expand sidebar'}
+            aria-label={sidebarOpen? 'Collapse sidebar' : 'Expand sidebar'}
+            onClick={() => setSidebarOpen(o => !o)}>
+              {sidebarOpen? <PanelRightClose size={18} /> : <PanelRightOpen size={18} />}
+            </Button>
+          </div>
+          <div className={styles.MatchSideColumnScroller}>
             <TopSection 
             matchMetadata={props.matchMetadata} 
             teamAStats={props.teamAStats} 
@@ -83,8 +97,7 @@ export const MatchPageContent = (props: MatchPageContentProps) => {
             setMatchResult={setMatchResult} />
             <CommentaryPanel gamePGN={props.gamePGN} />
             
-          </VerticalFadeScroll>
-          <GameWindow setMatchResult={setMatchResult} />
+          </div>
         </div>        
       }
     </div>

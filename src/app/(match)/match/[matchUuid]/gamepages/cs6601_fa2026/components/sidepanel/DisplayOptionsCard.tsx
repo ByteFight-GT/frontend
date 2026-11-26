@@ -29,9 +29,15 @@ export const DisplayOptionsCard = () => {
   return (
     <div className={styles["SidePanel-card"]}>
       <div className='flex flex-col gap-2 text-sm'>
+        <h3 className='text-center text-secondary-foreground'>Display Options</h3>
         {rows.map((row) => (
           <div key={row.id} className='flex items-center justify-between'>
-            <label htmlFor={row.id} className='text-muted-foreground'>{row.label}</label>
+            <label
+              htmlFor={row.id}
+              className={row.checked ? 'text-foreground' : 'text-muted-foreground'}
+            >
+              {row.label}
+            </label>
             <Switch id={row.id} checked={row.checked} onCheckedChange={row.onChange} />
           </div>
         ))}
