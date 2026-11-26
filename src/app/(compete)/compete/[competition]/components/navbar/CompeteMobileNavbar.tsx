@@ -24,12 +24,6 @@ export async function CompeteMobileNavbar(props: CompeteNavbarProps) {
         </Link>
 
         <CompetitionSelector competition={props.competition} competitionOptions={props.competitionOptions} />
-
-        {userSession.isAuthenticated && (
-          <div className="ml-auto">
-            <NotificationBell triggerClassName="bg-transparent hover:bg-transparent hover:text-primary" />
-          </div>
-        )}
       </nav>
     </header>
   );
