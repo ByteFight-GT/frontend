@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "vitest run"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
@@ -71,6 +72,10 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@google-cloud/storage": "^7.15.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@types/aos": "^3.0.7",
     "@types/node": "^20.17.16",
     "@types/react": "^19",
@@ -78,12 +83,14 @@
     "@types/react-syntax-highlighter": "^15.5.13",
     "eslint": "^9",
     "eslint-config-next": "15.1.5",
+    "jsdom": "^26.1.0",
     "orval": "^7.13.2",
     "postcss": "^8",
     "prettier": "^3.6.2",
     "raw-loader": "^4.0.2",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   },
   "overrides": {
     "react-is": "^19.0.0-rc-69d4b800-20241021"
