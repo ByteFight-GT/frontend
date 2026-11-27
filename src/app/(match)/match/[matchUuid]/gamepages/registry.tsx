@@ -4,6 +4,7 @@ import { MatchPage as MatchPage__bf2026 } from './bf2026/MatchPage';
 import { MatchPage as MatchPage__cs3600_sp2026 } from './cs3600_sp2026/MatchPage';
 import { MatchPage as MatchPage__connect4 } from './connect4/MatchPage';
 import { MatchPage as MatchPage__cs6601_fa2026 } from './cs6601_fa2026/MatchPage';
+import { MatchPage as MatchPage__hex } from './hex/MatchPage';
 
 
 /** 
@@ -37,6 +38,7 @@ const GAME_REGISTRY = {
 	connect4: MatchPage__connect4,
 	cs6601_fa2026: MatchPage__cs6601_fa2026,
 	gomoku_internal: MatchPage__cs6601_fa2026,
+	hex: MatchPage__hex,
 } as const;
 
 /** 
