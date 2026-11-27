@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1000000,
+    "competitionSlug": "cs6601_fa2026",
+    "priority": "NORMAL",
+    "title": "CS6601 for Students Only",
+    "body": "Please note that the CS6601 fall competition is open to students of CS6601 only.",
+    "createdAt": "2026-11-23T08:31:00-05:00",
+    "expireAt": "2026-12-03T23:59:00-05:00"
+  }
+]

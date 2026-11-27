@@ -1,7 +1,7 @@
 import { CompetitionProvider } from "./components/CompetitionProvider";
-import { getCompetitionBySlug, getAllCompetitions, getMyCompetitionTeam, getTeamStatsByTeamUuidAndLadder } from "@/api/bytefight";
+import { getCompetitionBySlug, getAllCompetitions, getMyCompetitionTeam, getTeamStatsByTeamUuidAndLadder, getUrgentNotifications, getPublicUrgentNotifications, getNotificationFeed } from "@/api/bytefight";
 import { getSession } from "@/api/get";
-import type { CompetitionDto, SelfTeamDto, TeamStatsDto } from "@/api/model";
+import { NotificationDtoPriority, type CompetitionDto, type NotificationDto, type SelfTeamDto, type TeamStatsDto } from "@/api/model";
 import { toCompetitionOption } from "../competitionOptions";
 import { notFound } from "next/navigation";
 import "./layout.css";
@@ -10,6 +10,7 @@ import { CompeteSidebar } from "./components/sidebar/CompeteSidebar";
 import { SidebarStateProvider } from "./components/sidebar/SidebarState";
 import { DEFAULT_LADDER_SLUG } from "@/utils/competition";
 import { CompeteMainWrapper } from "./components/CompeteMainWrapper";
+import hardcodedNotifications from "@/content/notifications.json";
 import { ApiError } from "@/app/types/api-error";
 
 const FALLBACK_COMPETITION_NAMES: Record<string, string> = {
@@ -94,6 +95,43 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
 
   const competitionData = resolvedCompetitionData ?? fallbackCompetition!;
 
+  // Notifications scoped to this competition (site-wide ones have no slug and are shown by the navbar).
+  // Urgent ones are available to visitors too; non-urgent ones only come from the signed-in feed.
+  const [urgentNotifications, feedNotifications] = await Promise.all([
+    (session?.isAuthenticated ? getUrgentNotifications() : getPublicUrgentNotifications()).catch((error) => {
+      console.error(`[compete-layout] failed to fetch urgent notifications`, error);
+      return [] as NotificationDto[];
+    }),
+    session?.isAuthenticated
+      ? getNotificationFeed({ size: 50 })
+          .then((feed) => feed.content ?? [])
+          .catch((error) => {
+            console.error(`[compete-layout] failed to fetch notification feed`, error);
+            return [] as NotificationDto[];
+          })
+      : Promise.resolve([] as NotificationDto[]),
+  ]);
+  // Hardcoded in src/content/notifications.json. Ids must be negative so they never collide with backend ids.
+  const frontendNotifications: NotificationDto[] = (hardcodedNotifications as Omit<NotificationDto, "unread">[]).map(
+    (n) => ({ ...n, unread: false }),
+  );
+  const now = Date.now();
+  const competitionNotifications = [
+    ...new Map([...feedNotifications, ...urgentNotifications, ...frontendNotifications].map((n) => [n.id, n])).values(),
+  ]
+    .filter(
+      (n) =>
+        n.competitionSlug === competitionData.slug &&
+        (!n.expireAt || new Date(n.expireAt).getTime() > now),
+    )
+    // urgent first, then newest first
+    .sort(
+      (a, b) =>
+        Number(b.priority === NotificationDtoPriority.URGENT) -
+          Number(a.priority === NotificationDtoPriority.URGENT) ||
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
+
   const competitionOptions = competitions.map(toCompetitionOption);
   if (!competitionOptions.some((o) => o.slug === competitionData.slug)) {
     competitionOptions.push(toCompetitionOption(competitionData));
@@ -132,7 +170,7 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
           <div className="compete-body">
             <CompeteSidebar session={session} myTeam={myTeam} myTeamStats={myTeamStats} />
 
-            <CompeteMainWrapper>
+            <CompeteMainWrapper notifications={competitionNotifications}>
               {children}
             </CompeteMainWrapper>
           </div>

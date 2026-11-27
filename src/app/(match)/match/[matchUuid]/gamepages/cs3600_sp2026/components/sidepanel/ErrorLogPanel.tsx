@@ -21,7 +21,7 @@ export const CommentaryPanel = (props: CommentaryPanelProps) => {
     <div className={styles["SidePanel-card"]}>
       <p className='text-center text-muted-foreground mb-2'>COMMENTARY</p>
 
-      <Tabs defaultValue='a' className='w-full border border-border rounded'>
+      <Tabs defaultValue='a' className='w-full border border-border'>
         <TabsList className='grid w-full grid-cols-2'>
           <TabsTrigger value='a'>A</TabsTrigger>
           <TabsTrigger value='b'>B</TabsTrigger>

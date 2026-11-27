@@ -3,11 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CompetitionSelector } from "./CompetitionSelector";
+import { getSession } from "@/api/get";
+import { NotificationBell } from "@/components/Notifications";
 import { SidebarToggleButton } from "./SidebarToggleButton";
 import { type CompeteNavbarProps } from "./CompeteNavbarWrapper";
 
 
 export async function CompeteMobileNavbar(props: CompeteNavbarProps) {
+  const userSession = await getSession();
+
   return (
     <header className="compete-navbar-container p-4 flex lg:hidden">
       <nav className="flex w-full items-center gap-4 text-xl lg:ml-6">

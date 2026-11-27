@@ -60,11 +60,13 @@ export default async function QuickStartPage({ params }: QuickStartPageProps) {
       "Submission lock dates are not listed yet for this competition.",
     ),
     "downloads-url": GOOGLE_DRIVE_URL,
+    "resources-url": `/compete/${competition}/resources`,
+    "join_team_url": `/compete/${competition}/join-team`,
     "docs-url": `/comps/${competition}/docs/resources/index.html`,
     "submissions-url": `/compete/${competition}/submissions`,
   };
   const quickStartMarkdown = markdown.replace(
-    /\{\{(tournament-dates|submission-locks|downloads-url|docs-url|submissions-url)\}\}/g,
+    /\{\{(tournament-dates|submission-locks|downloads-url|resources-url|join_team_url|docs-url|submissions-url)\}\}/g,
     (_, key: string) => replacements[key],
   );
 

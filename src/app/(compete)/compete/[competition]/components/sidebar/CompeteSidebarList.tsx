@@ -13,6 +13,7 @@ import {
   TimerIcon,
   UserIcon,
   InfoIcon,
+  BookOpenIcon,
   ScaleIcon,
   ArrowLeftIcon,
 } from "lucide-react";
@@ -30,6 +31,7 @@ const LINKS = {
     { href: "", name: "Overview", icon: <HomeIcon /> },
     { href: "leaderboard", name: "Leaderboard", icon: <ChartNoAxesCombinedIcon /> },
     { href: "resources", name: "Resources", icon: <InfoIcon /> },
+    { href: "quick-start", name: "Quick Start", icon: <BookOpenIcon /> },
     { href: "schedule", name: "Schedule", icon: <CalendarIcon /> },
     { href: "tournaments", name: "Tournaments", icon: <TrophyIcon /> },
     { href: "queue", name: "Match Queue", icon: <TimerIcon /> },

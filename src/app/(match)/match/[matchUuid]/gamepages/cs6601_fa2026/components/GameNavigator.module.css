@@ -1,13 +1,17 @@
 .gamenav-container {
-	width: 100%;
-	background-color: hsl(var(--background));
+	position: absolute;
+	bottom: 0.5rem;
+	left: 0.5rem;
+	right: 0.5rem;
+	z-index: 10;
+	background-color: hsl(var(--secondary));
 	border: 1px solid hsl(var(--border));
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	gap: 0.5rem;
 	padding: 0.5rem;
-	box-shadow: 0 0.5rem 1rem hsl(var(--themecolor) / 0.25);
+	box-shadow: 0 0.5rem 2rem hsl(var(--themecolor) / 0.8);
 }
 .gamenav-area-1 {
 	grid-area: gamenav-area-1;

@@ -1,7 +1,8 @@
 import React from "react";
 
 import ResourceCard from "./components/ResourceCard";
-import { getResources } from "./MAPPING";
+import AppDownloadCard from "./components/AppDownloadCard";
+import { getAppDownloads, getResources } from "./MAPPING";
 import { CitrusIcon } from "lucide-react";
 import Link from "next/link";
 import { DISCORD_INVITE_URL } from "@/constants";
@@ -15,6 +16,7 @@ export default async function CompeteResources(props: CompeteResourcesProps) {
 
   const { competition } = await props.params;
   const resources = getResources(competition);
+  const appDownloads = getAppDownloads(competition);
 
   return (
     <div>
@@ -22,7 +24,7 @@ export default async function CompeteResources(props: CompeteResourcesProps) {
         Resources
       </h1>
 
-      {resources.length === 0 ? (
+      {resources.length === 0 && !appDownloads ? (
         <div className="flex flex-col items-center justify-center gap-2 py-4">
           <CitrusIcon className="text-4xl mx-auto text-primary" />
           <p className="text-muted-foreground text-center">
@@ -38,7 +40,8 @@ export default async function CompeteResources(props: CompeteResourcesProps) {
           </p>
         </div>
       ) : (
-        <section className="space-y-4">
+        <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {appDownloads && <AppDownloadCard downloads={appDownloads} />}
           {resources.map((resource) => (
             <ResourceCard key={resource.title} {...resource} />
           ))}
