@@ -14,6 +14,7 @@ import TeamName from "@/components/team-name";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { LeaveTeam } from "../../team/v2/LeaveTeam";
+import { StatsModal } from "./StatsModal";
 
 export function TeamInfoCard() {
 	const { data: team, error, isLoading } = useSWR('/api/v1/team/my-team', getCurrentTeam);
@@ -90,6 +91,7 @@ export function TeamInfoCard() {
 								Go to Team
 							</Link>
 						</Button>
+						<StatsModal team={team} />
 						<LeaveTeam team={team} />
 					</div>
 				}
