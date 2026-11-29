@@ -7,9 +7,10 @@ import { Alert, AlertDescription, AlertTitle, EloDisplay, GLICKO_UNRATED, RankDi
 import { getGetLadderLeaderboardByCompetitionUrl, getLadderLeaderboardByCompetition } from '@/api/bytefight';
 import useSWR from 'swr';
 import { DEFAULT_LADDER_SLUG } from '@/utils/competition';
+import { ClassScoreAlert } from './ClassScoreAlert';
 
 
-export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
+export const TeamTitleLine = ({ team, isMyTeam }: { team: PublicTeamDto, isMyTeam: boolean }) => {
 
 	const {data: lbData, isLoading: lbLoading, error: lbError} = useSWR(
 		getGetLadderLeaderboardByCompetitionUrl(team.competition.slug, DEFAULT_LADDER_SLUG),
@@ -55,6 +56,13 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 					&quot;{team.quote}&quot;
 				</p>
 			</div>}
+
+			<ClassScoreAlert
+				competitionSlug={team.competition.slug}
+				teamUuid={team.uuid}
+				isMyTeam={isMyTeam}
+				leaderboard={lbData}
+			/>
 
 			{(team.type == 'ta_bot') && 
 				<div className='info-banner tTA flex gap-2 items-center mt-4'>
