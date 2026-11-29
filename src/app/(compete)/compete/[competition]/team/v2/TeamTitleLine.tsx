@@ -64,15 +64,13 @@ export const TeamTitleLine = ({ team, isMyTeam }: { team: PublicTeamDto, isMyTea
 				leaderboard={lbData}
 			/>
 
-			{(team.type == 'ta_bot') && 
-				<div className='info-banner tTA flex gap-2 items-center mt-4'>
-					<div className='flex-shrink-0'>
-						<InfoIcon className='text-foreground' />
-					</div>
-					<p className='text-foreground flex-grow'>	
+			{(team.type == 'ta_bot') &&
+				<Alert variant="complementary" role="note" className="mt-4">
+					<InfoIcon />
+					<AlertDescription>
 						This is an official benchmark agent created by the instructional team.
-					</p>
-				</div>
+					</AlertDescription>
+				</Alert>
 			}
 		</div>
 	)
