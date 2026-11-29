@@ -53,7 +53,7 @@ export default async function PublicTeamPage({ params }: PublicTeamPageProps) {
           &larr; View Leaderboard
         </Link> */}
 
-        <TeamTitleLine team={team} />
+        <TeamTitleLine team={team} isMyTeam={isMyTeam} />
         <TeamInfoHeader
           myTeam={myTeam}
           team={team}

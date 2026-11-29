@@ -102,7 +102,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
           sticky-lb-card sticky-top
         `}
         >
-          <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
+          <LeaderboardRow team={renderedData[myTeamIdx]} />
         </div>
       )}
 
@@ -126,7 +126,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
               border-t border-border
             `}
             >
-              <LeaderboardRow team={team} isMyTeam={i === myTeamIdx} />
+              <LeaderboardRow team={team} />
             </div>
           ))
         ) : (
@@ -143,7 +143,7 @@ export function LeaderboardTable(props: LeaderboardTableProps) {
           sticky-lb-card sticky-bottom
         `}
         >
-          <LeaderboardRow isMyTeam={true} team={renderedData[myTeamIdx]} />
+          <LeaderboardRow team={renderedData[myTeamIdx]} />
         </div>
       )}
     </>

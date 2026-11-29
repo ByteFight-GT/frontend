@@ -1,9 +1,10 @@
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { GenericPage } from "@/components";
 import { getAllCompetitions } from "@/api/bytefight";
 import type { CompetitionDto } from "@/api/model";
 import { toCompetitionOption } from "./competitionOptions";
 import { CompeteEmptyState } from "./components/CompeteEmptyState";
+import { LAST_COMPETITION_COOKIE } from "./lastCompetition";
 import "./[competition]/layout.css";
 
 // The redirect target depends on live competition data, so never prerender this.
@@ -38,6 +39,12 @@ export default async function CompeteIndex() {
     console.error("[compete-index] failed to fetch competition list", error);
     return [] as CompetitionDto[];
   });
+
+  // autoredirect to the previous visited comp
+  const lastSlug = (await cookies()).get(LAST_COMPETITION_COOKIE)?.value;
+  if (lastSlug && competitions.some((c) => c.slug === lastSlug)) {
+    redirect(`/compete/${lastSlug}`);
+  }
 
   const mostRecentActive = findMostRecentActive(competitions);
 

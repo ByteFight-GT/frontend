@@ -11,16 +11,15 @@ import {
   TooltipTrigger,
 } from "@/components";
 import { ScrimmageButton } from "../../team/v2/ScrimmageButton";
-import { EloDisplay, GLICKO_UNRATED, RankDisplay } from "@/components";
+import { EloDisplay, RankDisplay } from "@/components";
 import { useCompetition } from "../../components/CompetitionProvider";
 import { UserName } from "@/components/UserName/UserName";
 
 type LeaderboardRowProps = {
-  isMyTeam: boolean;
   team: LeaderboardDto;
 };
 
-export const LeaderboardRow = ({ team, isMyTeam }: LeaderboardRowProps) => {
+export const LeaderboardRow = ({ team }: LeaderboardRowProps) => {
   const { competition, myTeam } = useCompetition();
   const competitionSlug = competition.slug;
 

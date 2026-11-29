@@ -7,9 +7,10 @@ import { Alert, AlertDescription, AlertTitle, EloDisplay, GLICKO_UNRATED, RankDi
 import { getGetLadderLeaderboardByCompetitionUrl, getLadderLeaderboardByCompetition } from '@/api/bytefight';
 import useSWR from 'swr';
 import { DEFAULT_LADDER_SLUG } from '@/utils/competition';
+import { ClassScoreAlert } from './ClassScoreAlert';
 
 
-export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
+export const TeamTitleLine = ({ team, isMyTeam }: { team: PublicTeamDto, isMyTeam: boolean }) => {
 
 	const {data: lbData, isLoading: lbLoading, error: lbError} = useSWR(
 		getGetLadderLeaderboardByCompetitionUrl(team.competition.slug, DEFAULT_LADDER_SLUG),
@@ -56,15 +57,20 @@ export const TeamTitleLine = ({ team }: { team: PublicTeamDto }) => {
 				</p>
 			</div>}
 
-			{(team.type == 'ta_bot') && 
-				<div className='info-banner tTA flex gap-2 items-center mt-4'>
-					<div className='flex-shrink-0'>
-						<InfoIcon className='text-foreground' />
-					</div>
-					<p className='text-foreground flex-grow'>	
+			<ClassScoreAlert
+				competitionSlug={team.competition.slug}
+				teamUuid={team.uuid}
+				isMyTeam={isMyTeam}
+				leaderboard={lbData}
+			/>
+
+			{(team.type == 'ta_bot') &&
+				<Alert variant="complementary" role="note" className="mt-4">
+					<InfoIcon />
+					<AlertDescription>
 						This is an official benchmark agent created by the instructional team.
-					</p>
-				</div>
+					</AlertDescription>
+				</Alert>
 			}
 		</div>
 	)
