@@ -1,4 +1,5 @@
 import { CompetitionProvider } from "./components/CompetitionProvider";
+import { LastCompetitionTracker } from "./components/LastCompetitionTracker";
 import { getCompetitionBySlug, getAllCompetitions, getMyCompetitionTeam, getTeamStatsByTeamUuidAndLadder, getUrgentNotifications, getPublicUrgentNotifications, getNotificationFeed } from "@/api/bytefight";
 import { getSession } from "@/api/get";
 import { NotificationDtoPriority, type CompetitionDto, type NotificationDto, type SelfTeamDto, type TeamStatsDto } from "@/api/model";
@@ -164,6 +165,7 @@ export default async function CompeteLayout({ children, params }: CompeteLayoutP
   return (
     <SidebarStateProvider>
       <CompetitionProvider competition={competitionData} myTeam={myTeam}>
+        <LastCompetitionTracker slug={competitionData.slug} />
         <div className="compete-page">
           <CompeteNavbarWrapper competition={competitionData} competitionOptions={competitionOptions} />
 
