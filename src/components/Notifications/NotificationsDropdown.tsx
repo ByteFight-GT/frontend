@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { BellIcon } from "lucide-react";
 import { getNotificationFeed } from "@/api/bytefight";
 import type { NotificationDto } from "@/api/model";
+import { IconBellFilled } from "@tabler/icons-react";
 import { cn } from "@/utils/shadcn";
 import { Button } from "../Button/Button";
 import {
@@ -18,17 +18,11 @@ import {
 import { NotificationDialog } from "./NotificationDialog";
 import { NotificationItem } from "./NotificationItem";
 import { useMarkNotificationsRead, useUnreadNotificationCount } from "./useNotifications";
-import { IconBellFilled } from "@tabler/icons-react";
+
 
 const FEED_SIZE = 8;
 
-
-/**
- * Navbar bell for signed-in users. The badge polls the unread count; opening the dropdown loads
- * the newest notifications and then marks everything read, so the rows that were unread stay
- * highlighted for this viewing.
- */
-export function NotificationBell() {
+export function NotificationsDropdown() {
   const unreadCount = useUnreadNotificationCount();
   const markAllRead = useMarkNotificationsRead();
   const [items, setItems] = useState<NotificationDto[] | null>(null);

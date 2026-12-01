@@ -6,19 +6,21 @@ import type { NotificationDto } from "@/api/model";
 import { NotificationDtoPriority } from "@/api/model";
 import { cn } from "@/utils/shadcn";
 import { NotificationDialog } from "./NotificationDialog";
+import { DISMISSED_STORAGE_KEY } from "./notificationUtils";
 
-function readDismissed(storageKey: string): number[] {
+
+function readDismissedIds(): number[] {
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(storageKey) ?? "[]");
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(DISMISSED_STORAGE_KEY) ?? "[]");
     return Array.isArray(parsed) ? parsed.filter((id): id is number => typeof id === "number") : [];
   } catch {
     return [];
   }
 }
 
-function saveDismissed(storageKey: string, ids: number[]): void {
+function saveDismissed(ids: number[]): void {
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify(ids));
+    window.localStorage.setItem(DISMISSED_STORAGE_KEY, JSON.stringify(ids));
   } catch {
     // Ignore storage write failures (e.g. blocked storage mode).
   }
@@ -26,45 +28,26 @@ function saveDismissed(storageKey: string, ids: number[]): void {
 
 type NotificationBannersProps = {
   notifications: NotificationDto[];
-  /** localStorage key for this banner set's dismissals. Use a distinct key per placement. */
-  storageKey: string;
   ariaLabel: string;
   className?: string;
 };
 
-/**
- * Full-width stacked banners (flat, edge to edge). Urgent = destructive color, otherwise
- * complementary. Clicking opens the full notification; dismissals are remembered in this
- * browser only and don't affect the bell's read state.
- */
-export function NotificationBanners({ notifications, storageKey, ariaLabel, className }: NotificationBannersProps) {
-  // null until read from storage, so dismissed banners don't flash in before then.
-  const [dismissed, setDismissed] = useState<number[] | null>(null);
+export function NotificationBanners({ notifications, ariaLabel, className }: NotificationBannersProps) {
+  const [dismissedIds, setDismissedIds] = useState<number[] | null>(null);
   const [selected, setSelected] = useState<NotificationDto | null>(null);
 
   useEffect(() => {
-    setDismissed(readDismissed(storageKey));
-  }, [storageKey]);
+    setDismissedIds(readDismissedIds());
+  }, []);
 
-  // Forget dismissals for notifications that are no longer present, so storage doesn't grow.
-  useEffect(() => {
-    if (dismissed === null) return;
-    const activeIds = new Set(notifications.map((n) => n.id));
-    const stillActive = dismissed.filter((id) => activeIds.has(id));
-    if (stillActive.length !== dismissed.length) {
-      setDismissed(stillActive);
-      saveDismissed(storageKey, stillActive);
-    }
-  }, [notifications, dismissed, storageKey]);
+  if (dismissedIds === null) return null;
 
-  if (dismissed === null) return null;
-
-  const visible = notifications.filter((n) => !dismissed.includes(n.id));
+  const visible = notifications.filter((n) => !dismissedIds.includes(n.id));
 
   function dismiss(id: number) {
-    const next = [...(dismissed ?? []), id];
-    setDismissed(next);
-    saveDismissed(storageKey, next);
+    const next = [...(dismissedIds ?? []), id];
+    setDismissedIds(next);
+    saveDismissed(next);
   }
 
   return (

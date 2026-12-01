@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { CompetitionSelector } from "./CompetitionSelector";
 import { getSession } from "@/api/get";
-import { NotificationBell } from "@/components/Notifications";
+import { NotificationsDropdown } from "@/components/Notifications";
 import { SidebarToggleButton } from "./SidebarToggleButton";
 import { type CompeteNavbarProps } from "./CompeteNavbarWrapper";
 

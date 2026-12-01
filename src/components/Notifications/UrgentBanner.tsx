@@ -9,7 +9,6 @@ import {
 } from "@/api/bytefight";
 import { NotificationBanners } from "./NotificationBanners";
 
-const DISMISSED_STORAGE_KEY = "bytefight:notifications:dismissedUrgent";
 const URGENT_REFRESH_MS = 60_000;
 
 type UrgentBannerProps = {
@@ -36,7 +35,6 @@ export function UrgentBanner({ isAuthenticated, currentUserId, className }: Urge
   return (
     <NotificationBanners
       notifications={active}
-      storageKey={DISMISSED_STORAGE_KEY}
       ariaLabel="Urgent announcements"
       className={className}
     />

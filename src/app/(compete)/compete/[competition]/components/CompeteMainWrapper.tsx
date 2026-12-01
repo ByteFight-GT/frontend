@@ -18,7 +18,6 @@ export function CompeteMainWrapper({ children, notifications = [] }: CompeteMain
     <main ref={mainRef} className="compete-main-content">
       <NotificationBanners
         notifications={notifications}
-        storageKey="bytefight:notifications:dismissedCompeteBanners"
         ariaLabel="Competition announcements"
         className="sticky top-0 z-10"
       />
