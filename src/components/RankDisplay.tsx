@@ -14,7 +14,13 @@ export const RankDisplay = ({ rank, className, ...outerProps }: RankDisplayProps
 			<span className={`font-mono font-bold text-muted-foreground text-[0.8em]`}>
 				#
 			</span>
-			<span className={`font-mono font-bold rank-display r${rank}`}>
+			<span
+				className={
+					rank == null
+						? 'font-mono font-bold text-muted-foreground'
+						: `font-mono font-bold rank-display r${rank}`
+				}
+			>
 				{rank ?? '?'}
 			</span>
 		</div>

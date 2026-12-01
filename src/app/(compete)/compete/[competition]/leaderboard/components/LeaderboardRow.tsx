@@ -30,7 +30,7 @@ export const LeaderboardRow = ({ team }: LeaderboardRowProps) => {
       </div>
 
       <div className="text-xl flex items-center">
-        <EloDisplay value={team.glicko} />
+        <EloDisplay value={team.rank == null ? "unrated" : team.glicko} />
       </div>
 
       <div>
