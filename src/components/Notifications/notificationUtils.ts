@@ -12,7 +12,6 @@ export function markdownPreview(body: string): string {
     .trim();
 }
 
-/** Competition name for scoped notifications, "Site-wide" otherwise. */
 export function audienceLabel(notification: NotificationDto): string {
-  return notification.competitionName ?? "Site-wide";
+  return notification.competitionName ?? "General";
 }

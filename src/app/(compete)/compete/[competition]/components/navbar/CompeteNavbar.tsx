@@ -45,16 +45,16 @@ export async function CompeteNavbar(props: CompeteNavbarProps) {
           </Badge>
         )}
 
-        <div className="hidden items-center gap-4 text-muted-foreground lg:flex ml-auto">
-          <Link href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+        <div className="hidden items-center gap-2 text-muted-foreground lg:flex ml-auto">
+          <Link className="mr-1" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
             <IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-primary transition" />
           </Link>
 
-          <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+          <Link className="mr-1" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
             <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
           </Link>
           {userSession.isAuthenticated && <NotificationBell />}
-          <ProfileDropdown session={userSession} className="rounded-none" />
+          <ProfileDropdown session={userSession} />
         </div>
       </nav>
     </header>

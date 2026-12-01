@@ -34,16 +34,17 @@ export default async function Navbar({ className, hideUrgentBanner = false, ...p
   const userSession = await getSession();
 
   return (
-    <div className={className} {...props}>
+    <>
       {!hideUrgentBanner && (
-        // Sits above the header (a flex row), not inside it. The mobile menu is fixed with a high
-        // z-index, so it still covers the banner when open.
+        // Outside the padded wrapper so it hugs the top and sides of the viewport. The mobile menu
+        // is fixed with a high z-index, so it still covers the banner when open.
         <UrgentBanner
           isAuthenticated={userSession.isAuthenticated}
           currentUserId={userSession.user?.uuid}
-          className="relative z-[51] mb-2 w-[95%] lg:w-[90%] mx-auto"
+          className="relative z-[51]"
         />
       )}
+    <div className={className} {...props}>
 
       <header className={`${styles["navbar-container"]} border-gold-gradient`}>
 
@@ -68,26 +69,25 @@ export default async function Navbar({ className, hideUrgentBanner = false, ...p
             ))}
           </ul>
 
-          <div className="items-center gap-4 text-muted-foreground lg:flex hidden">
-            <Link href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-              <IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-primary transition" />
+          <div className="items-center gap-2 text-muted-foreground lg:flex hidden">
+            <Link className="mr-1" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+              <IconBrandInstagram className="hover:text-primary transition" />
             </Link>
 
-            <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
-              <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
+            <Link className="mr-1" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+              <IconBrandDiscordFilled className="hover:text-primary transition" />
             </Link>
             {userSession.isAuthenticated && <NotificationBell />}
             <ProfileDropdown session={userSession} />
           </div>
 
           <div className="flex items-center gap-3 lg:hidden">
-            {userSession.isAuthenticated && (
-              <NotificationBell triggerClassName="bg-transparent hover:bg-transparent hover:text-primary" />
-            )}
+            {userSession.isAuthenticated && <NotificationBell />}
             <MobileNavMenu session={userSession} />
           </div>
         </nav>
       </header>
     </div>
+    </>
   );
 }
