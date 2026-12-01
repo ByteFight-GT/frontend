@@ -1,6 +1,7 @@
 import { ApiError } from '@/app/types/api-error';
 import { ProblemDetail } from '@/app/types/problem-detail';
 import { resolveToken } from '@/utils/resolveToken';
+import { runFixtures } from '@/api/fixtures';
 
 const BASE = process.env.NEXT_PUBLIC_WEBSERVER_URL ?? '';
 
@@ -13,6 +14,12 @@ export async function orvalServerMutator<T>(
   url: string,
   init: RequestInit = {},
 ): Promise<T> {
+
+  // dev only fixtures. enable by setting NEXT_PUBLIC_ENABLED_FIXTURES envvar
+  // this does nothing if the var is not set or no fixture handles the request
+  const fixture = runFixtures(url, init);
+  if (fixture !== undefined) return fixture as T;
+
   const token = await resolveToken();
 
   const headers = new Headers(init.headers);
