@@ -3,7 +3,7 @@
 import React from "react";
 import type { NotificationDto } from "@/api/model";
 import { useCompetition } from "./CompetitionProvider";
-import { CompeteBanners } from "./CompeteBanners";
+import { NotificationBanners } from "@/components/Notifications/NotificationBanners";
 
 type CompeteMainProps = {
   children: React.ReactNode;
@@ -16,7 +16,11 @@ export function CompeteMainWrapper({ children, notifications = [] }: CompeteMain
 
   return (
     <main ref={mainRef} className="compete-main-content">
-      <CompeteBanners notifications={notifications} className="sticky top-0 z-10" />
+      <NotificationBanners
+        notifications={notifications}
+        ariaLabel="Competition announcements"
+        className="sticky top-0 z-10"
+      />
       <div className="compete-main-inner-spacing">
         {children}
       </div>

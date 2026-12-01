@@ -75,7 +75,7 @@ export default async function MatchPageNav({ competitionSlug, teamAUuid, teamBUu
         <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
           <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
         </Link>
-        <ProfileDropdown session={userSession} className="rounded-none" />
+        <ProfileDropdown session={userSession} />
       </div>
     </nav>
   );

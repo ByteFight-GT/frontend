@@ -7,7 +7,7 @@ import {
   IconBrandDiscordFilled,
   IconBrandInstagram,
 } from "@tabler/icons-react";
-import { NotificationBell, UrgentBanner } from "../Notifications";
+import { NotificationsDropdown, UrgentBanner } from "../Notifications";
 import { getSession } from "@/api/get";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
@@ -34,60 +34,60 @@ export default async function Navbar({ className, hideUrgentBanner = false, ...p
   const userSession = await getSession();
 
   return (
-    <div className={className} {...props}>
+    <>
       {!hideUrgentBanner && (
-        // Sits above the header (a flex row), not inside it. The mobile menu is fixed with a high
-        // z-index, so it still covers the banner when open.
+        // Outside the padded wrapper so it hugs the top and sides of the viewport. The mobile menu
+        // is fixed with a high z-index, so it still covers the banner when open.
         <UrgentBanner
           isAuthenticated={userSession.isAuthenticated}
           currentUserId={userSession.user?.uuid}
-          className="relative z-[51] mb-2 w-[95%] lg:w-[90%] mx-auto"
+          className="relative z-[51]"
         />
       )}
+      <div className={className} {...props}>
 
-      <header className={`${styles["navbar-container"]} border-gold-gradient`}>
+        <header className={`${styles["navbar-container"]} border-gold-gradient`}>
 
-        <nav className="flex items-center justify-between w-full">
+          <nav className="flex items-center justify-between w-full">
 
-          <Link
-          className="flex items-center gap-x-2 hover:brightness-200 font-bold transition duration-100 text-primary lg:px-4"
-          href="/home">
-            <Image src="/logo.png" alt="ByteFight Logo" width={24} height={24} />
-            ByteFight
-          </Link>
+            <Link
+            className="flex items-center gap-x-2 hover:brightness-200 font-bold transition duration-100 text-primary lg:px-4"
+            href="/home">
+              <Image src="/logo.png" alt="ByteFight Logo" width={24} height={24} />
+              ByteFight
+            </Link>
 
-          <ul className="lg:flex lg:gap-x-2 xl:gap-x-4 items-center justify-center hidden">
-            {navItems.map(({ label, href }, index) => (
-              <Link
-                key={index}
-                href={href}
-                className="text-sm uppercase font-medium tracking-wider transition duration-300 hover:text-primary px-4"
-              >
-                {label}
+            <ul className="lg:flex lg:gap-x-2 xl:gap-x-4 items-center justify-center hidden">
+              {navItems.map(({ label, href }, index) => (
+                <Link
+                  key={index}
+                  href={href}
+                  className="text-sm uppercase font-medium tracking-wider transition duration-300 hover:text-primary px-4"
+                >
+                  {label}
+                </Link>
+              ))}
+            </ul>
+
+            <div className="items-center gap-2 text-muted-foreground lg:flex hidden">
+              <Link className="mr-1" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                <IconBrandInstagram className="hover:text-primary transition" />
               </Link>
-            ))}
-          </ul>
 
-          <div className="items-center gap-4 text-muted-foreground lg:flex hidden">
-            <Link href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-              <IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-primary transition" />
-            </Link>
+              <Link className="mr-1" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+                <IconBrandDiscordFilled className="hover:text-primary transition" />
+              </Link>
+              {userSession.isAuthenticated && <NotificationsDropdown />}
+              <ProfileDropdown session={userSession} />
+            </div>
 
-            <Link href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
-              <IconBrandDiscordFilled className="w-6 h-6 cursor-pointer hover:text-primary transition" />
-            </Link>
-            {userSession.isAuthenticated && <NotificationBell />}
-            <ProfileDropdown session={userSession} />
-          </div>
-
-          <div className="flex items-center gap-3 lg:hidden">
-            {userSession.isAuthenticated && (
-              <NotificationBell triggerClassName="bg-transparent hover:bg-transparent hover:text-primary" />
-            )}
-            <MobileNavMenu session={userSession} />
-          </div>
-        </nav>
-      </header>
-    </div>
+            <div className="flex items-center gap-3 lg:hidden">
+              {userSession.isAuthenticated && <NotificationsDropdown />}
+              <MobileNavMenu session={userSession} />
+            </div>
+          </nav>
+        </header>
+      </div>
+    </>
   );
 }

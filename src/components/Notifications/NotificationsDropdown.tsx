@@ -2,10 +2,11 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { BellIcon } from "lucide-react";
 import { getNotificationFeed } from "@/api/bytefight";
 import type { NotificationDto } from "@/api/model";
+import { IconBellFilled } from "@tabler/icons-react";
 import { cn } from "@/utils/shadcn";
+import { Button } from "../Button/Button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,19 +19,10 @@ import { NotificationDialog } from "./NotificationDialog";
 import { NotificationItem } from "./NotificationItem";
 import { useMarkNotificationsRead, useUnreadNotificationCount } from "./useNotifications";
 
+
 const FEED_SIZE = 8;
 
-type NotificationBellProps = {
-  /** Styles for the bell button, e.g. a plainer look next to the mobile menu icon. */
-  triggerClassName?: string;
-};
-
-/**
- * Navbar bell for signed-in users. The badge polls the unread count; opening the dropdown loads
- * the newest notifications and then marks everything read, so the rows that were unread stay
- * highlighted for this viewing.
- */
-export function NotificationBell({ triggerClassName }: NotificationBellProps) {
+export function NotificationsDropdown() {
   const unreadCount = useUnreadNotificationCount();
   const markAllRead = useMarkNotificationsRead();
   const [items, setItems] = useState<NotificationDto[] | null>(null);
@@ -63,22 +55,22 @@ export function NotificationBell({ triggerClassName }: NotificationBellProps) {
     <>
       <DropdownMenu onOpenChange={handleOpenChange}>
         <DropdownMenuTrigger asChild>
-          <button
-            className={cn(
-              "relative text-foreground cursor-pointer bg-zinc-800 hover:bg-zinc-700 transition rounded-md w-10 h-10 p-2 flex items-center justify-center",
-              triggerClassName,
-            )}
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label="Notifications"
+            className="relative rounded-md h-10 w-10"
           >
-            <BellIcon className="w-5 h-5" />
+            <IconBellFilled />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[1.125rem] h-[1.125rem] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold leading-[1.125rem] text-center">
+              <span className="absolute top-0 right-0 min-w-[1.125rem] h-[1.125rem] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold leading-[1.125rem] text-center">
                 {badge}
               </span>
             )}
             <span className="sr-only">
               {unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
             </span>
-          </button>
+          </Button>
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align="end" className="lg:w-96 p-1">

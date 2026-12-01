@@ -144,7 +144,7 @@ export function CompeteSidebarList({
           side={collapsed ? "right" : "top"}
           delayDuration={100}
         >
-          <ProfileDropdown session={session} className="h-9 w-9 rounded-none" />
+          <ProfileDropdown session={session} className="h-9 w-9" />
         </Tooltipped>
       </div>
     </div>
