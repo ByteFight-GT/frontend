@@ -10,6 +10,7 @@ import { SidebarToggleButton } from "./SidebarToggleButton";
 import { IconBrandDiscordFilled, IconBrandInstagram } from "@tabler/icons-react";
 import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
 import { type CompeteNavbarProps } from "./CompeteNavbarWrapper";
+import { CompetitionDeadlineCountdown } from "./CompetitionDeadlineCountdown";
 
 
 export async function CompeteNavbar(props: CompeteNavbarProps) {
@@ -46,6 +47,9 @@ export async function CompeteNavbar(props: CompeteNavbarProps) {
         )}
 
         <div className="hidden items-center gap-2 text-muted-foreground lg:flex ml-auto">
+          {props.competition.slug === "cs6601_fa2026" && (
+            <CompetitionDeadlineCountdown />
+          )}
           <Link className="mr-1" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
             <IconBrandInstagram className="w-6 h-6 cursor-pointer hover:text-primary transition" />
           </Link>
