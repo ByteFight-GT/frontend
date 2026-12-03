@@ -1,13 +1,9 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 
-import { Button, Card, CardContent, GenericPage } from "@/components";
+import { Card, CardContent, GenericPage } from "@/components";
 
 import devsData from "@/content/devs.json";
-import { XIcon } from "lucide-react";
 
 export default function DevsPage() {
   return (
@@ -63,84 +59,37 @@ export default function DevsPage() {
 }
 
 function ContributorCard({ person }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const href = person.website;
+
+  const card = (
+    <Card
+      className={`
+        h-full bg-background border rounded-lg p-6 shadow-sm duration-100
+        ${href? "hover:border-muted-foreground cursor-pointer" : ""}
+      `}
+    >
+      <CardContent className="flex flex-col items-center text-center">
+        <Image
+          src={person.image ?? "/user_logo.png"}
+          alt={person.name}
+          width={80}
+          height={80}
+          className="w-20 h-20 rounded-full object-cover"
+        />
+
+        <h3 className="font-bold text-lg mt-4">{person.name}</h3>
+        <p className="text-muted-foreground text-sm whitespace-pre-line">
+          {person.role}
+        </p>
+      </CardContent>
+    </Card>
+  );
+
+  if (!href) return card;
 
   return (
-    <>
-      <Card
-        className="h-full bg-background border rounded-lg p-6 shadow-sm hover:border-muted-foreground duration-100 cursor-pointer"
-        onClick={() => setIsOpen(true)}
-      >
-        <CardContent className="flex flex-col items-center text-center">
-          <Image
-            src={person.image ?? "/user_logo.png"}
-            alt={person.name}
-            width={80}
-            height={80}
-            className="w-20 h-20 rounded-full object-cover"
-          />
-
-          <h3 className="font-bold text-lg mt-4">{person.name}</h3>
-          <p className="text-muted-foreground text-sm whitespace-pre-line">
-            {person.role}
-          </p>
-        </CardContent>
-      </Card>
-
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-          onClick={() => setIsOpen(false)}
-        >
-          <div
-            className="bg-background border rounded-lg shadow-lg w-full max-w-sm p-6 relative flex flex-col items-center text-center cursor-default"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Button
-            className="absolute top-4 right-4"
-            size="icon"
-            variant="ghost"
-            onClick={() => setIsOpen(false)}>
-              <XIcon />
-            </Button>
-            <Image
-              src={person.image ?? "/user_logo.png"}
-              alt={person.name}
-              width={96}
-              height={96}
-              className="w-24 h-24 rounded-full object-cover mb-4"
-            />
-            <h3 className="font-bold text-xl">{person.name}</h3>
-            <p className="text-muted-foreground text-sm whitespace-pre-line mb-4">
-              {person.role}
-            </p>
-
-            {person.contributions && (
-              <div className="mb-6 w-full text-left bg-muted p-3 rounded-md text-sm">
-                <span className="font-semibold block mb-1">Contributions:</span>
-                <span className="text-muted-foreground whitespace-pre-wrap">
-                  {person.contributions}
-                </span>
-              </div>
-            )}
-
-            {person.linkedin && (
-              <Button asChild className="w-full">
-                <Link href={person.linkedin} target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                </Link>
-              </Button>
-            )}
-            {person.website && (
-              <Button asChild className="w-full">
-                <Link href={person.website} target="_blank" rel="noopener noreferrer">
-                  Website
-                </Link>
-              </Button>
-            )}
-          </div>
-        </div>
-      )}
-    </>
+    <Link href={href} target="_blank" rel="noopener noreferrer" className="block h-full">
+      {card}
+    </Link>
   );
 }
