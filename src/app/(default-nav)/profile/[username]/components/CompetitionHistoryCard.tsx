@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { PlayerCompetitionDto, PublicPlayerDto } from '@/api/model';
 import { Card, CardContent, CardHeader, ErrorBlock, RankDisplay, TeamName } from '@/components';
 import { UserName } from '@/components/UserName/UserName';
+import { StatsModal } from './StatsModal';
 
 interface CompetitionHistoryCardProps {
 	player: PublicPlayerDto;
@@ -60,12 +61,18 @@ function CompetitionEntry({ entry, ownerUuid }: { entry: PlayerCompetitionDto; o
 					</div>
 				</div>
 
-				<div className="shrink-0 text-right">
+				<div className="flex shrink-0 flex-col items-end gap-2">
 					{entry.leaderboardRank != null ? (
 						<RankDisplay className="text-xl" rank={entry.leaderboardRank} />
 					) : (
 						<p className="text-sm italic text-muted-foreground">Unranked</p>
 					)}
+					<StatsModal
+						competitionSlug={entry.competitionSlug}
+						competitionName={entry.competitionName}
+						teamUuid={entry.teamUuid}
+						teamName={entry.teamName}
+					/>
 				</div>
 			</div>
 

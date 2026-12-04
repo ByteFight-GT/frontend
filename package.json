@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "workspaces": [
     "src/gamerenderer"
@@ -81,6 +82,10 @@
   "devDependencies": {
     "@google-cloud/storage": "^8.4.0",
     "@tailwindcss/typography": "^0.5.4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/aos": "^3.0.7",
     "@types/node": "^22",
     "@types/react": "^19.3.0",
@@ -89,11 +94,13 @@
     "@vitejs/plugin-react": "^5.1.2",
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
+    "jsdom": "^26.1.0",
     "orval": "^8.47.0",
     "postcss": "^8",
     "prettier": "^3.6.2",
     "tailwindcss": "^3.4.1",
     "typescript": "^5",
-    "vite": "^7.3.1"
+    "vite": "^7.3.1",
+    "vitest": "^3.2.7"
   }
 }

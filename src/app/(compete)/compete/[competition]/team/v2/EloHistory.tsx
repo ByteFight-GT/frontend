@@ -42,7 +42,7 @@ const MAX_ANIMATED_ZOOM_POINTS = 5000; // do not animate past this many datapoin
 
 const XL_MEDIA_QUERY = "(min-width: 1280px)";
 
-export function EloGraph({ teamUuid }: { teamUuid: string }) {
+export function EloGraph({ teamUuid, className }: { teamUuid: string; className?: string }) {
   const { data: glickoHistory, error } = useSWR<TeamGlickoHistoryDto>(
     teamUuid,
     () => getGlickoHistoryByTeamUuidAndLadder(teamUuid, "ranked"),
@@ -330,7 +330,7 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
   }, [yAxisRange]);
 
   return (
-    <div className="flex flex-col max-xl:h-[20rem] xl:h-[36rem]">
+    <div className={cn("flex flex-col max-xl:h-[20rem] xl:h-[36rem]", className)}>
       {glickoHistory ? (
         <div
           ref={setChartWrapper}
