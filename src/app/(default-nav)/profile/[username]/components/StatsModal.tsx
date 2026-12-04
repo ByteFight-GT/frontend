@@ -21,13 +21,6 @@ import {
 import { DEFAULT_LADDER_SLUG } from '@/utils/competition';
 
 
-interface StatsModalProps {
-	competitionSlug: string;
-	competitionName: string;
-	teamUuid: string;
-	teamName: string;
-}
-
 /** Rating and rank belong to a team's place on a ladder, so they come from that competition's leaderboard. */
 function StatsContent({ competitionSlug, competitionName, teamUuid, teamName }: StatsModalProps) {
 	const { data: leaderboard, error } = useSWR(
@@ -40,15 +33,14 @@ function StatsContent({ competitionSlug, competitionName, teamUuid, teamName }: 
 
 	return (
 		<>
-			<div className="flex flex-col items-start gap-x-4 gap-y-1 pr-6 sm:flex-row sm:items-center">
-				<div className="min-w-0 break-words text-2xl font-bold sm:text-3xl">
-					<TeamName
-					competitionSlug={competitionSlug}
-					teamName={teamName}
-					teamUuid={teamUuid}
-					teamType={standing?.type}
-					showTeamTypeBadge />
-				</div>
+			<div className="flex flex-wrap gap-x-4 gap-y-1 pr-6 items-center">
+				<TeamName
+				className="min-w-0 break-words text-2xl font-bold sm:text-3xl"
+				competitionSlug={competitionSlug}
+				teamName={teamName}
+				teamUuid={teamUuid}
+				teamType={standing?.type}
+				showTeamTypeBadge />
 				{standing && (
 					<div className="flex flex-shrink-0 items-center gap-4 text-2xl sm:text-3xl" data-testid="standing">
 						<EloDisplay value={unrated ? 'unrated' : standing.glicko} />
@@ -70,7 +62,12 @@ function StatsContent({ competitionSlug, competitionName, teamUuid, teamName }: 
 	);
 }
 
-/** Everything is fetched client-side, and only once the dialog has been opened. */
+interface StatsModalProps {
+	competitionSlug: string;
+	competitionName: string;
+	teamUuid: string;
+	teamName: string;
+}
 export function StatsModal(props: StatsModalProps) {
 	const { competitionName, teamName } = props;
 	return (
