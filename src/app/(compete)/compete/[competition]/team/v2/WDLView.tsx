@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import './WDLView.css';
-import { PublicTeamDto, SelfTeamDto} from "@/api/model";
+import { CompetitionDto, PublicTeamDto } from "@/api/model";
 import useSWR from "swr";
 import { getAggregateTeamStatsByUuid, getLaddersByCompetition, getTeamStatsByTeamUuidAndLadder } from "@/api/bytefight";
 import {
@@ -14,7 +14,9 @@ import {
 } from "@/components";
 
 
-export function WDLView({team} : {team : PublicTeamDto | SelfTeamDto}) {
+type WDLViewTeam = Pick<PublicTeamDto, "uuid"> & { competition: Pick<CompetitionDto, "slug"> };
+
+export function WDLView({team} : {team : WDLViewTeam}) {
 	const [ladder, setLadder] = useState<string>("all");
 
 	const { data: ladders } = useSWR(

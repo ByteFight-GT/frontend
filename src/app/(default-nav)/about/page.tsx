@@ -19,7 +19,7 @@ export default async function AboutPage() {
 		titleEle="About ByteFight"
 		subtitleEle="Get to know all about how ByteFight works!">
 
-			<div className="flex max-lg:flex-col lg:flex-row gap-4">
+			<div className="flex max-lg:flex-col lg:flex-row gap-x-4 gap-y-2">
 				<Button asChild className="flex-1">
 					<Link href="/faq" className="w-full">FAQ</Link>
 				</Button>

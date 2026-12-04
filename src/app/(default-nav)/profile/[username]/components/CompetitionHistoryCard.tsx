@@ -4,12 +4,8 @@ import Link from 'next/link';
 import { PlayerCompetitionDto, PublicPlayerDto } from '@/api/model';
 import { Card, CardContent, CardHeader, ErrorBlock, RankDisplay, TeamName } from '@/components';
 import { UserName } from '@/components/UserName/UserName';
+import { StatsModal } from './StatsModal';
 
-interface CompetitionHistoryCardProps {
-	player: PublicPlayerDto;
-	/** null signals the lookup failed, as opposed to an empty history. */
-	competitions: PlayerCompetitionDto[] | null;
-}
 
 function TeamMembers({ entry, ownerUuid }: { entry: PlayerCompetitionDto; ownerUuid: string }) {
 	// teamMembers is omitted entirely when the team opted out of listing members
@@ -42,7 +38,7 @@ function TeamMembers({ entry, ownerUuid }: { entry: PlayerCompetitionDto; ownerU
 function CompetitionEntry({ entry, ownerUuid }: { entry: PlayerCompetitionDto; ownerUuid: string }) {
 	return (
 		<li className="py-4 first:pt-0 last:pb-0">
-			<div className="flex flex-wrap items-center justify-between gap-2">
+			<div className="flex items-center justify-between gap-2">
 				<div className="min-w-0">
 					<Link
 						href={`/compete/${entry.competitionSlug}`}
@@ -60,12 +56,14 @@ function CompetitionEntry({ entry, ownerUuid }: { entry: PlayerCompetitionDto; o
 					</div>
 				</div>
 
-				<div className="shrink-0 text-right">
-					{entry.leaderboardRank != null ? (
-						<RankDisplay className="text-xl" rank={entry.leaderboardRank} />
-					) : (
-						<p className="text-sm italic text-muted-foreground">Unranked</p>
-					)}
+				<div className="flex shrink-0 flex-col items-end">
+					<RankDisplay className="text-xl" rank={entry.leaderboardRank} />
+					<StatsModal
+						competitionSlug={entry.competitionSlug}
+						competitionName={entry.competitionName}
+						teamUuid={entry.teamUuid}
+						teamName={entry.teamName}
+					/>
 				</div>
 			</div>
 
@@ -74,6 +72,10 @@ function CompetitionEntry({ entry, ownerUuid }: { entry: PlayerCompetitionDto; o
 	);
 }
 
+interface CompetitionHistoryCardProps {
+	player: PublicPlayerDto;
+	competitions: PlayerCompetitionDto[] | null; // null = error
+}
 export function CompetitionHistoryCard({ player, competitions }: CompetitionHistoryCardProps) {
 	return (
 		<Card>

@@ -6,7 +6,7 @@ import {
 } from "@tabler/icons-react";
 import { DEFAULT_COMPETE_PATH } from "@/utils/competition";
 import styles from "./Footer.module.css";
-import { DISCORD_INVITE_URL, INSTAGRAM_URL } from "@/constants";
+import { DISCORD_INVITE_URL, GITHUB_URL, INSTAGRAM_URL } from "@/constants";
 
 const FOOTER_LINKS = [
   { label: "Home", href: "/home" },
@@ -14,8 +14,9 @@ const FOOTER_LINKS = [
   { label: "Compete", href: DEFAULT_COMPETE_PATH },
   { label: "Past Years", href: "/past_years" },
   { label: "Discord", href: DISCORD_INVITE_URL },
+  { label: "GitHub", href: GITHUB_URL },
   { label: "TOS", href: "/tos" },
-  { label: "Privacy", href: "/privacy" }
+  { label: "Privacy", href: "/privacy" },
 ];
 
 const FOOTER_SOCIALS = [

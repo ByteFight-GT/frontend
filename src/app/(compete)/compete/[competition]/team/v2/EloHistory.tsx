@@ -27,22 +27,28 @@ import { FormattedGlickoHistory } from "../types";
 import { TeamGlickoHistoryDto } from "@/api/model";
 import { cn } from "@/utils/shadcn";
 
+
 /** how much the rating chart y-axis extends outward past min/max rating (in elo) */
 const Y_AXIS_PADDING = 100;
-
 const DEFAULT_ELO = 1500;
-
 /** idk lmao, just setting this for if theres no matches ig. (doesnt rlly matter) */
 const DEFAULT_AXIS_RANGE = [DEFAULT_ELO - 100, DEFAULT_ELO + 100];
-
-const DEEPEST_ZOOM_X_POINTS = 5; // min # of points when zoomed in
+/** min # of points when zoomed in */
+const DEEPEST_ZOOM_X_POINTS = 5;
 const ZOOM_SENSITIVITY = 0.002;
-const ZOOM_EASING_MS = 60; // exp constant for zoom easing
-const MAX_ANIMATED_ZOOM_POINTS = 5000; // do not animate past this many datapoints cuz lag
-
+/** exponential constant for zoom easing */
+const ZOOM_EASING_MS = 60;
+/** do not animate zooming past this many datapoints cuz lag */
+const MAX_ANIMATED_ZOOM_POINTS = 5000;
 const XL_MEDIA_QUERY = "(min-width: 1280px)";
+const DEFAULT_CLASSES = "flex flex-col max-xl:h-[20rem] xl:h-[36rem]";
 
-export function EloGraph({ teamUuid }: { teamUuid: string }) {
+
+type EloGraphProps = {
+  teamUuid: string;
+} & Omit<React.HTMLAttributes<HTMLDivElement>, "children">;
+
+export function EloGraph({ teamUuid, className, ...rest }: EloGraphProps) {
   const { data: glickoHistory, error } = useSWR<TeamGlickoHistoryDto>(
     teamUuid,
     () => getGlickoHistoryByTeamUuidAndLadder(teamUuid, "ranked"),
@@ -330,12 +336,12 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
   }, [yAxisRange]);
 
   return (
-    <div className="flex flex-col max-xl:h-[20rem] xl:h-[36rem]">
+    <div className={cn(DEFAULT_CLASSES, className)} {...rest}>
       {glickoHistory ? (
         <div
           ref={setChartWrapper}
           className={cn(
-            "min-h-0 flex-1 select-none",
+            "relative min-h-0 flex-1 select-none",
             zoomDomain && (isPanning ? "cursor-grabbing" : "cursor-grab"),
           )}
           onPointerDown={(e) => {
@@ -389,11 +395,13 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
                 />
               </XAxis>
 
-              <CartesianGrid
-                vertical={false}
-                stroke="hsl(var(--muted-foreground))"
-                strokeOpacity={0.15}
-              />
+              {formattedData.length > 0 && (
+                <CartesianGrid
+                  vertical={false}
+                  stroke="hsl(var(--muted-foreground))"
+                  strokeOpacity={0.15}
+                />
+              )}
 
               <YAxis
                 type="number"
@@ -428,6 +436,13 @@ export function EloGraph({ teamUuid }: { teamUuid: string }) {
               )}
             </AreaChart>
           </ResponsiveContainer>
+
+          {formattedData.length === 0 && (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-muted-foreground">
+              No data
+            </div>
+          )}
+
         </div>
       ) : error ? (
         <ErrorBlock />

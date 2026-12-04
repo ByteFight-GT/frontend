@@ -1,0 +1,86 @@
+'use client';
+
+import React from 'react';
+import useSWR from 'swr';
+
+import { getGetLadderLeaderboardByCompetitionUrl, getLadderLeaderboardByCompetition } from '@/api/bytefight';
+import { EloGraph } from '@/app/(compete)/compete/[competition]/team/v2/EloHistory';
+import { WDLView } from '@/app/(compete)/compete/[competition]/team/v2/WDLView';
+import {
+	Button,
+	Dialog,
+	DialogContent,
+	DialogTitle,
+	DialogTrigger,
+	EloDisplay,
+	ErrorBlock,
+	LoadingBlock,
+	RankDisplay,
+	TeamName,
+} from '@/components';
+import { DEFAULT_LADDER_SLUG } from '@/utils/competition';
+
+
+/** Rating and rank belong to a team's place on a ladder, so they come from that competition's leaderboard. */
+function StatsContent({ competitionSlug, competitionName, teamUuid, teamName }: StatsModalProps) {
+	const { data: leaderboard, error } = useSWR(
+		getGetLadderLeaderboardByCompetitionUrl(competitionSlug, DEFAULT_LADDER_SLUG),
+		() => getLadderLeaderboardByCompetition(competitionSlug, DEFAULT_LADDER_SLUG),
+	);
+
+	const standing = leaderboard?.find((team) => team.teamUuid === teamUuid);
+	const unrated = !standing || standing?.rank == null;
+
+	return (
+		<>
+			<div className="flex flex-wrap gap-x-4 gap-y-1 pr-6 items-center">
+				<TeamName
+				className="min-w-0 break-words text-2xl font-bold sm:text-3xl"
+				competitionSlug={competitionSlug}
+				teamName={teamName}
+				teamUuid={teamUuid}
+				teamType={standing?.type}
+				showTeamTypeBadge />
+				{standing && (
+					<div className="flex flex-shrink-0 items-center gap-4 text-2xl sm:text-3xl" data-testid="standing">
+						<EloDisplay value={unrated ? 'unrated' : standing.glicko} />
+						<RankDisplay rank={unrated || !standing.rank ? null : standing.rank} />
+					</div>
+				)}
+			</div>
+
+			<hr />
+
+			<div className="min-h-0 space-y-4 overflow-y-auto">
+				{!leaderboard && !error && <LoadingBlock text="Loading rating..." />}
+				{error && <ErrorBlock>Failed to load rating and rank!</ErrorBlock>}
+				{leaderboard && !standing && <p className="text-muted-foreground">Not on the ranked leaderboard.</p>}
+				<WDLView team={{ uuid: teamUuid, competition: { slug: competitionSlug } }} />
+				<EloGraph teamUuid={teamUuid} className="shrink-0 max-xl:h-64 xl:h-64" />
+			</div>
+		</>
+	);
+}
+
+interface StatsModalProps {
+	competitionSlug: string;
+	competitionName: string;
+	teamUuid: string;
+	teamName: string;
+}
+export function StatsModal(props: StatsModalProps) {
+	const { competitionName, teamName } = props;
+	return (
+		<Dialog>
+			<DialogTrigger asChild>
+				<Button variant="link" size="link" aria-label={`View stats for ${teamName} in ${competitionName}`}>
+					Stats
+				</Button>
+			</DialogTrigger>
+			<DialogContent className="max-w-3xl">
+				<DialogTitle>{competitionName}</DialogTitle>
+				<StatsContent {...props} />
+			</DialogContent>
+		</Dialog>
+	);
+}

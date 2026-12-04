@@ -4,92 +4,92 @@
       "name": "Roopjeet Singh",
       "role": "President",
       "image": "/dev_photos/Roopjeet.jpeg",
-      "linkedin": "https://www.linkedin.com/in/roopjeet-singh-166a3127b/"
+      "website": "https://www.linkedin.com/in/roopjeet-singh-166a3127b/"
     },
     {
       "name": "Jaeheon Shim",
       "role": "Vice President",
       "image": "/dev_photos/Jaeheon.jpeg",
-      "linkedin": "https://www.linkedin.com/in/jaeheonshim/"
+      "website": "https://www.linkedin.com/in/jaeheonshim/"
     },
     {
       "name": "Razam Sherwani",
       "role": "Infrastructure Lead",
       "image": "/dev_photos/Razam.png",
-      "linkedin": "https://www.linkedin.com/in/razam-sherwani/"
+      "website": "https://www.linkedin.com/in/razam-sherwani/"
     },
     {
       "name": "Michael Sheng",
       "role": "Frontend Lead",
       "image": "/dev_photos/Michael.jpg",
-      "linkedin": "https://www.linkedin.com/in/msh379/"
+      "website": "https://www.linkedin.com/in/msh379/"
     },
     {
       "name": "Dean Chen",
       "role": "Engine Lead",
       "image": "/dev_photos/Dean.png",
-      "linkedin": "https://www.linkedin.com/in/deanchen2718/"
+      "website": "https://www.linkedin.com/in/deanchen2718/"
     },
     {
       "name": "\"Alistair\" C. Tarver",
       "role": "Game Design Lead",
       "image": "/dev_photos/Alistair.png",
-      "linkedin": "https://www.linkedin.com/in/cjtarver00/"
+      "website": "https://www.linkedin.com/in/cjtarver00/"
     },
     {
       "name": "Tanishq Punj",
       "role": "Infrastructure Team, Outreach",
       "image": "/dev_photos/Tanishq.jpeg",
-      "linkedin": "https://www.linkedin.com/in/tanishq-punj-64b928244/"
+      "website": "https://www.linkedin.com/in/tanishq-punj-64b928244/"
     },
     {
       "name": "Andy Huang",
       "role": "Engine & Infrastructure Team",
       "image": "/dev_photos/Andy.jpg",
-      "linkedin": "https://www.linkedin.com/in/andy-huang-563469276/"
+      "website": "https://www.linkedin.com/in/andy-huang-563469276/"
     },
     {
       "name": "Rohan Konanki",
       "role": "Engine Team",
       "image": "/dev_photos/Rohan.jpg",
-      "linkedin": "https://www.linkedin.com/in/rohan-s-konanki/"
+      "website": "https://www.linkedin.com/in/rohan-s-konanki/"
     },
     {
       "name": "Thinh Nguyen",
       "role": "Infrastructure Team",
       "image": "/dev_photos/Thinh.jpg",
-      "linkedin": "https://www.linkedin.com/in/thinh-minh-nguyen/"
+      "website": "https://www.linkedin.com/in/thinh-minh-nguyen/"
     },
     {
       "name": "Katie Engel",
       "role": "Frontend Team",
       "image": "/dev_photos/Katie.jpg",
-      "linkedin": "https://www.linkedin.com/in/kathleen-engel-gt/",
+      "website": "https://www.linkedin.com/in/kathleen-engel-gt/",
       "contributions": "Designed and built the developer cards and interactive UI pop-ups!"
     },
     {
       "name": "Viet Bach Le",
       "role": "Engine Team",
       "image": "/dev_photos/Alistair.png",
-      "linkedin": "https://www.linkedin.com/in/vbachle/"
+      "website": "https://www.linkedin.com/in/vbachle/"
     },
     {
       "name": "Anika Viswanathan",
       "role": "Infrastructure Team",
       "image": "/dev_photos/anika.jpg",
-      "linkedin": "https://www.linkedin.com/in/anika-viswanathan-499b06243/"
+      "website": "https://www.linkedin.com/in/anika-viswanathan-499b06243/"
     },
     {
       "name": "Aashika Suresh",
       "role": "Infrastructure Team",
       "image": "/dev_photos/Aashika.png",
-      "linkedin": "https://www.linkedin.com/in/aashsuresh"
+      "website": "https://www.linkedin.com/in/aashsuresh"
     },
     {
       "name": "Tejesh Gopireddy",
       "role": "Frontend & Infrastructure Team",
       "image": "/dev_photos/Tejesh.jpg",
-      "linkedin": "https://www.linkedin.com/in/tejeshreddyg/"
+      "website": "https://www.linkedin.com/in/tejeshreddyg/"
     }
   ],
   "alumni": [
@@ -97,49 +97,49 @@
       "name": "Henry Liao",
       "role": "Founder & Advisor (Engine & Client)",
       "image": "/dev_photos/Henry.jpeg",
-      "linkedin": "https://www.linkedin.com/in/henry-l-890470198/"
+      "website": "https://www.linkedin.com/in/henry-l-890470198/"
     },
     {
       "name": "Tyler Kwok",
       "role": "Founder & Advisor \n (Infra & Frontend)",
       "image": "/dev_photos/Tyler.jpeg",
-      "linkedin": "https://www.linkedin.com/in/tylerkwok/"
+      "website": "https://www.linkedin.com/in/tylerkwok/"
     },
     {
       "name": "Marianna Cao",
       "role": "President",
       "image": "/dev_photos/Marianna.jpeg",
-      "linkedin": "https://www.linkedin.com/in/mariannacao/"
+      "website": "https://www.linkedin.com/in/mariannacao/"
     },
     {
       "name": "Miguel Schlicht",
       "role": "Infrastructure & Frontend Team",
       "image": "/dev_photos/MiguelS.jpg",
-      "linkedin": "https://www.linkedin.com/in/miguel-schlicht/"
+      "website": "https://www.linkedin.com/in/miguel-schlicht/"
     },
     {
       "name": "Revanth Reddy",
       "role": "Frontend Team",
       "image": "/dev_photos/Revanth.jpg",
-      "linkedin": "https://www.linkedin.com/in/revbr/"
+      "website": "https://www.linkedin.com/in/revbr/"
     },
     {
       "name": "Alex Thummalapalli",
       "role": "Frontend Team",
       "image": "/dev_photos/AlexT.jpg",
-      "linkedin": "https://www.linkedin.com/in/alext101/"
+      "website": "https://www.linkedin.com/in/alext101/"
     },
     {
       "name": "Jayan Sirikonda",
       "role": "Business Operations",
       "image": "/dev_photos/Jayan.jpg",
-      "linkedin": "https://www.linkedin.com/in/jayan-sirikonda/"
+      "website": "https://www.linkedin.com/in/jayan-sirikonda/"
     },
     {
       "name": "Ioannis Mermigkas",
       "role": "Infrastructure Team",
       "image": "/dev_photos/JohnM.jpg",
-      "linkedin": "https://www.linkedin.com/in/john-mermigkas-61997117b/"
+      "website": "https://www.linkedin.com/in/john-mermigkas-61997117b/"
     }
   ],
   "advisors": [
