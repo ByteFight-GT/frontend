@@ -3,6 +3,8 @@ ByteFight is a student organization at Georgia Tech that runs game AI competitio
 
 Each year, the ByteFight competition runs for one month in March, featuring a brand new strategy game created by the ByteFight developers. Your objective is to write a bot that plays it! The exact mechanics of the game will be different every year, but usually they're played on a 2D grid-based board, where players control some agent(s) that need to move around and perform actions to achieve some objective (e.g. controlling squares, or collecting coins, etc.)
 
+ByteFight also occassionally runs class competitions for AI-related courses at Georgia Tech. Some examples include [CS6601](/compete/cs6601_fa2026) and [CS3600](/compete/cs3600_sp2026).
+
 ### Playing
 Each competition includes some starter code that handles running the game and testing locally. We also provide a desktop client for visually testing and managing your bots. The default language for ByteFight is Python, and we support common ML libraries like PyTorch, NumPy, even providing GPU resources, so you're encouraged to try out ML strategies! Moreover, you are welcome to submit binaries from a compiled language and call into them from the main Python bot too.
 
@@ -31,3 +33,10 @@ Also make sure to follow our [LinkedIn page](https://www.linkedin.com/company/by
 ByteFight is currently supported by Millennium, Lume Security, Palantir, Google, and the Georgia Tech Student Foundation. We often host events with sponsors throughout the competition, like meet-and-greets and sponsor fairs at tournaments.
 
 If you're interested in sponsoring ByteFight, we're always open to discussion! Please email [sponsorship@bytefight.org](mailto:sponsorship@bytefight.org) to get in touch, and we'd be happy to share more details or set up a meeting.
+
+## Links
+- [Discord](https://discord.gg/QCndpT7tjv)
+- [Youtube](https://www.youtube.com/@bytefight-gt)
+- [Github Organization](https://github.com/ByteFight-GT)
+- [LinkedIn Page](https://www.linkedin.com/company/bytefightgt)
+- [Our Past Events](/past_years)
