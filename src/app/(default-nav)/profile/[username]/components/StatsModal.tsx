@@ -38,7 +38,7 @@ function StatsContent({ competitionSlug, competitionName, teamUuid, teamName }: 
 	);
 
 	const standing = leaderboard?.find((team) => team.teamUuid === teamUuid);
-	const unrated = standing?.glicko === GLICKO_UNRATED;
+	const unrated = !standing || standing?.rank == null;
 
 	return (
 		<>
@@ -78,8 +78,8 @@ export function StatsModal(props: StatsModalProps) {
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button variant="secondary" size="sm" aria-label={`View stats for ${teamName} in ${competitionName}`}>
-					Stats
+				<Button variant="link" aria-label={`View stats for ${teamName} in ${competitionName}`}>
+					View Stats
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="max-w-3xl">
