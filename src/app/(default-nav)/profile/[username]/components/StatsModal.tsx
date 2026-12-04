@@ -19,6 +19,7 @@ import {
 	GLICKO_UNRATED,
 	LoadingBlock,
 	RankDisplay,
+	TeamName,
 } from '@/components';
 import { DEFAULT_LADDER_SLUG } from '@/utils/competition';
 
@@ -30,39 +31,50 @@ interface StatsModalProps {
 }
 
 /** Rating and rank belong to a team's place on a ladder, so they come from that competition's leaderboard. */
-function LadderStanding({ competitionSlug, teamUuid }: { competitionSlug: string; teamUuid: string }) {
+function StatsContent({ competitionSlug, competitionName, teamUuid, teamName }: StatsModalProps) {
 	const { data: leaderboard, error } = useSWR(
 		getGetLadderLeaderboardByCompetitionUrl(competitionSlug, DEFAULT_LADDER_SLUG),
 		() => getLadderLeaderboardByCompetition(competitionSlug, DEFAULT_LADDER_SLUG),
 	);
 
-	if (!leaderboard) {
-		return error ? <ErrorBlock>Failed to load rating and rank!</ErrorBlock> : <LoadingBlock text="Loading rating..." />;
-	}
-
-	const standing = leaderboard.find((team) => team.teamUuid === teamUuid);
-	if (!standing) {
-		return <p className="text-center text-muted-foreground">Not on the ranked leaderboard.</p>;
-	}
-
-	const unrated = standing.glicko === GLICKO_UNRATED;
+	const standing = leaderboard?.find((team) => team.teamUuid === teamUuid);
+	const unrated = standing?.glicko === GLICKO_UNRATED;
 
 	return (
-		<div className="grid grid-cols-2 gap-3">
-			<div className="border border-border p-3">
-				<p className="text-sm text-muted-foreground">Rating</p>
-				<EloDisplay className="text-2xl" value={unrated ? 'unrated' : standing.glicko} />
+		<>
+			<div className="flex flex-col items-start gap-x-4 gap-y-1 pr-6 sm:flex-row sm:items-center">
+				<div className="min-w-0 break-words text-2xl font-bold sm:text-3xl">
+					<TeamName
+					competitionSlug={competitionSlug}
+					teamName={teamName}
+					teamUuid={teamUuid}
+					teamType={standing?.type}
+					showTeamTypeBadge />
+				</div>
+				{standing && (
+					<div className="flex flex-shrink-0 items-center gap-4 text-2xl sm:text-3xl" data-testid="standing">
+						<EloDisplay value={unrated ? 'unrated' : standing.glicko} />
+						<RankDisplay rank={unrated || !standing.rank ? null : standing.rank} />
+					</div>
+				)}
 			</div>
-			<div className="border border-border p-3">
-				<p className="text-sm text-muted-foreground">Rank</p>
-				<RankDisplay className="text-2xl" rank={unrated || !standing.rank ? null : standing.rank} />
+
+			<hr />
+
+			<div className="min-h-0 space-y-4 overflow-y-auto">
+				{!leaderboard && !error && <LoadingBlock text="Loading rating..." />}
+				{error && <ErrorBlock>Failed to load rating and rank!</ErrorBlock>}
+				{leaderboard && !standing && <p className="text-muted-foreground">Not on the ranked leaderboard.</p>}
+				<WDLView team={{ uuid: teamUuid, competition: { slug: competitionSlug } }} />
+				<EloGraph teamUuid={teamUuid} className="shrink-0 max-xl:h-64 xl:h-64" />
 			</div>
-		</div>
+		</>
 	);
 }
 
 /** Everything is fetched client-side, and only once the dialog has been opened. */
-export function StatsModal({ competitionSlug, competitionName, teamUuid, teamName }: StatsModalProps) {
+export function StatsModal(props: StatsModalProps) {
+	const { competitionName, teamName } = props;
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
@@ -71,16 +83,8 @@ export function StatsModal({ competitionSlug, competitionName, teamUuid, teamNam
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="max-w-3xl">
-				<DialogHeader>
-					<DialogTitle>{teamName}</DialogTitle>
-					<DialogDescription>Stats for {competitionName}</DialogDescription>
-				</DialogHeader>
-
-				<div className="min-h-0 space-y-4 overflow-y-auto">
-					<LadderStanding competitionSlug={competitionSlug} teamUuid={teamUuid} />
-					<WDLView team={{ uuid: teamUuid, competition: { slug: competitionSlug } }} />
-					<EloGraph teamUuid={teamUuid} className="shrink-0 max-xl:h-64 xl:h-64" />
-				</div>
+				<DialogTitle>{competitionName}</DialogTitle>
+				<StatsContent {...props} />
 			</DialogContent>
 		</Dialog>
 	);
