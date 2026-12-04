@@ -10,18 +10,16 @@ import {
 	Button,
 	Dialog,
 	DialogContent,
-	DialogDescription,
-	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
 	EloDisplay,
 	ErrorBlock,
-	GLICKO_UNRATED,
 	LoadingBlock,
 	RankDisplay,
 	TeamName,
 } from '@/components';
 import { DEFAULT_LADDER_SLUG } from '@/utils/competition';
+
 
 interface StatsModalProps {
 	competitionSlug: string;
@@ -78,8 +76,8 @@ export function StatsModal(props: StatsModalProps) {
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button variant="link" aria-label={`View stats for ${teamName} in ${competitionName}`}>
-					View Stats
+				<Button variant="link" size="link" aria-label={`View stats for ${teamName} in ${competitionName}`}>
+					Stats
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="max-w-3xl">

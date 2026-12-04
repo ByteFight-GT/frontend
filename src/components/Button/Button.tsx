@@ -38,6 +38,7 @@ const buttonVariants = cva(
         sm: "px-2",
         lg: "px-8 py-3 text-lg font-medium",
         icon: "h-8 w-8 p-0",
+        link: "p-0",
       },
     },
     defaultVariants: {
