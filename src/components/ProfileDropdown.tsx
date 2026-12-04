@@ -55,11 +55,6 @@ export function ProfileDropdown({
             {/*<Link href="/find-team">
               <DropdownMenuItem>Find Team</DropdownMenuItem>
             </Link>*/}
-            {
-              session.user?.admin && <Link href="/admin">
-                <DropdownMenuItem>Admin</DropdownMenuItem>
-              </Link>
-            }
             <DropdownMenuItem onClick={async () => {
               toast.info("Logged out");
               await signout();
