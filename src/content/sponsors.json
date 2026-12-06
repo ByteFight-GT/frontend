@@ -9,14 +9,14 @@
 			"name": "Millennium",
 			"link": "https://www.mlp.com/",
 			"logo": "logo-mlp.png"
-		}
-	],
-	"2": [
+		},
 		{
 			"name": "Palantir",
 			"link": "https://www.palantir.com/",
 			"logo": "logo-palantir.png"
-		},
+		}
+	],
+	"2": [
 		{
 			"name": "Georgia Tech Student Foundation",
 			"link": "https://gtsf.gatech.edu/",
